@@ -103,6 +103,11 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [RPT-2](decisions.md#rpt-2-the-data-export-has-the-outcome-of-ones-own-reports) | The data export has the outcome of one's own reports and its date | **decided** (by the orchestrator) | 2026-11-25 | Content reports (Epic 6), data export |
 | [TIER-O34](decisions.md#tier-o34-admins-pick-the-default-tier) | Stored tier for every account; Free is the one minimum tier and the default | **decided** | 2026-11-15 | Creator tiers, AUN-TIER-REQUESTS |
 | [TIER-O35](decisions.md#tier-o35-the-upgrade-page-mode-has-two-inputs) | The Upgrade page mode has two inputs (provider enabled, Allow tier requests) | **decided** | 2026-11-15 | AUN-SUBS, AUN-TIER-REQUESTS |
+| [TP-D1](decisions.md#tp-d1-delete-the-winappdriver-uitests-stub) | Delete the archived WinAppDriver `AlUmmahNow.VisualImporterUno.UITests` stub | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) |
+| [TP-D2](decisions.md#tp-d2-follow-maktaba-encoder-policy) | Follow Maktaba's encoder policy in Tools (OS-scoped hardware-first, 0.2 s test-encode probe, `refusedSession` handling, runtime fallback to `libx264`/`libopenh264`, local output verification) | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-12, TA-19) |
+| [TP-D3](decisions.md#tp-d3-keep-1080p-default-with-off-by-default-720p-lecture-cap-setting) | Keep 1080p now; add an admin setting to cap lectures at 720p, off by default, for use only when storage passes ~10 TB or costs near the cap | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md), [AUN-COST](AUN-COST-cost-monitoring.md), `apps/media` |
+| [TP-D4](decisions.md#tp-d4-remove-legacy-bunny-client-code-from-tools-now) | Remove the old Bunny client code from `AlUmmahNowTools` now (do not wait for TA-14) in a dedicated PR after auditing callers | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-14) |
+| [TP-D5](decisions.md#tp-d5-cross-platform-folder-watcher-without-localdb) | Cross-platform folder watcher (Windows, macOS, Linux, nothing extra to install); drop SQL Server LocalDB | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-14) |
 | [LIC](decisions.md#lic-repo-licence-for-core-and-the-app-repos) | Repo licence for Core and the app repos | **open** | 2026-11-08 | Core 1.0, app repos |
 | [GDPR](decisions.md#gdpr-gdpr-defaults-retention-consent) | GDPR defaults (retention, consent) | **open** | 2026-11-07 | Epic 1 story 1.3 |
 | [AUN-AGENTS](decisions.md#agent-access-aun-agents) | Agent access (decisions `AGT-D1`–`AGT-D13`: stateless KV MCP + DO-free `2025-11-25` compat; conditional MCP Apps; open CIMD with strict validation, tier/revocation gates & audited denylist; `agentAccess` opt-in; explicit channel; caller + owner tiers; upload visibility defaults; `RequestOrigin` `m2m` + `clientId`; Service Binding + RFC 8693; 30d soft delete only, no permanent deletes; masked secrets; filtered `tools/list` + `403` step-up) | **decided** (owner answers `2026-12-02`; `AGT-D2` gated on CSP spike) | 2026-12-02 | [AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md) |
@@ -1128,6 +1133,58 @@ Proposed: 18 months history, 13 months raw events, consent re-asked every 6 mont
 **Blocks / affects:** Epic 1 story 1.3
 
 **Sources:** [docs/compliance/GDPR.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/56811623fceb866a556aabaef1bb6bc8bf6a1362/docs/compliance/GDPR.md) (proposed defaults, "Decision needed")
+
+## Tools consolidation, testing & research ([TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md))
+
+### TP-D1: Delete the WinAppDriver UITests stub
+
+**Status:** decided · **Date:** 2026-11-23
+
+Delete the archived WinAppDriver `AlUmmahNow.VisualImporterUno.UITests` stub project and standardize on cross-platform xUnit ViewModel tests (`AlUmmahNow.VisualImporterUno.Tests`) plus `TOOLS_DEMO` / `TOOLS_SCREENSHOT` headless smoke tests across Windows, macOS, and Linux.
+
+**Blocks / affects:** [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-2`, `TP-3`)
+
+**Sources:** Owner decision relayed via orchestrator, 2026-11-23; [AlUmmahNowTools#63](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/63)
+
+### TP-D2: Follow Maktaba encoder policy
+
+**Status:** decided · **Date:** 2026-11-23
+
+Adopt Maktaba's encoder policy in `AlUmmahNow.ToolsCore/Import/Renditions.cs`: OS-scoped hardware-first encoder selection (macOS `h264_videotoolbox`, Linux `h264_nvenc` → `h264_qsv` → `h264_vaapi`, Windows `h264_nvenc` → `h264_qsv` → `h264_amf` → `h264_mf`, then `libx264` → `libopenh264`), header-safe `-encoders` parsing, 0.2 s black-frame null test-encode probing (`-allow_sw 0` for VideoToolbox, `/dev/dri/renderD*` discovery for Linux VAAPI), `TOOLS_ENCODER` override, transient `refusedSession` vs. permanent hardware failure handling, runtime fallback down the chain, and local `ffprobe` output verification before staging.
+
+**Blocks / affects:** [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-4`), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-12, TA-19)
+
+**Sources:** Owner decision relayed via orchestrator, 2026-11-23; [AlUmmahNowTools#60](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/60)
+
+### TP-D3: Keep 1080p default with off-by-default 720p lecture cap setting
+
+**Status:** decided · **Date:** 2026-11-23
+
+Keep 1080p as the default encoding ladder now. Add an admin setting to cap lectures at 720p, **off by default**, intended for use only when R2 rendition storage passes ~10 TB (~$150/month) or total platform costs approach the $500/month cap ([O1](#o1-whole-platform-cost-cap)).
+
+**Blocks / affects:** [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-4`), [AUN-COST](AUN-COST-cost-monitoring.md), `apps/media`
+
+**Sources:** Owner decision relayed via orchestrator, 2026-11-23
+
+### TP-D4: Remove legacy Bunny client code from Tools now
+
+**Status:** decided · **Date:** 2026-11-23
+
+Remove the old Bunny client code (`AlUmmahNow.BunnyBulkUploader`, `BunnyStorageClient`, `BunnyRetry`, `BunnyStreamClient`, `BunnyVideo`, `BunnyCDN.Net.Storage`, and `VideoImporter.ImportFromBunnyApiAsync`) from `AlUmmahNowTools` now rather than waiting for `TOOLS-ADMIN` TA-14, after auditing callers across Tools and open PRs (`#54`, `#59`–`#62`) and keeping the app building and all tests passing in a dedicated PR.
+
+**Blocks / affects:** [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-5`), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-14)
+
+**Sources:** Owner decision relayed via orchestrator, 2026-11-23; [AlUmmahNowTools#64](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/64)
+
+### TP-D5: Cross-platform folder watcher without LocalDB
+
+**Status:** decided · **Date:** 2026-11-23
+
+The folder watcher must be cross-platform, working identically on Windows, macOS, and Linux with nothing extra to install, and must **drop the SQL Server LocalDB dependency**. Recommended implementation ([Tools folder watcher research](../guides/tools-folder-watcher-research.md)): an in-process watcher in `AlUmmahNow.ToolsCore` using .NET `FileSystemWatcher` + periodic polling fallback for network drives, Maktaba-style debounce + size/mtime settling, SQLite (WAL) for state, and catch-up scan on app start (with optional launch-at-login / per-user agent in Phase 2 once builds are code-signed).
+
+**Blocks / affects:** [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-1`, `TP-D5`), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-14)
+
+**Sources:** Owner decision relayed via orchestrator, 2026-11-23; [Tools folder watcher research](../guides/tools-folder-watcher-research.md)
 
 ---
 
