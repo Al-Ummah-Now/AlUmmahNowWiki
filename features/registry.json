@@ -2934,6 +2934,21 @@
         "AlUmmahNow#2217"
       ],
       "note": "Merged 2026-12-01, not yet in a production release. One sidebar entry per subject; Processing lists each video with its R2 transcode; Playback quality under Analytics; Bot protection, Jobs, Indices and database capacity under Operations; every old link redirects in one hop; Jobs › Failed has a kind filter and Retry all failed (one queued, idempotent bulk-retry job)."
+    },
+    {
+      "id": "admin-setting-help",
+      "name": {
+        "en": "Help on every admin setting and an admin guide",
+        "ar": "مساعدة لكل إعداد في الإدارة ودليل للإدارة"
+      },
+      "status": "planned",
+      "apps": [
+        "videos-admin",
+        "auth-admin",
+        "cms"
+      ],
+      "wiki": "epics/AUN-ADMIN-HELP-admin-setting-help.md",
+      "note": "Spec and inventory: 1,252 settings across the videos, Auth and CMS admins. Each gets a \"?\" with a brief popover and a Learn more link into its own admin's guide, which holds the full entry (what it is, what changes, options and default, cautions, laws and policies), in English and Arabic from one source per setting. A CI check fails when a setting has no help. First story: the component, the guide and Platform settings."
     }
   ]
 }
