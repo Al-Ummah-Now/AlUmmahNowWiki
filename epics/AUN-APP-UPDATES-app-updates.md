@@ -535,16 +535,16 @@ One PR each, in this order (server, then admin, then clients). Each is behind `a
 
 | State | English | Arabic |
 |---|---|---|
-| Available (store, download) | A new version, 2026.11.23, is available. · **Update** / **Download** | يتوفّر إصدار جديد، ٢٠٢٦.١١.٢٣. · **تحديث** / **تنزيل** |
+| Available (store, download) | A new version, v2026.11.23, is available. · **Update** / **Download** | يتوفّر إصدار جديد، ⁦v2026.11.23⁩. · **تحديث** / **تنزيل** |
 | Downloading (desktop) | Downloading the update… 45% | جارٍ تنزيل التحديث… ٤٥٪ |
 | Ready (desktop, Android flexible) | Update ready. It installs when you close the app. · **Restart now** | التحديث جاهز، ويُثبَّت عند إغلاق التطبيق. · **إعادة التشغيل الآن** |
 | Busy (Studio, Tools) | Finish or pause your uploads first. | أكمِل عمليات الرفع أو أوقِفها مؤقتًا أولًا. |
-| Failed check (Check now only) | Couldn't check for updates. Try again later. | تعذّر البحث عن تحديثات. حاول مرة أخرى لاحقًا. |
+| Failed check (Check now only) | Couldn't check for updates. Try again later. | تعذّر التحقق من التحديثات. حاول مرة أخرى لاحقًا. |
 | Required, store doesn't have it yet (can't be closed) | This version will stop working soon. Update when your store offers it. | سيتوقف هذا الإصدار عن العمل قريبًا. حدِّثه عندما يتوفر في متجرك. |
 
-**Forced screen** (below the minimum only): full window, app icon, "This version is no longer supported" / «لم يعد هذا الإصدار مدعومًا», the admin's optional message, the running and required versions, **Update** (or **Download**), and on desktop **Quit**. No close button. Version numbers use the app's digit formatter: Arabic shows ٠–٩ with the dots kept as `.` (a version is not a decimal number, so no «٫»).
+**Forced screen** (below the minimum only): full window, app icon, "This version is no longer supported" / «لم يعد هذا الإصدار مدعومًا», the admin's optional message, the running and required versions, **Update** (or **Download**), and on desktop **Quit**. No close button. Versions are exact identifiers and are an exception to the Arabic number rule. Display the same Latin identifier in every language, including its `v` prefix, dots, and any release suffix, for example `v1.4.2` or `v2026.11.22`. Isolate it as a left-to-right run in the banner, forced screen, Settings, and release-note titles.
 
-**Settings → Updates** (desktop; the automatic switch only where the build can install updates itself): "Version 2026.11.22", "Last checked: today at 3:04 PM", **Install updates automatically** switch, **Check now**.
+**Settings → Updates** (desktop; the automatic switch only where the build can install updates itself): "Current version v2026.11.22", "Last checked: today at 3:04 PM EST", **Automatic updates** switch, **Check for updates**. In Arabic use «آخر تحقق:» for the last check and «التحقق من التحديثات» for the action.
 
 ## 13. Tests
 
