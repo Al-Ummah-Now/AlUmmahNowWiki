@@ -617,3 +617,7 @@ Decided (all settled 2026-11-24):
 | APPUPD-14 Public app download pages, `GET /api/v1/app-config/downloads`, `appDownloads` switch, per-platform Releases visibility, and `osSigned` manifest producer | [AlUmmahNow#2247](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2247), [AlUmmahNowUI#169](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/169), [AlUmmahNowTools#141](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/141) | open for review |
 
 **Order before the switch goes on**: APPUPD-12 → the key lists published → APPUPD-13 → APPUPD-6 (super-admin gate) → the first signed release of an app with the check → `appUpdates` on in QA, then production.
+
+## Tools update controls
+
+Tools Settings always shows Updates, including the running version and the last successful check in local time with its time zone. Check for updates uses the scheduled checker and limits repeat requests. Turning Automatic updates off leaves checks and optional notices on and requires an explicit Update now before downloading. Required updates continue through the forced-update flow. Settings reports download progress and verification, network, server, or storage errors. Restart now waits for running import steps. Pause all and restart saves the queue and waits for the steps to stop before restarting. [Tools PR #122](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/122)
