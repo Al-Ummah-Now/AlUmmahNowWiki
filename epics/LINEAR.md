@@ -2,7 +2,7 @@
 
 Linear project: [Al Ummah Now](https://linear.app/hamzalabs/project/al-ummah-now-ad9238f0edf1) in team Al Ummah Now (key AUN).
 
-The project contains 112 epics and 717 stories. Each epic below links to its Linear issue; the remaining columns count that epic's stories by Linear status.
+The project contains 112 epics and 723 stories. Each epic below links to its Linear issue; the remaining columns count that epic's stories by Linear status.
 
 Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They moved to team AUN with their history, and Linear redirects the old HLB links to the new AUN ids.
 
@@ -101,7 +101,7 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [E26](E26-ummah-comments.md) | [AUN-407](https://linear.app/hamzalabs/issue/AUN-407/e26-embedded-discussions-ummah-comments) | 0 | 4 | 0 | 6 | 0 | 10 |
 | [E27](E27-plans-entitlements.md) | [AUN-418](https://linear.app/hamzalabs/issue/AUN-418/e27-plans-and-entitlements-framework) | 0 | 0 | 0 | 0 | 7 | 7 |
 | [E28](E28-ai-moderation.md) | [AUN-426](https://linear.app/hamzalabs/issue/AUN-426/e28-ai-assisted-moderation-and-flagging-cloudflare-workers-ai) | 4 | 2 | 0 | 8 | 0 | 14 |
-| [E29](E29-core-web-experience.md) | [AUN-441](https://linear.app/hamzalabs/issue/AUN-441/e29-core-web-experience-completion-p0) | 10 | 4 | 2 | 2 | 2 | 20 |
+| [E29](E29-core-web-experience.md) | [AUN-441](https://linear.app/hamzalabs/issue/AUN-441/e29-core-web-experience-completion-p0) | 10 | 10 | 2 | 2 | 2 | 26 |
 | [E30](E30-aun-media.md) | [AUN-461](https://linear.app/hamzalabs/issue/AUN-461/e30-studio-media-engine-aun-media-rust) | 7 | 0 | 0 | 0 | 0 | 7 |
 | [LIVE-PHASES](LIVE-PHASES-live-streaming-phases.md) | [AUN-469](https://linear.app/hamzalabs/issue/AUN-469/live-phases-live-streaming-plan-phases-1-3-phase-2-task-2n-issues) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [LR-1.1](LR-1.1-legacy-video-portal-ui.md) | [AUN-470](https://linear.app/hamzalabs/issue/AUN-470/lr-11-legacy-roadmap-11-video-portal-ui-completion) | 8 | 0 | 0 | 0 | 0 | 8 |
@@ -120,4 +120,4 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [TOOLS-IMPORTER](TOOLS-IMPORTER-tools-visual-importer-roadmap.md) | [AUN-555](https://linear.app/hamzalabs/issue/AUN-555/tools-importer-visual-importer-roadmap-6-sprints-milestones) | 0 | 0 | 0 | 0 | 6 | 6 |
 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) | [AUN-562](https://linear.app/hamzalabs/issue/AUN-562/tools-plans-tools-filescan-consolidation-testing-plan-encoding-and) | 1 | 2 | 0 | 0 | 1 | 4 |
 | [VP-PHASES](VP-PHASES-video-player-enhancement-phases.md) | [AUN-567](https://linear.app/hamzalabs/issue/AUN-567/vp-phases-video-player-enhancement-plan-phases-1-5-phase-nm-issues) | 1 | 0 | 0 | 0 | 2 | 3 |
-| **All** | **112 epics** | **354** | **114** | **19** | **180** | **50** | **717** |
+| **All** | **112 epics** | **354** | **120** | **19** | **180** | **50** | **723** |
