@@ -243,3 +243,7 @@ None when idle: no messages in the queues; one hourly cron tick in api-videos fi
 - Owner's requirements, 2026-11-21 (relayed by the orchestrator).
 - [AlUmmahNowTools](https://github.com/Al-Ummah-Now/AlUmmahNowTools) master; [TOOLS-IMPORTER](TOOLS-IMPORTER-tools-visual-importer-roadmap.md); [AUN-ADMIN-NATIVE](AUN-ADMIN-NATIVE-native-admin-app.md); [AUN-YT-IMPORT](AUN-YT-IMPORT-move-from-youtube.md); [AUN-SOCIAL](AUN-SOCIAL-social-media-management.md); [AUN-CAPTIONS](AUN-CAPTIONS-transcription-translation.md); AlUmmahNow `docs/specs/TRANSCRIPTION-TRANSLATION.md`; reused contracts AlUmmahNow [#1386](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1386) (on-device captions, pre-encoded renditions), [#1398](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1398) (translation, budgets), [#1401](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1401) (transcript search).
 - Quran Foundation's reply on content terms, 2026-11-21 (relayed by the orchestrator).
+
+## Tools update controls
+
+In Tools, open Settings → Updates to see the installed version, last successful check, and update status. Automatic updates are on by default. Turn them off to choose when to update. Pause all and restart saves the queue and waits for active import steps to stop so you can resume imports after restarting. [Tools PR #122](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/122)
