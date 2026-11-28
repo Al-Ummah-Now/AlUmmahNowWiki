@@ -2,7 +2,7 @@
 
 **Status:** Building
 
-Creators can publish a designed card from one Quran verse, a قاف passage, or a short original message. The Studio community composer and the scholar CMS both publish through Videos. The community post shows the image, the complete text, and its citation. The image carries the same text and source in its alternative text.
+Creators can publish a designed card from one Quran verse, a قاف passage, or a short original message. The Studio community composer and the scholar CMS both publish through Videos. One community post shows the slide images, the complete passage, and its citation. Each image carries its portion of the passage and its source in its alternative text.
 
 ## Layout
 
@@ -12,7 +12,11 @@ Quran.com shows how to give a verse a strong visual focus while keeping its orig
 - **Folio:** A warm manuscript surface, a vertical marginal rule aligned to the reading direction, and a contrasting colophon below the text.
 - **Editorial:** A bold split background with a narrow source column and directional alignment that reverses for Arabic. The square version gives the source its own bottom band for long passages.
 
-Each composition offers prescribed palettes and both aspect ratios. Use script-aware shaping and the Unicode bidirectional algorithm, wrap mixed-language runs, and fit the entire passage and citation before rendering. Measure line boxes including vowel marks. Use Amiri Quran 1.003 for synced Uthmani text, Amiri for other Arabic text, and Source Serif 4 for Latin. All three use the SIL Open Font License 1.1. Ship their license notices with any bundled font. [Amiri](https://github.com/aliftype/amiri/blob/main/OFL.txt) · [Source Serif](https://github.com/adobe-fonts/source-serif/blob/release/LICENSE.md)
+Each composition offers prescribed palettes and both aspect ratios. Use script-aware shaping and the Unicode bidirectional algorithm, wrap mixed-language runs, and measure line boxes including vowel marks. Use Amiri Quran 1.003 for synced Uthmani text, Amiri for other Arabic text, and Source Serif 4 for Latin. All three use the SIL Open Font License 1.1. Ship their license notices with any bundled font. [Amiri](https://github.com/aliftype/amiri/blob/main/OFL.txt) · [Source Serif](https://github.com/adobe-fonts/source-serif/blob/release/LICENSE.md)
+
+A passage that does not fit one canvas splits into up to 40 slides. Fill each card’s text area at the fixed type size of 64 px for square cards or 68 px for portrait cards. Prefer an ayah boundary for Quran text, with a waqf or word boundary when a single ayah needs more than one slide. For other passages, prefer a sentence boundary, then a clause or word boundary. Never split mid-word.
+
+Every slide repeats the citation. When a passage spans multiple slides, every slide shows its number and the total, such as 1/3 in English and ١/٣ in Arabic. If a passage would need more than 40 slides, Studio and CMS reject it with “This passage needs more than 40 cards. Choose a shorter passage.” In Arabic, the message reads «يحتاج هذا المقطع إلى أكثر من ٤٠ بطاقة. اختر مقطعًا أقصر.»
 
 ## Content and storage
 
