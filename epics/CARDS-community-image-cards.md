@@ -2,7 +2,7 @@
 
 **Status:** Building
 
-Creators can publish a designed card from one Quran verse, a قاف passage, or a short original message. The Studio community composer and the scholar CMS both publish through Videos. One community post shows the slide images, the complete passage, and its citation. Each image carries its portion of the passage and its source in its alternative text.
+Anyone with permission to publish a community post can publish a designed card from one Quran verse, a قاف passage, or a short original message. The Studio community composer and the scholar CMS both publish through Videos. One community post shows the slide images, the complete passage, and its citation. Each image carries its portion of the passage and its source in its alternative text.
 
 ## Layout
 
@@ -20,7 +20,7 @@ Every slide repeats the citation. When a passage spans multiple slides, every sl
 
 ## Content and storage
 
-Check the acting user’s creator tier and the Videos channel’s post management permission on the server. Pass original messages through post moderation. Resolve Qaf passages from server-side IDs and carry all citation entries in order, including repeated volumes.
+Check the existing channel posting permission on the server. The scholar CMS uses the same author rights as its other community posts. Cards use the regular post rate limits and moderation. Pass original messages through post moderation. Resolve Qaf passages from server-side IDs and carry all citation entries in order, including repeated volumes.
 
 Persist Quran keys and layout selections. Fetch whole ayat byte-for-byte from the current Content Sync copy. Hydrate the body and alt text from the current copy. Render Quran images into private R2 cache entries scoped by sync version and expire and physically delete them within seven days. Serve Quran images through the application so it can stop serving expired or superseded versions. Show the short Quran Foundation credit on the image and present that credit as a single link in the post. Full attribution remains on the Credits page. [QF1](decisions.md#qf1-quran-foundation-content-use) · [Developer terms](https://api-docs.quran.foundation/legal/developer-terms/)
 
