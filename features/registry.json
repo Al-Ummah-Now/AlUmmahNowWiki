@@ -175,6 +175,27 @@
       "note": "Channel owners edit or delete a post from its card, schedule it for later (or publish a scheduled one now), and subscribers get a notification when a post goes live (per-channel bell and a Posts notification category)."
     },
     {
+      "id": "community-posts-qaf-sources",
+      "name": {
+        "en": "Find a source in community posts",
+        "ar": "البحث في المصادر لمنشورات المجتمع"
+      },
+      "status": "building",
+      "apps": [
+        "videos",
+        "videos-admin",
+        "api",
+        "sites",
+        "www"
+      ],
+      "wiki": "epics/E29-core-web-experience.md",
+      "prs": [
+        "AlUmmahNow#2113",
+        "AlUmmahNowUI#163"
+      ],
+      "note": "Creators can find passages in Qaf, read their context and insert the Arabic text with a linked print citation into text and article posts."
+    },
+    {
       "id": "browser-notifications",
       "name": {
         "en": "Browser notifications",
@@ -478,7 +499,8 @@
         "AlUmmahNow#306",
         "AlUmmahNow#522",
         "AlUmmahNow#578",
-        "AlUmmahNow#583"
+        "AlUmmahNow#583",
+        "AlUmmahNow#2120"
       ]
     },
     {
@@ -1203,6 +1225,21 @@
         "AlUmmahNowCMS#55",
         "AlUmmahNowCMS#65",
         "AlUmmahNowCMS#93"
+      ]
+    },
+    {
+      "id": "cms-qaf-sources",
+      "name": {
+        "en": "Find a source in the CMS",
+        "ar": "البحث في المصادر في نظام إدارة المحتوى"
+      },
+      "status": "building",
+      "apps": [
+        "cms"
+      ],
+      "wiki": "epics/CMS-AI-ASSIST-cms-ai-writing-assist.md",
+      "prs": [
+        "AlUmmahNowCMS#164"
       ]
     },
     {
@@ -2391,7 +2428,8 @@
       "prs": [
         "AlUmmahNow#1718",
         "AlUmmahNow#1721",
-        "AlUmmahNow#1723"
+        "AlUmmahNow#1723",
+        "AlUmmahNow#2120"
       ],
       "note": "Ranked rails over the whole library from a queued job (retry, DLQ, Errors page Run now): Trending day/week/month, global Popular, New, Featured, per category and language, with keyset pages. Cold start first: a quality and freshness prior, engagement blended in by distinct viewers with minimum volumes, honest labels (Trending becomes New this week without enough viewers). Owner, staff, test accounts, bots and autoplay never count. Admin pins, exclusions and home rail order. Personal Recommended only when watch history is on. No AI. On the web home, a \"Your library\" row shows Continue watching, Watch later and Liked videos as playlist-style cards (count, Resume or Play all, progress on Continue watching); empty lists are left out, one or two cards grow wider, and a lone card lists Up next. The pages behind the cards are YouTube-shaped: Continue watching is a grid of home cards with × and undo on each card. The full history is a day-grouped list with search, Pause and Clear all in a side column. Watch later and Liked use the playlist layout (cover panel with Play all and Shuffle beside a numbered list)."
     },
@@ -2705,6 +2743,29 @@
         "AlUmmahNowAuth#484"
       ],
       "note": "Every Auth admin page in Arabic on ?lang=ar: right-to-left, Eastern Arabic (Hindi) numerals, compact counts. Linear AUN-634."
+    },
+    {
+      "id": "community-image-cards",
+      "name": {
+        "en": "Community image cards",
+        "ar": "بطاقات منشورات المجتمع"
+      },
+      "status": "building",
+      "apps": [
+        "videos",
+        "api",
+        "videos-admin",
+        "cms"
+      ],
+      "wiki": "epics/CARDS-community-image-cards.md",
+      "prs": [
+        "AlUmmahNow#2129",
+        "AlUmmahNow#2130",
+        "AlUmmahNow#2131",
+        "AlUmmahNow#2132",
+        "AlUmmahNowCMS#166",
+        "AlUmmahNowUI#165"
+      ]
     }
   ]
 }
