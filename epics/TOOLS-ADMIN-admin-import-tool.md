@@ -27,6 +27,10 @@ AlUmmahNowTools is an admin tool, not Studio. It must:
 
 Studio batch upload ([Epic 19.2](E19-studio-desktop.md)) is for creators. Admin bulk import is this app. Neither replaces the other.
 
+The folder scan looks for custom thumbnails beside each video first. For `lesson.mp4`, it accepts `lesson.jpg`, `lesson.thumbnail.jpg`, `lesson.thumb.jpg`, and `lesson.cover.jpg`, with JPG, JPEG, PNG, or WebP extensions. If there is no matching image beside the video, it looks in that folder's `.thumbs` subfolder using the same case-insensitive names. The scan skips links and unreadable thumbnail folders. Even with subfolder scanning enabled, `.thumbs` is only used for thumbnail lookup.
+
+For metadata, the scan merges the folder's CSV row, yt-dlp's `lesson.info.json` beside the video, then `lesson.json`. Each source overrides the fields it supplies. From yt-dlp it reads the title, description, tags, language, and upload date, which it uses as the publish date at midnight UTC. If there is no `lesson.chapters.txt` or `lesson.chapters.json`, the scan also uses the chapters in `lesson.info.json`. yt-dlp's language-suffixed VTT files and WebP thumbnails follow the usual sidecar rules.
+
 ## Architecture decision
 
 **Keep the Uno app in AlUmmahNowTools. Replace its direct Bunny and database access with Auth sign-in and the videos admin API.**
