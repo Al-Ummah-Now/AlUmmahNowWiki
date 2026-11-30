@@ -2378,6 +2378,24 @@
       "note": "Errors, audit rows, queued jobs and analytics record the app or site, device class, country, source and entry page of each request (no IP, User-Agent or URL kept); native apps send X-AUN-Client through aun-core 0.4.0-rc.3. The owner approved the Errors page and Studio/Site visits views on 2026-11-19. The web parts shipped across v2026.11.19, v2026.11.19.2 and v2026.11.19.4; the native parts are merged."
     },
     {
+      "id": "caption-title-suggestions",
+      "name": {
+        "en": "Title suggestions from captions",
+        "ar": "اقتراح عناوين من الترجمات النصية"
+      },
+      "status": "building",
+      "apps": [
+        "videos",
+        "api"
+      ],
+      "wiki": "epics/TOOLS-ADMIN-admin-import-tool.md",
+      "prs": [
+        "AlUmmahNow#2161",
+        "AlUmmahNowTools#138"
+      ],
+      "note": "Studio and Admin Tools offer editable Arabic and English titles for videos with placeholder names and captions."
+    },
+    {
       "id": "tools-admin-import",
       "name": {
         "en": "Al Ummah Now Tools: bulk import, social sync and captions for staff",
