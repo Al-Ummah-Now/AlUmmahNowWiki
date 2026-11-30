@@ -111,6 +111,8 @@ file left out. [Desktop changes](https://github.com/Al-Ummah-Now/AlUmmahNowTools
 
 ## Suggestions from transcripts (owner, 2026-11-21)
 
+The caption-title follow-up stores a review per video when Studio or the import API generates a suggestion with a video ID. Studio reads the stored pair on open and places each language beside its own title input. The Videos list shows a ready badge only for a reviewable saved pair. Dismiss clears that badge across visits, and saving an accepted suggestion checks that the original placeholder titles still match. [AlUmmahNow#2168](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2168)
+
 Two paths, **one stored format**, nothing applied without a person confirming.
 
 | | Importer (desktop, TA-17) | Site edit: Studio and videos admin (TA-18) |
