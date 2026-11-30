@@ -90,6 +90,25 @@ Moderators can sign in to Auth but the app shows "This app is for Al Ummah Now a
 | TA-21 | SEO keywords in both languages and search that finds them | AlUmmahNow, AlUmmahNowTools | **Every video gets keywords in Arabic and in English, whatever the spoken language** (owner). From the transcript in its language and from its translation (TA-20), plus title and description, plus the proper English renderings of Islamic terms and names from a shared glossary (below). Suggested with the tags (TA-17/TA-18), stored per language once accepted, then used on that language's page: `<meta name="keywords">`, the watch page's `VideoObject` (`keywords`, `inLanguage`, `transcript`/caption references), the en and ar watch URLs that AUN-SEO already pairs with hreflang, and the search index, so a search in either language finds the video. Search matching uses the existing Arabic normalization (`normalizeArabic`: harakat, alef and hamza forms, taa marbuta, yaa/alef maqsura) plus the glossary's transliteration variants. Quran: verse keys only, per [Quran Foundation terms](#quran-foundation-terms-binding-2026-11-21). |
 | TA-22 | In-app update check | AlUmmahNowTools | The app has no update feed yet. On start and daily it reads the repo's latest GitHub release, compares the tag with its own version and shows a quiet "A new version is ready" link (en/ar) to this system's download and the release's server-requirements table; offline or rate-limited shows nothing; can be turned off. Silent self-update only after the packages are signed. [Tools#57](https://github.com/Al-Ummah-Now/AlUmmahNowTools/issues/57). |
 
+## Large originals and competing caption files
+
+The importer keeps large videos selected and resumes from the byte offset the server confirms.
+With **Encode on this computer** enabled, the app checks the actual packaged rendition sizes
+after encoding. The original uploads separately, so the server can verify that the staged
+renditions match it. The desktop rendition path applies to R2 delivery. Bunny handles encoding
+for channels that deliver through Bunny alone.
+
+R2 ingest stores one object per upload chunk and records a manifest at completion. The media
+container reads kept originals over bounded ranges when they are 5 GiB or larger, leaving
+scratch disk for renditions and review files. The container has 20 GB of disk and four hours
+per attempt. Delivery troubleshooting records processing failures and offers Retry.
+[API and media changes](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2159)
+
+When captions resolve to the same language, the importer prefers a filename that names the
+language, such as `lecture.ar.vtt` over `lecture.vtt` inferred as Arabic. Equivalent WebVTT,
+SRT and SBV cues are kept once. When the cues differ, review names both the file used and the
+file left out. [Desktop changes](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/136)
+
 ## Suggestions from transcripts (owner, 2026-11-21)
 
 Two paths, **one stored format**, nothing applied without a person confirming.
