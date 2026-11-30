@@ -61,7 +61,7 @@ The rehearsal uses the QA environment of the real dedicated account. Dispatch `r
 
 The cutover's deployment hooks are commands in the committed, PR-reviewed `scripts/cf-move/hooks.json`; nothing read from the state bucket is ever executed. An entry is an array containing an executable and its arguments. Commands run from the AlUmmahNow checkout with a minimal environment (PATH, HOME and the variables the runner passes explicitly). They must either succeed idempotently or fail with a nonzero status. Record durable action IDs for any dispatched workflows, pinned PR heads, and production tags in the state bucket.
 
-The committed `hooks.json` runs `scripts/cf-move/hooks.ts <hook>` for each hook (see the [tooling README](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/scripts/cf-move/README.md#deployment-hooks)). Before the cutover, set the repository variable `CF_MOVE_CONFIG_HEADS` to the reviewed heads of the three config PRs: `AlUmmahNow=<sha>,AlUmmahNowCMS=<sha>,AlUmmahNowUI=<sha>`. The preflight refuses a PR whose head moved, a conflict, a failing check or a running release.
+The committed `hooks.json` runs `scripts/cf-move/hooks.ts <hook>` for each hook (see the [tooling README](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/scripts/cf-move/README.md#deployment-hooks)). The held config PRs are pinned by number and by the head config-rewrite pushed in the committed `scripts/cf-move/id-maps/config-prs.json` (AlUmmahNow #2149, Auth #564, CMS #169, UI #167). Hooks read each with `gh pr view <n>` and reject a fork, another branch or another head. If a held PR is rebased, update the pin in a reviewed PR. The preflight also refuses a conflict, a failing check or a running release.
 
 | Hook | Contract |
 | --- | --- |
