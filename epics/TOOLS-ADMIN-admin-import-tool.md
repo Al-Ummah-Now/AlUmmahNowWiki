@@ -31,6 +31,8 @@ The folder scan looks for custom thumbnails beside each video first. For `lesson
 
 For metadata, the scan merges the folder's CSV row, yt-dlp's `lesson.info.json` beside the video, then `lesson.json`. Each source overrides the fields it supplies. From yt-dlp it reads the title, description, tags, language, and upload date, which it uses as the publish date at midnight UTC. If there is no `lesson.chapters.txt` or `lesson.chapters.json`, the scan also uses the chapters in `lesson.info.json`. yt-dlp's language-suffixed VTT files and WebP thumbnails follow the usual sidecar rules.
 
+Running the folder again checks the video's SHA-256 in the selected channel. When the video is already uploaded, Tools checks its thumbnail and each caption language without sending the video again. A thumbnail can fill an empty slot or replace one the server recorded as generated. Hand-set images and older images of unknown origin are kept. Captions fill missing languages. If a local file differs from an existing track, the row says the existing track was kept. The queue reports additions or “nothing new” and counts these videos separately from new uploads. Each thumbnail or caption language can be retried independently from its row.
+
 ## Architecture decision
 
 **Keep the Uno app in AlUmmahNowTools. Replace its direct Bunny and database access with Auth sign-in and the videos admin API.**
