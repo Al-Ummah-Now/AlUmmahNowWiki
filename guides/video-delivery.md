@@ -88,3 +88,9 @@ Each R2 rendition also has one progressive MP4, `pub/<id>/<rev>/video.mp4` (a st
 ## Costs
 
 Container seconds per job, R2 storage and operations, and media-host requests and cache status all show on the admin Delivery page. Existing videos are backfilled into R2 by an admin from the videos admin **R2 backfill** page, which shows the estimated cost before anything runs and stops at a budget cap ([#1395](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1395), [#1399](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1399), in review). It costs nothing while no backfill runs.
+
+## 2026-11-30 production transcode incident
+
+The large-upload release discarded the FFmpeg result before the worker could mark the video ready. The container exited with code 1 when its completion handler read `result.timings`. Import sidecar jobs retried the terminal video failure and amplified notifications. The transcode queue was already limiting concurrent starts. [Read-only Media diagnostics](https://github.com/Al-Ummah-Now/AlUmmahNow/actions/runs/46538338787)
+
+After [the fix](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2169) is released, open **Videos admin → Processing health**, select **Retry all failed R2 videos**, and confirm. This queues eligible failures from all pages and uses the existing transcode limit. Use **Retry** on a single row or **Transcode again** on its Errors flag. A successful retry resumes blocked import sidecars from the stored payload.
