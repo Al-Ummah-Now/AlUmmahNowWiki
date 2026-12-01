@@ -66,8 +66,8 @@ Owner rule (AlUmmahNow#2198): one notice per cause, with one Retry; items close 
 - **Badges count causes, not items.** Needs action = open causes; All errors = new groups seen in the last 7 days; the nav badge = both, without counting a group twice.
 - **Auto-close.** Resolving or ignoring a group closes its items. A caption job that succeeds closes older failed jobs of the same video and language. An hourly sweep closes only what it can verify: caption jobs done, cancelled or superseded; admin job dead letters whose job later succeeded or was cancelled; dead letters already replayed; transcodes that finished after the failure. The sweep is also the one-time cleanup of the old items: no hand-run backfill on production.
 - **Quiet groups.** A group silent for 7 days, with no open items and a newer release of its app since, is resolved automatically; it reopens if it recurs in a newer release. A quiet group without a release (it could not reopen) gets a **Quiet** chip and leaves the badge.
-
 - **In the reader's language.** Every known reporter title, reason and Retry result reads in English and Arabic. The stored English words stay under **Details** and in the activity. Only an unknown title (a crash message) is shown as stored.
+
 PR: [AlUmmahNow#2215](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2215) (in review). How it works in code: `docs/features/error-reporting.md` → "Needs action: one notice per cause".
 
 ## Status evidence
