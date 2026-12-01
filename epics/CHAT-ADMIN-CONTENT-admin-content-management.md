@@ -7,7 +7,7 @@
 | **ID** | `CHAT-ADMIN-CONTENT` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **shipped** |
-| **Last updated** | 2026-11-24 |
+| **Last updated** | 2026-12-01 |
 | **Origin** | Chat only: no repo doc defines this epic |
 
 > API (#576) and UI (#627) merged 2026-11-10. ADM-1 completeness (2026-11-14): purge completeness merged (#1370 and, for revoked invites, #1413; needs release); audit log page and names instead of ids (#1403), channel transfer with the shared autocomplete (#1405) and the remote config editor (#1410) are held for owner screenshots.
@@ -51,12 +51,47 @@ Platform-wide constraints that apply to every epic:
 
 ## Long pages as tabs (2026-11-30)
 
-Owner, 2026-11-30: "pages like delivery should be split to tabs if not more pages". [AlUmmahNow#2183](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2183), in review.
+Owner, 2026-11-30: "pages like delivery should be split to tabs if not more pages". [AlUmmahNow#2183](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2183), merged 2026-11-30 (not yet released). Regrouped the next day: see the next section.
 
 - **Split.** Four long, multi-section pages became areas with one tab bar and a route per tab: **Delivery** (Overview, Live now, Transcodes, Troubleshooting, HDR check), **Operations** (Overview, then one tab per resource kind), **Costs** (Overview, Cloudflare, Trend and drivers, Fixed costs, Databases, Alerts and connections) and **Newsletter** (Issues, Subscribers). Each tab loads only its own data. A failed read shows its error in that tab and the other tabs still open.
 - **One component.** `components/PageTabs.tsx` builds on PriorityTabs (#1669): one row, the tabs that don't fit go under More, never wraps, and the phone page never scrolls sideways. It is a nav of links with `aria-current="page"`, works by keyboard and mirrors in Arabic. The tab list lives in `nav-model.ts` `SUB_PAGES`, which also feeds the breadcrumb (it names the tab) and ⌘K (it jumps to a tab as "Area › Tab"). The sidebar keeps one entry per area. Tabs a role cannot use are hidden, by the same rules as the sidebar: moderators see Delivery's Live now and HDR check, not the manager tabs.
 - **Old links keep working.** `/delivery?video=` goes to Troubleshooting and `?status=` to Transcodes. `/operations?tab=<kind>` goes to `/operations/<kind>`, keeping env and range. `/newsletter?tab=subscribers` goes to Subscribers. Old Costs anchors (`/costs#connections`, `#thresholds`, `#databases`, `#trend` and the rest) go to the tab that now holds them.
 - **Left as one page.** Web vitals is one report from one query. The error, video and channel detail pages show one record, and triage needs its sections together. Settings is a single list. Live streaming is one control panel whose sections share one settings state with Undo. Platform and caption settings are forms.
+
+## Admin regrouped by subject (2026-12-01)
+
+Owner, 2026-12-01: "why processing is not made into 2 tab or even better why its video list not with delivery, or the delivery live metrics are not in processing, i think you have serious issues with pages and analytics". [AlUmmahNow#2217](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2217), merged 2026-12-01 (not yet released). Linear [AUN-846](https://linear.app/hamzalabs/issue/AUN-846).
+
+- **One sidebar entry per subject.** The sidebar groups are Overview (Dashboard, Analytics), Media (Media pipeline, Live streaming) and Operations (Operations, Costs, Errors, Status, Audit).
+  - A role sees an area when it may open any of its tabs. The entry opens the first such tab: a moderator's Operations opens Jobs, and their Media pipeline opens its Overview.
+  - No two entries or tabs are called "Videos". The catalogue stays Content › Videos.
+- **Media pipeline** (`/media`) has these tabs:
+  - Overview: the live transcodes, plus what the background check flagged, each item linking into Processing.
+  - Processing «المعالجة»: one list. Each video shows its upload state next to its R2 transcode (state, reason, a link to its logs). One select filters by upload state or by R2 transcode. It replaces the old Processing page and Delivery › Transcodes, which listed the same videos twice. admin-api `/api/media/jobs` takes `ids=` (at most 100) to read the transcodes of the listed videos.
+  - Troubleshooting, Delivery (speed and cost), Providers, Thumbnails, HDR check, Formats, Stale uploads and R2 backfill.
+- **Analytics** (`/analytics`) has these tabs: Site visits, Web vitals, and Playback quality (moved here from Delivery: live playback plus the daily table).
+- **Operations** gains three tabs: Bot protection, Jobs and Indices.
+  - Operations › D1 also holds database capacity and its warning levels, which moved here from Costs › Databases.
+  - The capacity row stays on the Operations overview and on the admin Status page ([AUN-D1-SCALING](AUN-D1-SCALING-d1-capacity-and-scaling.md)).
+- **Each tab is its own route.** It reads only its own data and shows its own error. Every tab page checks its own tab with the same rule the sidebar, the tab bar and ⌘K use.
+- **Old links.** `middleware.ts` answers every old URL with a 307 to its new tab, in one hop, keeping the query string (`src/lib/legacy-routes.ts`). The old URLs are:
+  - `/processing`, `/delivery`, `/delivery/*` and `/media-providers`;
+  - `/backfill`, `/stale-uploads` and `/video-formats`;
+  - `/site-visits` and `/web-vitals`;
+  - `/abuse`, `/jobs`, `/indices` and `/costs/databases`.
+
+  Special cases:
+  - `/delivery?video=` opens Troubleshooting.
+  - `/delivery?status=` opens Processing's transcode filter.
+  - `/costs#databases` opens Operations › D1.
+
+  Needs-action items, cost and capacity e-mails, and Errors page links now point at the new URLs.
+- **Retry all failed** (owner, 2026-12-01: "provide retry all button at top of jobs failed tab"). Operations › Jobs › Failed has a **Job kind** filter and a «أعد محاولة كل المهام الفاشلة» button. An item's jobs panel links to "All jobs of this item", which filters the list by that item.
+  - The confirm dialog shows how many failed jobs match the filters, across every page.
+  - Confirming queues one `jobs.retry-failed` admin job, whose id comes from the dialog's request id, so a double click starts one run. That job retries each failed job through the per-job Retry, 50 per step and at most 1,000 per run.
+  - It retries only the kinds this admin's own Retry may rerun. Child-safety jobs are retried only for super admins.
+  - The page shows progress (queued again, done, failed again) and refreshes the list.
+  - It is separate from the Errors page "Retry all".
 
 ## Open questions
 
