@@ -816,6 +816,24 @@
       "note": "Production plays Bunny first. Providers v2 (per-video pins and player fallback) shipped in v2026.11.14.3."
     },
     {
+      "id": "r2-thumbnail-choices",
+      "name": {
+        "en": "Thumbnail choices for R2 videos",
+        "ar": "خيارات الصور المصغرة لمرئيات R2"
+      },
+      "status": "building",
+      "apps": [
+        "api",
+        "videos",
+        "videos-admin"
+      ],
+      "wiki": "guides/video-delivery.md",
+      "prs": [
+        "AlUmmahNow#2173"
+      ],
+      "note": "After release, the owner can generate choices for existing R2 videos from Videos admin."
+    },
+    {
       "id": "providers-page",
       "name": {
         "en": "Video providers page; Delivery becomes analytics only",
