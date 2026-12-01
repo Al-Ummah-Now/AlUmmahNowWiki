@@ -2,7 +2,7 @@
 
 Linear project: [Al Ummah Now](https://linear.app/hamzalabs/project/al-ummah-now-ad9238f0edf1) in team Al Ummah Now (key AUN).
 
-The project contains 113 epics and 734 stories. Each epic below links to its Linear issue; the remaining columns count that epic's stories by Linear status.
+The project contains 113 epics and 735 stories. Each epic below links to its Linear issue; the remaining columns count that epic's stories by Linear status.
 
 Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They moved to team AUN with their history, and Linear redirects the old HLB links to the new AUN ids.
 
@@ -28,7 +28,7 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [AUN-ORIGIN](AUN-ORIGIN-request-origin.md) | [AUN-38](https://linear.app/hamzalabs/issue/AUN-38/aun-origin-request-origin-where-a-request-came-from) | 2 | 0 | 0 | 0 | 0 | 2 |
 | [AUN-PLAYER-LINKS](AUN-PLAYER-LINKS-in-video-links.md) | [AUN-673](https://linear.app/hamzalabs/issue/AUN-673/aun-player-links-in-video-links-credits-info-cards-and-end-screens) | 4 | 3 | 0 | 17 | 0 | 24 |
 | [AUN-PRIVATE-MODERATION](AUN-PRIVATE-MODERATION-private-moderation-models.md) | [AUN-819](https://linear.app/hamzalabs/issue/AUN-819/aun-private-moderation-private-self-hosted-content-moderation-models) | 0 | 0 | 0 | 8 | 0 | 8 |
-| [AUN-R2-MIGRATION](AUN-R2-MIGRATION-r2-video-migration.md) | [AUN-41](https://linear.app/hamzalabs/issue/AUN-41/aun-r2-migration-move-video-delivery-to-r2-cloudflare-cdn) | 2 | 0 | 1 | 0 | 0 | 3 |
+| [AUN-R2-MIGRATION](AUN-R2-MIGRATION-r2-video-migration.md) | [AUN-41](https://linear.app/hamzalabs/issue/AUN-41/aun-r2-migration-move-video-delivery-to-r2-cloudflare-cdn) | 3 | 0 | 0 | 0 | 0 | 3 |
 | [AUN-RELEASE](AUN-RELEASE-release-pipeline-skew.md) | [AUN-42](https://linear.app/hamzalabs/issue/AUN-42/aun-release-release-pipeline-tagged-releases-and-skew-protection) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-SCALABILITY](AUN-SCALABILITY-scalability-audit.md) | [AUN-43](https://linear.app/hamzalabs/issue/AUN-43/aun-scalability-scalability-audit-and-index-backed-lists) | 1 | 1 | 0 | 0 | 0 | 2 |
 | [AUN-SEO](AUN-SEO-search-visibility.md) | [AUN-46](https://linear.app/hamzalabs/issue/AUN-46/aun-seo-search-visibility-seo-audit-and-spec) | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -117,8 +117,8 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [LR-4.3](LR-4.3-legacy-web-archive.md) | [AUN-536](https://linear.app/hamzalabs/issue/AUN-536/lr-43-legacy-roadmap-43-web-archive) | 0 | 0 | 0 | 5 | 0 | 5 |
 | [OA-ADMIN-APIS](OA-ADMIN-APIS-openauth-admin-apis.md) | [AUN-542](https://linear.app/hamzalabs/issue/AUN-542/oa-admin-apis-openauth-enterprise-admin-apis) | 4 | 2 | 0 | 0 | 0 | 6 |
 | [OA-THEME](OA-THEME-openauth-theme-unification.md) | [AUN-549](https://linear.app/hamzalabs/issue/AUN-549/oa-theme-openauth-theme-unification-for-the-multi-tenant-issuer) | 4 | 1 | 0 | 0 | 0 | 5 |
-| [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) | [AUN-571](https://linear.app/hamzalabs/issue/AUN-571/tools-admin-al-ummah-now-tools-the-admin-import-app) | 16 | 2 | 0 | 3 | 0 | 21 |
+| [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) | [AUN-571](https://linear.app/hamzalabs/issue/AUN-571/tools-admin-al-ummah-now-tools-the-admin-import-app) | 17 | 2 | 0 | 3 | 0 | 22 |
 | [TOOLS-IMPORTER](TOOLS-IMPORTER-tools-visual-importer-roadmap.md) | [AUN-555](https://linear.app/hamzalabs/issue/AUN-555/tools-importer-visual-importer-roadmap-6-sprints-milestones) | 0 | 0 | 0 | 0 | 6 | 6 |
 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) | [AUN-562](https://linear.app/hamzalabs/issue/AUN-562/tools-plans-tools-filescan-consolidation-testing-plan-encoding-and) | 1 | 2 | 0 | 0 | 1 | 4 |
 | [VP-PHASES](VP-PHASES-video-player-enhancement-phases.md) | [AUN-567](https://linear.app/hamzalabs/issue/AUN-567/vp-phases-video-player-enhancement-plan-phases-1-5-phase-nm-issues) | 1 | 0 | 0 | 0 | 2 | 3 |
-| **All** | **113 epics** | **369** | **116** | **20** | **179** | **50** | **734** |
+| **All** | **113 epics** | **371** | **116** | **19** | **179** | **50** | **735** |
