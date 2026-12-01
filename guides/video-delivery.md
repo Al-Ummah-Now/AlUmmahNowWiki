@@ -103,7 +103,7 @@ Each R2 rendition also has one progressive MP4, `pub/<id>/<rev>/video.mp4` (a st
 
 ## Costs
 
-Container seconds per job, R2 storage and operations, and media-host requests and cache status all show on the admin Delivery page. Existing videos are backfilled into R2 by an admin from the videos admin **R2 backfill** page, which shows the estimated cost before anything runs and stops at a budget cap ([#1395](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1395), [#1399](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1399), in review). It costs nothing while no backfill runs.
+Container seconds per job, R2 storage and operations, and media-host requests and cache status all show on the admin's Media pipeline › Delivery tab. Existing videos are backfilled into R2 by an admin from the videos admin **Media pipeline › R2 backfill** tab, which shows the estimated cost before anything runs and stops at a budget cap ([#1395](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1395), [#1399](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1399), in review). It costs nothing while no backfill runs.
 
 ## 2026-11-30 production transcode incident
 

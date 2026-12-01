@@ -920,7 +920,7 @@
         "en": "Admin pages as tabs",
         "ar": "صفحات الإدارة في تبويبات"
       },
-      "status": "building",
+      "status": "rolling",
       "apps": [
         "videos-admin"
       ],
@@ -928,7 +928,7 @@
       "prs": [
         "AlUmmahNow#2183"
       ],
-      "note": "Delivery, Operations, Costs and Newsletter are split into tabs, each its own route with its own data and error. One shared tab bar; the breadcrumb and ⌘K know the tabs; old links redirect."
+      "note": "Merged 2026-11-30, not yet in a production release. Operations, Costs and Newsletter are split into tabs; Delivery's tabs became Media pipeline and Analytics on 2026-12-01 (admin-areas)."
     },
     {
       "id": "purge-completeness",
@@ -2869,6 +2869,22 @@
         "AlUmmahNow#2222"
       ],
       "note": "Retry queues the R2 transcode again when it failed or stalled, or when there is no Bunny copy. When there is a Bunny copy, it checks Bunny again. Otherwise it says why, per video, on the page. Retry all in this view runs as a queued admin job (retry, DLQ, Errors with Retry). Chips with counts, Details per row, a live summary, and phone cards."
+    },
+    {
+      "id": "admin-areas",
+      "name": {
+        "en": "Admin regrouped by subject: Media pipeline, Analytics, Operations",
+        "ar": "الإدارة مرتّبة حسب الموضوع: مسار المرئيات، التحليلات، العمليات"
+      },
+      "status": "rolling",
+      "apps": [
+        "videos-admin"
+      ],
+      "wiki": "epics/CHAT-ADMIN-CONTENT-admin-content-management.md",
+      "prs": [
+        "AlUmmahNow#2217"
+      ],
+      "note": "Merged 2026-12-01, not yet in a production release. One sidebar entry per subject; Processing lists each video with its R2 transcode; Playback quality under Analytics; Bot protection, Jobs, Indices and database capacity under Operations; every old link redirects in one hop; Jobs › Failed has a kind filter and Retry all failed (one queued, idempotent bulk-retry job)."
     }
   ]
 }

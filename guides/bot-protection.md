@@ -55,9 +55,9 @@ Tests are never blocked: QA and stage use the test keys; E2E helpers that call t
 Cloudflare's documented test token. A signed test header (`X-AUN-Bot-Bypass`) exists for runs
 against real keys outside production; production has no bypass.
 
-## Abuse page
+## Bot protection tab
 
-Videos admin → **Operations → Abuse** shows, for the last 24 hours or 7 days and per environment,
+Videos admin → **Operations → Bot protection** (`/operations/abuse`) shows, for the last 24 hours or 7 days and per environment,
 how many Turnstile checks passed, failed or had no token, how many requests were rate limited and
 how many scripted clients were refused, per endpoint. The numbers are counters only (Cloudflare
 Analytics Engine): no IP, email, account or token is stored. They refresh every 5 minutes and cost
@@ -159,7 +159,7 @@ Contact us keeps each message's verdict (pass, fail, missing, error, off, bypass
 
 ### What decides `monitor` → `enforce`
 
-Read on the Abuse page (Operations → Abuse, environment production, last 7 days), per endpoint:
+Read on Operations → Bot protection ( environment production, last 7 days), per endpoint:
 
 | Signal | Meaning | Go for `enforce` when |
 | --- | --- | --- |

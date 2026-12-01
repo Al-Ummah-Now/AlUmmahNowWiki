@@ -356,7 +356,7 @@ The goal is that admins hear about a database well before any limit. The work bu
   - account storage ≥ 70%.
 
   They apply to every environment, with the environment shown in the item.
-- **Admin Costs page.** Add a "Databases" section. For each D1 database and environment it shows:
+- **Admin Costs page.** Add a "Databases" section (since 2026-12-01 on Operations › D1, [CHAT-ADMIN-CONTENT](CHAT-ADMIN-CONTENT-admin-content-management.md)). For each D1 database and environment it shows:
   - size against 10 GB, as a bar;
   - growth per day over 14 days;
   - days to 70%;
