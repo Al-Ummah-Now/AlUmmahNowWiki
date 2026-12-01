@@ -74,7 +74,7 @@ flowchart LR
 
   Containers, queues and logs need a read-only Cloudflare token that a super admin sets in the panel. Without one, the panel shows the jobs from our own records and says the token is missing. It adds no running cost.
 
-- **Media pipeline › Processing** (videos admin; [#2222](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2222), in review) lists the videos that are not ready, stuck or failed:
+- **Media pipeline › Processing** (videos admin; [#2222](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2222)) lists the videos that are not ready, stuck or failed:
   - **One status per video, in words:** Uploading, Waiting for upload, Transcoding 62%, Queued for 12 minutes, Stalled since …, Failed (and why), Needs re-upload, Ready on Bunny only, or R2 failed but plays from Bunny.
   - **One next step per video:** Retry, Check Bunny again, Mark failed (with the reason the uploader sees), or Open logs.
   - **Details per row:** Bunny's state, the R2 job and the check loop.
@@ -89,12 +89,6 @@ flowchart LR
   Before this fix, Retry only restarted Bunny's check. That did nothing for R2-only or stalled videos, but the page still said "Retried".
 - **Retry all in this view** shows the number of videos and asks first. It runs as the admin job `processing.retry-all` (retries, a dead-letter queue, and Errors with Retry).
 - **Audit:** each retry that queued work is audited with its outcome.
-
-## Thumbnail choices
-
-New R2 transcodes save five small JPEG previews at points across the video. The previews keep the video's aspect ratio and use a brighter frame when one is available nearby. Studio shows the generated choices on the edit page and after an upload finishes processing. The API returns the frame list for Bunny and R2, and private images use short-lived file links. A creator's selection uses a stable reference. [AlUmmahNow#2173](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2173)
-
-After the release containing this change, open **Videos admin → Videos → Generate thumbnail choices for all R2 videos** and confirm. The job queues ready R2 videos that are missing choices and keeps their existing thumbnails. To run it for one video, open its detail page and select **Generate thumbnail choices**. A failed job appears on the Errors page and the video detail page offers **Retry thumbnail choices**.
 
 ## Embeds
 
