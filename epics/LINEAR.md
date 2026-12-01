@@ -2,7 +2,7 @@
 
 Linear project: [Al Ummah Now](https://linear.app/hamzalabs/project/al-ummah-now-ad9238f0edf1) in team Al Ummah Now (key AUN).
 
-The project contains 113 epics and 724 stories. Each epic below links to its Linear issue; the remaining columns count that epic's stories by Linear status.
+The project contains 113 epics and 733 stories. Each epic below links to its Linear issue; the remaining columns count that epic's stories by Linear status.
 
 Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They moved to team AUN with their history, and Linear redirects the old HLB links to the new AUN ids.
 
@@ -13,13 +13,13 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [AR-3](AR-3-api-roadmap-phase-3.md) | [AUN-18](https://linear.app/hamzalabs/issue/AUN-18/ar-3-api-videos-roadmap-phase-3-enterprise-and-scale) | 0 | 0 | 0 | 4 | 0 | 4 |
 | [AUN-ADMIN-NATIVE](AUN-ADMIN-NATIVE-native-admin-app.md) | [AUN-23](https://linear.app/hamzalabs/issue/AUN-23/aun-admin-native-native-admin-app-mobile-first-moderation) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md) | [AUN-649](https://linear.app/hamzalabs/issue/AUN-649/aun-app-updates-app-updates-every-app-checks-for-a-new-version-tells) | 11 | 2 | 0 | 2 | 0 | 15 |
-| [AUN-CAPTIONS](AUN-CAPTIONS-transcription-translation.md) | [AUN-24](https://linear.app/hamzalabs/issue/AUN-24/aun-captions-transcription-translation-and-inline-translation-quran) | 2 | 0 | 1 | 0 | 0 | 3 |
+| [AUN-CAPTIONS](AUN-CAPTIONS-transcription-translation.md) | [AUN-24](https://linear.app/hamzalabs/issue/AUN-24/aun-captions-transcription-translation-and-inline-translation-quran) | 3 | 0 | 1 | 0 | 0 | 4 |
 | [AUN-CHANNEL-CLAIM](AUN-CHANNEL-CLAIM-channel-claim-transfer.md) | [AUN-27](https://linear.app/hamzalabs/issue/AUN-27/aun-channel-claim-channel-claim-transfer-and-self-service-account-move) | 12 | 0 | 0 | 7 | 0 | 19 |
 | [AUN-CHANNEL-ROLES](AUN-CHANNEL-ROLES-channel-roles.md) | [AUN-28](https://linear.app/hamzalabs/issue/AUN-28/aun-channel-roles-per-channel-roles) | 1 | 0 | 0 | 0 | 0 | 1 |
 | [AUN-CHANNEL-SECTIONS](AUN-CHANNEL-SECTIONS-channel-sections.md) | [AUN-30](https://linear.app/hamzalabs/issue/AUN-30/aun-channel-sections-channel-sections-home-tab) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-CMS-PAGE-BUILDER](AUN-CMS-PAGE-BUILDER-cms-page-builder.md) | [AUN-31](https://linear.app/hamzalabs/issue/AUN-31/aun-cms-page-builder-cms-page-builder-pages-from-typed-blocks) | 0 | 0 | 0 | 0 | 0 | 0 |
-| [AUN-COST](AUN-COST-cost-monitoring.md) | [AUN-1](https://linear.app/hamzalabs/issue/AUN-1/aun-cost-cost-monitoring-dashboard-and-alerts) | 4 | 2 | 0 | 0 | 0 | 6 |
-| [AUN-CREATOR-STUDIO](AUN-CREATOR-STUDIO-web-creator-studio.md) | [AUN-32](https://linear.app/hamzalabs/issue/AUN-32/aun-creator-studio-web-creator-studio) | 0 | 0 | 1 | 0 | 0 | 1 |
+| [AUN-COST](AUN-COST-cost-monitoring.md) | [AUN-1](https://linear.app/hamzalabs/issue/AUN-1/aun-cost-cost-monitoring-dashboard-and-alerts) | 5 | 2 | 0 | 0 | 0 | 7 |
+| [AUN-CREATOR-STUDIO](AUN-CREATOR-STUDIO-web-creator-studio.md) | [AUN-32](https://linear.app/hamzalabs/issue/AUN-32/aun-creator-studio-web-creator-studio) | 1 | 0 | 1 | 0 | 0 | 2 |
 | [AUN-D1-SCALING](AUN-D1-SCALING-d1-capacity-and-scaling.md) | [AUN-792](https://linear.app/hamzalabs/issue/AUN-792/aun-d1-scaling-d1-capacity-growth-model-monitoring-and-scaling-plan) | 2 | 1 | 1 | 7 | 0 | 11 |
 | [AUN-DEV-SITE](AUN-DEV-SITE-developer-and-partner-site.md) | [AUN-34](https://linear.app/hamzalabs/issue/AUN-34/aun-dev-site-alummahnowdev-the-project-site-for-developers-and) | 2 | 0 | 0 | 0 | 0 | 2 |
 | [AUN-FEATURES](AUN-FEATURES-feature-switches.md) | [AUN-594](https://linear.app/hamzalabs/issue/AUN-594/aun-features-feature-switches-one-features-page-enforced-everywhere) | 5 | 1 | 0 | 11 | 0 | 17 |
@@ -28,7 +28,7 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [AUN-ORIGIN](AUN-ORIGIN-request-origin.md) | [AUN-38](https://linear.app/hamzalabs/issue/AUN-38/aun-origin-request-origin-where-a-request-came-from) | 2 | 0 | 0 | 0 | 0 | 2 |
 | [AUN-PLAYER-LINKS](AUN-PLAYER-LINKS-in-video-links.md) | [AUN-673](https://linear.app/hamzalabs/issue/AUN-673/aun-player-links-in-video-links-credits-info-cards-and-end-screens) | 4 | 3 | 0 | 17 | 0 | 24 |
 | [AUN-PRIVATE-MODERATION](AUN-PRIVATE-MODERATION-private-moderation-models.md) | [AUN-819](https://linear.app/hamzalabs/issue/AUN-819/aun-private-moderation-private-self-hosted-content-moderation-models) | 0 | 0 | 0 | 8 | 0 | 8 |
-| [AUN-R2-MIGRATION](AUN-R2-MIGRATION-r2-video-migration.md) | [AUN-41](https://linear.app/hamzalabs/issue/AUN-41/aun-r2-migration-move-video-delivery-to-r2-cloudflare-cdn) | 1 | 0 | 0 | 0 | 0 | 1 |
+| [AUN-R2-MIGRATION](AUN-R2-MIGRATION-r2-video-migration.md) | [AUN-41](https://linear.app/hamzalabs/issue/AUN-41/aun-r2-migration-move-video-delivery-to-r2-cloudflare-cdn) | 2 | 0 | 0 | 0 | 0 | 2 |
 | [AUN-RELEASE](AUN-RELEASE-release-pipeline-skew.md) | [AUN-42](https://linear.app/hamzalabs/issue/AUN-42/aun-release-release-pipeline-tagged-releases-and-skew-protection) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-SCALABILITY](AUN-SCALABILITY-scalability-audit.md) | [AUN-43](https://linear.app/hamzalabs/issue/AUN-43/aun-scalability-scalability-audit-and-index-backed-lists) | 1 | 1 | 0 | 0 | 0 | 2 |
 | [AUN-SEO](AUN-SEO-search-visibility.md) | [AUN-46](https://linear.app/hamzalabs/issue/AUN-46/aun-seo-search-visibility-seo-audit-and-spec) | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -55,17 +55,17 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [AUTH-R5](AUTH-R5-auth-cicd.md) | [AUN-134](https://linear.app/hamzalabs/issue/AUN-134/auth-r5-auth-v10-roadmap-cicd-and-infrastructure) | 2 | 2 | 0 | 0 | 1 | 5 |
 | [AUTH-R6](AUTH-R6-auth-release.md) | [AUN-140](https://linear.app/hamzalabs/issue/AUN-140/auth-r6-auth-v10-roadmap-release-and-distribution) | 9 | 1 | 0 | 0 | 0 | 10 |
 | [CF-MOVE](../guides/cloudflare-account-move.md) | [AUN-836](https://linear.app/hamzalabs/issue/AUN-836/cf-move-move-to-a-dedicated-cloudflare-account) | 0 | 0 | 0 | 0 | 0 | 0 |
-| [CHAT-ADMIN-CONTENT](CHAT-ADMIN-CONTENT-admin-content-management.md) | [AUN-146](https://linear.app/hamzalabs/issue/AUN-146/chat-admin-content-videos-admin-platform-content-management) | 1 | 0 | 0 | 0 | 0 | 1 |
+| [CHAT-ADMIN-CONTENT](CHAT-ADMIN-CONTENT-admin-content-management.md) | [AUN-146](https://linear.app/hamzalabs/issue/AUN-146/chat-admin-content-videos-admin-platform-content-management) | 1 | 1 | 0 | 0 | 0 | 2 |
 | [CHAT-AI-CATEGORIES](CHAT-AI-CATEGORIES-ai-categories.md) | [AUN-148](https://linear.app/hamzalabs/issue/AUN-148/chat-ai-categories-ai-category-suggestions-explore-hides-empty) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CHAT-CONTACT](CHAT-CONTACT-contact-us.md) | [AUN-149](https://linear.app/hamzalabs/issue/AUN-149/chat-contact-contact-us-page-and-admin-inbox) | 1 | 0 | 0 | 0 | 0 | 1 |
 | [CHAT-CREATOR-TIERS](CHAT-CREATOR-TIERS-creator-tiers.md) | [AUN-151](https://linear.app/hamzalabs/issue/AUN-151/chat-creator-tiers-creator-tiers-invite-only-uploads-and-channel) | 2 | 0 | 0 | 0 | 0 | 2 |
-| [CHAT-ERRORS](CHAT-ERRORS-error-reporting.md) | [AUN-154](https://linear.app/hamzalabs/issue/AUN-154/chat-errors-error-reporting-and-the-admin-errors-page) | 1 | 0 | 0 | 0 | 0 | 1 |
+| [CHAT-ERRORS](CHAT-ERRORS-error-reporting.md) | [AUN-154](https://linear.app/hamzalabs/issue/AUN-154/chat-errors-error-reporting-and-the-admin-errors-page) | 2 | 0 | 1 | 0 | 0 | 3 |
 | [CHAT-PLAYLISTS](CHAT-PLAYLISTS-playlist-improvements.md) | [AUN-156](https://linear.app/hamzalabs/issue/AUN-156/chat-playlists-playlists-add-during-upload-bulk-add-ordering) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CHAT-PWA](CHAT-PWA-pwa.md) | [AUN-157](https://linear.app/hamzalabs/issue/AUN-157/chat-pwa-progressive-web-app-for-mobiledesktop) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CHAT-SECURITY](CHAT-SECURITY-public-repo-security.md) | [AUN-158](https://linear.app/hamzalabs/issue/AUN-158/chat-security-security-audit-of-the-public-repos) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CHAT-SETTINGS-REDESIGN](CHAT-SETTINGS-REDESIGN-settings-redesign.md) | [AUN-159](https://linear.app/hamzalabs/issue/AUN-159/chat-settings-redesign-settings-pages-redesign-channel-style-header-in) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CHAT-SHORTS](CHAT-SHORTS-shorts-rule.md) | [AUN-160](https://linear.app/hamzalabs/issue/AUN-160/chat-shorts-shorts-format-rule-and-backfill) | 0 | 0 | 0 | 0 | 0 | 0 |
-| [CHAT-SSO](CHAT-SSO-sso-everywhere.md) | [AUN-161](https://linear.app/hamzalabs/issue/AUN-161/chat-sso-single-sign-on-everywhere-and-sign-out-ends-sso) | 1 | 0 | 0 | 0 | 0 | 1 |
+| [CHAT-SSO](CHAT-SSO-sso-everywhere.md) | [AUN-161](https://linear.app/hamzalabs/issue/AUN-161/chat-sso-single-sign-on-everywhere-and-sign-out-ends-sso) | 1 | 0 | 2 | 0 | 0 | 3 |
 | [CHAT-UPLOADS](CHAT-UPLOADS-upload-resilience.md) | [AUN-163](https://linear.app/hamzalabs/issue/AUN-163/chat-uploads-uploads-survive-deploys-upload-rate-limits) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CHAT-WIKI](CHAT-WIKI-org-wiki.md) | [AUN-164](https://linear.app/hamzalabs/issue/AUN-164/chat-wiki-org-wiki-and-org-profile) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CMS-ADMIN-UI](CMS-ADMIN-UI-cms-admin-ui.md) | [AUN-165](https://linear.app/hamzalabs/issue/AUN-165/cms-admin-ui-cms-our-own-admin-screens-on-top-of-bknd) | 5 | 0 | 0 | 0 | 0 | 5 |
@@ -121,4 +121,4 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [TOOLS-IMPORTER](TOOLS-IMPORTER-tools-visual-importer-roadmap.md) | [AUN-555](https://linear.app/hamzalabs/issue/AUN-555/tools-importer-visual-importer-roadmap-6-sprints-milestones) | 0 | 0 | 0 | 0 | 6 | 6 |
 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) | [AUN-562](https://linear.app/hamzalabs/issue/AUN-562/tools-plans-tools-filescan-consolidation-testing-plan-encoding-and) | 1 | 2 | 0 | 0 | 1 | 4 |
 | [VP-PHASES](VP-PHASES-video-player-enhancement-phases.md) | [AUN-567](https://linear.app/hamzalabs/issue/AUN-567/vp-phases-video-player-enhancement-plan-phases-1-5-phase-nm-issues) | 1 | 0 | 0 | 0 | 2 | 3 |
-| **All** | **113 epics** | **360** | **116** | **19** | **179** | **50** | **724** |
+| **All** | **113 epics** | **365** | **117** | **22** | **179** | **50** | **733** |
