@@ -57,8 +57,21 @@ Read-only: the reports D1 is read through the Cloudflare API with bounded SELECT
 
 Each error sample records where its request came from: surface (web, admin, iPhone/iPad/Mac/Android/TV/desktop apps, embed, API, bot), app and version, device class, country, source with referrer host and campaign, and entry page. No IP, User-Agent or URL is kept. The Errors list filters by origin, and each group shows a per-origin breakdown. The model, the native `X-AUN-Client` header and the analytics side are in [Request origin](AUN-ORIGIN-request-origin.md).
 
+## Needs action by cause (2026-12-01)
+
+Owner rule (AlUmmahNow#2198): one notice per cause, with one Retry; items close by themselves when the cause is fixed or the work later succeeds; the current attempt shows inline, history behind a link. Production had 435 open items hiding a handful of causes, and nothing ever closed by itself.
+
+- **Cause** = the item's group (reporting app, source, title) plus its normalised failure reason. The Needs action tab lists causes: count, first and last seen, the latest Retry result with a History link, **Retry all**, **Dismiss all**, and the newest items (each with its own Retry). The group page pages through every item of a cause.
+- **Retry all** is a queued, idempotent job on the errors queue with backoff and a DLQ. It retries only the items it started with, each checked again against the permissions of the admin who started it; a run that gives up reopens its items and flags "Retry all did not finish" with its own Retry (child safety groups: only super admins see that flag).
+- **Badges count causes, not items.** Needs action = open causes; All errors = new groups seen in the last 7 days; the nav badge = both, without counting a group twice.
+- **Auto-close.** Resolving or ignoring a group closes its items. A caption job that succeeds closes older failed jobs of the same video and language. An hourly sweep closes only what it can verify: caption jobs done, cancelled or superseded; admin job dead letters whose job later succeeded or was cancelled; dead letters already replayed; transcodes that finished after the failure. The sweep is also the one-time cleanup of the old items: no hand-run backfill on production.
+- **Quiet groups.** A group silent for 7 days, with no open items and a newer release of its app since, is resolved automatically; it reopens if it recurs in a newer release. A quiet group without a release (it could not reopen) gets a **Quiet** chip and leaves the badge.
+
+PR: [AlUmmahNow#2215](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2215) (in review). How it works in code: `docs/features/error-reporting.md` → "Needs action: one notice per cause".
+
 ## Status evidence
 
+- 2026-12-01: [AlUmmahNow#2215](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2215) (needs action by cause, in review)
 - 2026-11-18: [AlUmmahNow#1574](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1574), [AlUmmahNow#1575](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1575), [AlUmmahNow#1576](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1576), [AlUmmahNowAuth#435](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/pull/435)
 - PRs [AlUmmahNow#588](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/588), [AlUmmahNow#589](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/589), [AlUmmahNow#607](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/607), [AlUmmahNow#608](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/608)
 
