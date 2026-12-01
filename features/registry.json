@@ -758,8 +758,10 @@
         "AlUmmahNow#1574",
         "AlUmmahNow#1575",
         "AlUmmahNow#1576",
-        "AlUmmahNowAuth#435"
-      ]
+        "AlUmmahNowAuth#435",
+        "AlUmmahNow#2215"
+      ],
+      "note": "Live. In review: the Needs action tab lists one notice per cause (count, first and last seen, latest retry, Retry all as a queued job, Dismiss all), badges count causes instead of items, and items close by themselves when their work later succeeds or is superseded (hourly sweep, no hand-run cleanup); quiet groups resolve after a newer release (AlUmmahNow#2215)."
     },
     {
       "id": "signed-urls",
