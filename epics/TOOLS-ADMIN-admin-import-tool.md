@@ -27,6 +27,12 @@ AlUmmahNowTools is an admin tool, not Studio. It must:
 
 Studio batch upload ([Epic 19.2](E19-studio-desktop.md)) is for creators. Admin bulk import is this app. Neither replaces the other.
 
+The folder scan looks for custom thumbnails beside each video first. For `lesson.mp4`, it accepts `lesson.jpg`, `lesson.thumbnail.jpg`, `lesson.thumb.jpg`, and `lesson.cover.jpg`, with JPG, JPEG, PNG, or WebP extensions. If there is no matching image beside the video, it looks in that folder's `.thumbs` subfolder using the same case-insensitive names. The scan skips links and unreadable thumbnail folders. Even with subfolder scanning enabled, `.thumbs` is only used for thumbnail lookup.
+
+For metadata, the scan merges the folder's CSV row, yt-dlp's `lesson.info.json` beside the video, then `lesson.json`. Each source overrides the fields it supplies. From yt-dlp it reads the title, description, tags, language, and upload date, which it uses as the publish date at midnight UTC. If there is no `lesson.chapters.txt` or `lesson.chapters.json`, the scan also uses the chapters in `lesson.info.json`. yt-dlp's language-suffixed VTT files and WebP thumbnails follow the usual sidecar rules.
+
+Running the folder again checks the video's SHA-256 in the selected channel. When the video is already uploaded, Tools checks its thumbnail and each caption language without sending the video again. A thumbnail can fill an empty slot or replace one the server recorded as generated. Hand-set images and older images of unknown origin are kept. Captions fill missing languages. If a local file differs from an existing track, the row says the existing track was kept. The queue reports additions or “nothing new” and counts these videos separately from new uploads. Each thumbnail or caption language can be retried independently from its row.
+
 ## Architecture decision
 
 **Keep the Uno app in AlUmmahNowTools. Replace its direct Bunny and database access with Auth sign-in and the videos admin API.**
@@ -83,6 +89,25 @@ Moderators can sign in to Auth but the app shows "This app is for Al Ummah Now a
 | TA-20 | Transcript translation into caption tracks | AlUmmahNow, AlUmmahNowTools | Every transcript is translated into the other site language (ar↔en), and later into any language in the captions pipeline's language list, and stored as a **caption track per language** the viewer picks in the player. Importer: the server's translation caption job (no shippable local model, see TA-13); site edit: the same job from Studio or admin. Each translated track is a **draft until a person publishes it** (review and edit in the caption editor), and published tracks are labelled "Machine translated" / «ترجمة آلية» in the player's caption menu until someone edits them. Quran verses follow AUN-CAPTIONS: verse text is never machine-translated; the verse-synced translation from the channel's Quran Foundation edition is used. **Source (2026-11-22):** the importer uploads a video's sidecar captions (`.ar.srt` …) as the creator's own **published** track, then asks `POST /api/admin/import/items/:id/translations` for the other language; with no draft in that language the server translates the published track (a draft still wins) and each result says `source: "published"` or `"draft"`; `source_missing` only when the language has neither ([AlUmmahNow#1751](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1751), AUN-CAPTIONS TA20-PUBLISHED). Quran: verse keys only, per [Quran Foundation terms](#quran-foundation-terms-binding-2026-11-21). |
 | TA-21 | SEO keywords in both languages and search that finds them | AlUmmahNow, AlUmmahNowTools | **Every video gets keywords in Arabic and in English, whatever the spoken language** (owner). From the transcript in its language and from its translation (TA-20), plus title and description, plus the proper English renderings of Islamic terms and names from a shared glossary (below). Suggested with the tags (TA-17/TA-18), stored per language once accepted, then used on that language's page: `<meta name="keywords">`, the watch page's `VideoObject` (`keywords`, `inLanguage`, `transcript`/caption references), the en and ar watch URLs that AUN-SEO already pairs with hreflang, and the search index, so a search in either language finds the video. Search matching uses the existing Arabic normalization (`normalizeArabic`: harakat, alef and hamza forms, taa marbuta, yaa/alef maqsura) plus the glossary's transliteration variants. Quran: verse keys only, per [Quran Foundation terms](#quran-foundation-terms-binding-2026-11-21). |
 | TA-22 | In-app update check | AlUmmahNowTools | The app has no update feed yet. On start and daily it reads the repo's latest GitHub release, compares the tag with its own version and shows a quiet "A new version is ready" link (en/ar) to this system's download and the release's server-requirements table; offline or rate-limited shows nothing; can be turned off. Silent self-update only after the packages are signed. [Tools#57](https://github.com/Al-Ummah-Now/AlUmmahNowTools/issues/57). |
+
+## Large originals and competing caption files
+
+The importer keeps large videos selected and resumes from the byte offset the server confirms.
+With **Encode on this computer** enabled, the app checks the actual packaged rendition sizes
+after encoding. The original uploads separately, so the server can verify that the staged
+renditions match it. The desktop rendition path applies to R2 delivery. Bunny handles encoding
+for channels that deliver through Bunny alone.
+
+R2 ingest stores one object per upload chunk and records a manifest at completion. The media
+container reads kept originals over bounded ranges when they are 5 GiB or larger, leaving
+scratch disk for renditions and review files. The container has 20 GB of disk and four hours
+per attempt. Delivery troubleshooting records processing failures and offers Retry.
+[API and media changes](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2159)
+
+When captions resolve to the same language, the importer prefers a filename that names the
+language, such as `lecture.ar.vtt` over `lecture.vtt` inferred as Arabic. Equivalent WebVTT,
+SRT and SBV cues are kept once. When the cues differ, review names both the file used and the
+file left out. [Desktop changes](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/136)
 
 ## Suggestions from transcripts (owner, 2026-11-21)
 
