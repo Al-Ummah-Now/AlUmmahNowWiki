@@ -74,7 +74,7 @@ flowchart LR
 
   Containers, queues and logs need a read-only Cloudflare token that a super admin sets in the panel. Without one, the panel shows the jobs from our own records and says the token is missing. It adds no running cost.
 
-- **Media pipeline › Processing** (videos admin; [#2222](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2222), in review) lists the videos that are not ready, stuck or failed:
+- **Media pipeline › Processing** (videos admin; [#2222](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2222)) lists the videos that are not ready, stuck or failed:
   - **One status per video, in words:** Uploading, Waiting for upload, Transcoding 62%, Queued for 12 minutes, Stalled since …, Failed (and why), Needs re-upload, Ready on Bunny only, or R2 failed but plays from Bunny.
   - **One next step per video:** Retry, Check Bunny again, Mark failed (with the reason the uploader sees), or Open logs.
   - **Details per row:** Bunny's state, the R2 job and the check loop.
@@ -104,3 +104,11 @@ Each R2 rendition also has one progressive MP4, `pub/<id>/<rev>/video.mp4` (a st
 ## Costs
 
 Container seconds per job, R2 storage and operations, and media-host requests and cache status all show on the admin Delivery page. Existing videos are backfilled into R2 by an admin from the videos admin **R2 backfill** page, which shows the estimated cost before anything runs and stops at a budget cap ([#1395](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1395), [#1399](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1399), in review). It costs nothing while no backfill runs.
+
+## 2026-11-30 production transcode incident
+
+The large-upload release discarded the FFmpeg result before the worker could mark the video ready. The container exited with code 1 when its completion handler read `result.timings`. Import sidecar jobs retried the terminal video failure and amplified notifications. The transcode queue was already limiting concurrent starts. [Read-only Media diagnostics](https://github.com/Al-Ummah-Now/AlUmmahNow/actions/runs/46538338787)
+
+After [the fix](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2169) is released, open **Videos admin → Processing health**, select **Retry all failed R2 videos**, and confirm. This queues eligible failures from all pages and uses the existing transcode limit. Use **Retry** on a single row or **Transcode again** on its Errors flag. A successful retry resumes blocked import sidecars from the stored payload.
+
+Stage stayed green because the R2 delivery and audio-track tests treated a job that still showed `transcoding` during retries as a slow encode and skipped. The release-gate follow-up makes QA and stage fail on media job retries, timeouts and required skips, and extends PR CI to verify the container's actual completion for downloaded and large ranged sources. [Release-gate fix](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2170)
