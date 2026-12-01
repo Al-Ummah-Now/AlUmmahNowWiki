@@ -117,8 +117,8 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [LR-4.3](LR-4.3-legacy-web-archive.md) | [AUN-536](https://linear.app/hamzalabs/issue/AUN-536/lr-43-legacy-roadmap-43-web-archive) | 0 | 0 | 0 | 5 | 0 | 5 |
 | [OA-ADMIN-APIS](OA-ADMIN-APIS-openauth-admin-apis.md) | [AUN-542](https://linear.app/hamzalabs/issue/AUN-542/oa-admin-apis-openauth-enterprise-admin-apis) | 4 | 2 | 0 | 0 | 0 | 6 |
 | [OA-THEME](OA-THEME-openauth-theme-unification.md) | [AUN-549](https://linear.app/hamzalabs/issue/AUN-549/oa-theme-openauth-theme-unification-for-the-multi-tenant-issuer) | 4 | 1 | 0 | 0 | 0 | 5 |
-| [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) | [AUN-571](https://linear.app/hamzalabs/issue/AUN-571/tools-admin-al-ummah-now-tools-the-admin-import-app) | 16 | 1 | 0 | 4 | 0 | 21 |
+| [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) | [AUN-571](https://linear.app/hamzalabs/issue/AUN-571/tools-admin-al-ummah-now-tools-the-admin-import-app) | 16 | 2 | 0 | 3 | 0 | 21 |
 | [TOOLS-IMPORTER](TOOLS-IMPORTER-tools-visual-importer-roadmap.md) | [AUN-555](https://linear.app/hamzalabs/issue/AUN-555/tools-importer-visual-importer-roadmap-6-sprints-milestones) | 0 | 0 | 0 | 0 | 6 | 6 |
 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) | [AUN-562](https://linear.app/hamzalabs/issue/AUN-562/tools-plans-tools-filescan-consolidation-testing-plan-encoding-and) | 1 | 2 | 0 | 0 | 1 | 4 |
 | [VP-PHASES](VP-PHASES-video-player-enhancement-phases.md) | [AUN-567](https://linear.app/hamzalabs/issue/AUN-567/vp-phases-video-player-enhancement-plan-phases-1-5-phase-nm-issues) | 1 | 0 | 0 | 0 | 2 | 3 |
-| **All** | **113 epics** | **359** | **115** | **19** | **180** | **50** | **723** |
+| **All** | **113 epics** | **359** | **116** | **19** | **179** | **50** | **723** |
