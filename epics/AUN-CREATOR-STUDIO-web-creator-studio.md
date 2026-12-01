@@ -37,10 +37,20 @@ Use **Has title suggestion** to filter the Videos list, then select individual v
 
 The confirmed replacement runs in the jobs queue and shows progress and per-video results. Retry reprocesses technical failures. Replacements clear their ready badges. The operation records the previous title for each replacement, with Undo available until another title edit changes the video. [AlUmmahNow#2172](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2172) · [TA-18](https://linear.app/hamzalabs/issue/AUN-589/ta-18-suggest-on-the-site-studio-and-videos-admin)
 
+## Recover a failed video
+
+In Studio, open **Content → Videos → Failed**. Each processing failure explains what happened in the page’s language. **Process again** queues the same video from its stored original and keeps its metadata. The same action is available in the video editor. **Upload again** is available when the original is missing or the file needs replacement.
+
+**Process all failed again** visits the whole channel, including videos outside the current filters. It queues eligible videos and reports which need another action. Both Studio and admin retries use the same transcode queue and share its active job limit. Once a retry is queued, the video appears under **Processing** with its current job status and leaves the **Failed** count.
+
+Channel owners, admins, and editors can request a retry through their channel upload permission. Studio audits the attempts, with a five-minute cooldown per video and rolling 24-hour limits of three accepted retries per video and 20 per channel. At the limit, Studio tells the creator that staff will review the failure and adds a Retry action to the admin Errors page.
+
 ## Status evidence
 
 - Merged: [AlUmmahNow#476](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/476) (spec), [AlUmmahNow#498](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/498) (Studio stack)
 - Open (WEB-6): [AlUmmahNow#1382](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1382), [AlUmmahNow#1388](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1388), [AlUmmahNow#1369](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1369)
+
+- Open for review. [Creator self-service reprocessing (AlUmmahNow#2176)](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2176) · [AUN-32](https://linear.app/hamzalabs/issue/AUN-32/aun-creator-studio-web-creator-studio)
 
 ## Open questions
 
