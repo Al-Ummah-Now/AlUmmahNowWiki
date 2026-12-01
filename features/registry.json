@@ -758,8 +758,10 @@
         "AlUmmahNow#1574",
         "AlUmmahNow#1575",
         "AlUmmahNow#1576",
-        "AlUmmahNowAuth#435"
-      ]
+        "AlUmmahNowAuth#435",
+        "AlUmmahNow#2215"
+      ],
+      "note": "Live. In review: the Needs action tab lists one notice per cause (count, first and last seen, latest retry, Retry all as a queued job, Dismiss all), badges count causes instead of items, and items close by themselves when their work later succeeds or is superseded (hourly sweep, no hand-run cleanup); quiet groups resolve after a newer release (AlUmmahNow#2215)."
     },
     {
       "id": "signed-urls",
@@ -2783,6 +2785,23 @@
         "AlUmmahNowCMS#166",
         "AlUmmahNowUI#165"
       ]
+    },
+    {
+      "id": "processing-page-retry",
+      "name": {
+        "en": "Processing page: each video's status in words, one next step, and a Retry that does the right thing",
+        "ar": "صفحة المعالجة: حالة كل مرئي بالكلمات، وخطوة تالية واحدة، وإعادة محاولة تفعل الصواب"
+      },
+      "status": "building",
+      "apps": [
+        "videos-admin",
+        "api"
+      ],
+      "wiki": "guides/video-delivery.md#processing-and-readiness",
+      "prs": [
+        "AlUmmahNow#2222"
+      ],
+      "note": "Retry queues the R2 transcode again when it failed or stalled, or when there is no Bunny copy. When there is a Bunny copy, it checks Bunny again. Otherwise it says why, per video, on the page. Retry all in this view runs as a queued admin job (retry, DLQ, Errors with Retry). Chips with counts, Details per row, a live summary, and phone cards."
     }
   ]
 }

@@ -74,6 +74,22 @@ flowchart LR
 
   Containers, queues and logs need a read-only Cloudflare token that a super admin sets in the panel. Without one, the panel shows the jobs from our own records and says the token is missing. It adds no running cost.
 
+- **Media pipeline › Processing** (videos admin; [#2222](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2222), in review) lists the videos that are not ready, stuck or failed:
+  - **One status per video, in words:** Uploading, Waiting for upload, Transcoding 62%, Queued for 12 minutes, Stalled since …, Failed (and why), Needs re-upload, Ready on Bunny only, or R2 failed but plays from Bunny.
+  - **One next step per video:** Retry, Check Bunny again, Mark failed (with the reason the uploader sees), or Open logs.
+  - **Details per row:** Bunny's state, the R2 job and the check loop.
+  - **Filter chips with counts:** All, Transcoding, Queued, Stalled, Failed, Needs re-upload and Flagged. They apply at once and stay in the URL.
+  - **Transcode history** keeps the list of transcodes.
+  - **Summary at the top:** transcoding now, queued, the oldest wait, and failed in the last 24 hours. It updates while videos transcode.
+- **Retry processing redoes the stuck work on each video's own path**, and the page shows the result for each video at once:
+  - **R2 transcode failed, stalled, queued for over 30 minutes, or no Bunny copy:** the transcode is queued again, through the same queued, idempotent path as "Transcode again".
+  - **A Bunny copy that is processing or failed:** Bunny is checked again.
+  - **Otherwise:** the page says why, for example "waiting for the upload", "the file was not kept, ask the uploader", or "the stored file is not the one sent".
+
+  Before this fix, Retry only restarted Bunny's check. That did nothing for R2-only or stalled videos, but the page still said "Retried".
+- **Retry all in this view** shows the number of videos and asks first. It runs as the admin job `processing.retry-all` (retries, a dead-letter queue, and Errors with Retry).
+- **Audit:** each retry that queued work is audited with its outcome.
+
 ## Embeds
 
 - Embeds play the `playUrl` the API chose, like every other player ([#1013](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1013)).
