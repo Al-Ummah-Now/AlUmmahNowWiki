@@ -49,6 +49,15 @@ Platform-wide constraints that apply to every epic:
 - **Channel move.** The picker shows the user id beside the account email. The dialog is confirmed with the channel's @handle or the new owner's user id. [AlUmmahNow#1868](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1868).
 - **Profile emails page** (super admins, **People › Profile emails**): a queued check compares profiles and their channels with the accounts and changes nothing. A repair, offered for 24 hours after a check, writes the account email on profiles that differ and removes it from channels that do. Emails are only in the job's private report. Records are deleted daily after 30 days, and with the account. A user's data export leaves them out: they are short-lived internal records of a stored email and the account's. The export holds the current profile, and the account's email is exported from the account settings. CSAM cases are compared separately, and each read is logged. [AlUmmahNow#1871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1871).
 
+## Long pages as tabs (2026-11-30)
+
+Owner, 2026-11-30: "pages like delivery should be split to tabs if not more pages". [AlUmmahNow#2183](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2183), in review.
+
+- **Split.** Four long, multi-section pages became areas with one tab bar and a route per tab: **Delivery** (Overview, Live now, Transcodes, Troubleshooting, HDR check), **Operations** (Overview, then one tab per resource kind), **Costs** (Overview, Cloudflare, Trend and drivers, Fixed costs, Databases, Alerts and connections) and **Newsletter** (Issues, Subscribers). Each tab loads only its own data. A failed read shows its error in that tab and the other tabs still open.
+- **One component.** `components/PageTabs.tsx` builds on PriorityTabs (#1669): one row, the tabs that don't fit go under More, never wraps, and the phone page never scrolls sideways. It is a nav of links with `aria-current="page"`, works by keyboard and mirrors in Arabic. The tab list lives in `nav-model.ts` `SUB_PAGES`, which also feeds the breadcrumb (it names the tab) and ⌘K (it jumps to a tab as "Area › Tab"). The sidebar keeps one entry per area. Tabs a role cannot use are hidden, by the same rules as the sidebar: moderators see Delivery's Live now and HDR check, not the manager tabs.
+- **Old links keep working.** `/delivery?video=` goes to Troubleshooting and `?status=` to Transcodes. `/operations?tab=<kind>` goes to `/operations/<kind>`, keeping env and range. `/newsletter?tab=subscribers` goes to Subscribers. Old Costs anchors (`/costs#connections`, `#thresholds`, `#databases`, `#trend` and the rest) go to the tab that now holds them.
+- **Left as one page.** Web vitals is one report from one query. The error, video and channel detail pages show one record, and triage needs its sections together. Settings is a single list. Live streaming is one control panel whose sections share one settings state with Undo. Platform and caption settings are forms.
+
 ## Open questions
 
 - None recorded in the sources.

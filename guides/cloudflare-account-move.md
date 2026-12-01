@@ -55,7 +55,7 @@ Dispatch each step with `dry_run=true` first and read its plan.
 
 ## QA rehearsal
 
-The rehearsal uses the QA environment of the real dedicated account. Dispatch `rehearsal` with `env=qa` and `APPLY rehearsal qa`. It freezes QA in the source (maintenance, crons, queue drain, DLQ report, delivery pause, counter flush), runs the final QA copy (R2, D1 and KV) into the target, verifies counts and checksums, then thaws QA in the source and empties the target D1 and KV copies so the cutover starts from empty destinations. It also reads the admin-job re-queue list from the copy and logs it, without sending anything (no target consumer runs yet, and a message left on a target queue would reach the real cutover's copy). It stops before routes and the registrar. The report (`rehearsal.json`) records each phase's time, the admin-jobs refill seen during the freeze and the re-queue count. If the job dies while QA is frozen, the workflow's always() cleanup step thaws QA from a marker in the state.
+The rehearsal uses the QA environment of the real dedicated account. Dispatch `rehearsal` with `env=qa` and `APPLY rehearsal qa`. It freezes QA in the source (maintenance, crons, queue drain, DLQ report, error ingest sealed, delivery pause, counter flush), runs the final QA copy (R2, D1 and KV) into the target, verifies counts and checksums, then thaws QA in the source and empties the target D1 and KV copies so the cutover starts from empty destinations. It also reads the admin-job re-queue list from the copy and logs it, without sending anything (no target consumer runs yet, and a message left on a target queue would reach the real cutover's copy). It stops before routes and the registrar. The report (`rehearsal.json`) records each phase's time, the admin-jobs refill seen during the freeze and the re-queue count. If the job dies while QA is frozen, the workflow's always() cleanup step thaws QA from a marker in the state.
 
 ## Deployment hooks
 
@@ -113,6 +113,13 @@ Admin jobs queue their own next delivery with a delay (a resumable step waits up
 3. `resume-target`, after the crons are restored, gives each recorded job one delivery on its target queue: its run id, the remaining wait from `next_run_at`, and `ifUnmovedSince` set to the copied `updated_at`. A job that finished or moved on since the copy is skipped. Sent and skipped jobs are recorded, so a resumed cutover sends nothing twice.
 
 A duplicate is harmless. The consumer claims a job for such a delivery only while its row is unchanged, so of two copies one runs and the other is dropped, and every admin job handler gives the same end state when a step runs again (refunds are recorded once per job, a cancel at the period end is not sent to the provider twice, a completed evidence copy is finished without uploading, a thumbnail repair and a legacy restore keep the record of what the run did).
+
+## Error reports during the freeze
+
+Maintenance leaves admin-api's error ingest (`POST /internal/errors`) open so the freeze can report dead-letter backlogs. Every Worker and both web apps report errors through it. A report accepted after the errors queue's last drain would stay in the source account's paused queue, with no row to rebuild it from. So:
+
+1. A write refused by maintenance answers 503 with `Retry-After` and `X-Error-Expected: maintenance`. The shared reporter does not record it as an error. Before this change, api-videos reported each refused write as an `HTTP 503` error. The legacy E2E run that hit QA during rehearsal 46588644369 kept the errors queue busy for 30 minutes, and refilled it after the pause.
+2. Once the DLQ report is in, the freeze sets the flag to `sealed`. Every Worker treats any value but `off` as frozen. admin-api also closes error ingest, so no report reaches the errors queue after its last drain, and the strict refill check stays valid.
 
 ## Cutover and resume
 
