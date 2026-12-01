@@ -899,6 +899,22 @@
       ]
     },
     {
+      "id": "admin-page-tabs",
+      "name": {
+        "en": "Admin pages as tabs",
+        "ar": "صفحات الإدارة في تبويبات"
+      },
+      "status": "building",
+      "apps": [
+        "videos-admin"
+      ],
+      "wiki": "epics/CHAT-ADMIN-CONTENT-admin-content-management.md",
+      "prs": [
+        "AlUmmahNow#2183"
+      ],
+      "note": "Delivery, Operations, Costs and Newsletter are split into tabs, each its own route with its own data and error. One shared tab bar; the breadcrumb and ⌘K know the tabs; old links redirect."
+    },
+    {
       "id": "purge-completeness",
       "name": {
         "en": "Purge erases every copy",
