@@ -2785,6 +2785,23 @@
         "AlUmmahNowCMS#166",
         "AlUmmahNowUI#165"
       ]
+    },
+    {
+      "id": "processing-page-retry",
+      "name": {
+        "en": "Processing page: each video's status in words, one next step, and a Retry that does the right thing",
+        "ar": "صفحة المعالجة: حالة كل مرئي بالكلمات، وخطوة تالية واحدة، وإعادة محاولة تفعل الصواب"
+      },
+      "status": "building",
+      "apps": [
+        "videos-admin",
+        "api"
+      ],
+      "wiki": "guides/video-delivery.md#processing-and-readiness",
+      "prs": [
+        "AlUmmahNow#2222"
+      ],
+      "note": "Retry queues the R2 transcode again when it failed or stalled, or when there is no Bunny copy. When there is a Bunny copy, it checks Bunny again. Otherwise it says why, per video, on the page. Retry all in this view runs as a queued admin job (retry, DLQ, Errors with Retry). Chips with counts, Details per row, a live summary, and phone cards."
     }
   ]
 }
