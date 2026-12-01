@@ -116,6 +116,8 @@ The caption-title follow-up stores a review per video when Studio or the import 
 
 Two paths, **one stored format**, nothing applied without a person confirming.
 
+Studio can also apply saved caption titles in one reviewed batch. It previews existing and proposed titles in both languages where available, requires an explicit opt-in for creator-set titles, and queues confirmed replacements without calling a suggestion provider. [Bulk replacement in Studio](AUN-CREATOR-STUDIO-web-creator-studio.md#replacing-suggested-titles-in-bulk)
+
 | | Importer (desktop, TA-17) | Site edit: Studio and videos admin (TA-18) |
 |---|---|---|
 | Transcript | Sidecar `.srt`/`.vtt`, else the app's local whisper.cpp transcript | Uploaded captions, else the captions pipeline's transcript (Suggest waits for it; it never starts a transcription by itself) |

@@ -31,6 +31,12 @@ The editor uses the shared site header and a sticky Save and Back to videos bar 
 
 A saved caption title suggestion appears inside the matching language fields when the editor opens. Accept fills the fields for review before Save. Dismiss persists for that video and removes its ready badge from the Videos list. Suggest appears when captions are available and the video has no stored suggestion or dismissal. The workflow applies to placeholder titles. [Editor follow-up](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2168) · [Title suggestions in Studio and Tools](TOOLS-ADMIN-admin-import-tool.md#suggestions-from-transcripts-owner-2026-11-21)
 
+## Replacing suggested titles in bulk
+
+Use **Has title suggestion** to filter the Videos list, then select individual videos or choose **Select all with suggestions**. **Replace titles with suggestions** shows the current and suggested titles by language before confirmation. Rows with a creator-set title require a separate opt-in, and selections with no stored suggestion count as skipped.
+
+The confirmed replacement runs in the jobs queue and shows progress and per-video results. Retry reprocesses technical failures. Replacements clear their ready badges. The operation records the previous title for each replacement, with Undo available until another title edit changes the video. [AlUmmahNow#2172](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2172) · [TA-18](https://linear.app/hamzalabs/issue/AUN-589/ta-18-suggest-on-the-site-studio-and-videos-admin)
+
 ## Status evidence
 
 - Merged: [AlUmmahNow#476](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/476) (spec), [AlUmmahNow#498](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/498) (Studio stack)
