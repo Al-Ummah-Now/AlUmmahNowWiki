@@ -97,6 +97,8 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [O42](decisions.md#o42-paygood-collects-only-creators-paid-through-a-separate-payout-rail) | PayGood only collects support into the organisation's merchant account; creators are paid through a separate payout rail (never Stripe); the organisation holds creators' money in trust, never the owner | **decided** | 2026-11-22 | [AUN-MEMBERS](AUN-MEMBERS-creator-support.md) |
 | [O44](decisions.md#o44-one-approval-workflow-system-for-sensitive-admin-changes) | One generic, admin-configurable approval workflow system for sensitive admin changes (propose, approve or reject, effective; rules per action type; diff; append-only log; notices), used instead of one-off approval code; first for creator-support fee changes and payouts | **decided** | 2026-11-23 | [AUN-WORKFLOWS](AUN-WORKFLOWS-approval-workflows.md), [AUN-MEMBERS](AUN-MEMBERS-creator-support.md), [AUN-FEATURES](AUN-FEATURES-feature-switches.md), [AUN-CHANNEL-CLAIM](AUN-CHANNEL-CLAIM-channel-claim-transfer.md) |
 | [O45](decisions.md#o45-no-in-app-kids-mode-support-the-systems-parental-controls) | No in-app Kids Mode (no PIN, time limits, curated catalog or child profiles); support the parental controls of Apple, Android, Windows and browsers instead. Supersedes D5 and KIDS-D1 to KIDS-D17 | **decided** | 2026-11-24 | Epic 20, E14, E17 |
+| [APPUPD-D15](decisions.md#appupd-d15-public-app-download-pages-on-www-videos-and-studio-default-off-per-platform-toggles) | App downloads pages live on www and videos behind the `appDownloads` admin switch (default off) plus per-app, per-platform visibility toggles; Studio mentions Studio; phones mention mobile apps and computers mention desktop apps | **decided** | 2026-12-02 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md), www, videos, admin |
+| [APPUPD-D16](decisions.md#appupd-d16-not-signed-does-not-mean-preview) | Release channel (stable, beta, preview) is derived only from pre-release flags/version tags, never from code-signing status; unsigned installers show plain unknown-publisher help text only where `!osSigned` | **decided** | 2026-12-02 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md), www, videos |
 | [RPT-1](decisions.md#rpt-1-a-ban-over-an-item-that-is-gone) | A ban over an item that is gone: a report with no recorded owner says nothing about who made it | **decided** (by the orchestrator) | 2026-11-25 | Content reports (Epic 6) |
 | [RPT-2](decisions.md#rpt-2-the-data-export-has-the-outcome-of-ones-own-reports) | The data export has the outcome of one's own reports and its date | **decided** (by the orchestrator) | 2026-11-25 | Content reports (Epic 6), data export |
 | [TIER-O34](decisions.md#tier-o34-admins-pick-the-default-tier) | Stored tier for every account; Free is the one minimum tier and the default | **decided** | 2026-11-15 | Creator tiers, AUN-TIER-REQUESTS |
@@ -1038,6 +1040,26 @@ There is no Kids Mode in our apps: no PIN, no time limits of our own, no curated
 **Blocks / affects:** [Epic 20](E20-system-parental-controls.md), [Epic 14](E14-offline-listen.md), [Epic 17](E17-live-in-apps.md), [AUN-PLAYER-LINKS](AUN-PLAYER-LINKS-in-video-links.md)
 
 **Sources:** owner messages relayed by the orchestrator thread, 2026-11-24
+
+### APPUPD-D15: Public app download pages on www, videos, and Studio, default off, per-platform toggles
+
+**Status:** decided · **Date:** 2026-12-02
+
+The owner decided verbatim on 2026-12-02: `"WWW, VIDEOS should have them, STUDIO page should mention STUDIO, on mobile MENTION mobile apps, but this is a feature disabled in admin until we publish such apps"`. Public Apps download pages on `www` (`/{locale}/apps/`) and `videos` (`/{locale}/apps`) plus footer/nav links, sitemaps, and the Studio dashboard Studio-apps card sit behind the admin `appDownloads` feature switch (default **off**; 404 / omitted everywhere when off). Admin App config → Releases adds per-app, per-platform visibility switches (`downloads-visibility`, default hidden, `admin` never exposed) so desktop builds can be shown while unreleased mobile apps stay hidden. On phones, both download pages put mobile apps first and Studio mentions mobile Studio access; on computers, desktop installers and desktop Studio apps lead.
+
+**Blocks / affects:** [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md#10-public-download-pages-and-endpoint-appupd-14), www, videos, api-videos, admin
+
+**Sources:** owner message (2026-12-02), [AlUmmahNow#2247](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2247), [AlUmmahNowUI#169](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/169)
+
+### APPUPD-D16: Not signed does not mean preview
+
+**Status:** decided · **Date:** 2026-12-02
+
+The owner decided verbatim on 2026-12-02: `"NOT SIGNED DOESNT MEAN PREVIEW"`. Code-signing status (`osSigned`) and release channel (`channel` / `prerelease` / version suffix) are independent facts: an unsigned build is never labeled **Preview** unless it is an actual pre-release or preview/beta tag. Unsigned installers show plain help text only for files with `!osSigned` (for example, that Windows may warn the installer is from an unknown publisher).
+
+**Blocks / affects:** [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md#10-public-download-pages-and-endpoint-appupd-14), www, videos
+
+**Sources:** owner message (2026-12-02), [AlUmmahNow#2247](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2247), [AlUmmahNowUI#169](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/169)
 
 ### RPT-1: A ban over an item that is gone
 
