@@ -7,7 +7,7 @@
 | **ID** | `AUN-COST` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **in progress** |
-| **Last updated** | 2026-11-22 |
+| **Last updated** | 2026-12-01 |
 
 > Spec merged (#266, 2026-11-08); phases P0–P4 are open issues #268–#272. On 2026-11-12 a first slice landed: the `apps/cost-monitor` collector (deployed by every release) feeds platform analytics per environment to the admin **Operations** page ([#974](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/974), [#976](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/976)), per the [admin analytics design](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/admin/LIVE_OPS.md). The Delivery page has daily cost inputs per source ([#896](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/896)). QA's own usage was cut in [#863](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/863). On 2026-11-14 COST-1 ([#1400](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1400), owner: "build infra, set a place in admin to set token") added the videos admin **Costs** page: super admins set a read-only Cloudflare token and optional Bunny and Resend keys there (AES-GCM sealed, only the last 4 shown, audited, with a connection test); the collector runs through a queue with retry and a DLQ (failures on the Errors page with Retry) and adds Containers, Bunny billing and Resend; the page shows month to date against the budget, the forecast, products, environments and top movers; budget, spike and weekly digest alerts go by email to admins who opt in and to the Errors page, with thresholds edited on the page. With no token it says so and nothing fails. On 2026-11-22 COST-GAPS ([AlUmmahNow#1729](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1729), building, stacked on [AlUmmahNow#1665](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1665)) makes Costs cover every platform cost:
 - **Every Cloudflare invoice line:** a billing model of 23 meters, with allowances applied once per account per month and whole-unit billing. A unit test reproduces the 2026-10-23 → 11-21 invoice line by line, to the cent.
@@ -19,6 +19,15 @@
 - **Alert settings on the page:** budget levels, forecast alert, jump factor and minimums, and the weekly digest day and hour (New York time).
 - **Daily chart on the viewer's calendar:** each bar holds the UTC days its sources report, and tapping a bar names them. Cents are rounded so finished days never change and the month adds up to the month to date.
 - **Operations** keeps usage and health per environment; spend moved to Costs.
+
+On 2026-12-01 the owner asked whether Costs covers the whole Cloudflare bill ($56.99 that day). It didn't. Containers, the biggest part of the bill, were one list-price figure per environment, with no egress, no per-app split and no allowance, and they showed $0 when the token could not list them. Workers AI Neurons, Artifacts, the Durable Objects SQLite rows, deletes and storage, and the $0.00 lines were also missing. COST-CONTAINERS ([AlUmmahNow#2228](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2228), building) adds them:
+- **Containers per environment and app:** the collector reads Cloudflare's billing dataset (`containersUsageAdaptiveGroups`) for our transcoder apps only, since the account is shared. For each app and day it stores vCPU-seconds, memory GiB-seconds, disk GB-seconds and egress in Cloudflare's three price regions. Costs shows them per env and per app in English and Arabic. They count in the budget after the allowance, in the spend-jump alerts per app, and in a new alert when a free allowance reaches 80%.
+  - Prices, checked against Cloudflare's pricing page: $0.000020 per vCPU-second (375 vCPU-minutes included), $0.0000025 per GiB-second (25 GiB-hours), $0.00000007 per GB-second (200 GB-hours).
+  - Egress: $0.025/GB in North America and Europe (1 TB included), $0.05/GB in Oceania, Korea and Taiwan (500 GB), and $0.04/GB everywhere else (500 GB).
+- **Included allowances:** every Cloudflare line shows its monthly included amount, how much of it is used (for example, 441 GB of 1 TB for container egress), and the estimated bill beside list price. The page says plainly that the allowances belong to the whole account. Workers AI's 10,000 free Neurons are per day.
+- **Every bill line:** a test rebuilds the 2026-12-01 bill line by line, and its total, to the cent.
+- **The whole account:** with **Account › Billing › Read** on the token, each line also shows the whole account's usage and the other projects' share, plus what the account has been billed so far. That permission is optional, because it also exposes payment details. Without it, the page says so and nothing fails.
+- **Token:** listing the container apps needs **Account › Containers › Read** on the read-only Cloudflare token. Without it, the collector now flags that permission by name, where it used to show $0.
 
 ## Goal
 
@@ -32,7 +41,7 @@ Admin cost/usage dashboard with register-based alerts, built from the CloudFlare
 | P1 | Collector worker, costs D1, minimal overview | Done — both audits agree: AlUmmahNow#974, #976 (merged): collector and Operations page; AlUmmahNow#1400 (merged): queue-backed collector and Costs page; AlUmmahNow#974; AlUmmahNow#976; AlUmmahNow#1400 |
 | P2 | Alert engine | Done — both audits agree: AlUmmahNow#1400 (merged): budget, spike, forecast and digest alerts; AlUmmahNow#1400 |
 | P3 | Full dashboard | Done — both audits agree: AlUmmahNow#1400 (merged): Costs budget, forecast, products, environments, trends and movers; AlUmmahNow#1400 |
-| P4 | Resend cost, invoice reconciliation | Resend cost by plan from the emails sent ([AlUmmahNow#1400](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1400), merged). Invoice reconciliation is building in [AlUmmahNow#1729](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1729): every Cloudflare line against the invoice, plus fixed costs ([AlUmmahNow#272](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/272)) |
+| P4 | Resend cost, invoice reconciliation | Resend cost by plan from the emails sent ([AlUmmahNow#1400](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1400), merged). Invoice reconciliation: every Cloudflare line against the invoice, plus fixed costs ([AlUmmahNow#1729](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1729), merged; [AlUmmahNow#272](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/272)). Containers per env and app, included allowances and the whole account's usage are building in [AlUmmahNow#2228](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2228) |
 
 ## Decisions and constraints
 
@@ -50,7 +59,8 @@ Platform-wide constraints that apply to every epic:
 
 - PR [AlUmmahNow#266](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/266)
 - PR [AlUmmahNow#1400](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1400) (COST-1)
-- PR [AlUmmahNow#1729](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1729) (COST-GAPS, building)
+- PR [AlUmmahNow#1729](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1729) (COST-GAPS, merged 2026-11-28)
+- PR [AlUmmahNow#2228](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2228) (COST-CONTAINERS, building)
 - Linear [AUN-1](https://linear.app/hamzalabs/issue/AUN-1/aun-cost-cost-monitoring-dashboard-and-alerts)
 - Issue [AlUmmahNow#268](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/268)
 - Issue [AlUmmahNow#269](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/269)
