@@ -2674,7 +2674,8 @@
       "note": "Public cached GET /api/v1/app-config/downloads endpoint, per-app and per-platform public download toggles on Admin App config → Releases, Fawanees frosted-glass Apps pages on www and videos, and Studio dashboard card behind the appDownloads feature switch (default off).",
       "prs": [
         "AlUmmahNow#2247",
-        "AlUmmahNowUI#169"
+        "AlUmmahNowUI#169",
+        "AlUmmahNowTools#141"
       ]
     },
     {
