@@ -1048,7 +1048,7 @@ There is no Kids Mode in our apps: no PIN, no time limits of our own, no curated
 
 The owner decided verbatim on 2026-12-02: `"WWW, VIDEOS should have them, STUDIO page should mention STUDIO, on mobile MENTION mobile apps, but this is a feature disabled in admin until we publish such apps"`. Public Apps download pages on `www` (`/{locale}/apps/`) and `videos` (`/{locale}/apps`) plus footer/nav links, sitemaps, and the Studio dashboard Studio-apps card sit behind the admin `appDownloads` feature switch (default **off**; 404 / omitted everywhere when off). Admin App config → Releases adds per-app, per-platform visibility switches (`downloads-visibility`, default hidden, `admin` never exposed) so desktop builds can be shown while unreleased mobile apps stay hidden. On phones, both download pages put mobile apps first and Studio mentions mobile Studio access; on computers, desktop installers and desktop Studio apps lead.
 
-**Blocks / affects:** [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md#10-public-download-pages-and-endpoint-appupd-14), www, videos, api-videos, admin
+**Blocks / affects:** [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md#14-public-download-pages-and-endpoint-appupd-14), www, videos, api-videos, admin
 
 **Sources:** owner message (2026-12-02), [AlUmmahNow#2247](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2247), [AlUmmahNowUI#169](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/169)
 
@@ -1058,7 +1058,7 @@ The owner decided verbatim on 2026-12-02: `"WWW, VIDEOS should have them, STUDIO
 
 The owner decided verbatim on 2026-12-02: `"NOT SIGNED DOESNT MEAN PREVIEW"`. Code-signing status (`osSigned`) and release channel (`channel` / `prerelease` / version suffix) are independent facts: an unsigned build is never labeled **Preview** unless it is an actual pre-release or preview/beta tag. Unsigned installers show plain help text only for files with `!osSigned` (for example, that Windows may warn the installer is from an unknown publisher).
 
-**Blocks / affects:** [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md#10-public-download-pages-and-endpoint-appupd-14), www, videos
+**Blocks / affects:** [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md#14-public-download-pages-and-endpoint-appupd-14), www, videos
 
 **Sources:** owner message (2026-12-02), [AlUmmahNow#2247](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2247), [AlUmmahNowUI#169](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/169)
 
