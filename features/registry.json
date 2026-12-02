@@ -2658,6 +2658,26 @@
       ]
     },
     {
+      "id": "app-downloads",
+      "name": {
+        "en": "App downloads",
+        "ar": "تنزيل التطبيقات"
+      },
+      "status": "building",
+      "apps": [
+        "www",
+        "videos",
+        "videos-admin",
+        "api"
+      ],
+      "wiki": "epics/AUN-APP-UPDATES-app-updates.md",
+      "note": "Public cached GET /api/v1/app-config/downloads endpoint, per-app and per-platform public download toggles on Admin App config → Releases, Fawanees frosted-glass Apps pages on www and videos, and Studio dashboard card behind the appDownloads feature switch (default off).",
+      "prs": [
+        "AlUmmahNow#2247",
+        "AlUmmahNowUI#169"
+      ]
+    },
+    {
       "id": "approval-workflows",
       "name": {
         "en": "Approval workflows for admin changes",
