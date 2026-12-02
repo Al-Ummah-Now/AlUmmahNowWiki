@@ -1491,6 +1491,22 @@
       "note": "Every Cloudflare invoice line, billed as the invoice bills it; fixed and other costs that super admins edit; idle cost for every resource; alert settings on the page; a daily chart on the viewer's calendar. Operations keeps usage and health; spend moved to Costs."
     },
     {
+      "id": "cost-containers-allowances",
+      "name": {
+        "en": "Containers, included allowances and the whole account on the Costs page",
+        "ar": "الحاويات والحصص المشمولة والحساب كله في صفحة التكاليف"
+      },
+      "status": "building",
+      "apps": [
+        "videos-admin"
+      ],
+      "wiki": "epics/AUN-COST-cost-monitoring.md",
+      "prs": [
+        "AlUmmahNow#2228"
+      ],
+      "note": "The media transcoder's containers per environment and app (CPU, memory, disk and egress by region), billed after the account's allowance; every Cloudflare line shows its monthly included amount and how much is used; the whole account's usage beside ours when the token has Billing Read. Listing the container apps needs Containers Read on the read-only token."
+    },
+    {
       "id": "dev-site",
       "name": {
         "en": "alummahnow.dev, this site",
