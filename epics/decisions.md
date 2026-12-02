@@ -97,12 +97,15 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [O42](decisions.md#o42-paygood-collects-only-creators-paid-through-a-separate-payout-rail) | PayGood only collects support into the organisation's merchant account; creators are paid through a separate payout rail (never Stripe); the organisation holds creators' money in trust, never the owner | **decided** | 2026-11-22 | [AUN-MEMBERS](AUN-MEMBERS-creator-support.md) |
 | [O44](decisions.md#o44-one-approval-workflow-system-for-sensitive-admin-changes) | One generic, admin-configurable approval workflow system for sensitive admin changes (propose, approve or reject, effective; rules per action type; diff; append-only log; notices), used instead of one-off approval code; first for creator-support fee changes and payouts | **decided** | 2026-11-23 | [AUN-WORKFLOWS](AUN-WORKFLOWS-approval-workflows.md), [AUN-MEMBERS](AUN-MEMBERS-creator-support.md), [AUN-FEATURES](AUN-FEATURES-feature-switches.md), [AUN-CHANNEL-CLAIM](AUN-CHANNEL-CLAIM-channel-claim-transfer.md) |
 | [O45](decisions.md#o45-no-in-app-kids-mode-support-the-systems-parental-controls) | No in-app Kids Mode (no PIN, time limits, curated catalog or child profiles); support the parental controls of Apple, Android, Windows and browsers instead. Supersedes D5 and KIDS-D1 to KIDS-D17 | **decided** | 2026-11-24 | Epic 20, E14, E17 |
+| [APPUPD-D15](decisions.md#appupd-d15-public-app-download-pages-on-www-videos-and-studio-default-off-per-platform-toggles) | App downloads pages live on www and videos behind the `appDownloads` admin switch (default off) plus per-app, per-platform visibility toggles; Studio mentions Studio; phones mention mobile apps and computers mention desktop apps | **decided** | 2026-12-02 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md), www, videos, admin |
+| [APPUPD-D16](decisions.md#appupd-d16-not-signed-does-not-mean-preview) | Release channel (stable, beta, preview) is derived only from pre-release flags/version tags, never from code-signing status; unsigned installers show plain unknown-publisher help text only where `!osSigned` | **decided** | 2026-12-02 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md), www, videos |
 | [RPT-1](decisions.md#rpt-1-a-ban-over-an-item-that-is-gone) | A ban over an item that is gone: a report with no recorded owner says nothing about who made it | **decided** (by the orchestrator) | 2026-11-25 | Content reports (Epic 6) |
 | [RPT-2](decisions.md#rpt-2-the-data-export-has-the-outcome-of-ones-own-reports) | The data export has the outcome of one's own reports and its date | **decided** (by the orchestrator) | 2026-11-25 | Content reports (Epic 6), data export |
 | [TIER-O34](decisions.md#tier-o34-admins-pick-the-default-tier) | Stored tier for every account; Free is the one minimum tier and the default | **decided** | 2026-11-15 | Creator tiers, AUN-TIER-REQUESTS |
 | [TIER-O35](decisions.md#tier-o35-the-upgrade-page-mode-has-two-inputs) | The Upgrade page mode has two inputs (provider enabled, Allow tier requests) | **decided** | 2026-11-15 | AUN-SUBS, AUN-TIER-REQUESTS |
 | [LIC](decisions.md#lic-repo-licence-for-core-and-the-app-repos) | Repo licence for Core and the app repos | **open** | 2026-11-08 | Core 1.0, app repos |
 | [GDPR](decisions.md#gdpr-gdpr-defaults-retention-consent) | GDPR defaults (retention, consent) | **open** | 2026-11-07 | Epic 1 story 1.3 |
+| [AUN-AGENTS](decisions.md#agent-access-aun-agents) | Agent access (decisions `AGT-D1`–`AGT-D13`: stateless KV MCP + DO-free `2025-11-25` compat; conditional MCP Apps; open CIMD with strict validation, tier/revocation gates & audited denylist; `agentAccess` opt-in; explicit channel; caller + owner tiers; upload visibility defaults; `RequestOrigin` `m2m` + `clientId`; Service Binding + RFC 8693; 30d soft delete only, no permanent deletes; masked secrets; filtered `tools/list` + `403` step-up) | **decided** (owner answers `2026-12-02`; `AGT-D2` gated on CSP spike) | 2026-12-02 | [AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md) |
 
 ## Native apps and platform (D-series, `docs/native-apps/EPICS.md` §9)
 
@@ -1039,6 +1042,26 @@ There is no Kids Mode in our apps: no PIN, no time limits of our own, no curated
 
 **Sources:** owner messages relayed by the orchestrator thread, 2026-11-24
 
+### APPUPD-D15: Public app download pages on www, videos, and Studio, default off, per-platform toggles
+
+**Status:** decided · **Date:** 2026-12-02
+
+The owner decided verbatim on 2026-12-02: `"WWW, VIDEOS should have them, STUDIO page should mention STUDIO, on mobile MENTION mobile apps, but this is a feature disabled in admin until we publish such apps"`. Public Apps download pages on `www` (`/{locale}/apps/`) and `videos` (`/{locale}/apps`) plus footer/nav links, sitemaps, and the Studio dashboard Studio-apps card sit behind the admin `appDownloads` feature switch (default **off**; 404 / omitted everywhere when off). Admin App config → Releases adds per-app, per-platform visibility switches (`downloads-visibility`, default hidden, `admin` never exposed) so desktop builds can be shown while unreleased mobile apps stay hidden. On phones, both download pages put mobile apps first and Studio mentions mobile Studio access; on computers, desktop installers and desktop Studio apps lead.
+
+**Blocks / affects:** [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md#14-public-download-pages-and-endpoint-appupd-14), www, videos, api-videos, admin
+
+**Sources:** owner message (2026-12-02), [AlUmmahNow#2247](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2247), [AlUmmahNowUI#169](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/169)
+
+### APPUPD-D16: Not signed does not mean preview
+
+**Status:** decided · **Date:** 2026-12-02
+
+The owner decided verbatim on 2026-12-02: `"NOT SIGNED DOESNT MEAN PREVIEW"`. Code-signing status (`osSigned`) and release channel (`channel` / `prerelease` / version suffix) are independent facts: an unsigned build is never labeled **Preview** unless it is an actual pre-release or preview/beta tag. Unsigned installers show plain help text only for files with `!osSigned` (for example, that Windows may warn the installer is from an unknown publisher).
+
+**Blocks / affects:** [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md#14-public-download-pages-and-endpoint-appupd-14), www, videos
+
+**Sources:** owner message (2026-12-02), [AlUmmahNow#2247](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2247), [AlUmmahNowUI#169](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/169)
+
 ### RPT-1: A ban over an item that is gone
 
 **Status:** decided by the orchestrator, as the safe default · **Date:** 2026-11-25
@@ -1104,3 +1127,23 @@ Proposed: 18 months history, 13 months raw events, consent re-asked every 6 mont
 **Blocks / affects:** Epic 1 story 1.3
 
 **Sources:** [docs/compliance/GDPR.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/56811623fceb866a556aabaef1bb6bc8bf6a1362/docs/compliance/GDPR.md) (proposed defaults, "Decision needed")
+
+---
+
+## Agent access ([AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md))
+
+| ID | Topic | Decision | Status | Date | Source |
+|---|---|---|---|---|---|
+| **AGT-D1** | MCP server statefulness on Cloudflare | **(A)** Stateless Worker (`POST /mcp`) using KV for upload/connect/idempotency and `2025-11-25` compat sessions; no Durable Objects ([O1](#o1-cost-conscious-design)). | **decided** | 2026-12-02 | orchestrator engineering call, 2026-12-02 |
+| **AGT-D2** | MCP Apps interactive UIs | **(A)** Four MCP Apps panels (`ui://aun/uploader`, `publish-card`, `captions-review`, `analytics-card`), conditional on CSP/CORS spike (`claude-ai-mcp#40`); plain-text + Studio links & CLI fallback otherwise. | **decided** | 2026-12-02 | owner via Lawh, 2026-12-02 |
+| **AGT-D3** | Third-party client registration | Open CIMD (any app publishing valid HTTPS metadata) + pre-registered `aun-cli`, Claude, and ChatGPT; open DCR stays off; drop admin approval allowlist. Keep strict CIMD validation, verified domain/loopback/unknown consent warnings, tier & per-client revocation gates, and an audited client/domain denylist (kill switch) enforced at Auth and `apps/mcp`. | **decided** | 2026-12-02 | owner via Lawh, 2026-12-02 |
+| **AGT-D4** | Which tiers include `agentAccess` | **(A)** Off by default on Free & standard Creator; opt-in per tier by admins (with `creator_agent_overrides`). | **decided** | 2026-12-02 | owner via Lawh, 2026-12-02 |
+| **AGT-D5** | Missing `channel_id` behavior | **(A)** Agent must name the channel (`channel_id` / `--channel`); single-channel accounts default to that channel, multi-channel accounts prompt (`MRTR`) / exit `2`. | **decided** | 2026-12-02 | owner via Lawh, 2026-12-02 |
+| **AGT-D6** | Teammates on another owner's channel | **(A)** Both caller's `agentAccess` (`resolveAgentCallerAccess`: tier or `creator_agent_overrides`) and channel owner's tier limits apply (`resolveCreator`). | **decided** | 2026-12-02 | owner via Lawh, 2026-12-02 |
+| **AGT-D7** | Default upload visibility when omitted | **(B)** Follow the channel's usual upload defaults (like human Studio uploads; can publish right away if defaults say so) with identical pre-publication review and AI moderation; no upload visibility prompt. Changing an existing non-public video to public still requires confirmation. *(Reverses prior `(A)` recommendation.)* | **decided** | 2026-12-02 | owner via Lawh, 2026-12-02 |
+| **AGT-D8** | Request provenance in `RequestOrigin` | **(A)** Keep `surface: 'api'`, pass `m2m: true` into `surfaceOf()`, and add `clientId`/`clientName` fields for `"via <client name>"` audit attribution. | **decided** | 2026-12-02 | orchestrator engineering call, 2026-12-02 |
+| **AGT-D9** | How `apps/mcp` calls `api-videos` | **(C)** Service Binding (`API_VIDEOS`) + RFC 8693 Token Exchange minting an access-only `aud=videos.api` JWT with `act: { sub: "https://mcp.alummahnow.net/mcp", client_id, client_name }`; fail closed (`503`) and reject `aud=mcp` everywhere in `api-videos`. | **decided** | 2026-12-02 | orchestrator engineering call, 2026-12-02 |
+| **AGT-D10** | Destructive & privilege writes | No permanent deletes through agents: agents can only soft-delete videos (30-day restore), with confirmation for bulk soft delete. Permanent video deletion (`DELETE /api/videos/:id/permanent`, `bulk-purge`) and permanent channel deletion (`DELETE /api/channels/:id`, which permanently deletes the channel record, handle history, tabs, social connections, posts, and sections) stay in Studio and Admin only. Team changes, invite accept/decline, move offers, ending active streams, and changing an existing video to public still require confirmation. *(Reverses permanent-delete part of prior recommendation.)* | **decided** | 2026-12-02 | owner via Lawh, 2026-12-02 |
+| **AGT-D11** | Live RTMP keys & webhook secrets | **(A)** Masked (`****`) by default; `reveal_secret: true` is audit-logged. | **decided** | 2026-12-02 | owner via Lawh, 2026-12-02 |
+| **AGT-D12** | Filtering `tools/list` & step-up scopes | **(A)** Filter `tools/list` per caller (`cacheScope: "private"`, `ttlMs: 0`), keep `aun_whoami` visible, return `403 WWW-Authenticate: insufficient_scope` + `_meta["mcp/www_authenticate"]`, and `404 feature_off` when switch is off. | **decided** | 2026-12-02 | orchestrator engineering call, 2026-12-02 |
+| **AGT-D13** | Supporting `2025-11-25` MCP hosts alongside `2026-07-28` | **(A)** Dual-era via `MCP-Protocol-Version`: `2026-07-28` stateless primary + KV-backed `2025-11-25` compat (`confirmToken`, `GET -> 405`), without Durable Objects. | **decided** | 2026-12-02 | orchestrator engineering call, 2026-12-02 |

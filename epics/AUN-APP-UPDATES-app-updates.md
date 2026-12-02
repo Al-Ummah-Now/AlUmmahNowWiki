@@ -7,7 +7,7 @@
 | **ID** | `AUN-APP-UPDATES` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (shared-types, api-videos, admin-api, admin-web), [AlUmmahNowCore](../repos/AlUmmahNowCore.md), [AlUmmahNowDesktop](../repos/AlUmmahNowDesktop.md), [AlUmmahNowTools](../repos/AlUmmahNowTools.md), [AlUmmahNowApple](../repos/AlUmmahNowApple.md), [AlUmmahNowAndroid](../repos/AlUmmahNowAndroid.md), [AlUmmahNowWiki](https://github.com/Al-Ummah-Now/AlUmmahNowWiki) |
 | **Status** | **building**: server and Core merged behind the `appUpdates` switch (default **off**); a notice that needs no signing keys ([§5.5](#55-before-a-repo-has-its-signing-keys)), the admin page, Tools and Desktop in progress |
-| **Last updated** | 2026-11-24 (the notice no longer waits for signing keys) |
+| **Last updated** | 2026-12-02 (public app downloads pages, endpoint, and admin visibility controls behind `appDownloads`) |
 | **Origin** | Owner requirement 2026-11-23, relayed by the orchestrator: "every desktop and native app checks for updates and tells the user when a new version is out. Desktop apps also let the user update from inside the app, either automatically or manually." |
 | **Related** | [Epic 9](E09-native-platform-foundations.md) story 9.3/9.5 (`GET /api/v1/app-config`, built), issue [AlUmmahNow#413](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/413) (App config admin page, built), issue [AlUmmahNow#1434](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/1434) (App config native client: this epic takes its forced-update part), [AUN-FEATURES](AUN-FEATURES-feature-switches.md), [AUN-ADMIN-NATIVE](AUN-ADMIN-NATIVE-native-admin-app.md), [Epic 23](E23-release-engineering.md) |
 
@@ -559,11 +559,24 @@ One PR each, in this order (server, then admin, then clients). Each is behind `a
 - **Screenshots** (visual stories): the bar in each state and the forced screen, English and Arabic, light and dark, desktop and phone (and TV where it applies), into `review-shots/AUN-APP-UPDATES/<date>/head-<sha>/` with NOTES.md for the screenshot audit before merging.
 - Release workflows: a dry-run PR job builds and verifies an `app-release.json` with a throwaway key.
 
+## 14. Public download pages and endpoint (`APPUPD-14`)
+
+- **Feature switch (`appDownloads`):** registered in `FEATURE_REGISTRY` with `default: false`, `toggle: 'admin'`. Exposed via `/api/me/features` and admin `/public/features` (`n*d*` token on `www`). When off, **or when the visible catalogue is empty**, `GET /api/v1/app-config/downloads` returns `404 feature_off` (`Cache-Control: private, no-store`), `/api/me/features` and `/public/features` report `appDownloads: false`, `/{locale}/apps` returns `404` on both `www` and `videos` (never rendering a hollow page), footer/nav links and Studio dashboard links disappear, and `/apps` URLs are omitted from both sitemaps.
+- **Per-app, per-platform visibility:** stored in `APP_CONFIG` KV under `downloads-visibility` (`<app>/<platform>` booleans, default hidden; `admin` app never exposed publicly; store-only `ios` and `ipados` omitted from installer visibility toggles). Audited `PUT` and read-only `GET /api/app-config/downloads-visibility` in `admin-api` back toggles in Admin **App config → Releases**.
+- **Public endpoint (`GET /api/v1/app-config/downloads` and `/api/app-config/downloads`):** public, read-only, `Cache-Control: public, max-age=300`, returning `{ files, updatedAt }` built from published, indexed, non-quarantined, non-private, non-admin releases enabled in `downloads-visibility` (answering `404 feature_off` when no target is visible). Selects direct installer kinds by platform (`msi`/`zip` Windows, `deb`/`flatpak` Linux, `dmg`/`zip` macOS, `apk` Android) with `{ app, platform, arch, version, date, size, kind, sha256, url, channel, prerelease, osSigned }`.
+- **Web pages (`www` and `videos`) and Studio:** `/{locale}/apps/` (`www`) and `/{locale}/apps` (`videos`) render Fawanees frosted-glass cards in English and Arabic (`٠–٩` digits and `«،»` separators for dates and sizes; version and build strings verbatim `0–9` inside `<bdi dir="ltr">`). On phones, mobile apps lead above desktop installers; on computers, desktop installers lead, and callouts/cards only appear when their matching group has files. Card anchors are unique per section (`id="desktop-studio"`, `id="mobile-studio"`), and Studio's dashboard card links desktop to `#desktop-studio` and mobile to `#mobile-studio` only while visible targets exist for that form factor.
+- **Channel vs signing labels (`APPUPD-D16`):** the release indexer reads the `prerelease` flag from the GitHub release endpoint (`GET /repos/.../releases/tags/<tag>`), falling back to the manifest `channel`/`prerelease` and then the version pre-release suffix. Unsigned installers (`!osSigned`) show plain help text noting OS unknown-publisher warnings only on unsigned files. `AlUmmahNowTools` (`AlUmmahNowTools#141`) emits `osSigned` per artifact using Windows Authenticode and macOS notarization job outputs; Desktop, Apple, and Android do not yet have manifest writers emitting `osSigned`, so Windows and macOS installers default to unsigned (`osSigned: false`) until each repo's writer emits the field.
+
 ## Owner decisions
 
 Owner items (not decisions):
 
 - **APPUPD-D11: K5–K8 and K10.** Provide the certificates and store items in [§9](#9-owner-items-keys-and-certificates) when ready; none blocks self-update. K1–K4 and K-R are done (2026-11-24).
+
+Decided 2026-12-02:
+
+- **APPUPD-D15: download links across www, videos, and Studio; default off; mobile vs desktop; per-platform toggles.** **Decided verbatim by the owner (2026-12-02):** `"WWW, VIDEOS should have them, STUDIO page should mention STUDIO, on mobile MENTION mobile apps, but this is a feature disabled in admin until we publish such apps"`.
+- **APPUPD-D16: unsigned never means preview.** **Decided verbatim by the owner (2026-12-02):** `"NOT SIGNED DOESNT MEAN PREVIEW"`. Channel tags come only from pre-release/version flags; OS signing stays a separate help note on unsigned installers (`!osSigned`).
 
 Decided (all settled 2026-11-24):
 
@@ -601,5 +614,6 @@ Decided (all settled 2026-11-24):
 | APPUPD-10 Apple: plan; A1 the check | AlUmmahNowApple#103, #104 | plan merged; A1 waits for CI. A2 the notice, A3 Sparkle, A4 release follow |
 | APPUPD-9 Android | — | planned; the same §4.1.1 contract |
 | APPUPD-11 per-app docs | — | planned |
+| APPUPD-14 Public app download pages, `GET /api/v1/app-config/downloads`, `appDownloads` switch, per-platform Releases visibility, and `osSigned` manifest producer | [AlUmmahNow#2247](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2247), [AlUmmahNowUI#169](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/169), [AlUmmahNowTools#141](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/141) | open for review |
 
 **Order before the switch goes on**: APPUPD-12 → the key lists published → APPUPD-13 → APPUPD-6 (super-admin gate) → the first signed release of an app with the check → `appUpdates` on in QA, then production.
