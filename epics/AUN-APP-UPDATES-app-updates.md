@@ -559,7 +559,7 @@ One PR each, in this order (server, then admin, then clients). Each is behind `a
 - **Screenshots** (visual stories): the bar in each state and the forced screen, English and Arabic, light and dark, desktop and phone (and TV where it applies), into `review-shots/AUN-APP-UPDATES/<date>/head-<sha>/` with NOTES.md for the screenshot audit before merging.
 - Release workflows: a dry-run PR job builds and verifies an `app-release.json` with a throwaway key.
 
-## 10. Public download pages and endpoint (`APPUPD-14`)
+## 14. Public download pages and endpoint (`APPUPD-14`)
 
 - **Feature switch (`appDownloads`):** registered in `FEATURE_REGISTRY` with `default: false`, `toggle: 'admin'`. Exposed via `/api/me/features` and admin `/public/features` (`n*d*` token on `www`). When off, **or when the visible catalogue is empty**, `GET /api/v1/app-config/downloads` returns `404 feature_off` (`Cache-Control: private, no-store`), `/api/me/features` and `/public/features` report `appDownloads: false`, `/{locale}/apps` returns `404` on both `www` and `videos` (never rendering a hollow page), footer/nav links and Studio dashboard links disappear, and `/apps` URLs are omitted from both sitemaps.
 - **Per-app, per-platform visibility:** stored in `APP_CONFIG` KV under `downloads-visibility` (`<app>/<platform>` booleans, default hidden; `admin` app never exposed publicly; store-only `ios` and `ipados` omitted from installer visibility toggles). Audited `PUT` and read-only `GET /api/app-config/downloads-visibility` in `admin-api` back toggles in Admin **App config → Releases**.
