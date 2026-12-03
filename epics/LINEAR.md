@@ -2,7 +2,7 @@
 
 Linear project: [Al Ummah Now](https://linear.app/hamzalabs/project/al-ummah-now-ad9238f0edf1) in team Al Ummah Now (key AUN).
 
-The project contains 114 epics and 737 stories. Each epic below links to its Linear issue; the remaining columns count that epic's stories by Linear status.
+The project contains 118 epics and 755 stories. Each epic below links to its Linear issue; the remaining columns count that epic's stories by Linear status.
 
 Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They moved to team AUN with their history, and Linear redirects the old HLB links to the new AUN ids.
 
@@ -11,8 +11,10 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [AR-1](AR-1-api-roadmap-phase-1.md) | [AUN-8](https://linear.app/hamzalabs/issue/AUN-8/ar-1-api-videos-roadmap-phase-1-enhanced-core-features) | 4 | 0 | 0 | 0 | 0 | 4 |
 | [AR-2](AR-2-api-roadmap-phase-2.md) | [AUN-13](https://linear.app/hamzalabs/issue/AUN-13/ar-2-api-videos-roadmap-phase-2-advanced-platform-features) | 0 | 4 | 0 | 0 | 0 | 4 |
 | [AR-3](AR-3-api-roadmap-phase-3.md) | [AUN-18](https://linear.app/hamzalabs/issue/AUN-18/ar-3-api-videos-roadmap-phase-3-enterprise-and-scale) | 0 | 0 | 0 | 4 | 0 | 4 |
+| [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) | [AUN-852](https://linear.app/hamzalabs/issue/AUN-852/aun-admin-help-admin-setting-help-a-on-every-setting-and-an-admin-help) | 1 | 0 | 0 | 16 | 0 | 17 |
 | [AUN-ADMIN-NATIVE](AUN-ADMIN-NATIVE-native-admin-app.md) | [AUN-23](https://linear.app/hamzalabs/issue/AUN-23/aun-admin-native-native-admin-app-mobile-first-moderation) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md) | [AUN-850](https://linear.app/hamzalabs/issue/AUN-850/aun-agents-agent-access-via-remote-mcp-and-cli) | 0 | 0 | 0 | 0 | 0 | 0 |
+| [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md) | [AUN-870](https://linear.app/hamzalabs/issue/AUN-870/aun-agents-local-agents-driving-desktop-studio) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md) | [AUN-649](https://linear.app/hamzalabs/issue/AUN-649/aun-app-updates-app-updates-every-app-checks-for-a-new-version-tells) | 11 | 3 | 1 | 1 | 0 | 16 |
 | [AUN-CAPTIONS](AUN-CAPTIONS-transcription-translation.md) | [AUN-24](https://linear.app/hamzalabs/issue/AUN-24/aun-captions-transcription-translation-and-inline-translation-quran) | 3 | 0 | 1 | 0 | 0 | 4 |
 | [AUN-CHANNEL-CLAIM](AUN-CHANNEL-CLAIM-channel-claim-transfer.md) | [AUN-27](https://linear.app/hamzalabs/issue/AUN-27/aun-channel-claim-channel-claim-transfer-and-self-service-account-move) | 12 | 0 | 0 | 7 | 0 | 19 |
@@ -24,6 +26,7 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [AUN-D1-SCALING](AUN-D1-SCALING-d1-capacity-and-scaling.md) | [AUN-792](https://linear.app/hamzalabs/issue/AUN-792/aun-d1-scaling-d1-capacity-growth-model-monitoring-and-scaling-plan) | 2 | 1 | 1 | 7 | 0 | 11 |
 | [AUN-DEV-SITE](AUN-DEV-SITE-developer-and-partner-site.md) | [AUN-34](https://linear.app/hamzalabs/issue/AUN-34/aun-dev-site-alummahnowdev-the-project-site-for-developers-and) | 2 | 0 | 0 | 0 | 0 | 2 |
 | [AUN-FEATURES](AUN-FEATURES-feature-switches.md) | [AUN-594](https://linear.app/hamzalabs/issue/AUN-594/aun-features-feature-switches-one-features-page-enforced-everywhere) | 5 | 1 | 0 | 11 | 0 | 17 |
+| [AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md) | [AUN-871](https://linear.app/hamzalabs/issue/AUN-871/aun-feed-ranking-home-explore-and-featured-ranking) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-MEMBERS](AUN-MEMBERS-creator-support.md) | [AUN-612](https://linear.app/hamzalabs/issue/AUN-612/aun-members-supporting-creators-one-time-and-monthly-support-0percent) | 6 | 3 | 0 | 12 | 2 | 23 |
 | [AUN-MULTI-AUDIO](AUN-MULTI-AUDIO-multiple-audio-tracks.md) | [AUN-37](https://linear.app/hamzalabs/issue/AUN-37/aun-multi-audio-multiple-audio-tracks) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-ORIGIN](AUN-ORIGIN-request-origin.md) | [AUN-38](https://linear.app/hamzalabs/issue/AUN-38/aun-origin-request-origin-where-a-request-came-from) | 2 | 0 | 0 | 0 | 0 | 2 |
@@ -32,6 +35,7 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [AUN-R2-MIGRATION](AUN-R2-MIGRATION-r2-video-migration.md) | [AUN-41](https://linear.app/hamzalabs/issue/AUN-41/aun-r2-migration-move-video-delivery-to-r2-cloudflare-cdn) | 3 | 0 | 0 | 0 | 0 | 3 |
 | [AUN-RELEASE](AUN-RELEASE-release-pipeline-skew.md) | [AUN-42](https://linear.app/hamzalabs/issue/AUN-42/aun-release-release-pipeline-tagged-releases-and-skew-protection) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-SCALABILITY](AUN-SCALABILITY-scalability-audit.md) | [AUN-43](https://linear.app/hamzalabs/issue/AUN-43/aun-scalability-scalability-audit-and-index-backed-lists) | 1 | 1 | 0 | 0 | 0 | 2 |
+| [AUN-SCHOLAR-SITES](AUN-SCHOLAR-SITES-scholar-sites.md) | [AUN-872](https://linear.app/hamzalabs/issue/AUN-872/aun-scholar-sites-scholar-sites-white-label-sites) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-SEO](AUN-SEO-search-visibility.md) | [AUN-46](https://linear.app/hamzalabs/issue/AUN-46/aun-seo-search-visibility-seo-audit-and-spec) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-SHORT-LINKS](AUN-SHORT-LINKS-short-share-links.md) | [AUN-47](https://linear.app/hamzalabs/issue/AUN-47/aun-short-links-short-share-links-alummahnowlink) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-SOCIAL](AUN-SOCIAL-social-media-management.md) | [AUN-48](https://linear.app/hamzalabs/issue/AUN-48/aun-social-social-media-management-for-channels) | 1 | 0 | 0 | 0 | 0 | 1 |
@@ -83,8 +87,8 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [E06](E06-community-moderation.md) | [AUN-243](https://linear.app/hamzalabs/issue/AUN-243/e06-community-and-moderation-platform) | 0 | 2 | 0 | 0 | 1 | 3 |
 | [E07](E07-content-discovery.md) | [AUN-247](https://linear.app/hamzalabs/issue/AUN-247/e07-content-discovery-enhancement) | 4 | 0 | 1 | 0 | 1 | 6 |
 | [E08](E08-video-content-features.md) | [AUN-254](https://linear.app/hamzalabs/issue/AUN-254/e08-video-content-features-chapters-navigation) | 0 | 2 | 0 | 0 | 0 | 2 |
-| [E09](E09-native-platform-foundations.md) | [AUN-257](https://linear.app/hamzalabs/issue/AUN-257/e09-platform-foundations-for-native-clients-backend) | 5 | 3 | 2 | 0 | 0 | 10 |
-| [E10](E10-fanous-design-system.md) | [AUN-268](https://linear.app/hamzalabs/issue/AUN-268/e10-fanous-design-system) | 3 | 5 | 1 | 1 | 0 | 10 |
+| [E09](E09-native-platform-foundations.md) | [AUN-257](https://linear.app/hamzalabs/issue/AUN-257/e09-platform-foundations-for-native-clients-backend) | 6 | 3 | 1 | 0 | 0 | 10 |
+| [E10](E10-fanous-design-system.md) | [AUN-268](https://linear.app/hamzalabs/issue/AUN-268/e10-fanous-design-system) | 4 | 5 | 0 | 1 | 0 | 10 |
 | [E11](E11-aun-core.md) | [AUN-279](https://linear.app/hamzalabs/issue/AUN-279/e11-shared-core-in-rust-aun-core-per-platform-app-layers) | 7 | 1 | 0 | 1 | 0 | 9 |
 | [E12](E12-viewer-mobile.md) | [AUN-289](https://linear.app/hamzalabs/issue/AUN-289/e12-viewer-mobile-apps-ios-ipados-android) | 2 | 4 | 0 | 8 | 0 | 14 |
 | [E13](E13-native-players.md) | [AUN-304](https://linear.app/hamzalabs/issue/AUN-304/e13-native-players) | 3 | 5 | 1 | 2 | 0 | 11 |
@@ -96,7 +100,7 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [E19](E19-studio-desktop.md) | [AUN-354](https://linear.app/hamzalabs/issue/AUN-354/e19-studio-desktop-windows-macos-linux) | 3 | 5 | 0 | 1 | 1 | 10 |
 | [E20](E20-system-parental-controls.md) | [AUN-365](https://linear.app/hamzalabs/issue/AUN-365/e20-system-parental-controls-support) | 9 | 0 | 0 | 12 | 11 | 32 |
 | [E21](E21-islamic-experience.md) | [AUN-371](https://linear.app/hamzalabs/issue/AUN-371/e21-islamic-experience-layer) | 9 | 2 | 0 | 18 | 2 | 31 |
-| [E22](E22-notifications-sharing-events.md) | [AUN-380](https://linear.app/hamzalabs/issue/AUN-380/e22-notifications-sharing-study-circles) | 0 | 0 | 3 | 0 | 1 | 4 |
+| [E22](E22-notifications-sharing-events.md) | [AUN-380](https://linear.app/hamzalabs/issue/AUN-380/e22-notifications-sharing-app-clips-instant-apps-and-event-calendar) | 0 | 0 | 3 | 0 | 1 | 4 |
 | [E23](E23-release-engineering.md) | [AUN-385](https://linear.app/hamzalabs/issue/AUN-385/e23-release-engineering-and-store-compliance) | 1 | 6 | 0 | 0 | 0 | 7 |
 | [E24](E24-creator-support-premium.md) | [AUN-393](https://linear.app/hamzalabs/issue/AUN-393/e24-creator-support-and-premium) | 0 | 1 | 0 | 2 | 0 | 3 |
 | [E25](E25-sharing-embeds.md) | [AUN-397](https://linear.app/hamzalabs/issue/AUN-397/e25-sharing-and-embeddable-player) | 3 | 3 | 0 | 3 | 0 | 9 |
@@ -120,6 +124,6 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [OA-THEME](OA-THEME-openauth-theme-unification.md) | [AUN-549](https://linear.app/hamzalabs/issue/AUN-549/oa-theme-openauth-theme-unification-for-the-multi-tenant-issuer) | 4 | 1 | 0 | 0 | 0 | 5 |
 | [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) | [AUN-571](https://linear.app/hamzalabs/issue/AUN-571/tools-admin-al-ummah-now-tools-the-admin-import-app) | 17 | 2 | 0 | 3 | 0 | 22 |
 | [TOOLS-IMPORTER](TOOLS-IMPORTER-tools-visual-importer-roadmap.md) | [AUN-555](https://linear.app/hamzalabs/issue/AUN-555/tools-importer-visual-importer-roadmap-6-sprints-milestones) | 0 | 0 | 0 | 0 | 6 | 6 |
-| [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) | [AUN-562](https://linear.app/hamzalabs/issue/AUN-562/tools-plans-tools-filescan-consolidation-testing-plan-encoding-and) | 1 | 2 | 0 | 0 | 1 | 4 |
+| [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) | [AUN-562](https://linear.app/hamzalabs/issue/AUN-562/tools-plans-tools-filescan-consolidation-testing-plan-encoding-and) | 2 | 1 | 0 | 1 | 1 | 5 |
 | [VP-PHASES](VP-PHASES-video-player-enhancement-phases.md) | [AUN-567](https://linear.app/hamzalabs/issue/AUN-567/vp-phases-video-player-enhancement-plan-phases-1-5-phase-nm-issues) | 1 | 0 | 0 | 0 | 2 | 3 |
-| **All** | **114 epics** | **371** | **117** | **21** | **178** | **50** | **737** |
+| **All** | **118 epics** | **375** | **116** | **19** | **195** | **50** | **755** |
