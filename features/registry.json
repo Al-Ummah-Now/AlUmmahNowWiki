@@ -2971,7 +2971,7 @@
         "AlUmmahNow#2257",
         "AlUmmahNow#2258"
       ],
-      "note": "Phases 1–2: openauth 1.3.0 released; videos gate, tier fields, URL pulls and service checks merged (#2256, #2257), off behind the agentAccess switch. Auth's agent sign-in and consent (AlUmmahNowAuth#576) and the admin pages (#2258) wait for the owner's review. Still to build: the MCP server, the aun command line and the remaining tool groups."
+      "note": "Phases 1–2: openauth 1.3.0 released; videos gate, tier fields, URL pulls and service checks merged (#2256, #2257), off behind the agentAccess switch. Auth's agent sign-in and consent (AlUmmahNowAuth#576) and the admin pages (#2258) wait for the owner's review. Phase 3: the shared API client is merged (#2262); the MCP server (#2264) with tool groups A–B, its deploy wiring (#2265) and the gateway's exchange client (AlUmmahNowAuth#581, #582) are in review and deploy nothing until Auth's agent sign-in ships. Still to build: the aun command line and tool groups C–E."
     }
   ]
 }

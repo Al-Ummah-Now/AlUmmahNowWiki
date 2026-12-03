@@ -6,7 +6,7 @@
 |---|---|
 | **ID** | `AUN-AGENTS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (`apps/mcp`, `apps/api-videos`, `apps/processor`, `apps/media`, `apps/admin-api`, `apps/admin-web`, `apps/web`, `apps/websocket-server`, `packages/shared-types`, `packages/api-client` *(new)*, `packages/cli` *(new)*), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (`apps/auth`, `apps/profile`, `packages/auth-contract`), [openauth](../repos/openauth.md) (`packages/openauth`), [AlUmmahNowUI](../repos/AlUmmahNowUI.md) (`apps/dev`) |
-| **Status** | **building**: phases 1–2 (Auth + openauth, videos backend and admin) done or in review, all behind switches that are off; see [Build status](#build-status). Decisions `AGT-D1`–`AGT-D23` **decided** |
+| **Status** | **building**: phases 1–2 (Auth + openauth, videos backend and admin) done or in review; phase 3 (API client, MCP server) in review; all behind switches that are off; see [Build status](#build-status). Decisions `AGT-D1`–`AGT-D23` **decided** |
 | **Last updated** | 2026-12-03 |
 | **Origin** | Owner request, 2026-12-02 ("spec an mcp for allowing agents to post videos to alummah now, and to drive the studio app — or connectors/cli") |
 
@@ -23,11 +23,19 @@ Checked against the code on 2026-12-03. Nothing is on for anyone: Auth's `AGENT_
 | 1–2 | Videos: every service refuses URL-audience (agent) tokens unless it is the agent resource; per-client revocations checked | AlUmmahNow#2256 | Merged to `main` (QA); production with the next release tag |
 | 2 | Videos backend: the agent gate (switch → scope → block list → caller access → edge limiters → D1 counters, fails closed), tier fields `agentAccess` / `agentRequestsPerMinute` / `agentWritesPerDay`, per-user overrides (migrations 0143/0144), `RequestOrigin` agent stamps, `POST /api/videos/upload/pull` (queue `al-ummah-now-video-pull`, 3 retries, then the DLQ), erase on account deletion | AlUmmahNow#2257 | Merged to `main` (QA); production with the next release tag; switch off |
 | 2 | Videos admin (§8.3): agent access on the Tiers page and the user page, Operations › Agents (block list, apps in use, URL pulls) | AlUmmahNow#2258 | Open, CI green, held for the owner's review (frames in `review-shots/agents-2258/`) |
-| 3 | `packages/api-client`, `apps/mcp` | — | Not started |
+| 3 | `packages/api-client`: a typed client generated from the api-videos contract (`pnpm --filter @al-ummah/api-client generate`; the contract test names it when the contract changes), `ApiClientError` with the shared error codes and en/ar messages | AlUmmahNow#2262 | Merged to `main` |
+| 3 | `apps/mcp` (`mcp[.qa\|.stage].alummahnow.net/mcp`): MCP 2026-07-28 (`server/discover`, stateless tools, `input_required` with HMAC-signed `requestState`) and the 2025-11-25 handshake (KV sessions, single-use `confirm_token`); accepts only tokens for its own resource, refuses revoked apps/sessions/people; each call exchanges the person's token at Auth (RFC 8693) for a 15-minute videos API token and calls api-videos through the service binding, so the agent gate applies. Tools of groups A–B from a pluggable provider (AGT-D14), listed by scope, en + ar; writes take `idempotency_key`, destructive ones confirm. The scope map moved to `@al-ummah/shared-types` | AlUmmahNow#2264 | Open, CI running; nothing deploys |
+| 3 | Deploy: `apps.ts` rules, secrets manifest, QA deploy, stage/production deploys after the promote with `mcp-smoke.ts` and auto-rollback; state key from **Provision generated secrets**; gateway client secret a Secrets Store placeholder (`unset`) until Auth's `rotate-client-secret.ts --store-secret` writes it | AlUmmahNow#2265 (draft), AlUmmahNowAuth#582 | Waits for AlUmmahNowAuth#576 and #581 |
+| 3 | Auth: the gateway's token-exchange client `aun-mcp-gateway` (migration 0059, same id everywhere) and `AGENT_MCP_CLIENT_ID` in every env | AlUmmahNowAuth#581 | Open, stacked on #576 |
 | 4 | `packages/cli` (`aun`), with the local-tools provider seam (AGT-D14); `aun studio` holds no tokens (AGT-D18) | — | Not started |
 | 5 | Tool groups D–E, MCP Apps after the CSP/CORS spike (needs the owner's Claude.ai and ChatGPT accounts) | — | Not started |
 
-Before `AGENT_ACCESS` is turned on in production: check every service refuses URL-audience tokens (done in AlUmmahNow#2256 for the videos workers; CMS and www to confirm).
+Before `AGENT_ACCESS` is turned on in production:
+
+- every service refuses URL-audience tokens: done in AlUmmahNow#2256 for the videos workers; CMS and www are AlUmmahNowUI#172;
+- Account Hub lists connected agent apps with "Revoke access": AlUmmahNowAuth#580.
+
+Turning the MCP server on, in order: merge AlUmmahNowAuth#576 and #581 (Auth releases on merge), merge AlUmmahNow#2264, run **Provision generated secrets** (env `all`) for `mcp-state-key`, merge AlUmmahNow#2265, release, then per env `rotate-client-secret.ts --db <auth D1> --client aun-mcp-gateway --store-secret <store id>:mcp-gateway-client-secret[-qa|-stage]`. Until then every exchange is refused and tools answer `service_unavailable`.
 
 ---
 
