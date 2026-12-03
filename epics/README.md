@@ -29,11 +29,11 @@ Related pages include [Community image cards](CARDS-community-image-cards.md), [
 | Status | Epics |
 |---|---|
 | shipped | 32 |
-| in progress | 67 |
+| in progress | 68 |
 | planned | 5 |
 | deferred | 7 |
 | rejected | 2 |
-| **All** | **113** |
+| **All** | **114** |
 
 ## All epics
 
