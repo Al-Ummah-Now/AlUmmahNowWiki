@@ -81,6 +81,8 @@ Transcription plus one translation language, including the Quran pipeline (≈ $
 
 > **2026-11-22 (TA-20):** a language with no caption draft is translated from its **published** track (e.g. sidecar captions the importer attached as the creator's own subtitles); a draft still wins. See story TA20-PUBLISHED below.
 
+> **Caption validation:** A speech-only cue can discard a stray Quran placeholder and still has to pass the speech quality checks. A cue with Quran references must return each original placeholder exactly once and in order, with no extra placeholders. [AlUmmahNow #2275](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2275)
+
 ## Stories (phases)
 
 | Story | What | Status / acceptance notes |
