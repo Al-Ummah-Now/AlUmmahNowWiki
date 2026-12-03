@@ -6,7 +6,7 @@
 |---|---|
 | **ID** | `AUN-ANALYTICS-LAKE` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
-| **Status** | **building**: L1 ingest ([AlUmmahNow#2280](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2280)) and L2 hourly rebuild ([AlUmmahNow#2281](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2281)) in review. L3 (Studio reads) and L4 (Popular/Trending reads) start once the rebuild has run in shadow and matches the counters. |
+| **Status** | **building** (no backfill, AL-D3): L1 ingest ([AlUmmahNow#2280](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2280)) and L2 hourly rebuild ([AlUmmahNow#2281](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2281)) in review. L3 (Studio reads) and L4 (Popular/Trending reads) start once the rebuild has run in shadow and matches the counters. |
 | **Last updated** | 2026-12-03 |
 | **Parent** | [AUN-D1-SCALING](AUN-D1-SCALING-d1-capacity-and-scaling.md) (it replaces D1-3b) |
 | **Design** | `research/design-analytics-2026-11-24.md` (the 2026-11-24 analytics design) |
@@ -71,7 +71,7 @@ The job never runs twice at once, and the cron skips a run when the last one suc
 ### L3 Studio totals switch to the hourly numbers (next)
 
 - Studio's totals (views, watch time) read `lake_totals` behind a server setting, `ANALYTICS_SOURCE=lake|counters`. The default stays `counters`.
-- **Cut-over:** after 14 consecutive final days with no reconcile mismatches. Studio then shows "Updated <time>" from `lake_days.rebuilt_at`. That label is a visual change, so it is held for owner screenshots.
+- **Cut-over:** after 14 consecutive final days with no reconcile mismatches (confirmed 2026-12-03). Studio then shows "Updated <time>" from `lake_days.rebuilt_at`. That label is a visual change, so it is held for owner screenshots.
 - **Public view counts stay live:** the watch page and cards keep reading the view counter (`CounterBatch`), as decided.
 
 ### L4 Popular and Trending read the lake (after L3 is proven)
@@ -111,16 +111,12 @@ No Pipelines, Data Catalog or R2 SQL is used (see [AL-D2](decisions.md#al-analyt
 | One compacted hour exceeds 50,000 events | Already handled: compaction splits it into parts of 50,000 |
 | `lake_totals` reads are slow for big channels | Add a per-channel monthly rollup |
 
-## 6. Backfill: proposal only (needs the owner's yes)
+## 6. No backfill ([AL-D3](decisions.md#al-analytics-lake-plan))
 
-The lake starts empty on each environment. Totals before the first lake day stay in `analytics_daily`, and the reconcile only checks days the lake fully covers (`lake_days.reconcile.covered`).
-
-**Proposal.** One-off admin job `analytics.lake-backfill`:
-- It reads the archived queue messages in `al-ummah-now-messages` for the last 35 days, by day prefix, in resumable steps.
-- It writes them as lake files under `events/v1/` with their original message ids, so the next rebuild counts each event once.
-- It runs on QA first, then stage, then production, each only after the owner says yes. Nothing is backfilled on stage or production until then.
-
-**Cost:** one Class B read per archived message and one Class A write per 1,000 events. Not started.
+The lake starts empty on each environment, on the day it goes live. Nothing is backfilled on stage or production: production has one real user and gets no data backfills.
+- Totals before the first lake day stay in `analytics_daily`.
+- The reconcile only checks days the lake fully covers (`lake_days.reconcile.covered`).
+- The 14-day clean-run gate in L3 and L4 counts only those days.
 
 ## 7. Stories
 
@@ -130,4 +126,3 @@ The lake starts empty on each environment. Totals before the first lake day stay
 | L2 | Hourly compaction, rebuild and reconcile as an admin job | in review, [#2281](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2281) |
 | L3 | Studio totals from `lake_totals` behind `ANALYTICS_SOURCE`, "Updated" label | next; held for owner screenshots |
 | L4 | Popular and Trending read `lake_viewer_days`; #1909 stays as the fallback | after L3 |
-| L5 | Backfill job | proposal; needs the owner's yes |
