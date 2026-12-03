@@ -6,8 +6,8 @@
 |---|---|
 | **ID** | `AUN-FEED-RANKING` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (api-videos, admin-api, admin-web, web, scheduler, processor, shared-types) |
-| **Status** | **approved** by the owner on 2026-12-03 (Lawh page `open-specs`, decision `approve-spec-108`): every recommendation in §9 stands as decided ([FR-D](decisions.md#fr-d-ranking-featured-related-and-randomness-the-recommended-values)); building has not started, and R2, R9 and R14 keep the answers E07's Discovery ranking already gave |
-| **Last updated** | 2026-12-03 (approved; §1 re-read against `main`) |
+| **Status** | **in progress**. The owner **approved** it on 2026-12-03 (Lawh page `open-specs`, decision `approve-spec-108`): every recommendation in §9 stands as decided ([FR-D](decisions.md#fr-d-ranking-featured-related-and-randomness-the-recommended-values)). Rollout phase 1 (Featured, §3) is built in [AlUmmahNow #1721](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1721) and held for the owner's review (Lawh page `admin-discovery`); see [§3.5](#35-built-phase-1-alummahnow-1721). R2, R9 and R14 keep the answers E07's Discovery ranking already gave |
+| **Last updated** | 2026-12-03 (phase 1 built in #1721; approved the same day; §1 re-read against `main`) |
 | **Origin** | Owner request 2026-11-15: "spec algorithm for showing videos in main page, explore for guests, registered users and channels, with or without subscriptions, and have an admin page to tune that algorithm". Same day: "cover the FEATURED video too", then "admins must be able to set the featured video MANUALLY". Later: related videos / up next, and controlled randomness plus long-tail exploration. |
 | **Review page** | [claude.ai artifact](https://claude.ai/artifact/DPqrHVEnP1SEmQ5faU2VMG) (private to the owner) |
 
@@ -436,6 +436,48 @@ same video all day. Signed-in viewers see the next one of the five once they wat
 
 **Channel page automatic fallback** (F6): the channel's newest landscape video from the last 30 days;
 else its highest watch-through video; skipping videos the viewer finished.
+
+### 3.5 Built: phase 1 ([AlUmmahNow #1721](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1721))
+
+Held for the owner's review (Lawh page `admin-discovery`). What it does:
+
+- **Viewers.** The top of Home and a new top of Explore show the featured video, read from
+  `GET /api/discovery/featured?surface=home|explore&language=en|ar`, as the viewer. A guest's answer
+  is public and cached for 60 s; a signed-in viewer's answer is private. The web app falls back to
+  the list's first ready landscape video only when the API cannot be read. The hard-coded
+  `HOME_HERO_EXCLUDED` is gone.
+- **Resolution** follows §3.2 to §3.4:
+  - Manual pins: audience × language, active window, highest priority, then the newest pin (F11).
+    The video is re-checked for public visibility on every request. A pin the viewer finished is
+    skipped (F2, R4).
+  - Then the automatic pick: the E07 `top` rail in the viewer's language. It takes landscape videos
+    of 2 minutes or more with a thumbnail, never Shorts (F7). Videos must be 7 days old at most, or
+    30 when none qualify (F9). The pick rotates among the top 5 every 6 hours (F3), skips what a
+    signed-in viewer watched, and lets a fresh 48-hour subscription upload win when it scores at
+    least 80 % of the best (F10). A paused history means nothing personal (R9).
+  - Then the newest video.
+- **Admins** (Videos admin › Discovery › Featured):
+  - Home and Explore, each Automatic or Manual. The first pin switches its surface to Manual (F1).
+  - "Showing now" for guests and signed-in viewers in English and Arabic, with a "Fallback showing"
+    warning.
+  - Pins with Live / Scheduled / Expired / Unavailable chips, Edit, and Unpin with Undo (a soft
+    delete, restorable).
+  - The "Never feature automatically" list (F8).
+  - Only published videos with no NSFW flag can be pinned. Admins and super admins can change these
+    settings (F5).
+- **Upkeep.** The api-videos `*/10` cron raises an admin *Needs action* item for a pin whose video
+  stopped being public, and resolves it when the video is public again. It also purges pins that
+  ended or were removed more than 30 days ago.
+
+Where the build differs from the text above, and why:
+
+| Spec | Built | Why |
+|---|---|---|
+| Pins in `REPORTS_DB` | Search D1 (migration `0145_featured_pins`) | api-videos reads them on every page view and has no binding to the reports DB |
+| `ranking:manage`, audit key `ranking:featured:<surface>` | `discovery:manage` (same roles: admin, super admin), audit key `content:discovery:featured:<surface>` | It is the permission and audit family #1721 already adds for the Discovery page |
+| Preview as any audience (§4.2) | The four fixed viewer kinds (guest or signed-in × English or Arabic) | Preview as a chosen user belongs to phase 2 (personal rails) |
+| Channel quality Q ≥ 0.5 and an HD thumbnail (§3.4) | Any video with a thumbnail, from the `top` rail, whose quality × freshness prior already ranks weak channels low | There is no per-channel Q value or thumbnail resolution in the index yet |
+| A channel acting as itself never gets its own video (§3.4) | Not yet: the home page is read as the signed-in person | The acting identity is not sent to the home page's server read |
 
 ## 3b. Related videos, up next and autoplay
 
