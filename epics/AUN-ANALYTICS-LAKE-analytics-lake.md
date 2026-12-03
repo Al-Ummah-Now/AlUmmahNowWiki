@@ -32,15 +32,17 @@ queue al-ummah-now-videos ──► processor
                                ▼
 R2 al-ummah-now-analytics-lake[-qa|-stage]
   events/v1/dt=YYYY-MM-DD/hr=HH/<ms>-<uuid>.ndjson.gz     raw batch files (arrival hour)
-  compact/v1/day=YYYY-MM-DD/shard=N/<hour>-<hash>-<n>.ndjson.gz   by event day and shard, never overwritten
+  compact/v1/day=YYYY-MM-DD/shard=N/<hour>-<hash>-<n>.ndjson.gz     events by day and event-id shard, never overwritten
+  compact/v1/day=YYYY-MM-DD/viewers=N/<hour>-<hash>-<n>.ndjson.gz   ranked viewer pairs by day and viewer-key shard
+  quarantine/v1/<raw key>                                  raw files with unreadable lines (30 days)
   keys/viewer/<YYYY-MM-DD>                                 the day's viewer key (at most 72 h)
-  state/v1/run=<ms>/…                                       a run's shard checkpoints (deleted at its end)
+  state/v1/run=<ms>/…                                       a run's shard checkpoints (kept until it cannot resume)
   meta/v1/started                                          when the lake began
                                │
 api-videos cron "47 * * * *" ──► admin job analytics.lake-rebuild (Jobs page)
                                │ compact → count per day and shard → publish 5 days (fenced) → reconcile the final day
                                ▼
-notifications D1: lake_totals · lake_viewer_days · lake_days
+notifications D1: lake_totals · lake_viewer_days · lake_days · lake_stage (a run's staged changes)
 ```
 
 ### L1 Ingest (processor, [#2280](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2280))
@@ -59,20 +61,30 @@ The admin job `analytics.lake-rebuild` (`apps/api-videos/src/lib/analytics/lake-
 
 A run works on one snapshot (`now`, fixed at its first delivery). If that snapshot is more than 2 hours old, for example after a late Retry, the run starts over from a fresh one.
 
-1. **Compact.** Raw files of closed arrival hours, oldest first and at most 300 per step, are split by event day and shard into `compact/` parts. There are 8 shards, chosen by the viewer key or else the event id, so one viewer's events stay together.
+1. **Compact.** Raw files of closed arrival hours, oldest first and at most 300 per step, are split by event day into 8 shards of `compact/` parts.
+   - Events are sharded by `event_id` only. Every copy of an event therefore lands in one shard, including a copy redelivered after its viewer key expired, which carries no viewer key.
+   - Each ranked view also writes a `{ video_id, viewer_key }` pair to the viewer shard of its key (`viewers=N/`). A viewer's pairs share a shard, so per-shard distinct counts add up. A repeated pair changes nothing, so a ranked copy always counts its viewer.
    - A part is named after a hash of the raw files actually read, and is written create-only. Overlapping or interrupted steps can therefore leave duplicate events, which the count drops by `event_id`, but they never overwrite or lose a part.
+   - **Unreadable lines are never dropped silently.** The run summary counts them, the raw file is copied to `quarantine/v1/` (kept 30 days), and an Errors page item (`analytics-lake-rejected`) is raised. Unreadable or unknown-schema lines found while counting raise the same item.
    - The raw files are deleted once their parts exist.
-2. **Count.** One day shard at a time, up to 200,000 events per step. Each `event_id` is counted once, and each shard's result is saved in R2 (`state/`).
-   - A shard over 600,000 events fails loudly (see [§5](#5-scale-triggers)).
-3. **Publish.** For today and the four days before, the shards are summed and only the rows whose value changed are written, together with the day's `lake_days` row, in one D1 batch.
-   - The batch applies only while `lake_days.rebuilt_at` is still what the step read. A run therefore never publishes over a newer one, and a concurrent publish makes it read again.
+2. **Count.** One day shard at a time: its event parts, then its viewer pairs. Each `event_id` is counted once.
+   - Each step has a budget: 40 list calls, 200 part reads and 200,000 decoded lines. Unreadable and unknown-schema lines count against the line budget too.
+   - A shard that does not fit one step carries on in the next: a partial checkpoint in R2 holds its seen ids, viewer pairs and sums. A finished shard's result is saved in R2 (`state/`).
+   - A shard holding over 600,000 distinct events and viewer pairs fails loudly (see [§5](#5-scale-triggers)).
+3. **Publish.** For today and the four days before, the shards are summed and the day is published in two parts.
+   - **Stage.** The published rows and the run's rows are read in key order in pages of 1,000, and only the differences are written to `lake_stage`. Each step does at most 5 pages.
+   - **Switch.** One D1 batch then applies the staged rows and the day's `lake_days` row and deletes the staged rows. Readers therefore see the old run or the new one, never a mix.
+   - The switch applies only while `lake_days.rebuilt_at` is still what it was when staging began. A run therefore never publishes over a newer run, and a publish by another run in between makes it stage the day again.
    - Late events count for 72 hours after their day. The oldest of the five days is then **final**.
-   - Each day is read and written by its primary-key prefix. Nothing scans a table.
+   - Each day is read, staged and written by its primary-key prefix. Nothing scans a table.
 4. **Reconcile** (the final day, once the lake covers all of it). Both directions, in key-ordered pages:
    - every lake total is looked up in `analytics_daily` by primary key;
    - every counters total in scope that the lake lacks is found through a partial index (`idx_analytics_daily_day_totals`, migration 0025).
 
-   The result goes in `lake_days.reconcile`. A mismatch opens an Errors page item (`analytics-lake-reconcile:<day>`), and the next clean run resolves it.
+   The comparison is tied to the publication it started on. `lake_days.rebuilt_at` is checked before and after each step's pages. If the day was published again meanwhile, the comparison is abandoned: the newer run gives the verdict.
+
+   The verdict is written to `lake_days.reconcile`, guarded on that same publication. Only once that write has landed does a mismatch open an Errors page item (`analytics-lake-reconcile:<day>`); the next clean run resolves it.
+5. **Checkpoints stay** until the run can no longer resume. If the job runner fails to record a success, the redelivered last step still finds them. Later runs delete checkpoints that are over 3 hours old, and a 1-day lifecycle rule removes any left over.
 
 | Table (notifications D1, migration 0025) | Holds | Kept |
 |---|---|---|
@@ -104,11 +116,12 @@ The cron never queues a run while another is active, and skips a run when the la
 - **Never in the lake:** a user id, IP address, user agent or session id.
 - **Viewer key.** A view that qualifies for ranking carries only `viewer_key`: an HMAC-SHA256 of the viewer with that UTC day's random key (`keys/viewer/<day>`, 32 random bytes).
   - Day D's key is used until D+3 00:00 UTC and deleted by the first hourly purge after that, so it exists for at most 72 hours plus one purge interval. After that the hash can no longer be linked back to anyone, even by us.
+  - A key is never created after its deadline. The deadline is checked on the live clock before the write and again after R2 returns, and a key whose write crossed it is deleted. A batch stamped just before midnight, or a purge in between, therefore cannot give a day a second key. Cached keys stop being used at the deadline too.
   - A failed purge opens an Errors page item (`analytics-lake-key-purge`). A 3-day lifecycle rule on `keys/viewer/` is the backstop.
   - A qualifying view that arrives after its day's key window is kept without a key: it still counts as a view, but not as a ranked viewer.
   - Distinct viewers are counted per video and day only, never across days.
 - **What remains:** the events hold video, channel, coarse traffic source, referrer host, surface, device class, country and campaign, the same fields the counters keep today.
-- **No IP literals.** A referrer host, embed origin or campaign that is an IP address (IPv4 in any form, or IPv6) is dropped, or recorded as `unknown`.
+- **No IP literals.** A referrer host, embed origin or campaign that is an IP address (IPv6, or IPv4 in any spelling: dotted, hex `0x7f.0.0.1`, octal `0177.0.0.1`, short `127.1`, a single integer) is dropped, or recorded as `unknown`. One predicate covers all three, so a campaign that ends in a number (`2026`, `v1.2`) is dropped as well.
 - **Deletion.** No personal data means there is nothing to erase per user. The bucket expires after 395 days.
 
 ## 4. Cost (unit prices; Cloudflare list prices, 2026-12)
@@ -117,9 +130,9 @@ The cron never queues a run while another is active, and skips a run when the la
 |---|---|---|
 | Raw batch files | 1 R2 Class A write per queue batch (batches of up to 10 messages) | Class A: $4.50 per million |
 | Compaction | 1 read per raw file; 1 write per hour, day and shard that has events; 1 batched delete per step | Class A for the writes, Class B ($0.36 per million) for the reads; deletes are free |
-| Count | each day shard's parts read once per run (5 days × 8 shards); 40 small checkpoint writes per run | Class B for the reads, Class A for the writes |
+| Count | each day shard's event and viewer parts read once per run (5 days × 8 shards); about 40 small checkpoint writes per run, more when a shard spans steps | Class B for the reads, Class A for the writes and lists |
 | Storage | gzip NDJSON, about 40–60 B per event | $0.015 per GB-month; no egress fees |
-| D1 writes | changed rows only (the open days) | $1.00 per million rows written |
+| D1 writes | changed rows only (the open days), each written twice: staged, then switched in (plus the staged row's delete) | $1.00 per million rows written |
 | D1 reads | primary-key ranges of 5 days; the final day's reconcile (its totals in both tables) | $0.001 per million rows read |
 | Workers | 1 cron run an hour plus its job steps on the admin-jobs queue | within the Workers plan |
 
