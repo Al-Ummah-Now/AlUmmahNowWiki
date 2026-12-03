@@ -420,24 +420,20 @@
         "en": "Payments for creator tiers",
         "ar": "الدفع لمستويات صنّاع المحتوى"
       },
-      "status": "live",
+      "status": "rolling",
       "apps": [
         "videos",
         "videos-admin",
         "api"
       ],
       "wiki": "epics/AUN-SUBS-subscriptions-plan.md",
-      "release": {
-        "repo": "AlUmmahNow",
-        "tag": "v2026.11.20.1"
-      },
       "prs": [
         "AlUmmahNow#1415",
         "AlUmmahNow#1418",
         "AlUmmahNow#1419",
         "AlUmmahNow#1653"
       ],
-      "note": "Off by default: /upgrade stays the request page until an admin enables a payment provider and prices a tier. Then that tier's card shows the price and Subscribe, and the provider's webhook assigns the tier. PayGood is the only provider (P1, 2026-11-19), off until the owner enables it (never Stripe); users see billing history in Settings › Billing; admins manage providers, prices, tax, subscriptions, refunds and complimentary tiers on the videos admin Payments page. The framework shipped in v2026.11.19.4; PayGood-only (AlUmmahNow#1653) shipped in v2026.11.20.1."
+      "note": "PayGood checkout shipped in v2026.11.20.1 and is off in production. The upgrade page accepts tier requests. Checkout requires an admin to enable PayGood and set a tier price."
     },
     {
       "id": "creator-studio",
@@ -562,7 +558,7 @@
         "en": "Caption translation and inline translation",
         "ar": "ترجمة النصوص والترجمة المضمّنة"
       },
-      "status": "building",
+      "status": "rolling",
       "apps": [
         "videos",
         "videos-admin",
@@ -574,7 +570,7 @@
         "AlUmmahNow#1728",
         "AlUmmahNow#1751"
       ],
-      "note": "Transcript translation (Workers AI, DeepL optional and off by default), Quran in the channel's Quran Foundation edition, inline en/ar Translate button and labelled viewer titles (O6) are in review. Super admins set, test and remove the DeepL API key on Caption settings; it is stored encrypted, a refused or used-up key flags the Errors page, and jobs fall back to Workers AI (#1728, in review). A language with no caption draft is translated from its published track (imported sidecars, uploaded files); a draft still wins (#1751, merged 2026-11-22)."
+      "note": "Caption translation, inline English and Arabic translation, translated titles and translation from published caption tracks are merged. Publisher caption translation depends on provider configuration and tier caption minutes. Workers AI is supported, with optional DeepL."
     },
     {
       "id": "transcript-search",
@@ -701,8 +697,8 @@
     {
       "id": "csam-intake",
       "name": {
-        "en": "Child abuse material intake: takedown, evidence, reports",
-        "ar": "استقبال بلاغات مواد إساءة معاملة الأطفال: الإزالة والأدلة والإبلاغ"
+        "en": "Child abuse material intake, containment and evidence",
+        "ar": "استقبال بلاغات مواد إساءة معاملة الأطفال واحتواؤها وحفظ الأدلة"
       },
       "status": "live",
       "apps": [
@@ -719,7 +715,7 @@
         "AlUmmahNow#1329",
         "AlUmmahNow#1330"
       ],
-      "note": "Encrypted evidence, cases, NCMEC reports, legal hold, one-year minimum preservation and the Cloudflare notifications webhook."
+      "note": "The workflow can take down matched material and preserve encrypted evidence. Staff can apply a legal hold. Reporting to authorities is not done. The admin tool only provides a manual checklist and a field to record an externally filed report ID."
     },
     {
       "id": "transparency-reports",
@@ -787,8 +783,8 @@
     {
       "id": "media-providers",
       "name": {
-        "en": "Bunny and R2 side by side, with an admin switch",
-        "ar": "Bunny وR2 جنبًا إلى جنب، مع مفتاح في الإدارة"
+        "en": "Video delivery and provider routing",
+        "ar": "توصيل المرئيات وتوجيه التشغيل بين المزوّدين"
       },
       "status": "live",
       "apps": [
@@ -813,7 +809,7 @@
         "AlUmmahNow#1341",
         "AlUmmahNow#1342"
       ],
-      "note": "Production plays Bunny first. Providers v2 (per-video pins and player fallback) shipped in v2026.11.14.3."
+      "note": "Bunny playback is live and is the default first source. Dual ingest is separate: uploads can go to Bunny and private R2 storage for transcoding. R2 playback in production depends on admin routing settings and a ready R2 copy."
     },
     {
       "id": "r2-thumbnail-choices",
@@ -1379,10 +1375,10 @@
     {
       "id": "status-subscriptions",
       "name": {
-        "en": "Status page email and webhook updates",
-        "ar": "تحديثات صفحة الحالة بالبريد وخطافات الويب"
+        "en": "Status page email updates",
+        "ar": "تحديثات صفحة الحالة بالبريد الإلكتروني"
       },
-      "status": "building",
+      "status": "live",
       "apps": [
         "status",
         "videos-admin"
@@ -1390,7 +1386,12 @@
       "wiki": "guides/status-page.md",
       "prs": [
         "AlUmmahNow#1380"
-      ]
+      ],
+      "release": {
+        "repo": "AlUmmahNow",
+        "tag": "v2026.11.18.4"
+      },
+      "note": "The public status page offers email signup for incidents, maintenance and updates. Webhook delivery is implemented separately and is outside this live status."
     },
     {
       "id": "seo",
@@ -1495,14 +1496,19 @@
         "en": "alummahnow.dev, this site",
         "ar": "alummahnow.dev، هذا الموقع"
       },
-      "status": "building",
+      "status": "live",
       "apps": [
         "dev"
       ],
       "wiki": "epics/AUN-DEV-SITE-developer-and-partner-site.md",
       "prs": [
         "AlUmmahNowUI#110"
-      ]
+      ],
+      "release": {
+        "repo": "AlUmmahNowUI",
+        "tag": "v2026.11.19.6"
+      },
+      "note": "The public developer and partner site serves project documentation and reads this registry at build time."
     },
     {
       "id": "dev-system-design",
@@ -2032,10 +2038,10 @@
     {
       "id": "newsletter",
       "name": {
-        "en": "Newsletter",
-        "ar": "النشرة البريدية"
+        "en": "Newsletter signup",
+        "ar": "الاشتراك في النشرة البريدية"
       },
-      "status": "building",
+      "status": "live",
       "apps": [
         "www",
         "videos-admin"
@@ -2047,7 +2053,11 @@
         "AlUmmahNow#1484",
         "AlUmmahNowUI#123"
       ],
-      "note": "Double opt-in sign-up on www, issues in English and Arabic sent from the videos admin through Resend. Hidden entirely (no footer form, pages 404) while it can't send or www isn't configured; unsubscribe always works."
+      "note": "Double opt-in signup is live on www. The videos admin can prepare and send issues in English and Arabic through Resend. This status covers signup.",
+      "release": {
+        "repo": "AlUmmahNowUI",
+        "tag": "v2026.11.19.6"
+      }
     },
     {
       "id": "scholar-links",
@@ -2339,7 +2349,7 @@
         "en": "Move from YouTube",
         "ar": "الانتقال من يوتيوب"
       },
-      "status": "building",
+      "status": "rolling",
       "apps": [
         "videos",
         "videos-admin",
@@ -2351,7 +2361,7 @@
         "AlUmmahNow#1391",
         "AlUmmahNow#1381"
       ],
-      "note": "API, queue jobs and admin-api settings merged (not yet released); the Studio wizard and the admin settings page are held for the owner's screenshots. Needs the owner's Google OAuth client and verification."
+      "note": "The import API, queue jobs, admin settings and Studio wizard are merged. The importer stays hidden until Google OAuth is configured and enabled for eligible publishers."
     },
     {
       "id": "hidden-when-off",
@@ -2620,7 +2630,7 @@
         "www"
       ],
       "wiki": "epics/AUN-MEMBERS-creator-support.md",
-      "note": "Spec written 2026-11-22 (revision 2): one-time and monthly support collected by PayGood into the organization's account and paid to creators monthly through a separate payout rail (Wise, PayPal Payouts fallback), 0% to the platform, off by default and off until the organization exists; paid perks designed separately and off. Building since 2026-11-22 behind the creatorSupport switch, which stays off in every environment until the organization exists and the lawyer, PayGood, Wise and PayPal sign off; only test adapters exist.",
+      "note": "Checkout, eligibility checks, the ledger and payout code are merged behind the default-off creatorSupport switch. Creator support is unavailable to everyone in production. Only test payment and payout adapters are available.",
       "prs": [
         "AlUmmahNow#1757",
         "AlUmmahNow#1758",
@@ -2663,7 +2673,7 @@
         "en": "App downloads",
         "ar": "تنزيل التطبيقات"
       },
-      "status": "building",
+      "status": "rolling",
       "apps": [
         "www",
         "videos",
@@ -2671,7 +2681,7 @@
         "api"
       ],
       "wiki": "epics/AUN-APP-UPDATES-app-updates.md",
-      "note": "Public cached GET /api/v1/app-config/downloads endpoint, per-app and per-platform public download toggles on Admin App config → Releases, Fawanees frosted-glass Apps pages on www and videos, and Studio dashboard card behind the appDownloads feature switch (default off).",
+      "note": "The downloads API, admin visibility controls and Apps pages on www and Videos are merged. Public download pages are unavailable in production. Public listings depend on enabled releases, and the Studio card switch defaults to off.",
       "prs": [
         "AlUmmahNow#2247",
         "AlUmmahNowUI#169",
