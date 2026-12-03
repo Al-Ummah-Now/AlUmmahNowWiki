@@ -3012,6 +3012,24 @@
         "AlUmmahNow#1547"
       ],
       "note": "Super Admins replace and test the Cloudflare media token from Platform settings; held for the owner's screenshots. Other Secrets Store keys: AlUmmahNow#1546."
+    },
+    {
+      "id": "analytics-lake",
+      "name": {
+        "en": "Analytics lake: every view kept in R2, exact totals rebuilt every hour (admin Jobs page shows each run)",
+        "ar": "مستودع الإحصاءات: حفظ كل مشاهدة في R2 وإعادة بناء المجاميع الدقيقة كل ساعة (تظهر كل عملية في صفحة المهام للإدارة)"
+      },
+      "status": "building",
+      "apps": [
+        "api",
+        "videos-admin"
+      ],
+      "wiki": "epics/AUN-ANALYTICS-LAKE-analytics-lake.md",
+      "prs": [
+        "AlUmmahNow#2280",
+        "AlUmmahNow#2281"
+      ],
+      "note": "Public view counts stay live; Studio totals switch to the hourly numbers and Popular/Trending read the lake once the rebuild matches the counters (owner decision 2026-12-03)."
     }
   ]
 }

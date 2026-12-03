@@ -37,6 +37,7 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [AUTH-R4](AUTH-R4-auth-docs-dx.md#owner-decisions) | Auth docs (AR4-D1–AR4-D3: no outside developers on our sign-in; tested Python and Go examples; GitHub Packages only) | **decided** | 2026-11-23 | AUTH-R4; the developer portal is not built |
 | [E17](E17-live-in-apps.md#12-owner-decisions) | Live in apps (decisions E17-D1–E17-D8: chat kept with the recording, held and removed purged after 30 days; 2 s cooldown, slow mode, 120 a minute per address; signed-in posting with a subscribers-only option; a fast filter, then the AI scan holds what it flags for the moderators, as far as the creator chose (None, Basic or Strict; Basic by default), inside Epic 28's rules and never for `religious_authenticity`; links from owner and moderators only; reminders 30 minutes before and at the start; four event tags; seek-back an admin setting, 2 hours unless changed, at most 12). No circles product (owner): a circle is a live video with chat. One upcoming model with Epic 22 | **decided** | 2026-11-24 | [Epic 17](E17-live-in-apps.md), [Epic 22](E22-notifications-sharing-events.md) |
 | [E20](E20-system-parental-controls.md#11-owner-decisions) | System parental controls (decisions E20-D1–E20-D11: 13+ everywhere; under-13s watch as guests with nothing stored; 13–17 without live chat under 16, age-restricted videos or money; "date of birth in profile" as the single source of truth, no device signals; no Texas-specific handling; D6 moot, the owner asked to follow YouTube and Google and invent no cases; secondary category Entertainment; age-restricted videos need a signed-in 18+ account on every surface and made-for-kids videos have comments, chat and personalization off; a release checklist per store; an under-13 date disables the account at once and deletes it after 30 days; nobody makes themselves older, staff correct on request) | **decided** | 2026-11-24 | Epic 20 build, first public store release |
+| [AL](decisions.md#al-analytics-lake-plan) | Analytics lake plan (AL-D1 lake plan with live public counts and hourly Studio totals; AL-D2 plain R2 files, no Pipelines tokens) | **decided** | 2026-12-03 | [AUN-ANALYTICS-LAKE](AUN-ANALYTICS-LAKE-analytics-lake.md), [AUN-D1-SCALING](AUN-D1-SCALING-d1-capacity-and-scaling.md) D1-3b |
 | [E1](decisions.md#e1-embed-host-domain) | Embed host domain | **deferred** | 2026-11-07 | 25.4 |
 | [E2](decisions.md#e2-default-thread-scope) | Default thread scope | **open** | 2026-11-07 | 26.4 |
 | [E3](decisions.md#e3-guest-commenting) | Guest commenting | **open** | 2026-11-07 | 26 |
@@ -1290,3 +1291,20 @@ The owner approved the AUN-FEED-RANKING spec with every recommendation in its §
 | **AGT-D21** | Studio not open | **(A)** `aun` opens Studio (window visible) and waits up to 30 s. See [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md#10-decisions-agt-d14agt-d23). | **decided** | 2026-12-02 | owner via Lawh, 2026-12-02 |
 | **AGT-D22** | OS assistants | **(A)** Mac App Intents now; Windows agent connectors once GA and able to reach the user session. See [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md#10-decisions-agt-d14agt-d23). | **decided** | 2026-12-02 | owner via Lawh, 2026-12-02 |
 | **AGT-D23** | Agent-started model downloads | **(B)** Never; the person downloads models in Studio and tools return `model_missing`. See [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md#10-decisions-agt-d14agt-d23). | **decided** | 2026-12-02 | owner via Lawh, 2026-12-02 |
+
+---
+
+## Analytics lake ([AUN-ANALYTICS-LAKE](AUN-ANALYTICS-LAKE-analytics-lake.md))
+
+### AL: Analytics lake plan
+
+**Status:** decided · **Date:** 2026-12-03
+
+| ID | Decision | Status | Date | Source |
+|---|---|---|---|---|
+| **AL-D1** | **Lake plan.** Every view and analytics event goes to low-cost file storage (R2), and exact totals are rebuilt from it every hour. Public view counts stay live (the view counter). Studio totals refresh hourly. [AlUmmahNow#1909](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1909) (D1-3a) merges now and carries Popular until the lake takes over. Safety valve: if the lake is not live by 20,000 MAU, D1-3b ships instead. | **decided** | 2026-12-03 | owner via Lawh, page `admin-discovery`, decision `analytics-plan-1909` ("Lake plan, and merge #1909 now") |
+| **AL-D2** | **Plain R2 files, no Pipelines for now.** The processor writes gzip NDJSON batch files straight to an R2 bucket created by `ensure-resources`, and an hourly Worker job (admin job `analytics.lake-rebuild`) aggregates them. **Reason:** Cloudflare Pipelines needs R2 Data Catalog and R2 SQL tokens, and only the owner can mint those. The file layout (`events/v1/dt=…/hr=…/`) is Pipelines-compatible, so if the owner later mints the tokens, Pipelines can take over the ingest and R2 SQL the aggregation without moving data. The owner is not asked for the tokens now. | **decided** | 2026-12-03 | orchestrator engineering call, 2026-12-03 |
+
+**Blocks / affects:** [AUN-ANALYTICS-LAKE](AUN-ANALYTICS-LAKE-analytics-lake.md) L1–L5; [AUN-D1-SCALING](AUN-D1-SCALING-d1-capacity-and-scaling.md) D1-3b (superseded unless the safety valve trips); [Epic 7](E07-content-discovery.md) Popular and Trending (L4)
+
+**Still needs the owner:** the backfill ([AUN-ANALYTICS-LAKE §6](AUN-ANALYTICS-LAKE-analytics-lake.md#6-backfill-proposal-only-needs-the-owners-yes)) runs on stage or production only after the owner's yes.
