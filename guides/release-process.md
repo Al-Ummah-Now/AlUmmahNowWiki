@@ -106,7 +106,7 @@ Each repo's page describes its pipeline. The common rule is that nothing goes to
 ### Native previews and packages
 
 - **Desktop.** A version tag runs the package build. A version with a preview suffix publishes a GitHub prerelease. A full version prepares a draft release. The December 2 preview includes Windows, Linux and unsigned Tizen packages. The [daily preview automation PR](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/123) was open at the time of this snapshot.
-- **Android.** A dated version tag builds the Studio APK and AAB. Deployed QA tests gate publishing. Play internal testing and Amazon uploads depend on store configuration. The December 2 preview contains Studio packages. The default branch release workflow is tag-triggered. Daily preview scheduling is **Unverified**.
+- **Android.** A dated version tag builds the Studio APK and AAB. Deployed QA tests gate publishing. Play internal testing and Amazon uploads depend on store configuration. The December 2 preview contains Studio packages. The default branch release workflow is tag-triggered. The [daily release automation PR](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/92) was open at the time of this snapshot.
 - **Apple.** A version tag builds the apps. Signing and App Store Connect configuration are required for signed distribution and TestFlight. GitHub currently hosts the update verification keys. Public app packages are **Unverified**.
 - **Core.** Version tags run the Rust and bindings release workflow. The latest release candidate is `v0.4.0-rc.14`.
 - **openauth.** The `master` publishing workflow packages changes after CI. See [the publishing workflow](https://github.com/Al-Ummah-Now/openauth/blob/master/.github/workflows/publish-github.yml).
