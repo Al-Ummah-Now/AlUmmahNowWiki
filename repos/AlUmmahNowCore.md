@@ -52,7 +52,15 @@ A library, so it has no environments. Releases happen only by pushing a `vX.Y.Z`
 
 No individual owners are named. Security reports go through private vulnerability reporting.
 
-## Current state (2026-11-12)
+## Current state (2026-12-02)
+
+The Rust workspace contains shared native libraries and binding generation. Feature availability comes from the application and service that use the library.
+
+Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowCore/tree/main) was **success** at the time of this snapshot.
+
+Latest [GitHub release entry](https://github.com/Al-Ummah-Now/AlUmmahNowCore/releases/tag/v0.4.0-rc.14) is `v0.4.0-rc.14`.
+
+## Snapshot from 2026-11-12
 
 Latest release: `v0.3.0-rc.1` (pre-release, 2026-11-11), built for the native Studio apps. Apple, Android and Desktop Studio all pin it. `v0.3.0-rc.2` is open as [#36](https://github.com/Al-Ummah-Now/AlUmmahNowCore/pull/36).
 

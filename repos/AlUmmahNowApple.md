@@ -61,7 +61,15 @@ Debug and QA builds use the QA API. Release builds use production.
 
 No individual owners are named. Security reports go through private vulnerability reporting.
 
-## Current state (2026-11-12)
+## Current state (2026-12-02)
+
+The workspace contains viewer targets for iPhone, iPad, Mac and Apple TV, plus Studio and staff tools. The GitHub Releases entry contains update verification keys only. A public app build has yet to appear there. TestFlight availability is **Unverified**.
+
+Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main) was **failure** at the time of this snapshot.
+
+Latest [GitHub release entry](https://github.com/Al-Ummah-Now/AlUmmahNowApple/releases/tag/update-keys) is `update-keys`.
+
+## Snapshot from 2026-11-12
 
 The Studio MVP shipped for iPhone, iPad and Mac, and the apps now follow the admin-set site theme. No GitHub release has been cut yet.
 

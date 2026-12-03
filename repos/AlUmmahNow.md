@@ -177,7 +177,13 @@ The header bell's badge counts what is **new since the user last opened the noti
 
 The repo doesn't name individual owners and has no CODEOWNERS file. Security reports go through private vulnerability reporting.
 
-## Current state (2026-11-12)
+## Current state (2026-12-02)
+
+The default branch contains the videos site, Creator Studio, admin, API, processing and release pipeline. Built features and production switch status are recorded in the [feature registry](../features/README.md). GitHub records a successful production deployment for `v2026.12.01.7`.
+
+Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main) was **success** at the time of this snapshot.
+
+## Snapshot from 2026-11-12
 
 303 open issues, 152 labelled `queue`. 45 open PRs. Latest release tag: `v2026.11.12.9`. About 430 PRs merged from 2026-11-09 to 2026-11-12; the [changelog](../guides/changelog.md) groups them.
 

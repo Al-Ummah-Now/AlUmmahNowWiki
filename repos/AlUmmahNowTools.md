@@ -21,10 +21,8 @@ Until TOOLS-ADMIN's app stories land, the code still has the older direct Bunny 
 | [`AlUmmahNow.Data`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.Data) | Shared models and storage |
 | [`AlUmmahNow.Importer`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.Importer) | Core import logic |
 | [`AlUmmahNow.DataImporter`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.DataImporter) | Command-line client |
-| [`AlUmmahNow.BunnyBulkUploader`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.BunnyBulkUploader) | Command-line bulk uploader |
 | [`AlUmmahNow.FileScanService`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.FileScanService) | Background scanner with a SignalR hub |
 | [`AlUmmahNow.VisualImporterUno`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.VisualImporterUno) | Cross-platform GUI |
-| [`AlUmmahNow.VisualImporterUno.UITests`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.VisualImporterUno.UITests) | GUI tests |
 | [`AlUmmahNow.Tests`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.Tests) | Tests |
 
 ## Run and test locally
@@ -51,7 +49,15 @@ The many other Markdown files at the repo root are point-in-time reports from 20
 
 No individual owners are named.
 
-## Current state (2026-11-12)
+## Current state (2026-12-02)
+
+The default branch contains the .NET import tools, visual importer and associated tests. The GitHub release provides packaged staff tools.
+
+Default branch CI rollup on [`master`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master) was **success** at the time of this snapshot.
+
+Latest [GitHub release entry](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.11.30.7) is `v2026.11.30.7`.
+
+## Snapshot from 2026-11-12
 
 Still no release workflow; operators build and run the tools. Most work since 2026-11-09 fixed the TOOLS findings from the monorepo's [scalability audit](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/architecture/SCALABILITY-AUDIT.md):
 
