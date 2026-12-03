@@ -104,7 +104,7 @@ retries and stops at that step if it is missing (#66).
 
 ## Agents
 
-An approved AI agent can drive the running desktop Studio (files, upload queue, encode and pre-encode, editor, titles, offline captions) through the `aun` CLI (`aun studio`, `aun mcp`). The CLI talks to Studio over a same-user pipe or socket, and Studio makes the server calls with its own sign-in: [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md) (planned; `AGT-D14`–`AGT-D23` decided 2026-12-02 except `AGT-D18`, re-asked).
+An approved AI agent can drive the running desktop Studio (files, upload queue, encode and pre-encode, editor, titles, offline captions) through the `aun` CLI (`aun studio`, `aun mcp`). The CLI talks to Studio over a same-user pipe or socket, and Studio makes the server calls with its own sign-in: [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md) (planned; `AGT-D14`–`AGT-D23` decided, `AGT-D18` on 2026-12-03).
 
 ## Decisions and constraints
 
