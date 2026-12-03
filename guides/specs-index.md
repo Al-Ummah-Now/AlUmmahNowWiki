@@ -4,7 +4,7 @@
 
 For the epics these specs belong to, and their status across every repo, see [Epics](../epics/README.md) and the [decision log](../epics/decisions.md).
 
-All specs and plans in [`AlUmmahNow/docs/specs`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/docs/specs), checked on 2026-11-09.
+Specs and plans in [`AlUmmahNow/docs/specs`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/docs/specs), with default-branch paths checked on 2026-12-02.
 
 Status meanings:
 
@@ -23,6 +23,17 @@ Status meanings:
 | [EMBEDS-COMMENTS-TIERS.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/EMBEDS-COMMENTS-TIERS.md) | Epics 25–27: embeds, comments, plans | Draft v1 for review | |
 | [EPIC-27-PLAN.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/EPIC-27-PLAN.md) | Epic 27 plan | None | Payments deferred by owner decision |
 | [TRANSCRIPTION-TRANSLATION.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/TRANSCRIPTION-TRANSLATION.md) | [AUN-CAPTIONS](../epics/AUN-CAPTIONS-transcription-translation.md): transcription, translation, inline titles, zero-mistake Quran | Draft v1 for review | v1 merged in #816; v2 (zero-mistake Quran, identify-vs-store, DeepL, prices) in [#819](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/819) |
+
+| [1552-related-shelf/SPEC.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/1552-related-shelf/SPEC.md) | Spec | **Unverified** | On the default branch |
+| [CHANNEL-SECTIONS.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/CHANNEL-SECTIONS.md) | Channel Sections | **Unverified** | On the default branch |
+| [CREATOR-STUDIO-PLAN.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/CREATOR-STUDIO-PLAN.md) | Creator Studio Plan | **Unverified** | On the default branch |
+| [CREATOR-STUDIO.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/CREATOR-STUDIO.md) | Creator Studio | **Unverified** | On the default branch |
+| [CSAM-RESPONSE.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/CSAM-RESPONSE.md) | Csam Response | **Unverified** | On the default branch |
+| [PLAYLIST-PLAYBACK.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/PLAYLIST-PLAYBACK.md) | Playlist Playback | **Unverified** | On the default branch |
+| [VIDEO-PLAYER-PLAN.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/VIDEO-PLAYER-PLAN.md) | Video Player Plan | **Unverified** | On the default branch |
+| [VIDEO-PLAYER.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/VIDEO-PLAYER.md) | Video Player | **Unverified** | On the default branch |
+| [VIDEO-REVIEW.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/VIDEO-REVIEW.md) | Video Review | **Unverified** | On the default branch |
+| [social-media-management.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/social-media-management.md) | Social Media Management | **Unverified** | On the default branch |
 
 ## Draft (open PR)
 
