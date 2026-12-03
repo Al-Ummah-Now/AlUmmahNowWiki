@@ -7,7 +7,7 @@
 | **ID** | `TOOLS-PLANS` |
 | **Owning repos** | [AlUmmahNowTools](../repos/AlUmmahNowTools.md) |
 | **Status** | **in progress** (spec refreshed 2026-11-23; first Tools release `v2026.11.22`, unsigned) |
-| **Last updated** | 2026-11-23 |
+| **Last updated** | 2026-12-03 (PR states re-checked on Tools `master`; text unchanged since the 2026-11-23 review) |
 | **Related epics** | [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md), [AUN-R2-MIGRATION](AUN-R2-MIGRATION-r2-video-migration.md), [AUN-COST](AUN-COST-cost-monitoring.md), [AUN-FEATURES](AUN-FEATURES-feature-switches.md), [Epic 11](E11-aun-core.md), [Epic 30](E30-aun-media.md) |
 
 > **Summary (2026-11-23):** Four 2025 plans in [AlUmmahNowTools](../repos/AlUmmahNowTools.md) had stale status: FileScan consolidation is implemented in code but left stale config/doc remnants and lacks a live SignalR hub-to-client integration test; the 7-week testing plan targeted Windows-only WinAppDriver (now archived) and predates `AlUmmahNow.ToolsCore` and the cross-platform `net9.0-desktop` release; the encoding and Bunny roadmaps have been largely superseded by `TOOLS-ADMIN` (TA-11/TA-12/TA-14/TA-19), `AUN-R2-MIGRATION` (D2), and `AUN-COST`, so they produce written wiki findings with cost numbers rather than redundant code.
@@ -69,7 +69,7 @@ First desktop release: **`v2026.11.22`** (Windows `.msi`/`.zip`, macOS arm64/x64
 
 ## 3. Stories (one PR each)
 
-Note: Tools PR #54 (`feat/ta13-social`) and main-repo PRs #1741/#1752 are being landed separately; any Tools PR that touches shared app files will rebase on top of PR #54 once merged.
+Note: Tools PR #54 (`feat/ta13-social`) merged on 2026-11-24, so Tools PRs no longer wait on it. On 2026-11-30 the `FileScanService` folder scanner began shipping inside the desktop release packages (Tools `ddca860`), so TP-7's retirement of the service touches packaging too.
 
 | ID | Story | Repo | Acceptance criteria | Status / Decision |
 |---|---|---|---|---|
@@ -104,7 +104,7 @@ It operates on three existing contracts in `AlUmmahNowTools`:
 
 ## 6. Feature switches and tier rules
 
-- `TOOLS-PLANS` introduces **no new user-facing features** and therefore requires no new entry on the admin Features page ([AUN-FEATURES](AUN-FEATURES-feature-switches.md)). (If friendly encoder names for `h264_vaapi`, `h264_mf`, and `libopenh264` are added to `BulkImportViewModel` in a follow-up after PR #54 merges, both English and Arabic `Resources.resw` strings must ship together.)
+- `TOOLS-PLANS` introduces **no new user-facing features** and therefore requires no new entry on the admin Features page ([AUN-FEATURES](AUN-FEATURES-feature-switches.md)). (If friendly encoder names for `h264_vaapi`, `h264_mf`, and `libopenh264` are added to `BulkImportViewModel` in a follow-up (PR #54 merged 2026-11-24), both English and Arabic `Resources.resw` strings must ship together.)
 - The existing Tools desktop app is staff-only (`imports:manage` permission in `admin-api`), audited on every write, and bypasses creator-tier upload quotas per [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) and [O25](decisions.md#o25-invite-only-uploads-with-admin-assigned-creator-tiers).
 - Server-enforced feature switches (`upload`, `createChannel`, `captionsTranslate`) are wired into Tools separately under `AUN-FEATURES` (FEAT-15); none of the tests or research work in `TOOLS-PLANS` bypasses them.
 
