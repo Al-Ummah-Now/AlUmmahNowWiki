@@ -1246,6 +1246,8 @@ The default help text ships in code: reviewed PRs, English and Arabic together, 
 **Blocks / affects:** [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) §"Content model" (Admin overrides), AH-1 (the loader applies overrides), AH-16 (the overrides screen), AH-13 and AH-14 (vendored into Auth and the CMS)
 
 **Sources:** owner answer on Lawh, page `open-specs`, decision `ah-d2-who-edits-help`, 2026-12-03, with the note "in a db?"; the translation store's overrides (`packages/shared-types/src/i18n-overrides.ts`, [Glossary](../guides/glossary.md))
+---
+
 ## Home, Explore and featured ranking ([AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md))
 
 ### FR-D: Ranking, featured, related and randomness: the recommended values
@@ -1257,6 +1259,8 @@ The owner approved the AUN-FEED-RANKING spec with every recommendation in its §
 **Blocks / affects:** [AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md) §2–§5 (rollout phases 1–5), [Epic 7](E07-content-discovery.md) (the rails already shipped)
 
 **Sources:** owner answer on Lawh, page `open-specs`, decision `approve-spec-108`, 2026-12-03; the recommendations in the spec's §9
+
+---
 
 ## Agent access ([AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md))
 
