@@ -1491,6 +1491,22 @@
       "note": "Every Cloudflare invoice line, billed as the invoice bills it; fixed and other costs that super admins edit; idle cost for every resource; alert settings on the page; a daily chart on the viewer's calendar. Operations keeps usage and health; spend moved to Costs."
     },
     {
+      "id": "cost-containers-allowances",
+      "name": {
+        "en": "Containers, included allowances and the whole account on the Costs page",
+        "ar": "الحاويات والحصص المشمولة والحساب كله في صفحة التكاليف"
+      },
+      "status": "building",
+      "apps": [
+        "videos-admin"
+      ],
+      "wiki": "epics/AUN-COST-cost-monitoring.md",
+      "prs": [
+        "AlUmmahNow#2228"
+      ],
+      "note": "The media transcoder's containers per environment and app (CPU, memory, disk and egress by region), billed after the account's allowance; every Cloudflare line shows its monthly included amount and how much is used; the whole account's usage beside ours when the token has Billing Read. Listing the container apps needs Containers Read on the read-only token."
+    },
+    {
       "id": "dev-site",
       "name": {
         "en": "alummahnow.dev, this site",
@@ -2979,6 +2995,23 @@
         "AlUmmahNow#2274"
       ],
       "note": "Phases 1–2: openauth 1.3.0 released; videos gate, tier fields, URL pulls and service checks merged (#2256, #2257), off behind the agentAccess switch. Auth's agent sign-in and consent (AlUmmahNowAuth#576) and the admin pages (#2258) wait for the owner's review. Phase 3: the shared API client is merged (#2262); the MCP server (#2264) with tool groups A–B, its deploy wiring (#2265) and the gateway's exchange client (AlUmmahNowAuth#581, #582) are in review and deploy nothing until Auth's agent sign-in ships. Phases 4–5: the aun command line (#2266) is merged; tool groups C–E for MCP and the CLI are merged (#2267–#2271, #2274); like the rest they act only once Auth's agent sign-in ships. www and the scholar sites refuse other audiences' tokens (AlUmmahNowUI#173, merged). The Account Hub's connected apps with Revoke access (AlUmmahNowAuth#584) waits for the owner's review. The /connect sign-in check (AlUmmahNowAuth#585, #2279) and Studio's GIF upload (#2278) are in review. Still to build: MCP Apps after the CSP/CORS spike."
+      },
+      {
+      "id": "platform-credentials",
+      "name": {
+        "en": "Platform credentials",
+        "ar": "بيانات الاعتماد"
+      },
+      "status": "building",
+      "apps": [
+        "videos-admin",
+        "api"
+      ],
+      "wiki": "guides/platform-credentials.md",
+      "prs": [
+        "AlUmmahNow#1547"
+      ],
+      "note": "Super Admins replace and test the Cloudflare media token from Platform settings; held for the owner's screenshots. Other Secrets Store keys: AlUmmahNow#1546."
     }
   ]
 }
