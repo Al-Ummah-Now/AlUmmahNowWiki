@@ -2673,7 +2673,7 @@
         "en": "App downloads",
         "ar": "تنزيل التطبيقات"
       },
-      "status": "rolling",
+      "status": "building",
       "apps": [
         "www",
         "videos",
@@ -2681,7 +2681,7 @@
         "api"
       ],
       "wiki": "epics/AUN-APP-UPDATES-app-updates.md",
-      "note": "The downloads API, admin visibility controls and Apps pages on www and Videos are merged. Public download pages are unavailable in production. Public listings depend on enabled releases, and the Studio card switch defaults to off.",
+      "note": "Open pull requests add the downloads API, admin visibility controls and Apps pages. The public Apps routes are unavailable in production.",
       "prs": [
         "AlUmmahNow#2247",
         "AlUmmahNowUI#169",
