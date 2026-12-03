@@ -2823,7 +2823,7 @@
         "native"
       ],
       "wiki": "epics/E22-notifications-sharing-events.md",
-      "note": "Specified and building 2026-11-23 (Epic 22; E22-D6) behind the quietHours switch (off by default). Daily quiet window plus optional on-device prayer-time quiet windows (hidden until Epic 21.1 prayer calculation is active on the device, refreshed daily and ignored server-side if older than 7 days); optional pushes wait in the inbox while account/security notices come through, with no summary push.",
+      "note": "Web, API, Core and Desktop merged 2026-11-24 to 2026-11-26; the Apple and Android apps are still open PRs, so this is building. (Epic 22; E22-D6) Behind the quietHours switch (off by default). behind the quietHours switch (off by default). Daily quiet window plus optional on-device prayer-time quiet windows (hidden until Epic 21.1 prayer calculation is active on the device, refreshed daily and ignored server-side if older than 7 days); optional pushes wait in the inbox while account/security notices come through, with no summary push.",
       "prs": [
         "AlUmmahNow#1816",
         "AlUmmahNow#1828",
@@ -2847,7 +2847,7 @@
         "native"
       ],
       "wiki": "epics/E22-notifications-sharing-events.md",
-      "note": "Specified and building 2026-11-23 (Epic 22; E22-D7 decided online events only, sharing Epic 17's single upcoming live/premiere model). Upcoming scheduled live streams, premieres and halqas with Gregorian and Hijri dates and bilingual .ics calendar feeds behind the eventCalendar switch (off by default); reminder toggles wait on Epic 17's liveReminders.",
+      "note": "Web, API, short links and Core merged 2026-11-24 to 2026-11-26, with Epic 17's reminders API; the Apple and Android apps are still open PRs, so this is building. (Epic 22; E22-D7 decided online events only, sharing Epic 17's single upcoming live/premiere model). Upcoming scheduled live streams, premieres and halqas with Gregorian and Hijri dates and bilingual .ics calendar feeds behind the eventCalendar switch (off by default); reminder toggles wait on Epic 17's liveReminders.",
       "prs": [
         "AlUmmahNow#1813",
         "AlUmmahNow#1819",
