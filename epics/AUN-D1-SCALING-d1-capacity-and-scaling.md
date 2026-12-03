@@ -6,8 +6,8 @@
 |---|---|
 | **ID** | `AUN-D1-SCALING` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) |
-| **Status** | **building, paused for new stories**: D1-1 and D1-2 merged; D1-3a in review ([AlUmmahNow#1909](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1909)). On 2026-11-24 scaling moved to a per-workload architecture plan, so no new cleanup story starts until that plan is decided. |
-| **Last updated** | 2026-11-24 (revision 8) |
+| **Status** | **building**: D1-1 and D1-2 merged; D1-3a ([AlUmmahNow#1909](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1909)) merging (owner, 2026-12-03). **D1-3b is superseded by the analytics lake** ([AUN-ANALYTICS-LAKE](AUN-ANALYTICS-LAKE-analytics-lake.md), decision [AL-D1](decisions.md#al-analytics-lake-plan)): exact totals are rebuilt hourly from raw events in R2, so `analytics_daily` no longer has to hold the history. Safety valve: if the lake is not live by 20,000 MAU, D1-3b ships as specified below. |
+| **Last updated** | 2026-12-03 (revision 9: D1-3b superseded by the analytics lake) |
 | **Parent** | [AUN-SCALABILITY](AUN-SCALABILITY-scalability-audit.md) (in-memory state, lost updates, unbounded scans) |
 
 > Owner (chat, 2026-11-24): "need to estimate the growth of all dbs and spec epics for scaling". This page:
@@ -419,6 +419,8 @@ The ranking job (`apps/api-videos/src/lib/ranking/job.ts`) reads only `COUNT(*) 
   - views that straddle midnight are counted once.
 
 ### D1-3b Analytics counters: 90-day hot window in D1, exact archive in R2
+
+> **Superseded 2026-12-03** by [AUN-ANALYTICS-LAKE](AUN-ANALYTICS-LAKE-analytics-lake.md) (owner decision [AL-D1](decisions.md#al-analytics-lake-plan)). Kept as the safety valve: it ships only if the lake is not live by 20,000 MAU.
 
 Every counter stays exact. Nothing moves to Analytics Engine (see [Scaling options](#scaling-options)), and the API response does not change.
 
