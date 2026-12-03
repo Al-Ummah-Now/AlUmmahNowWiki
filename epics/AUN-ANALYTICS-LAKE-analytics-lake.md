@@ -6,7 +6,7 @@
 |---|---|
 | **ID** | `AUN-ANALYTICS-LAKE` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
-| **Status** | **building** (no backfill, AL-D3): L1 ingest ([AlUmmahNow#2280](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2280)) and L2 hourly rebuild ([AlUmmahNow#2281](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2281)) in review. L3 (Studio reads) and L4 (Popular/Trending reads) start once the rebuild has run in shadow and matches the counters. |
+| **Status** | **building** (no backfill, AL-D3): L1 ingest ([AlUmmahNow#2280](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2280)) and L2 hourly rebuild ([AlUmmahNow#2281](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2281)) in review; L3 Studio reads ([AlUmmahNow#2283](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2283)) built and held for owner screenshots, switched on only after the 14-day clean run. L4 (Popular/Trending reads) start once the rebuild has run in shadow and matches the counters. |
 | **Last updated** | 2026-12-03 |
 | **Parent** | [AUN-D1-SCALING](AUN-D1-SCALING-d1-capacity-and-scaling.md) (it replaces D1-3b) |
 | **Design** | `research/design-analytics-2026-11-24.md` (the 2026-11-24 analytics design) |
@@ -84,8 +84,14 @@ The cron never queues a run while another is active, and skips a run when the la
 
 ### L3 Studio totals switch to the hourly numbers (next)
 
-- Studio's totals (views, watch time) read `lake_totals` behind a server setting, `ANALYTICS_SOURCE=lake|counters`. The default stays `counters`.
-- **Cut-over:** after 14 consecutive final days with no reconcile mismatches (confirmed 2026-12-03). Studio then shows "Updated <time>" from `lake_days.rebuilt_at`. That label is a visual change, so it is held for owner screenshots.
+- Built in [AlUmmahNow#2283](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2283). It is held for owner screenshots.
+- **The switch:** the api-videos var `ANALYTICS_SOURCE`, either `counters` (the default, used when the var is unset) or `lake`.
+- **With `lake`:** Studio's channel and video analytics take views and watch time from `lake_totals` for each day that `lake_days` lists as published.
+  - Today, and any day the lake has not covered, keep the live counters, so a chosen range never has gaps.
+  - If reading the lake fails, Studio falls back to the counters and a warning is logged.
+- **API field:** both responses carry `totalsUpdatedAt`. It is the newest `lake_days.rebuilt_at` that was used, or `null` when the numbers are all live counters.
+- **What Studio shows:** when `totalsUpdatedAt` is set, a line under the analytics header reads "Views and watch time updated <time>" (Arabic «آخر تحديث للمشاهدات ووقت المشاهدة: …»).
+- **Cut-over:** set `ANALYTICS_SOURCE=lake` once there have been 14 consecutive final days with no reconcile mismatches (confirmed 2026-12-03).
 - **Public view counts stay live:** the watch page and cards keep reading the view counter (`CounterBatch`), as decided.
 
 ### L4 Popular and Trending read the lake (after L3 is proven)
@@ -142,5 +148,5 @@ The lake starts empty on each environment, on the day it goes live. Nothing is b
 |---|---|---|
 | L1 | Ingest every counted event to R2 (queue retry and DLQ, Errors page item) | in review, [#2280](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2280) |
 | L2 | Hourly compaction, rebuild and reconcile as an admin job | in review, [#2281](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2281) |
-| L3 | Studio totals from `lake_totals` behind `ANALYTICS_SOURCE`, "Updated" label | next; held for owner screenshots |
+| L3 | Studio totals from `lake_totals` behind `ANALYTICS_SOURCE`, "Updated" label | [#2283](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2283), held for owner screenshots |
 | L4 | Popular and Trending read `lake_viewer_days`; #1909 stays as the fallback | after L3 |
