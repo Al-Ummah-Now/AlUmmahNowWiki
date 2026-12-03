@@ -41,9 +41,9 @@ Full story text and acceptance criteria are in the source spec. Bilingual (en/ar
 
 Viewer and Studio on Windows and Linux, and Admin on Windows, offer **Send crash reports** in Settings. It is on by default and independent of usage diagnostics, which is off by default wherever offered.
 
-A report includes the app and version, platform, OS version, app language, time of the crash, exception type, and a scrubbed error message and stack trace. No account identifier, authorization credentials, or personal home-folder names are sent. Full diagnostic logs stay on the device.
+A report includes the app and version, platform, OS version, app language, time of the crash, exception type, and a scrubbed error message and stack trace. No account identifier, authorization credentials, or personal home-folder names are sent. Full diagnostic logs stay on the device. The delivery envelope uses one random identifier for the batch, event and per-event session fields, a send timestamp, fixed crash labels, and a fingerprint for grouping. The identifier is fresh for each occurrence and stays the same on retry.
 
-The app saves pending reports locally. The separate reporter checks the saved setting before sending to the first-party telemetry endpoint over HTTPS and removes a pending file after successful delivery. The Errors page groups repeated crashes and counts individual occurrences.
+The app saves pending reports locally. The separate reporter checks the saved setting before sending to the first-party telemetry endpoint over HTTPS and removes a pending file after successful delivery. Turning crash reporting off stops new sends and deletes unsent reports. The Errors page groups repeated crashes and counts individual occurrences.
 
 ## Decisions and constraints
 
