@@ -56,7 +56,15 @@ Packages: a portable zip and an MSI on Windows, a `.deb` and a Flatpak bundle on
 
 No individual owners are named. Security reports go through private vulnerability reporting.
 
-## Current state (2026-11-12)
+## Current state (2026-12-02)
+
+The December 2 preview includes Windows and Linux viewer and Studio builds and an unsigned Samsung Tizen package. Samsung Store availability is **Unverified**.
+
+Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/tree/main) was **failure** at the time of this snapshot.
+
+Latest [GitHub release entry](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/releases/tag/v0.1.0-preview.2) is `v0.1.0-preview.2`.
+
+## Snapshot from 2026-11-12
 
 The Studio MVP shipped for Windows and Linux on aun-core `0.3.0-rc.1`. The first pre-release, `v0.1.0-preview.1`, is on GitHub Releases.
 

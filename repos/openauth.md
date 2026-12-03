@@ -57,7 +57,15 @@ Details are in [RELEASING.md](https://github.com/Al-Ummah-Now/openauth/blob/mast
 
 No individual owners are named. GitHub Issues are disabled on this fork, so track fork work in [AlUmmahNowAuth issues](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/issues).
 
-## Current state (2026-11-12)
+## Current state (2026-12-02)
+
+The fork contains the OAuth issuer library and its storage and provider components. The release workflow publishes the packaged library. Deployment is handled by the applications that depend on it.
+
+Default branch CI rollup on [`master`](https://github.com/Al-Ummah-Now/openauth/tree/master) was **success** at the time of this snapshot.
+
+Latest [GitHub release entry](https://github.com/Al-Ummah-Now/openauth/releases/tag/v1.2.4) is `v1.2.4`.
+
+## Snapshot from 2026-11-12
 
 Latest release is 1.0.47, and AlUmmahNowAuth pins it. One open PR, [#2](https://github.com/Al-Ummah-Now/openauth/pull/2) (Version Packages, from upstream's Changesets flow).
 
