@@ -81,7 +81,7 @@ No individual owners are named. Security reports go through private vulnerabilit
 
 ## Current state (2026-12-02)
 
-The default branch contains the public website, scholar site and developer site. The newest GitHub entry is a local test bundle. Production configuration of individual optional features is **Unverified**.
+The default branch contains the public website, scholar site and developer site. GitHub records a successful production deployment for `v2026.11.28.3`. The newest GitHub release entry is a local test bundle. Production configuration of individual optional features is **Unverified**.
 
 Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowUI/tree/main) was **success** at the time of this snapshot.
 

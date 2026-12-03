@@ -179,7 +179,7 @@ The repo doesn't name individual owners and has no CODEOWNERS file. Security rep
 
 ## Current state (2026-12-02)
 
-The default branch contains the videos site, Creator Studio, admin, API, processing and release pipeline. Built features and production switch status are recorded in the [feature registry](../features/README.md). The latest production tag is **Unverified**.
+The default branch contains the videos site, Creator Studio, admin, API, processing and release pipeline. Built features and production switch status are recorded in the [feature registry](../features/README.md). GitHub records a successful production deployment for `v2026.12.01.7`.
 
 Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main) was **success** at the time of this snapshot.
 
