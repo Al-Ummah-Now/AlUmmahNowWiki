@@ -1,10 +1,10 @@
 # Al Ummah Now Wiki
 
-Al Ummah Now (الأمة الآن) is an Islamic video and community platform, available in English and Arabic (RTL throughout). It has a public website, a video site, a single sign-on service, a content management system and native apps for phones, TVs and desktops.
+Al Ummah Now (الأمة الآن) is an Islamic video and community platform, available in English and Arabic. It includes a public website, a video site, shared sign-in, editorial tools and native app projects. Android Studio and Desktop previews are available from GitHub Releases.
 
 This wiki explains how the [Al-Ummah-Now](https://github.com/Al-Ummah-Now) repositories fit together. It links to the source instead of copying it. If a page and the code disagree, the code wins, and a fix to the page is welcome.
 
-Facts here were first read from each repo's default branch on 2026-11-09 and brought up to date on 2026-11-12. "Current state" sections are snapshots from the date in their heading. What changed is in the [changelog](guides/changelog.md). Anything that couldn't be confirmed is marked **Unverified**.
+The repository snapshots were refreshed on 2026-12-02. "Current state" sections are snapshots from the date in their heading. What changed is in the [changelog](guides/changelog.md). Anything that couldn't be confirmed is marked **Unverified**.
 
 ## Index
 
@@ -19,8 +19,8 @@ Facts here were first read from each repo's default branch on 2026-11-09 and bro
 | [AlUmmahNowCMS](repos/AlUmmahNowCMS.md) | Staff content admin for www |
 | [AlUmmahNowCore](repos/AlUmmahNowCore.md) | Shared Rust core for the native apps |
 | [AlUmmahNowApple](repos/AlUmmahNowApple.md) | iOS, iPadOS, tvOS and macOS apps |
-| [AlUmmahNowAndroid](repos/AlUmmahNowAndroid.md) | Android phone, tablet, TV, Fire TV and Auto apps |
-| [AlUmmahNowDesktop](repos/AlUmmahNowDesktop.md) | Windows, Linux and Samsung Tizen apps |
+| [AlUmmahNowAndroid](repos/AlUmmahNowAndroid.md) | Android phone and tablet apps, plus a TV target for Google TV and Fire TV |
+| [AlUmmahNowDesktop](repos/AlUmmahNowDesktop.md) | Windows and Linux apps, plus a Samsung Tizen target |
 | [AlUmmahNowTools](repos/AlUmmahNowTools.md) | Bulk video importer and related .NET tools |
 
 **Guides**
@@ -47,6 +47,10 @@ Facts here were first read from each repo's default branch on 2026-11-09 and bro
 | [Localized fields](guides/localized-fields.md) | Staff-set text needs English and Arabic, with Translate; no fallback (user content exempt) |
 | [Email templates](guides/email-templates.md) | Settings › Emails: the creator invite's wording in en + ar, placeholders, preview, test send, versions; how Auth gets the copy |
 | [Help and the identity tour](guides/help-and-tour.md) | The videos site's Help pages, the first-run tour, acting as yourself or a channel, how the pictures are made |
+| [Cloudflare account migration](guides/cloudflare-account-move.md) | Cloudflare account migration |
+| [Thumbnail storage choices](guides/r2-thumbnail-choices.md) | Thumbnail storage choices |
+| [Bunny.net research for import tools](guides/tools-bunny-research.md) | Bunny.net research for import tools |
+| [Encoding research for import tools](guides/tools-encoding-research.md) | Encoding research for import tools |
 | [Specs index](guides/specs-index.md) | Every spec in the monorepo, with status |
 | [Changelog](guides/changelog.md) | What changed across the repos, by date and feature |
 
@@ -56,6 +60,7 @@ Facts here were first read from each repo's default branch on 2026-11-09 and bro
 |---|---|
 | [Epics](epics/README.md) | Every epic in every repo, shipped to rejected, with sources |
 | [Feature registry](features/README.md) | Every user-visible feature with its status and release; alummahnow.dev reads it |
+| [Linear roadmap](epics/LINEAR.md) | Tracked epics and stories |
 | [Decision log](epics/decisions.md) | Owner decisions (D1–D11 and others), with status and what each blocks |
 | [Glossary](guides/glossary.md) | Terms used across the project |
 
@@ -105,6 +110,7 @@ flowchart TB
     openauth["openauth fork<br/>npm package"]
     core["AlUmmahNowCore<br/>Rust library"]
 
+    browser --> status["Public status page"]
     browser --> www
     browser --> web
     browser --> adminweb
@@ -151,7 +157,7 @@ flowchart TB
     costmon --> d1
 ```
 
-Everything server-side runs on Cloudflare Workers. Hostnames for each environment are in [Environments and domains](guides/environments.md).
+Cloudflare Workers host the web services. Cloudflare Containers run FFmpeg for the media service. See the [public status page](https://status.alummahnow.net) for service availability. Hostnames for each environment are in [Environments and domains](guides/environments.md).
 
 ## How the pieces work together
 

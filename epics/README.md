@@ -22,6 +22,8 @@ Links to repo files point at a fixed commit, so they show what the page was writ
 
 The [Linear roadmap](LINEAR.md) links tracked epics to their Linear issues and summarizes their stories by status (newly added planned epics are synced on the next Linear roadmap update).
 
+Related pages include [Community image cards](CARDS-community-image-cards.md), [the live provider decision](D3-live-provider.md) and [the Ummah Kids roadmap](E20-ummah-kids.md).
+
 ## Totals
 
 | Status | Epics |
