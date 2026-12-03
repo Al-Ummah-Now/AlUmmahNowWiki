@@ -523,7 +523,7 @@ Every decision is **decided** as of `2026-12-02` and mirrored in [decisions.md](
 
 ## 10a. Desktop Studio on the same computer
 
-This spec reaches only server routes. Driving the **running** desktop Studio app (local files, upload queue, hardware and pre-encode, editor, brand-kit titles, offline captions) is specified in the addendum [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md): a signed `aun-studio` stdio bridge talks to Studio over a same-user named pipe or Unix socket (no TCP port), with the same `agentAccess` switch and tier gate, per-agent consent in the app, a delegated down-scoped token for server calls, and "via <client> in Studio" audit. Its decisions continue this page's numbering as `AGT-D14`–`AGT-D23` (**open**).
+This spec reaches only server routes. Driving the **running** desktop Studio app (local files, upload queue, hardware and pre-encode, editor, brand-kit titles, offline captions) is specified in the addendum [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md). This CLI gains `aun studio …` commands, and `aun mcp` also serves Studio's `studio_*` tools. Both talk to the running Studio over a same-user named pipe or Unix socket, with no TCP port. Studio makes the server calls with its own sign-in and marks agent-driven calls (`X-AUN-Agent`), so the `agentAccess` switch, the tier gate, agent limits and "via <assistant> in Studio" audit apply. There is no Auth change. Its decisions continue this page's numbering as `AGT-D14`–`AGT-D23`: decided 2026-12-02, except `AGT-D18`, which was re-asked.
 
 ---
 

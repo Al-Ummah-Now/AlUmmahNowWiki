@@ -6,9 +6,9 @@
 |---|---|
 | **ID** | `AUN-AGENTS-LOCAL` |
 | **Parent** | [AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md) (addendum; decisions continue its numbering) |
-| **Owning repos** | [AlUmmahNowDesktop](../repos/AlUmmahNowDesktop.md) (Windows + Linux Studio), [AlUmmahNowApple](../repos/AlUmmahNowApple.md) (`StudioMac`), [AlUmmahNowCore](../repos/AlUmmahNowCore.md) (shared tool schemas, upload/EDL/whisper engines), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (delegated local-agent token), [AlUmmahNow](../repos/AlUmmahNow.md) (`packages/shared-types`: `RequestOrigin`, `agent-copy.ts`) |
-| **Status** | **planned** (spec 2026-12-02; decisions `AGT-D14`–`AGT-D23` **open**, put to the owner on Lawh) |
-| **Last updated** | 2026-12-02 |
+| **Owning repos** | [AlUmmahNowDesktop](../repos/AlUmmahNowDesktop.md) (Windows + Linux Studio), [AlUmmahNowApple](../repos/AlUmmahNowApple.md) (`StudioMac`), [AlUmmahNowCore](../repos/AlUmmahNowCore.md) (shared tool schemas, agent marker header, upload/EDL/whisper engines), [AlUmmahNow](../repos/AlUmmahNow.md) (`packages/cli` `aun studio` + `aun mcp`; `apps/api-videos` agent marker; `packages/shared-types`: `RequestOrigin`, `agent-copy.ts`). No Auth or openauth change (`AGT-D17`). |
+| **Status** | **planned** (spec 2026-12-02; owner answered `AGT-D14`–`AGT-D23` on Lawh 2026-12-02, all **decided** except `AGT-D18`, re-asked 2026-12-03) |
+| **Last updated** | 2026-12-03 |
 | **Origin** | Owner, 2026-12-02: "what about controlling desktop studio?" |
 
 ---
@@ -17,11 +17,11 @@
 
 [AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md) gives agents server-side parity with Studio through the remote MCP server (`mcp.alummahnow.net/mcp`) and the `aun` CLI. Everything those reach is an `api-videos` route. Desktop Studio ([E19](E19-studio-desktop.md)) also does work **on the creator's computer** that no server route can do: it reads local files, encodes with the computer's hardware, edits a timeline, draws titles into the picture, transcribes offline and resumes a local upload queue. An agent connected only to the remote server can't touch any of that.
 
-This addendum lets an agent the person approves drive the **running** desktop Studio app on the same computer, through a local MCP server that the app hosts, with the same tier gate, switch and audit as AUN-AGENTS. The remote server stays the one place for server-side actions; the local server covers what only the computer can do, and the two meet at the upload ([§6](#6-pairing-with-the-remote-server)).
+This addendum lets an agent the person approves drive the **running** desktop Studio app on the same computer. The agent side is the `aun` CLI (`aun studio …` in a shell, `aun mcp` for MCP agents), which talks to Studio over a private same-user channel. Studio does the work and makes the server calls with its own sign-in. The same tier gate, switch and "via <assistant>" audit apply as in AUN-AGENTS ([§3.2](#32-decided-agt-d14-the-aun-cli-talks-to-studio-over-a-same-user-channel-no-tcp-port), [§4.3](#43-server-calls-audit-and-limits-agt-d17)).
 
 ### 1.1 Non-goals
 
-- No control from another computer or the internet. The local server is reachable only by processes of the same OS user on the same computer.
+- No control from another computer or the internet. Studio's channel is reachable only by processes of the same OS user on the same computer, so browser agents (Claude.ai, ChatGPT on the web) keep using the remote connector.
 - No generic "click anything" remote control of the window. Agents call typed Studio tools; screen reading and synthetic clicks are not the interface ([AGT-D14](#10-decisions-agt-d14agt-d23)).
 - Nothing AUN-AGENTS excludes becomes possible locally: no permanent deletes ([AGT-D10](decisions.md#agent-access-aun-agents)), no admin routes, no viewer-only social actions, no bypass of [AUN-VIDEO-REVIEW](AUN-VIDEO-REVIEW-pre-publication-review.md) or [E28](E28-ai-moderation.md).
 - Agents never sign in or out, add accounts, install updates, read Studio's tokens, delete local files or change the agent settings themselves.
@@ -77,40 +77,43 @@ Checked against `AlUmmahNowDesktop` `origin/main` `4f912fe`, `AlUmmahNowApple` `
 | Windows: [MCP on Windows / On-device Agent Registry](https://learn.microsoft.com/en-us/windows/ai/mcp/overview), [registration](https://learn.microsoft.com/en-us/windows/ai/mcp/servers/mcp-windows-identity), [containment](https://learn.microsoft.com/en-us/windows/ai/mcp/servers/mcp-containment), [App Actions](https://learn.microsoft.com/en-us/windows/ai/app-actions/), [named pipe security](https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-security-and-access-rights), [UI Automation](https://learn.microsoft.com/en-us/windows/win32/winauto/entry-uiauto-win32) | ODR is still pre-release; a registered server runs contained in a separate agent session with no access to the user's windows, so it cannot reach a running Studio. Named pipes need a current-user DACL (the default grants Everyone read). |
 | Linux: [Flatpak sandbox permissions](https://docs.flatpak.org/en/latest/sandbox-permissions.html) | Inside Flatpak, loopback is private to the sandbox unless the app has network permission; D-Bus is filtered to the app's own name. |
 
-### 3.2 Recommendation (`AGT-D14`): stdio bridge + OS IPC, no TCP port
+### 3.2 Decided (`AGT-D14`): the `aun` CLI talks to Studio over a same-user channel, no TCP port
+
+The owner chose the CLI as the agent side (Lawh, 2026-12-02, note "cli"). There is **no separate helper program in the Studio installs**. The `aun` CLI that AUN-AGENTS already plans (`AlUmmahNow/packages/cli`, `@al-ummah/cli`, Node 22+, npm / Homebrew / GitHub releases; not built yet as of 2026-12-03) gains Studio commands that talk to the running Studio app.
 
 ```
-Agent app (Claude Desktop / Claude Code / Codex / Cursor / VS Code)
-   │  launches, MCP over stdio
+Agent on this computer (Claude Desktop / Claude Code / Codex / Cursor / VS Code / a script)
+   │  runs `aun mcp` (stdio MCP)  or  `aun studio <command>` (shell)
    ▼
-aun-studio  (small signed helper shipped inside each Studio install)
-   │  MCP JSON-RPC, stdio framing, over a same-user OS channel
+aun CLI  ──── same-user OS channel (named pipe / Unix socket), MCP JSON-RPC with stdio framing
    ▼
-Studio app (running, signed in)  ── local tools: files, queue, encode, editor, titles, captions, CSV
-   │  app's own session → delegated local-agent token (AGT-D17)
+Studio app (running, signed in)  ── does the work, makes every server call with its own sign-in (AGT-D17)
    ▼
-api-videos (uploads, captions publish, frame thumbnails)      Remote MCP / aun CLI (everything else)
+api-videos  (sees Studio's own token + the agent marker → tier gate, agent limits, "via <assistant> in Studio")
 ```
 
-| OS | Channel the app listens on | Bridge | Also |
-|---|---|---|---|
-| **Windows** (MSI, zip, Velopack, MSIX) | Named pipe `\\.\pipe\net.alummahnow.studio.<env>.<user-SID>.agent`, DACL = current user's logon SID only, `PIPE_REJECT_REMOTE_CLIENTS`, `FILE_FLAG_FIRST_PIPE_INSTANCE` | `aun-studio.exe` (.NET 9 NativeAOT) beside `Studio.Windows.exe`; MSIX adds an `AppExecutionAlias` so it's on `PATH` | ODR agent-connector registration is not used while it is pre-release and contained ([AGT-D22](#10-decisions-agt-d14agt-d23)). |
-| **Mac** (Developer ID, notarized) | Unix domain socket in the App Group container `group.<TEAMID>.net.alummahnow.studio[.qa]/agent.sock`, mode `0600`, peer uid checked with `getpeereid` | `aun-studio` Swift command-line helper in `StudioMac.app/Contents/Helpers/`, same team, same App Group entitlement, sandboxed | **App Intents** for Shortcuts / Siri / Spotlight ([AGT-D22](#10-decisions-agt-d14agt-d23)). No `network.server` entitlement is added (no TCP). |
-| **Linux** (.deb, Flatpak) | Unix socket `$XDG_RUNTIME_DIR/alummahnow-studio/agent.sock` (dir `0700`, peer uid via `SO_PEERCRED`); in Flatpak `$XDG_RUNTIME_DIR/app/net.alummahnow.Studio/agent.sock` | `.deb`: `/usr/bin/aun-studio`. Flatpak: `flatpak run --command=aun-studio net.alummahnow.Studio mcp` (runs inside the same sandbox, so it sees the socket) | No D-Bus name needed; no `--share=network` change. |
+| OS | Channel Studio listens on | How `aun` connects |
+|---|---|---|
+| **Windows** (MSI, zip, Velopack, MSIX) | Named pipe `\\.\pipe\net.alummahnow.studio.<env>.<user-SID>.agent`; DACL = the current user's logon SID only; `PIPE_REJECT_REMOTE_CLIENTS`; `FILE_FLAG_FIRST_PIPE_INSTANCE` | Node `net.connect('\\\\.\\pipe\\…')` ([Node IPC paths](https://nodejs.org/api/net.html#identifying-paths-for-ipc-connections)) |
+| **Mac** (Developer ID, notarized; sandboxed) | Unix socket `~/.alummahnow/studio-<env>/agent.sock` (dir `0700`, socket `0600`), reachable from the sandbox through a `com.apple.security.temporary-exception.files.home-relative-path.read-write` entitlement for `/.alummahnow/` ([temporary exceptions](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html); allowed outside the Mac App Store, and Studio Mac has no Store record). Studio checks the peer uid with `getpeereid`. | Node `net.connect(path)` |
+| **Linux** `.deb` | Unix socket `$XDG_RUNTIME_DIR/alummahnow-studio-<env>/agent.sock` (dir `0700`); peer uid via `SO_PEERCRED` | Node `net.connect(path)` |
+| **Linux** Flatpak | `$XDG_RUNTIME_DIR/app/net.alummahnow.Studio/agent.sock`. Flatpak shares that folder with the host, so no `--share=network` is needed. | Node `net.connect(path)` |
 
-Why this shape:
-
-- **No TCP port at all**, so web pages can't reach it (the DNS-rebinding / "0.0.0.0-day" class behind CVE-2025-49596 and CVE-2025-53967 does not apply), and other OS users can't (DACL / `0600` / peer-uid checks).
-- **Every desktop agent can launch a stdio command**; that is the transport the MCP spec says clients SHOULD support. Remote-only hosts (ChatGPT on the web, Claude.ai in a browser) keep using the remote server, which is right: they aren't on the computer.
-- **The bridge is thin.** It speaks MCP on stdio and forwards frames unchanged to the app; the app owns the tool list, consent, the banner and all logic. Tool schemas live once in Core (`crates/aun-agent-local/schema/tools.json`, new) and generate C# and Swift types, so the three apps expose the same tools.
-- **A CLI for free.** The same helper takes `aun-studio <tool> --json '{…}'` for scripts (exit codes as the `aun` CLI). The Node `aun` CLI gains `aun studio …`, which shells out to `aun-studio` when installed.
-- **Rejected alternatives:** a loopback HTTP server (`127.0.0.1` + token + Origin checks) is the fallback only if a needed agent host can't launch stdio servers; OS UI automation (UIA / AT-SPI / Accessibility) is brittle, has 13 Windows ids today, and gives no typed results or consent point; ODR on Windows can't reach the user's session.
+- **No TCP port at all**, so web pages can't reach it. DNS rebinding and the "0.0.0.0-day" (CVE-2025-49596, CVE-2025-53967) don't apply. Other OS users are blocked by the DACL, `0700`/`0600` and the peer-uid checks.
+- **Why not the App Group container on the Mac:** `aun` runs under Node and isn't signed by our team, so a socket inside Studio's group container could make macOS ask the person for access on each run. The home-relative exception avoids that. The Mac spike confirms this before building.
+- **Studio owns the tool list.** On connect, `aun` sends MCP `initialize` and `tools/list` over the channel, and Studio answers with its `studio_*` tools. The schemas live once in Core (`crates/aun-agent-local/schema/tools.json`, new) and are generated into C# and Swift, so the three apps match. The CLI hard-codes no Studio tool. `aun studio --help` and `aun studio <tool> --json '{…}'` are generated from the list at run time, so a newer Studio adds commands without a CLI release.
+- **How the MCP side reaches the same commands:** `aun mcp` is already the stdio MCP server that agents launch ([AUN-AGENTS §4.4](AUN-AGENTS-agent-access-mcp-cli.md#44-cli-authentication-aun-mcp--credential-storage)). It now serves two sources in one `tools/list`: the `studio_*` tools, forwarded unchanged to Studio over the channel when Studio is reachable and the person has turned it on; and the remote `aun_*` tools, bridged to `mcp.alummahnow.net/mcp` as before when the CLI is signed in with `--mcp`. Flags `--studio-only` and `--remote-only` limit it to one source. Which remote tools stay listed while Studio is connected is [AGT-D18](#10-decisions-agt-d14agt-d23).
+- **Who can use it:** only agents running on the same computer, because they're the ones that can launch `aun`. A browser agent such as Claude.ai or ChatGPT on the web uses the remote connector and can't reach Studio. That is intended.
+- **Rejected:** a loopback HTTP server in the app, OS UI automation of the window, and a separate `aun-studio` helper binary in each Studio install (the owner chose the CLI).
 
 ### 3.3 App-side changes this needs
 
-- **Single instance per OS user and environment.** Windows: `AppInstance.FindOrRegisterForKey("studio-<env>")` as Admin.Windows does, redirecting activation; Linux: drop `NonUnique` and use the default unique `GApplication`; Mac: already one `WindowGroup` process. The upload-store lock stays as a backstop.
-- **Listener lifecycle.** The listener starts only when the per-computer setting is on **and** `GET /api/me/features` returns `agentAccess: true` for the identity in use ([§4.2](#42-gates)). It stops within one features refresh (and immediately on sign-out or the setting going off), closing open sessions with `feature_off`.
-- **Launch on demand** (`AGT-D21`): if no Studio is listening, the bridge starts Studio normally (window visible) and waits up to 30 s for the channel.
+- **Single instance per OS user and environment.** Windows uses `AppInstance.FindOrRegisterForKey("studio-<env>")`, as Admin.Windows does, and redirects activation. Linux drops `NonUnique` and uses the default unique `GApplication`. The Mac already runs one `WindowGroup` process. The upload-store lock stays as a backstop.
+- **Listener lifecycle.** The listener runs only while the per-computer setting is on **and** `GET /api/me/features` returns `agentAccess: true` for the identity in use. It stops within one features refresh, and immediately on sign-out, an identity change or the setting going off. Open sessions close with `feature_off`.
+- **Launch on demand** (`AGT-D21`, decided A): if nothing is listening, `aun` opens Studio normally with its window visible and waits up to 30 s:
+  - Windows: the App Paths registry entry the installers write, or the MSIX `AppExecutionAlias` `alummahnow-studio.exe`.
+  - Mac: `open -b net.alummahnow.studio.mac` (`.mac.qa` for QA).
+  - Linux: `gtk-launch net.alummahnow.Studio`, or `flatpak run net.alummahnow.Studio`.
 
 ---
 
@@ -120,104 +123,142 @@ Why this shape:
 
 | In scope (must stop) | Out of scope (stated, not solved) |
 |---|---|
-| Web pages and browser extensions reaching Studio (no TCP port). | Malware already running as the same OS user: it can read the same files the app can and drive the UI anyway. |
-| Other OS users and remote machines (pipe DACL / socket `0600` / peer uid). | A person approving a malicious agent app despite the warnings. |
-| An agent acting without the person knowing (per-computer switch, per-client consent, banner + Stop, activity list). | |
-| An agent going beyond Studio's own reach (allowed folders, no token access, no settings changes, server-side tier gate and quotas). | |
-| Prompt injection from file names, titles, transcripts (untrusted-data envelope as AUN-AGENTS §8.1). | |
+| Web pages and browser extensions reaching Studio (no TCP port). | Malware already running as the same OS user. It can read the same files the app can and drive the UI anyway. |
+| Other OS users and remote machines (pipe DACL, socket `0600`, peer uid). | A person approving a malicious agent app despite the warnings. |
+| An agent acting without the person knowing (per-computer switch, per-agent consent, banner with Stop, activity list). | A modified Studio leaving out the agent marker. That person's own sign-in can already do the same actions by hand ([§4.3](#43-server-calls-audit-and-limits-agt-d17)). |
+| An agent going beyond Studio's reach (allowed folders, no token access, no settings changes, the person's own permissions on the server). | |
+| Prompt injection from file names, titles and transcripts (the untrusted-data envelope from AUN-AGENTS §8.1). | |
 
 ### 4.2 Gates
 
-1. **Feature switch and tier, server-enforced:** the same master switch `agentAccess` and caller gate (`CreatorTier.agentAccess` or `creator_agent_overrides`, [AGT-D4](decisions.md#agent-access-aun-agents), [AGT-D6](decisions.md#agent-access-aun-agents)) apply. Studio reads `GET /api/me/features`; when `false`, the "Agents on this computer" setting is **hidden** ([product rules](../guides/product-rules.md)), the listener doesn't run and the bridge exits with the `feature_off` message. `api-videos` enforces it again on every delegated call (`404 feature_off`), so a modified client gains nothing.
-2. **Per-computer setting** (`AGT-D15`): "Agents on this computer", off by default, stored with Studio's settings. Only the person can change it in the window; no tool can.
-3. **Per-client consent and pairing** (`AGT-D16`):
-   - On connect, the bridge sends `hello` with the MCP `clientInfo` name and its parent process id. Studio resolves the parent's executable path and code signature (Windows Authenticode signer, macOS team id via `SecCodeCopySigningInformation`, Linux `/proc/<pid>/exe`).
-   - First time for that (name, signer, path) the window comes forward with a consent sheet: client name **marked as self-reported**, signer and path, the identity it will act as, what it can and can't do, **Allow** / **Don't allow**.
-   - On Allow, Studio issues a 256-bit **pairing secret** for that client, kept by the bridge in the OS credential store (Keychain / Credential Manager / libsecret, entry `aun-studio:<env>:<client>`), and lists the client under Settings → Agents on this computer with last used and **Remove**.
-   - Every connection: the bridge proves the pairing secret (HMAC challenge, nothing sent in clear); Studio then issues a **per-session token** bound to that pipe/socket connection, valid only while it is open and at most 12 h. A changed signer or path re-asks.
-4. **Acting identity:** the agent acts as the identity chosen in Studio's identity menu ([identity in nav only](../guides/help-and-tour.md)); tools take an explicit `channel_id` like AUN-AGENTS ([AGT-D5](decisions.md#agent-access-aun-agents)). Changing identity in the window ends agent sessions for the old one.
-5. **Files** (`AGT-D19`): tools read only files the person picked in Studio (returned as opaque handles) or inside folders the person allowed in Settings; outputs go to Studio's own folder (`~/Movies/Al Ummah Now Studio`, `%USERPROFILE%\Videos\Al Ummah Now Studio`, `$XDG_VIDEOS_DIR/Al Ummah Now Studio`). Paths are canonicalised; symlinks out of an allowed folder are refused. On the Mac, allowed folders are kept as security-scoped bookmarks. No tool deletes or overwrites a file it didn't create.
-6. **Server calls use a delegated, down-scoped token** (`AGT-D17`): Studio never hands its own tokens to the agent. For a tool that touches the server, Studio exchanges its access token at Auth (RFC 8693, allowed only for the registered Studio public clients, `scope ⊆ subject.scope`, access-only, ≤15 min) for a token with `act: { sub: "aun-studio-local", client_name: "<approved name>", device: "<platform>" }`. `api-videos` then applies `resolveAgentCallerAccess`, per-day agent write quotas (`agentWritesPerDay`), the AUN-AGENTS confirmations and the audit label. Revoking the Studio session or the agent client in [Account Hub](AUTH-ACCOUNT-HUB-account-hub.md) cuts both.
-7. **Confirmations:** anything AUN-AGENTS confirms (changing an existing video to public, bulk soft delete, …) is not offered locally; the agent uses the remote tools and their MRTR confirmations. Local actions that cost the person something — downloading a whisper model ([AGT-D23](#10-decisions-agt-d14agt-d23)), queueing more than the tier's batch size (`MAX_BATCH_SIZE = 15`), starting an export over an existing project — show an in-app confirmation sheet; the tool returns `input_required` until the person answers.
-8. **Visibility** (`AGT-D20`): while a session is open, a banner sits under the header — "Claude is working in Studio" with **Stop** — and Settings keeps an activity list (time, tool, result) for 30 days. Editor changes go through the same undo stack as the person's. Stop ends the session and cancels the jobs that session started; uploads already sent keep their server state.
+1. **Feature switch and tier.** The same master switch `agentAccess` and caller gate apply (`CreatorTier.agentAccess` or `creator_agent_overrides`, [AGT-D4](decisions.md#agent-access-aun-agents), [AGT-D6](decisions.md#agent-access-aun-agents)). Studio reads `GET /api/me/features`. When it's `false`, the "Agents on this computer" setting is **hidden** ([product rules](../guides/product-rules.md)), the listener doesn't run, and `aun studio` exits with the `feature_off` message. `api-videos` also refuses agent-marked calls with `404 feature_off` ([§4.3](#43-server-calls-audit-and-limits-agt-d17)).
+2. **Per-computer setting** (`AGT-D15`, decided A): "Agents on this computer" is off by default and stored with Studio's settings. Only the person can change it, in the window. No tool can.
+3. **Per-agent consent and pairing** (`AGT-D16`, decided A):
+   - On connect, `aun` sends `hello` with the agent's MCP `clientInfo` name. For `aun studio` run in a shell, that's the terminal's name. It also sends its own process id. Studio walks the parent chain (the CLI process, then the agent app that launched it). It resolves each executable path and code signature: the Authenticode signer on Windows, the team id via `SecCodeCopySigningInformation` on the Mac, `/proc/<pid>/exe` on Linux.
+   - The first time it sees that agent (name, signer, path), Studio brings its window forward with a consent sheet. The sheet shows the agent's name **marked as reported by the app**, the program that started it, the identity it will act as, and what it can and can't do, with **Allow** and **Don't allow**.
+   - On Allow, Studio issues a 256-bit **pairing secret** for that agent. `aun` keeps it in the OS credential store as `aun:<profile>:studio:<agent>`, next to its other keychain entries (AUN-AGENTS §4.4). Studio lists the agent under Settings, Agents on this computer, with its last use and **Remove**.
+   - On every connection, `aun` proves the secret with an HMAC challenge; nothing goes in clear. Studio then issues a **per-session token** bound to that pipe or socket connection. It's valid only while the connection is open, and for 12 h at most. Studio asks again if the agent's signer or path changes.
+4. **Acting identity.** The agent acts as the identity chosen in Studio's identity menu. Tools take an explicit `channel_id`, as in AUN-AGENTS ([AGT-D5](decisions.md#agent-access-aun-agents)). Changing identity in the window ends agent sessions for the old one.
+5. **Files** (`AGT-D19`, decided A):
+   - Tools read only files the person picked in Studio, which come back as opaque handles, or files inside folders the person allowed in Settings.
+   - Outputs go only to Studio's own folder: `~/Movies/Al Ummah Now Studio`, `%USERPROFILE%\Videos\Al Ummah Now Studio`, or `$XDG_VIDEOS_DIR/Al Ummah Now Studio`.
+   - Paths are canonicalised, and symlinks out of an allowed folder are refused. On the Mac, allowed folders are kept as security-scoped bookmarks.
+   - No tool deletes or overwrites a file it didn't create.
+6. **No model downloads by agents** (`AGT-D23`, decided B). Agents can't download whisper models. If the model is missing, `studio_transcribe_on_device` returns `model_missing`, which tells the person to download it in Studio. Studio's own download screen is unchanged.
+7. **Confirmations.** Anything AUN-AGENTS confirms, such as changing an existing video to public or a bulk soft delete, shows the same confirmation as an in-app sheet in Studio when it goes through Studio. The tool returns `input_required` until the person answers. Queueing more than the tier's batch size (`MAX_BATCH_SIZE = 15`) and exporting over an existing project also ask.
+8. **Visibility** (`AGT-D20`, decided A):
+   - While a session is open, a banner sits under the header saying "Claude is working in Studio", with **Stop**.
+   - Settings keeps a 30-day activity list with the time, tool and result of each action.
+   - Editor changes go on the same undo stack as the person's.
+   - Stop ends the session and cancels the jobs it started. Uploads already sent keep their server state.
 
-### 4.3 Audit "via <client>"
+### 4.3 Server calls, audit and limits (`AGT-D17`)
 
-Server-side writes carry the delegated token, so `RequestOrigin` gets `m2m: true`, `clientId: "aun-studio-local"` and `clientName` = the approved client name ([AGT-D8](decisions.md#agent-access-aun-agents)), shown as **"via Claude in Studio"** / «عبر Claude في الاستوديو» on channel audit rows and Videos Admin. Local-only actions (encode, edit, transcribe) are recorded only in Studio's local activity list, which never leaves the computer.
+**Decided** (owner, Lawh 2026-12-02: "it uses the studio to do the stuff, so the studio is the one doing the actual calls"): Studio makes every server call with **its own sign-in**, the same token and the same code paths as when the person clicks. There is **no token exchange and no separate agent pass**, so this addendum needs **no Auth or openauth change**.
+
+What still applies:
+
+- **The marker.** When an agent session asked for the action, Studio adds `X-AUN-Agent: <approved agent name>` to that request. The name is sanitised and at most 64 characters. Core's `ApiClient` sends it per call, next to the existing `X-AUN-Client`.
+- **Where `api-videos` honours it.** It reads the marker only when the token's verified `client_id` is one of the registered Studio native clients (the desktop and Mac Studio PKCE ids). On those requests it:
+  - applies the agent gate: master switch `agentAccess` plus the caller's tier or override (`resolveAgentCallerAccess`), otherwise `404 feature_off`;
+  - counts the call against `agentWritesPerDay` and `agentRequestsPerMinute`;
+  - stamps `RequestOrigin` with `clientId` = the verified Studio client, `agentName` = the marker and `agentReported: true`.
+
+  `RequestOrigin` gains `agentName?` and `agentReported?` in `packages/shared-types/src/request-origin.ts`. Audit rows show **"via Claude in Studio"** / «عبر Claude في الاستوديو».
+- **What is enforced and what is only reported:**
+  - **Enforced by the server:** that the call is Studio acting for this signed-in person, with this person's channel roles and tier limits (uploads, storage, batch size). Every agent-marked request also passes the agent gate and agent limits.
+  - **Reported, not provable:** that an agent was involved, and which one. Studio is a public client running on the person's computer, so the server can't tell a marked call from an unmarked one beyond what Studio says.
+  - An unmodified Studio always marks agent sessions. A modified Studio could leave the marker off, but it gains nothing that person couldn't already do by hand. This is the stated limit, unlike the remote server, where the agent's identity is verified (`act`, [AGT-D9](decisions.md#agent-access-aun-agents)).
+- **Studio enforces locally too.** It won't open an agent session while `agentAccess` is off, and it stops agent actions when the server returns `agent_quota_daily`.
+- **Local-only actions** (encode, edit, transcribe) are recorded only in Studio's local activity list, which never leaves the computer.
 
 ---
 
 ## 5. Tool list
 
-Tools are prefixed `studio_` so they never collide with the remote `aun_*` tools when both are connected. "Today" = what exists on `main`; "PR" = waits for that screen stack; "new" = to build. Every tool is filtered out of `tools/list` when the app on that OS can't do it (hidden when off), and results that echo user text use the AUN-AGENTS untrusted-data envelope.
+Tools are prefixed `studio_` so they never collide with the remote `aun_*` tools when `aun mcp` serves both. In a shell, each tool is `aun studio <name without prefix>`, for example `aun studio queue-upload --json '{…}'`.
+
+- **today** means it exists on `main`. **PR** means it waits for that screen stack. **new** means it still has to be built.
+- A tool is left out of `tools/list` when the app on that OS can't do it (hidden when off).
+- Results that echo user text use the AUN-AGENTS untrusted-data envelope.
 
 | Group | Tool | Does | Backing code | Server? |
 |---|---|---|---|---|
 | **Session** | `studio_status` | App version, OS, environment, acting identity and channels, local engines available (hardware encoder, whisper model present, editor), queue counts | today (app state) | no |
-| | `studio_show` | Brings a Studio screen to the front (upload, videos, editor, captions, analytics) so the person sees the result | today: Mac `StudioLink`; Windows/Linux pages | no |
+| | `studio_show` | Brings a Studio screen to the front (upload, videos, editor, captions, analytics) | today: Mac `StudioLink`; Windows/Linux pages | no |
 | **Files** | `studio_pick_files` | Opens the native picker; the person chooses; returns handles | today | no |
-| | `studio_list_media` / `studio_probe_media` | Lists videos in allowed folders; duration, size, codecs, resolution | new (Core probe) | no |
-| **Watch folders** | `studio_watch_folders` (`list`/`add`/`remove`) | Watches an allowed folder and queues new files with a saved template; `add` needs the folder already allowed | Win/Linux today (`FolderWatch.cs`); Mac new (Core `FolderWatcher`) | no |
-| **Upload queue** | `studio_queue_upload` | Queues handles with metadata, a set-for-all template, optional `pre_encode`; returns `videoId`s as each upload initiates | today (Core engine / Mac `UploadQueue`) | yes (TUS, delegated token) |
-| | `studio_uploads` (`list`/`pause`/`resume`/`retry`/`cancel`) | Queue state and control, including resumes after restart | today | yes |
-| **Encode** | `studio_encode` | Hardware encode to an MP4 in Studio's folder | Win/Linux engine today but no add button (the tool is the first non-env way in); Mac today | no |
-| | `studio_pre_encode` | Turns on D11 pre-encode for queued uploads; per-rung progress; server still verifies every rung | Mac engine today, toggle in #43; Win/Linux #45/#46 | yes |
-| | `studio_jobs` (`list`/`cancel`) | Encode and export jobs with time left | today | no |
-| **Editor** | `studio_editor_open` | New project from handles or open the autosaved project | #46 / #43 | no |
-| | `studio_editor_apply` | Core EDL ops as one atomic edit: `split`, `trim`, `join`, `move`, `append`, `delete`; returns the new EDL summary | #46 / #43 (Core `edl/ops.rs`) | no |
-| | `studio_editor_undo` / `studio_editor_redo` | Same stack as the person's | #46 / #43 | no |
+| | `studio_list_media` / `studio_probe_media` | Lists videos in allowed folders, with duration, size, codecs and resolution | new (Core probe) | no |
+| **Watch folders** | `studio_watch_folders` (`list`/`add`/`remove`) | Watches an allowed folder and queues new files with a saved template | Win/Linux today (`FolderWatch.cs`); Mac new (Core `FolderWatcher`) | no |
+| **Upload queue** | `studio_queue_upload` | Queues handles with metadata, a set-for-all template and optional `pre_encode`; returns `videoId`s as uploads initiate; visibility follows channel upload defaults ([AGT-D7](decisions.md#agent-access-aun-agents)) | today (Core engine / Mac `UploadQueue`) | yes (Studio's sign-in) |
+| | `studio_uploads` (`list`/`pause`/`resume`/`retry`/`cancel`) | Queue state and control, including resume after a restart | today | yes |
+| **Encode** | `studio_encode` | Hardware encode to an MP4 in Studio's folder | Win/Linux engine today, no add button yet; Mac today | no |
+| | `studio_pre_encode` | Turns on D11 pre-encode for queued uploads, with per-rung progress; the server still verifies every rung | Mac engine today, toggle in #43; Win/Linux #45/#46 | yes |
+| | `studio_jobs` (`list`/`cancel`) | Encode and export jobs, with time left | today | no |
+| **Editor** | `studio_editor_open` | New project from handles, or open the autosaved project | #46 / #43 | no |
+| | `studio_editor_apply` | Core EDL ops as one atomic edit (`split`, `trim`, `join`, `move`, `append`, `delete`) | #46 / #43 (Core `edl/ops.rs`) | no |
+| | `studio_editor_undo` / `studio_editor_redo` | The same stack as the person's | #46 / #43 | no |
 | | `studio_editor_export` | Renders to Studio's folder, optionally straight into the upload queue | #46 / #43 | optional |
-| **Titles** | `studio_titles` (`add`/`set`/`remove`) | Brand-kit title or lower third (bar, box, minimal), Arabic and English lines each in its own direction, with start and duration | #48 / #43–#44 (Core `add_title` etc.) | no (kit is read from the server) |
-| **Captions** | `studio_transcribe_on_device` | whisper.cpp on this computer → caption draft through the Quran layer; no caption minutes | #46 / #37 (engine on Mac main) | yes (on-device transcript route, AlUmmahNow#1386) |
-| | `studio_captions_edit` | Split, merge, nudge, delete, edit text; Quran segments stay as the server sent them | #45 / #37 (model on main) | draft only |
+| **Titles** | `studio_titles` (`add`/`set`/`remove`) | Brand-kit title or lower third (bar, box, minimal); Arabic and English lines, each in its own direction | #48 / #43–#44 (Core `add_title` etc.) | reads the kit |
+| **Captions** | `studio_transcribe_on_device` | whisper.cpp on this computer → caption draft through the Quran layer; spends no caption minutes; `model_missing` if the person hasn't downloaded the model (`AGT-D23`) | #46 / #37 (engine on Mac main) | yes (on-device transcript route, AlUmmahNow#1386) |
+| | `studio_captions_edit` | Split, merge, nudge, delete and edit text; Quran segments stay as the server sent them | #45 / #37 (model on main) | draft |
 | | `studio_captions_file` (`import`/`export`) | SRT / VTT from or to an allowed folder (≤ 1 MB, `captions_too_large`) | new | no |
-| **Thumbnails** | `studio_thumbnail_from_frame` | Grabs a frame at a time and sets it as the video's thumbnail (≥ 320×180, ≤ 2 MB) | new (frame grab absent on both) | yes |
-| **Analytics** | `studio_analytics_export` | CSV (UTF-8 with BOM) for a range to Studio's folder | #45 / #39 (writers on main) | read |
+| **Thumbnails** | `studio_thumbnail_from_frame` | Grabs a frame and sets it as the video's thumbnail (≥ 320×180, ≤ 2 MB) | new (frame grab absent on both) | yes |
+| **Analytics** | `studio_analytics_export` | CSV (UTF-8 with BOM) for a range, to Studio's folder | #45 / #39 (writers on main) | read |
+| **Studio's server actions** (only if [AGT-D18](#10-decisions-agt-d14agt-d23) is A) | `studio_videos` (`get`/`update`/`bulk_update`/`schedule`/`publish`/`delete`/`restore`), `studio_playlists`, `studio_captions_publish` | What Studio's own screens already do on the server: edit details, bulk edit, schedule and publish (confirmed in a Studio sheet), 30-day soft delete and restore, playlists, publishing a caption draft | today in Studio's view models (bulk edit, schedule pickers, delete/restore on main); captions publish #45 / #37 | yes |
 | **Reserved** | `studio_live_*` | Desktop go-live and control room | waits for 19.7 / [D3](decisions.md#d3-live-provider) | — |
 
-Not exposed: sign-in/out, accounts, passkeys, Settings (including agent settings and allowed folders), updates, theme, local file deletion, permanent deletes, anything already covered by a remote `aun_*` tool.
+**Not exposed:** sign-in and sign-out, accounts, passkeys, Settings (including the agent settings and allowed folders), updates, theme, model downloads (`AGT-D23`), deleting local files, permanent deletes, and anything Studio has no screen for.
 
 ---
 
 ## 6. Pairing with the remote server
 
-The two servers split by **where the work happens**, not by feature (`AGT-D18`):
+The remote connector and `aun`'s own sign-in still serve agents that aren't on the computer, and anything Studio has no screen for: comments, live, community, social, scholar sites and YouTube import.
 
-| Step | Server | Tool |
+Example request: "Trim the three lectures in Recordings, add our lower third, make Arabic captions here, upload them and schedule them for Friday."
+
+| Step | Done by | Tool |
 |---|---|---|
-| Find the recordings, trim, add a lower third | local | `studio_list_media`, `studio_editor_open`, `studio_editor_apply`, `studio_titles` |
-| Export and queue with pre-encode | local | `studio_editor_export { queue: true, pre_encode: true }` → returns `videoId` |
-| Draft captions offline | local | `studio_transcribe_on_device`, `studio_captions_edit` |
-| Thumbnail from a frame | local | `studio_thumbnail_from_frame` |
-| Title, description, chapters, playlist, schedule, publish | remote | `aun_update_video`, `aun_publish_or_schedule` (MRTR confirmation), `aun_manage_playlists` |
-| Check review status and analytics | remote | `aun_get_upload_status`, `aun_get_analytics` |
+| Find, trim, add the lower third | Studio | `studio_list_media`, `studio_editor_open`, `studio_editor_apply`, `studio_titles` |
+| Export and queue, with pre-encode | Studio | `studio_editor_export { queue: true, pre_encode: true }` → `videoId` |
+| Draft captions offline | Studio | `studio_transcribe_on_device`, `studio_captions_edit` |
+| Title, description, playlist, schedule for Friday | **[AGT-D18](#10-decisions-agt-d14agt-d23)**: Studio (A) or the CLI's own sign-in / remote connector (B) | A: `studio_videos schedule`, `studio_playlists` · B: `aun_update_video`, `aun_publish_or_schedule`, `aun_manage_playlists` |
+| Reply to comments on last week's video | CLI's own sign-in / remote connector | `aun_moderate_comments` (Studio has no comments screen) |
 
-- `videoId` is the join key: local tools return it as soon as the upload initiates; remote tools take it.
-- Both must act as the same person; `studio_status` returns the Studio identity's `sub` and handle so the agent can check `aun_whoami` matches, and the local tools refuse a `channel_id` the Studio identity can't reach.
-- An agent connected **only** locally still gets a complete upload path (queue with template metadata and channel upload defaults, [AGT-D7](decisions.md#agent-access-aun-agents)); publishing changes beyond the defaults need the remote server.
-- The "Connect an agent" screen ([§7](#7-packaging-per-os)) sets up both at once where the host supports it (Claude Desktop: the `.mcpb` plus the remote connector link; Claude Code / Codex: two config entries).
+- `videoId` is the join key. Studio returns it as soon as the upload initiates, and remote tools take it.
+- When both are in use they must be the same person. `studio_status` returns the Studio identity's `sub` and handle, `aun mcp` checks them against `aun_whoami`, and it refuses to mix two people.
 
 ---
 
 ## 7. Packaging per OS
 
-| OS / package | Bridge location | One-click setup | Signing |
-|---|---|---|---|
-| Windows MSI / zip / Velopack | `aun-studio.exe` in the install folder | Settings → Agents on this computer → **Connect an agent**: shows and, on consent, writes the exact config for Claude Desktop (opens the `.mcpb`), Claude Code (`claude mcp add aun-studio -- "<path>" mcp`), Codex (`~/.codex/config.toml` `[mcp_servers.aun-studio]`), Cursor / VS Code JSON | Same Authenticode cert as the app; `.mcpb` signed with `mcpb sign` |
-| Windows MSIX | Same, plus `AppExecutionAlias` `aun-studio.exe` | Same | MSIX package signature |
-| Mac `.dmg` / `.zip` | `StudioMac.app/Contents/Helpers/aun-studio` | Same screen; Claude Code / Codex snippets use the absolute helper path; optional "Add to PATH" writes a symlink in `~/.local/bin` only after consent | Developer ID, notarized and stapled with the app; App Group `group.<TEAMID>.net.alummahnow.studio` |
-| Mac App Intents | Inside `StudioMac` target | Appear in Shortcuts automatically | — |
-| Linux `.deb` | `/usr/bin/aun-studio` | Same screen | Repo/package signing as today |
-| Linux Flatpak | `flatpak run --command=aun-studio net.alummahnow.Studio` | Same screen writes that command | Flatpak repo signing |
-
-- `.mcpb` bundles (`server.type: "binary"`, `compatibility.platforms` per OS) are attached to each Studio release next to the installers, built by the existing `release.yml` workflows; QA builds produce `aun-studio-qa` with the `.qa` pipe/socket names so QA and prod never cross.
-- Per the MCP best practice, Studio never edits an agent's config silently: it shows the exact command and file, then writes on **Allow**.
+- **The Studio installs ship no extra binary.** They gain only the listener, the Settings page and, on the Mac, App Intents.
+- **`aun` installs separately**, as AUN-AGENTS plans: npm `@al-ummah/cli`, Homebrew, and GitHub release archives.
+- **Claude Desktop:** a `.mcpb` bundle of the CLI (`server.type: "node"`, entry `aun mcp`) is attached to each CLI release and signed with `mcpb sign`. Claude Desktop runs Node extensions itself.
+- **Settings, Agents on this computer, "Connect an agent":**
+  - It checks whether `aun` is on `PATH` and shows the install command if not.
+  - It then shows the exact config for each agent app and writes it only on **Allow**, as the MCP best practice requires:
+    - Claude Code: `claude mcp add aun -- aun mcp`
+    - Codex: `[mcp_servers.aun]` in `~/.codex/config.toml`
+    - Cursor and VS Code: JSON
+    - Claude Desktop: opens the `.mcpb`
+- **QA and prod never cross.** `aun --env qa` connects only to the `.qa` / `-qa` channel names, and QA Studio listens only on those.
+- **Mac App Intents** (`AGT-D22`, decided A):
+  - In the `StudioMac` target: upload a file, encode for upload, transcribe on this Mac, and export captions.
+  - They run inside Studio and go through the same switch, banner and activity list. Shortcuts and Siri show as the agent name "Shortcuts".
+  - Windows agent connectors (ODR) wait until they're GA and can reach the user's session.
 
 ---
 
 ## 8. Bilingual copy (en / ar)
 
-Rules: [copy tone](../guides/copy-tone.md), [numbers and dates](../guides/numbers-and-dates.md) (٠–٩, never grouped, explicit `ar-u-nu-arab` through each app's single formatter, Arabic comma between values, file sizes via the shared `formatBytes` rules), [glossary](../guides/glossary.md) («مرئي / مرئيات» only, with the count table), RTL chrome with media time left-to-right. Tool titles and descriptions are localized like AUN-AGENTS §7.3 (`X-App-Locale` → Studio's language). Strings live in each app's existing catalogue (Desktop `App` i18n, Mac `Localizable`) and are mirrored in `packages/shared-types/src/agent-copy.ts` for the audit label.
+The rules:
+- [Copy tone](../guides/copy-tone.md).
+- [Numbers and dates](../guides/numbers-and-dates.md): ٠–٩, never grouped, explicit `ar-u-nu-arab` through each app's single formatter, the Arabic comma between values, and file sizes by the shared `formatBytes` rules.
+- [Glossary](../guides/glossary.md): «مرئي / مرئيات» only, with the count table.
+- RTL chrome, with media time left to right.
+
+Tool titles and descriptions are localized as in AUN-AGENTS §7.3 (`X-App-Locale`, then Studio's language). The strings live in each app's catalogue (the Desktop `App` i18n, Mac `Localizable`) and in the CLI's catalogue. `packages/shared-types/src/agent-copy.ts` holds the audit label.
 
 | Key | English | Arabic |
 |---|---|---|
@@ -229,68 +270,102 @@ Rules: [copy tone](../guides/copy-tone.md), [numbers and dates](../guides/number
 | `local_banner` | {clientName} is working in Studio | يعمل {clientName} في الاستوديو |
 | `local_stop` | Stop | إيقاف |
 | `local_activity_queued` | Added {count, plural, one {# video} other {# videos}} to the upload queue | أضاف {count, plural, one {مرئيًا واحدًا} two {مرئيين} few {# مرئيات} many {# مرئيًا} other {# مرئي}} إلى قائمة الرفع |
-| `local_confirm_model` | Download the transcription model ({size})? It stays on this computer. | تنزيل نموذج التفريغ النصي ({size})؟ سيبقى على هذا الجهاز. |
+| `local_model_missing` | The transcription model isn't on this computer yet. Download it in Studio, then try again. | نموذج التفريغ النصي غير موجود على هذا الجهاز بعد. نزّله من الاستوديو ثم حاول مرة أخرى. |
 | `local_not_running` | Studio isn't open, and it couldn't be started. Open Studio and try again. | الاستوديو غير مفتوح ولم يمكن تشغيله. افتح الاستوديو ثم حاول مرة أخرى. |
+| `local_not_enabled` | Turn on "Agents on this computer" in Studio's Settings first. | فعّل «الوكلاء على هذا الجهاز» من إعدادات الاستوديو أولًا. |
 | `local_file_not_allowed` | That file isn't in a folder you allowed. Pick it in Studio or allow its folder in Settings. | هذا الملف ليس في مجلد سمحت به. اختره في الاستوديو أو اسمح بمجلده في الإعدادات. |
 | `audit_via_studio` | via {clientName} in Studio | عبر {clientName} في الاستوديو |
 | `feature_off` (reused) | Agent access isn’t available right now. | وصول الوكلاء غير متاح الآن. |
 
-Example renderings: «أضاف ٣ مرئيات إلى قائمة الرفع»، «أضاف ١١ مرئيًا إلى قائمة الرفع»، «تنزيل نموذج التفريغ النصي (٥٤٧٫٢ م.ب)؟». Product and client names (Claude, Codex) and paths stay as written.
+Example renderings: «أضاف ٣ مرئيات إلى قائمة الرفع»، «أضاف ١١ مرئيًا إلى قائمة الرفع»، «أضاف ١٠٠ مرئي إلى قائمة الرفع». Product and client names (Claude, Codex), command names and paths stay as written.
 
 ---
 
 ## 9. Tests
 
-**No paid AI in any test** ([rule](../guides/ci-test-selection.md)): agent sessions in CI are scripted MCP clients, transcription uses a fixture transcriber or the smallest committed test model, moderation runs `FixtureModerationProvider`.
+**No paid AI in any test** ([rule](../guides/ci-test-selection.md)):
+- Agent sessions in CI are scripted MCP clients.
+- Transcription uses a fixture transcriber, or the smallest committed test model placed by the test, never downloaded by a tool.
+- Moderation runs `FixtureModerationProvider`.
 
-### 9.1 Unit (each repo)
+### 9.1 Unit
 
-- Core: tool schema file validates; generated C#/Swift types round-trip; EDL ops through the tool layer equal direct `edl_apply_json`.
-- Channel security: Windows pipe DACL contains only the current logon SID and rejects remote clients; Mac/Linux socket mode `0600`, peer-uid mismatch refused; pairing HMAC replay and wrong-secret refused; session token dies with the connection and at 12 h.
-- Gates: listener not started when the setting is off or `agentAccess` is false; stops on features refresh, sign-out and identity change; `feature_off` returned to the bridge.
-- Files: picked handles, allowed folders, canonicalisation and symlink escape refused; outputs only in Studio's folder.
-- Copy: every key in en and ar; Arabic output has no 0–9 and no grouping; «مرئي/مرئيات» forms for 1, 2, 3, 11, 100.
+- **CLI (`packages/cli`, vitest):**
+  - `aun studio` and `aun mcp` against a fake Studio listener on a temp pipe or socket.
+  - Tool list relayed unchanged; help generated from it.
+  - Pairing secret stored only in the keychain; HMAC challenge.
+  - `--studio-only` / `--remote-only`.
+  - Same-person check against `aun_whoami`.
+  - Launch on demand per OS.
+  - `feature_off`, `local_not_enabled` and `local_not_running` exit codes.
+- **Studio apps:**
+  - Channel security: the pipe DACL holds only the current logon SID and rejects remote clients; Mac/Linux socket mode is `0600`, and a peer-uid mismatch is refused.
+  - Pairing: replay and a wrong secret are refused; the session token dies with the connection and at 12 h.
+  - Listener gates: it doesn't start when off, and it stops on a features refresh, sign-out and identity change.
+  - Files: allowed folders only, symlink escape refused.
+  - `model_missing`.
+  - The marker header is sent only for agent-session calls.
+- **Core:** the tool schema file validates, and the generated C# and Swift types round-trip.
+- **Copy:** every key in en and ar. Arabic output has no 0–9 and no grouping, and uses the right «مرئي/مرئيات» forms for 1, 2, 3, 11 and 100.
 
-### 9.2 Scenario (existing Studio CI workflows)
+### 9.2 Scenario (the existing Studio CI workflows)
 
-On the demo backend (`AUN_DEMO=1`, Windows/Linux) and fixtures (`-AUNUseFixtures`, Mac), a scripted client run through `aun-studio mcp`:
-`studio_status` → `studio_queue_upload` (fixture) with `pre_encode` → `studio_editor_open/apply/undo` → `studio_titles add` (Arabic + English) → `studio_editor_export` → `studio_transcribe_on_device` (fixture) → `studio_captions_edit` → `studio_analytics_export`. Asserts: banner visible (`AgentBanner` AutomationId / `accessibilityIdentifier` / AT-SPI name), activity rows, Stop cancels jobs, consent **Don't allow** path, no TCP listener opened (`netstat` / `lsof -iTCP` / `ss -ltn` diff before and after). Review frames come from these runs per the review-shots rules.
+The flow runs on the demo backend (`AUN_DEMO=1`, Windows/Linux) and on fixtures (`-AUNUseFixtures`, Mac), with a pinned `aun` release as the client:
+1. `aun studio status`
+2. `queue-upload` (fixture) with `pre_encode`
+3. `editor-open`, `editor-apply`, `editor-undo`
+4. `titles add` (Arabic and English)
+5. `editor-export`
+6. `transcribe-on-device` (fixture model)
+7. `captions-edit`
+8. `analytics-export`
 
-### 9.3 Server and protocol
+The scenario asserts:
+- the banner is visible (`AgentBanner` AutomationId / `accessibilityIdentifier` / AT-SPI name);
+- activity rows appear;
+- Stop cancels jobs;
+- the consent **Don't allow** path works;
+- **no TCP listener is opened** (a before/after diff of `netstat`, `lsof -iTCP` or `ss -ltn`).
 
-- Auth: RFC 8693 exchange allowed only for Studio public clients, `scope ⊆ subject`, `act.sub = aun-studio-local`, access-only, ≤ 15 min; revocation of the Studio session or the agent client cuts it.
-- `api-videos`: delegated token passes `resolveAgentCallerAccess`, counts against `agentWritesPerDay`, `404 feature_off` when off, audit rows show "via {clientName} in Studio".
-- MCP conformance: the bridge passes the MCP Inspector CLI (≥ 0.14.1) in CI for both `2026-07-28` and `2025-11-25` framing, and `.mcpb` bundles pass `mcpb verify`.
+Review frames come from these runs under the review-shots rules.
+
+### 9.3 Server
+
+- `api-videos` honours `X-AUN-Agent` only for verified Studio `client_id`s and ignores it from any other client.
+- On marked calls it applies `resolveAgentCallerAccess`, counts `agentWritesPerDay` and `agentRequestsPerMinute`, returns `404 feature_off` when the switch is off, and writes audit rows showing "via {clientName} in Studio" with `agentReported: true`.
+- Unmarked Studio calls behave exactly as today.
+- `aun mcp` passes the MCP Inspector CLI (≥ 0.14.1) for the `2026-07-28` and `2025-11-25` framing, and the `.mcpb` passes `mcpb verify`.
 
 ### 9.4 Release-build hygiene
 
-The `AUN_*` demo and automation hooks (`AUN_DEMO`, `AUN_DEMO_AUTH`, `AUN_AUTOMATION`, `AUN_SCENE`, `AUN_EXIT_AFTER`, `AUN_RESULT`, and the editor stack's `AUN_EDITOR_FILES`, `AUN_EXPORT_TO`, …) ship in release builds today. They are not a remote attack surface (setting them needs local code execution) but they must never become the agent interface, and `AUN_DEMO_AUTH` should not be in a release build at all. Tracked in [AlUmmahNowDesktop#125](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/issues/125): compile them out of release builds (as `UPDATE_TEST` already is) and widen `scripts/no-test-hooks.mjs`.
+The `AUN_*` demo and automation hooks ship in release builds today: `AUN_DEMO`, `AUN_DEMO_AUTH`, `AUN_AUTOMATION`, `AUN_SCENE`, `AUN_EXIT_AFTER` and `AUN_RESULT`, plus the editor stack's `AUN_EDITOR_FILES`, `AUN_EXPORT_TO` and others. Setting them needs local code execution, so they're not a remote attack surface. Still, they must never become the agent interface, and `AUN_DEMO_AUTH` shouldn't be in a release build at all. Tracked in [AlUmmahNowDesktop#125](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/issues/125): compile them out of release builds, as `UPDATE_TEST` already is, and widen `scripts/no-test-hooks.mjs`.
 
 ---
 
 ## 10. Decisions (`AGT-D14`–`AGT-D23`)
 
-All **open**, put to the owner on Lawh ([Agents driving desktop Studio](https://lawh.hamzalabs.dev/p/al-ummah-now/agents-desktop-studio)). Recommended option first.
+The owner answered on Lawh ([Agents driving desktop Studio](https://lawh.hamzalabs.dev/p/al-ummah-now/agents-desktop-studio)) on 2026-12-02 between 23:52 and 23:55 ET. AGT-D18 is re-asked in plainer words as revision 2.
 
-| ID | Question | Options (recommended first) |
-|---|---|---|
-| **AGT-D14** | How do agents reach desktop Studio? | **(A)** Signed `aun-studio` stdio bridge shipped with Studio + same-user OS channel (named pipe / Unix socket), no TCP port · (B) Loopback HTTP server in the app (`127.0.0.1`, token, Origin checks) · (C) OS UI automation of the window (UIA / AT-SPI / Accessibility) · (D) No local control; remote MCP and `aun` CLI only |
-| **AGT-D15** | Is local control on by default? | **(A)** Off on each computer until the person turns on "Agents on this computer" (setting shown only when `agentAccess` is on) · (B) On whenever the tier has `agentAccess`, still with per-agent consent |
-| **AGT-D16** | How is each agent app approved? | **(A)** Once per agent app on this computer, until removed in Settings; re-ask if its signer or path changes · (B) Every new session · (C) Once for all agent apps |
-| **AGT-D17** | Whose identity do server calls from the desktop carry? | **(A)** Studio's session exchanged for a short, down-scoped token marked "Studio on this computer" (`act`), so the tier gate, quotas and "via <client>" audit apply · (B) Studio's own token plus a self-reported header · (C) Local tools never call the server; the agent must also connect the remote server for any upload |
-| **AGT-D18** | One connection or two? | **(A)** Local server does local work plus the upload queue; everything else stays on the remote server · (B) Local server also proxies every remote tool through Studio's session |
-| **AGT-D19** | Which files can an agent use? | **(A)** Files the person picks in Studio, or anything inside folders they allow in Settings; outputs only to Studio's folder · (B) Any file the OS user can read · (C) Only files the person picks each time |
-| **AGT-D20** | What does the person see while an agent works? | **(A)** Banner with Stop under the header, changes appear live, editor edits on the same undo stack, 30-day activity list · (B) Runs silently; activity list only |
-| **AGT-D21** | What if Studio isn't open? | **(A)** The bridge opens Studio (window visible) and waits up to 30 s · (B) The bridge fails with "Open Studio first" · (C) Studio starts hidden in the background |
-| **AGT-D22** | Also plug into OS assistants? | **(A)** Mac App Intents (Shortcuts, Siri, Spotlight, `shortcuts run`) for upload, encode, transcribe and export captions; Windows agent connectors later, once GA and able to reach the user's session · (B) MCP only on every OS · (C) Both Mac App Intents and the Windows agent registry now |
-| **AGT-D23** | Can an agent start large local downloads (whisper models)? | **(A)** Yes, but the person confirms in Studio with the size shown · (B) Never; the person downloads models in Studio themselves · (C) Yes, without asking |
+| ID | Question | Decision | Status |
+|---|---|---|---|
+| **AGT-D14** | How do agents reach desktop Studio? | **The `aun` CLI** (owner note "cli"). `aun studio …` and `aun mcp` talk to the running Studio over a same-user named pipe or Unix socket, with no TCP port and no separate helper in the Studio installs. `aun mcp` serves the Studio tools to MCP agents ([§3.2](#32-decided-agt-d14-the-aun-cli-talks-to-studio-over-a-same-user-channel-no-tcp-port)). | **decided** |
+| **AGT-D15** | Is local control on by default? | **(A)** Off on each computer until the person turns on "Agents on this computer", which is shown only when `agentAccess` is on. | **decided** |
+| **AGT-D16** | How is each agent app approved? | **(A)** Once per agent app on each computer, until removed in Settings. Studio asks again if its signer or path changes. | **decided** |
+| **AGT-D17** | Whose identity do server calls from the desktop carry? | **Studio's own sign-in** (owner note: "the studio is the one doing the actual calls"). There's no token exchange and no Auth change. Studio marks agent-session calls with `X-AUN-Agent`. `api-videos` applies the agent gate, the agent limits and "via <assistant> in Studio" audit to marked calls from verified Studio clients. The marking is reported by Studio, not provable ([§4.3](#43-server-calls-audit-and-limits-agt-d17)). | **decided** |
+| **AGT-D18** | When an agent publishes, schedules or edits details while Studio is open, who does it? (revision 2) | **(A)** Studio does it: the CLI asks Studio, so Studio's sign-in is the only one needed for anything Studio's screens can do. · (B) The CLI does it with its own sign-in (or the online connector), and Studio only does computer work and uploads. | **open** (re-asked 2026-12-03) |
+| **AGT-D19** | Which files can an agent use? | **(A)** Files the person picks in Studio, or anything inside folders they allow in Settings. Outputs go only to Studio's folder. | **decided** |
+| **AGT-D20** | What does the person see while an agent works? | **(A)** A banner with Stop under the header, changes shown live, editor edits on the same undo stack, and a 30-day activity list. | **decided** |
+| **AGT-D21** | What if Studio isn't open? | **(A)** `aun` opens Studio with its window visible and waits up to 30 s. | **decided** |
+| **AGT-D22** | Also plug into OS assistants? | **(A)** Mac App Intents now (upload, encode, transcribe, export captions). Windows agent connectors once they're GA and can reach the user's session. | **decided** |
+| **AGT-D23** | Can an agent start large local downloads (whisper models)? | **(B)** Never. The person downloads models in Studio, and tools return `model_missing`. | **decided** |
 
 ---
 
 ## 11. Sources
 
 ### Internal
-- [AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md) (§4.4 `aun mcp`, §5 tools, §7 switch and copy, §8 safety, §10 `AGT-D1`–`AGT-D13`), [E19](E19-studio-desktop.md), [E18](E18-studio-mobile.md), [decisions](decisions.md) (D3, D9, D10, D11, O25, O39), [AUN-VIDEO-REVIEW](AUN-VIDEO-REVIEW-pre-publication-review.md), [AUN-ORIGIN](AUN-ORIGIN-request-origin.md), [AUTH-ACCOUNT-HUB](AUTH-ACCOUNT-HUB-account-hub.md), guides: [product rules](../guides/product-rules.md), [copy tone](../guides/copy-tone.md), [numbers and dates](../guides/numbers-and-dates.md), [glossary](../guides/glossary.md).
+- Owner answers on Lawh, 2026-12-02 23:52–23:55 ET: https://lawh.hamzalabs.dev/p/al-ummah-now/agents-desktop-studio
+- [AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md) (§3.1 `packages/cli`, §4.4 `aun mcp`, §5 tools, §7 switch and copy, §8 safety, §10 `AGT-D1`–`AGT-D13`), [E19](E19-studio-desktop.md), [E18](E18-studio-mobile.md), [decisions](decisions.md) (D3, D9, D10, D11, O25, O39), [AUN-VIDEO-REVIEW](AUN-VIDEO-REVIEW-pre-publication-review.md), [AUN-ORIGIN](AUN-ORIGIN-request-origin.md), [AUTH-ACCOUNT-HUB](AUTH-ACCOUNT-HUB-account-hub.md), guides: [product rules](../guides/product-rules.md), [copy tone](../guides/copy-tone.md), [numbers and dates](../guides/numbers-and-dates.md), [glossary](../guides/glossary.md).
 
 ### Code (verified 2026-12-02)
 - `AlUmmahNowDesktop` `4f912fe`: `src/AlUmmahNow.App/Demo/LiveAutomation.cs`, `src/AlUmmahNow.App/Demo/AutomationEnd.cs`, `Studio.Windows/App.xaml.cs`, `Studio.Linux/Program.cs`, `Studio.Windows/Package.appxmanifest`, `Admin.Windows/Program.cs`, `CoreUploadService.cs`, `UploadsViewModel.cs`, `FolderWatch.cs`, `Encode/Encoding.cs`, `MediaFoundationEncodeBackend.cs`, `RenditionEncoding.cs`, `RenditionUploader.cs`, `LoopbackRedirect.cs`, `LibSecretStore.cs`, `AppEnvironment.cs`, `scripts/no-test-hooks.mjs`, `packaging/flatpak/net.alummahnow.Studio.yml`, `.github/workflows/{ci-studio-windows,ci-studio-linux,release}.yml`; PRs #45, #46, #48.
@@ -305,3 +380,4 @@ All **open**, put to the owner on Lawh ([Agents driving desktop Studio](https://
 - macOS: https://developer.apple.com/wwdc26/guides/macos/ · https://developer.apple.com/videos/play/wwdc2026/122/ · https://support.apple.com/guide/shortcuts-mac/run-shortcuts-from-the-command-line-apd455c82f02/mac · https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.network.server · https://developer.apple.com/documentation/bundleresources/information-property-list/nsappleeventsusagedescription
 - Windows: https://learn.microsoft.com/en-us/windows/ai/mcp/overview · https://learn.microsoft.com/en-us/windows/ai/mcp/servers/mcp-windows-identity · https://learn.microsoft.com/en-us/windows/ai/mcp/servers/mcp-containment · https://learn.microsoft.com/en-us/windows/ai/app-actions/ · https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-security-and-access-rights · https://learn.microsoft.com/en-us/windows/win32/winauto/entry-uiauto-win32
 - Linux: https://docs.flatpak.org/en/latest/sandbox-permissions.html
+- Node IPC and Mac sandbox exceptions: https://nodejs.org/api/net.html#identifying-paths-for-ipc-connections · https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AppSandboxTemporaryExceptionEntitlements.html
