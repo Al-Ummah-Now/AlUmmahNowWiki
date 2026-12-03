@@ -7,7 +7,7 @@
 | **ID** | `AUN-ADMIN-HELP` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (videos admin, shared component and content format), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (Auth admin), [AlUmmahNowCMS](../repos/AlUmmahNowCMS.md) (CMS admin) |
 | **Status** | **in progress**: spec, then the component and the Platform settings area first |
-| **Last updated** | 2026-11-24 (revision 1) |
+| **Last updated** | 2026-12-03 (revision 1; re-read against `main`: the Features page exists and the admin's pages were regrouped) |
 | **Related** | [AUN-FEATURES](AUN-FEATURES-feature-switches.md), [AUN-WORKFLOWS](AUN-WORKFLOWS-approval-workflows.md), [AUN-ADMIN-NATIVE](AUN-ADMIN-NATIVE-native-admin-app.md), [E10 surfaces](E10-fanous-design-system.md) |
 
 > Owner (chat, 2026-11-24): "for every admin setting a ? mark with tooltip and a link to help guide on admin to explain the setting and its option, not default tooltip, nope a custom full one, and the link for more is within the tooltip, every single setting, what it is, what changes, what laws or cautions or whatever its about".
@@ -53,7 +53,8 @@ The biggest areas are the Auth theme builder (364 fields: every color role in li
 
 Found while collecting, and filed as issues:
 
-- the videos admin has no Features page yet (admin-api routes only); its 39 switches are listed from `packages/shared-types/src/feature-registry.ts`, and AH-2 waits for that page;
+- the videos admin's **Features page** (`/features`, [O39](decisions.md#o39-one-features-page-server-enforced)) shipped on 2026-11-24 (AlUmmahNow `6b379820a`), the day this list was read, so it is no longer a gap; the registry has grown from 39 to 42 switches since, and AH-2 refreshes that area;
+- the videos admin's pages were regrouped by subject on 2026-12-01 ([AlUmmahNow #2217](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2217): Media pipeline, Analytics, Operations, with every old link redirecting in one hop). Page paths in the inventory are from before that; each area PR re-reads its own paths;
 - the backfill "One channel" field takes a raw channel id instead of a search picker;
 - Auth admin: the create-user dialog says an email is sent but the action passes `sendInvite: false`; three client scopes can only be set by migrations; the edit-user role select replaces only the first role.
 
