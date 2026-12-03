@@ -126,21 +126,22 @@ AlUmmahNowDesktop `daily-release.yml` and AlUmmahNowAndroid `daily-release.yml` 
 
 - Main has commits since the last release tag, and every push run of that commit (CI on each platform, CodeQL)
   finished green. Otherwise nothing happens that day.
-- Desktop pushes the next full release, the patch bumped: `v0.1.0` → `v0.1.1`; after a hand-pushed
-  `vX.Y.Z-preview.N`, `vX.Y.Z`. `release.yml` publishes it at once as the Latest release, its signed manifest on the
-  stable channel. Preview tags are pushed by hand only, for a build someone wants tested first.
+- Desktop's workflow names the next full release and its commit (log, notice, run summary), the patch bumped:
+  `v0.1.0` → `v0.1.1`; after a hand-pushed `vX.Y.Z-preview.N`, `vX.Y.Z`. It pushes nothing: **the daily repo check
+  pushes that tag** with `gh api repos/Al-Ummah-Now/AlUmmahNowDesktop/git/refs -f ref=refs/tags/<tag> -f sha=<sha>`
+  ([Desktop#129](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/129)). `release.yml` publishes it at once as
+  the Latest release, its signed manifest on the stable channel. Preview tags are pushed by hand only, for a build
+  someone wants tested first. A failed release is fixed on main and released as the next patch.
 - Android pushes the US Eastern date, `vYYYY.MM.DD`, or `.2`, `.3` when the day already has a tag.
 - The tag runs each repo's `release.yml` exactly as a hand-pushed tag does: Desktop's `update-signing` signature
   and on-main check, Android's QA E2E gate.
-- Actions → **Daily release** → Run workflow is a dry run by default: it says which tag it would push.
+- Actions → **Daily release** → Run workflow says which tag is next.
 
-The workflows create the tag with a GitHub App's token. A tag pushed with `GITHUB_TOKEN` starts no workflow, and the
-**release tags** ruleset in both repos lets only the repository admin role create `v*`. **Owner setup, once:** create
-a GitHub App ("Al Ummah Now release tagger", no webhook, repository permission *Contents: Read and write* only) and
-install it on both repos; add it to each repo's **release tags** ruleset bypass list; create the environment
-`release-tagger` (deployment branch `main` only) with variable `RELEASE_TAGGER_APP_ID` and secret
-`RELEASE_TAGGER_PRIVATE_KEY`. Until then each run ends with a warning and tags nothing. A person with the admin role
-can still tag by hand at any time ([Desktop docs/RELEASE.md](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/blob/main/docs/RELEASE.md#daily-release),
+**There is no tagger app** (owner, 2026-12-03). A tag pushed with `GITHUB_TOKEN` starts no workflow, and the
+**release tags** ruleset in both repos lets only the repository admin role create `v*`, so agents or the
+orchestrator's daily check push the tags with `gh api …/git/refs`. Android's `daily-release.yml` still has the
+app-token tag job, which only warns and tags nothing; its daily tag is pushed the same way. Anyone with the admin role
+can tag by hand at any time ([Desktop docs/RELEASE.md](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/blob/main/docs/RELEASE.md#daily-release),
 [Android docs/RELEASE.md](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/blob/main/docs/RELEASE.md#daily-release)).
 
 ### AlUmmahNowTools
