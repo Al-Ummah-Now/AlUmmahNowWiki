@@ -76,7 +76,7 @@ No individual owners are named. Security reports go through private vulnerabilit
 
 ## Current state (2026-12-02)
 
-The default branch contains the editorial admin, page blocks, media and publishing tools. Production availability of optional writing-assist providers is **Unverified**. The newest GitHub entry is a local test bundle.
+The default branch contains the editorial admin, page blocks, media and publishing tools. Production availability of optional writing-assist providers is **Unverified**. GitHub records a successful production deployment for `v2026.11.28.3`. The newest GitHub release entry is a local test bundle.
 
 Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowCMS/tree/main) was **success** at the time of this snapshot.
 
