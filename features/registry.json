@@ -2949,6 +2949,29 @@
       ],
       "wiki": "epics/AUN-ADMIN-HELP-admin-setting-help.md",
       "note": "Spec and inventory: 1,252 settings across the videos, Auth and CMS admins. Each gets a \"?\" with a brief popover and a Learn more link into its own admin's guide, which holds the full entry (what it is, what changes, options and default, cautions, laws and policies), in English and Arabic from one source per setting. A CI check fails when a setting has no help. First story: the component, the guide and Platform settings. Owner approved the spec on 2026-12-03 (Lawh): laws and store rules are stated with their official source and a \"not legal advice\" footer; the default text ships in code and admins may override any entry from the admin, stored like the translation store overrides and audited."
+    },
+    {
+      "id": "agent-access",
+      "name": {
+        "en": "Agent access (MCP and command line)",
+        "ar": "وصول الوكلاء (MCP وسطر الأوامر)"
+      },
+      "status": "building",
+      "apps": [
+        "auth",
+        "api",
+        "videos-admin"
+      ],
+      "wiki": "epics/AUN-AGENTS-agent-access-mcp-cli.md",
+      "prs": [
+        "openauth#73",
+        "openauth#74",
+        "AlUmmahNowAuth#576",
+        "AlUmmahNow#2256",
+        "AlUmmahNow#2257",
+        "AlUmmahNow#2258"
+      ],
+      "note": "Phases 1–2: openauth 1.3.0 released; videos gate, tier fields, URL pulls and service checks merged (#2256, #2257), off behind the agentAccess switch. Auth's agent sign-in and consent (AlUmmahNowAuth#576) and the admin pages (#2258) wait for the owner's review. Still to build: the MCP server, the aun command line and the remaining tool groups."
     }
   ]
 }

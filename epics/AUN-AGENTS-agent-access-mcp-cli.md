@@ -6,9 +6,28 @@
 |---|---|
 | **ID** | `AUN-AGENTS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (`apps/mcp`, `apps/api-videos`, `apps/processor`, `apps/media`, `apps/admin-api`, `apps/admin-web`, `apps/web`, `apps/websocket-server`, `packages/shared-types`, `packages/api-client` *(new)*, `packages/cli` *(new)*), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (`apps/auth`, `apps/profile`, `packages/auth-contract`), [openauth](../repos/openauth.md) (`packages/openauth`), [AlUmmahNowUI](../repos/AlUmmahNowUI.md) (`apps/dev`) |
-| **Status** | **planned** (spec revised 2026-12-02; decisions `AGT-D1`–`AGT-D13` **decided**; gated on `AGT-D2` CSP/CORS spike before implementation) |
+| **Status** | **building**: phases 1–2 (Auth + openauth, videos backend and admin) done or in review, all behind switches that are off; see [Build status](#build-status). Decisions `AGT-D1`–`AGT-D23` **decided** |
 | **Last updated** | 2026-12-03 |
 | **Origin** | Owner request, 2026-12-02 ("spec an mcp for allowing agents to post videos to alummah now, and to drive the studio app — or connectors/cli") |
+
+---
+
+## Build status
+
+Checked against the code on 2026-12-03. Nothing is on for anyone: Auth's `AGENT_ACCESS` var and the videos `agentAccess` switch are both off by default, so agent clients get no tokens and agent routes answer 404 `feature_off`.
+
+| Phase | What | PRs | Where it is |
+|---|---|---|---|
+| 1 | openauth: RFC 8707 resource indicators (`aud` = the resource), RFC 8693 token exchange with `act`, a consent hook, `iss` on the redirect, `client_id` (RFC 9068) on access tokens | openauth#73, openauth#74 | Released as `@al-ummah-now/openauth` 1.3.0 |
+| 1 | Auth: client ID metadata documents (CIMD), PKCE + resource for agent clients, the consent page (en + ar, expired page), stored consents (migration 0057), the `aun-cli` client (0058), per-client revocation, the client/domain block list, admin scope hints; pins openauth 1.3.0 | AlUmmahNowAuth#576 | Open, CI green, held for the owner's review of the consent screen. Auth releases to production on merge |
+| 1–2 | Videos: every service refuses URL-audience (agent) tokens unless it is the agent resource; per-client revocations checked | AlUmmahNow#2256 | Merged to `main` (QA); production with the next release tag |
+| 2 | Videos backend: the agent gate (switch → scope → block list → caller access → edge limiters → D1 counters, fails closed), tier fields `agentAccess` / `agentRequestsPerMinute` / `agentWritesPerDay`, per-user overrides (migrations 0143/0144), `RequestOrigin` agent stamps, `POST /api/videos/upload/pull` (queue `al-ummah-now-video-pull`, 3 retries, then the DLQ), erase on account deletion | AlUmmahNow#2257 | Merged to `main` (QA); production with the next release tag; switch off |
+| 2 | Videos admin (§8.3): agent access on the Tiers page and the user page, Operations › Agents (block list, apps in use, URL pulls) | AlUmmahNow#2258 | Open, CI green, held for the owner's review (frames in `review-shots/agents-2258/`) |
+| 3 | `packages/api-client`, `apps/mcp` | — | Not started |
+| 4 | `packages/cli` (`aun`), with the local-tools provider seam (AGT-D14); `aun studio` holds no tokens (AGT-D18) | — | Not started |
+| 5 | Tool groups D–E, MCP Apps after the CSP/CORS spike (needs the owner's Claude.ai and ChatGPT accounts) | — | Not started |
+
+Before `AGENT_ACCESS` is turned on in production: check every service refuses URL-audience tokens (done in AlUmmahNow#2256 for the videos workers; CMS and www to confirm).
 
 ---
 
