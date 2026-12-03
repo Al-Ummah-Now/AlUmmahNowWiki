@@ -7,7 +7,7 @@
 | **ID** | `AUN-AGENTS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (`apps/mcp`, `apps/api-videos`, `apps/processor`, `apps/media`, `apps/admin-api`, `apps/admin-web`, `apps/web`, `apps/websocket-server`, `packages/shared-types`, `packages/api-client` *(new)*, `packages/cli` *(new)*), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (`apps/auth`, `apps/profile`, `packages/auth-contract`), [openauth](../repos/openauth.md) (`packages/openauth`), [AlUmmahNowUI](../repos/AlUmmahNowUI.md) (`apps/dev`) |
 | **Status** | **planned** (spec revised 2026-12-02; decisions `AGT-D1`–`AGT-D13` **decided**; gated on `AGT-D2` CSP/CORS spike before implementation) |
-| **Last updated** | 2026-12-02 |
+| **Last updated** | 2026-12-03 |
 | **Origin** | Owner request, 2026-12-02 ("spec an mcp for allowing agents to post videos to alummah now, and to drive the studio app — or connectors/cli") |
 
 ---
@@ -523,7 +523,20 @@ Every decision is **decided** as of `2026-12-02` and mirrored in [decisions.md](
 
 ## 10a. Desktop Studio on the same computer
 
-This spec reaches only server routes. Driving the **running** desktop Studio app (local files, upload queue, hardware and pre-encode, editor, brand-kit titles, offline captions) is specified in the addendum [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md). This CLI gains `aun studio …` commands, and `aun mcp` also serves Studio's `studio_*` tools. Both talk to the running Studio over a same-user named pipe or Unix socket, with no TCP port. Studio makes the server calls with its own sign-in and marks agent-driven calls (`X-AUN-Agent`), so the `agentAccess` switch, the tier gate, agent limits and "via <assistant> in Studio" audit apply. There is no Auth change. Its decisions continue this page's numbering as `AGT-D14`–`AGT-D23`: decided 2026-12-02, except `AGT-D18`, which was re-asked.
+This spec reaches only server routes. Driving the **running** desktop Studio app (local files, upload queue, hardware and pre-encode, editor, brand-kit titles, offline captions) is specified in the addendum [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md). This CLI gains `aun studio …` commands, and `aun mcp` also serves Studio's `studio_*` tools. Both talk to the running Studio over a same-user named pipe or Unix socket, with no TCP port. Studio makes the server calls with its own sign-in and marks agent-driven calls (`X-AUN-Agent`), so the `agentAccess` switch, the tier gate, agent limits and "via <assistant> in Studio" audit apply. There is no Auth change. Its decisions continue this page's numbering as `AGT-D14`–`AGT-D23`, all **decided** (owner via Lawh, 2026-12-02; `AGT-D18` 2026-12-03). Full wording in [AUN-AGENTS-LOCAL §10](AUN-AGENTS-LOCAL-desktop-studio-control.md#10-decisions-agt-d14agt-d23) and [decisions.md](decisions.md#agent-access-aun-agents).
+
+| ID | Decision |
+|---|---|
+| **AGT-D14** | Agents reach Studio through the `aun` CLI (`aun studio …`, `aun mcp`) over a same-user named pipe or Unix socket; no TCP port, no separate helper. |
+| **AGT-D15** | Off on each computer until the person turns on "Agents on this computer" in Studio Settings. |
+| **AGT-D16** | The person approves each assistant once per computer, until it's removed in Settings. |
+| **AGT-D17** | Server calls carry Studio's own sign-in, with the reported `X-AUN-Agent` marker; `api-videos` honours the marker only on Studio's sign-in and applies the agent gate, agent limits and "via <assistant> in Studio" audit. No Auth change. |
+| **AGT-D18** | **Studio does it.** `aun studio …` asks Studio, and Studio makes every server call. Studio's sign-in is the only one needed; `aun studio` holds no tokens and does no OAuth of its own. |
+| **AGT-D19** | Agents use files the person picks in Studio, or anything in folders they allow in Settings. |
+| **AGT-D20** | A banner with Stop, changes shown live, undo shared with the person, and a 30-day activity list. |
+| **AGT-D21** | If Studio is closed, `aun` opens it normally with the window visible and waits up to 30 s. |
+| **AGT-D22** | Mac Shortcuts and Siri actions (App Intents) now; Windows' agent system once it's out of preview. |
+| **AGT-D23** | Agents never download models; the person downloads them in Studio. |
 
 ---
 

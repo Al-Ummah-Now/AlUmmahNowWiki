@@ -7,7 +7,7 @@
 | **ID** | `AUN-AGENTS-LOCAL` |
 | **Parent** | [AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md) (addendum; decisions continue its numbering) |
 | **Owning repos** | [AlUmmahNowDesktop](../repos/AlUmmahNowDesktop.md) (Windows + Linux Studio), [AlUmmahNowApple](../repos/AlUmmahNowApple.md) (`StudioMac`), [AlUmmahNowCore](../repos/AlUmmahNowCore.md) (shared tool schemas, agent marker header, upload/EDL/whisper engines), [AlUmmahNow](../repos/AlUmmahNow.md) (`packages/cli` `aun studio` + `aun mcp`; `apps/api-videos` agent marker; `packages/shared-types`: `RequestOrigin`, `agent-copy.ts`). No Auth or openauth change (`AGT-D17`). |
-| **Status** | **planned** (spec 2026-12-02; owner answered `AGT-D14`–`AGT-D23` on Lawh 2026-12-02, all **decided** except `AGT-D18`, re-asked 2026-12-03) |
+| **Status** | **planned** (spec 2026-12-02; owner answered `AGT-D14`–`AGT-D23` on Lawh 2026-12-02; `AGT-D18` re-asked and answered (A) 2026-12-03; all **decided**) |
 | **Last updated** | 2026-12-03 |
 | **Origin** | Owner, 2026-12-02: "what about controlling desktop studio?" |
 
@@ -102,7 +102,7 @@ api-videos  (sees Studio's own token + the agent marker → tier gate, agent lim
 - **No TCP port at all**, so web pages can't reach it. DNS rebinding and the "0.0.0.0-day" (CVE-2025-49596, CVE-2025-53967) don't apply. Other OS users are blocked by the DACL, `0700`/`0600` and the peer-uid checks.
 - **Why not the App Group container on the Mac:** `aun` runs under Node and isn't signed by our team, so a socket inside Studio's group container could make macOS ask the person for access on each run. The home-relative exception avoids that. The Mac spike confirms this before building.
 - **Studio owns the tool list.** On connect, `aun` sends MCP `initialize` and `tools/list` over the channel, and Studio answers with its `studio_*` tools. The schemas live once in Core (`crates/aun-agent-local/schema/tools.json`, new) and are generated into C# and Swift, so the three apps match. The CLI hard-codes no Studio tool. `aun studio --help` and `aun studio <tool> --json '{…}'` are generated from the list at run time, so a newer Studio adds commands without a CLI release.
-- **How the MCP side reaches the same commands:** `aun mcp` is already the stdio MCP server that agents launch ([AUN-AGENTS §4.4](AUN-AGENTS-agent-access-mcp-cli.md#44-cli-authentication-aun-mcp--credential-storage)). It now serves two sources in one `tools/list`: the `studio_*` tools, forwarded unchanged to Studio over the channel when Studio is reachable and the person has turned it on; and the remote `aun_*` tools, bridged to `mcp.alummahnow.net/mcp` as before when the CLI is signed in with `--mcp`. Flags `--studio-only` and `--remote-only` limit it to one source. Which remote tools stay listed while Studio is connected is [AGT-D18](#10-decisions-agt-d14agt-d23).
+- **How the MCP side reaches the same commands:** `aun mcp` is already the stdio MCP server that agents launch ([AUN-AGENTS §4.4](AUN-AGENTS-agent-access-mcp-cli.md#44-cli-authentication-aun-mcp--credential-storage)). It now serves two sources in one `tools/list`: the `studio_*` tools, forwarded unchanged to Studio over the channel when Studio is reachable and the person has turned it on; and the remote `aun_*` tools, bridged to `mcp.alummahnow.net/mcp` as before when the CLI is signed in with `--mcp`. Flags `--studio-only` and `--remote-only` limit it to one source. While Studio is connected, Studio does everything its screens can do ([AGT-D18](#10-decisions-agt-d14agt-d23), decided A): the remote tools that repeat a `studio_*` tool (video details, publish and schedule, playlists, caption publish) are left out of the list, and the remote tools stay for what Studio has no screen for. `aun studio …` itself holds no tokens and does no OAuth: Studio makes every server call.
 - **Who can use it:** only agents running on the same computer, because they're the ones that can launch `aun`. A browser agent such as Claude.ai or ChatGPT on the web uses the remote connector and can't reach Studio. That is intended.
 - **Rejected:** a loopback HTTP server in the app, OS UI automation of the window, and a separate `aun-studio` helper binary in each Studio install (the owner chose the CLI).
 
@@ -204,7 +204,7 @@ Tools are prefixed `studio_` so they never collide with the remote `aun_*` tools
 | | `studio_captions_file` (`import`/`export`) | SRT / VTT from or to an allowed folder (≤ 1 MB, `captions_too_large`) | new | no |
 | **Thumbnails** | `studio_thumbnail_from_frame` | Grabs a frame and sets it as the video's thumbnail (≥ 320×180, ≤ 2 MB) | new (frame grab absent on both) | yes |
 | **Analytics** | `studio_analytics_export` | CSV (UTF-8 with BOM) for a range, to Studio's folder | #45 / #39 (writers on main) | read |
-| **Studio's server actions** (only if [AGT-D18](#10-decisions-agt-d14agt-d23) is A) | `studio_videos` (`get`/`update`/`bulk_update`/`schedule`/`publish`/`delete`/`restore`), `studio_playlists`, `studio_captions_publish` | What Studio's own screens already do on the server: edit details, bulk edit, schedule and publish (confirmed in a Studio sheet), 30-day soft delete and restore, playlists, publishing a caption draft | today in Studio's view models (bulk edit, schedule pickers, delete/restore on main); captions publish #45 / #37 | yes |
+| **Studio's server actions** ([AGT-D18](#10-decisions-agt-d14agt-d23), decided A) | `studio_videos` (`get`/`update`/`bulk_update`/`schedule`/`publish`/`delete`/`restore`), `studio_playlists`, `studio_captions_publish` | What Studio's own screens already do on the server: edit details, bulk edit, schedule and publish (confirmed in a Studio sheet), 30-day soft delete and restore, playlists, publishing a caption draft | today in Studio's view models (bulk edit, schedule pickers, delete/restore on main); captions publish #45 / #37 | yes |
 | **Reserved** | `studio_live_*` | Desktop go-live and control room | waits for 19.7 / [D3](decisions.md#d3-live-provider) | — |
 
 **Not exposed:** sign-in and sign-out, accounts, passkeys, Settings (including the agent settings and allowed folders), updates, theme, model downloads (`AGT-D23`), deleting local files, permanent deletes, and anything Studio has no screen for.
@@ -222,7 +222,7 @@ Example request: "Trim the three lectures in Recordings, add our lower third, ma
 | Find, trim, add the lower third | Studio | `studio_list_media`, `studio_editor_open`, `studio_editor_apply`, `studio_titles` |
 | Export and queue, with pre-encode | Studio | `studio_editor_export { queue: true, pre_encode: true }` → `videoId` |
 | Draft captions offline | Studio | `studio_transcribe_on_device`, `studio_captions_edit` |
-| Title, description, playlist, schedule for Friday | **[AGT-D18](#10-decisions-agt-d14agt-d23)**: Studio (A) or the CLI's own sign-in / remote connector (B) | A: `studio_videos schedule`, `studio_playlists` · B: `aun_update_video`, `aun_publish_or_schedule`, `aun_manage_playlists` |
+| Title, description, playlist, schedule for Friday | Studio ([AGT-D18](#10-decisions-agt-d14agt-d23)) | `studio_videos schedule`, `studio_playlists` |
 | Reply to comments on last week's video | CLI's own sign-in / remote connector | `aun_moderate_comments` (Studio has no comments screen) |
 
 - `videoId` is the join key. Studio returns it as soon as the upload initiates, and remote tools take it.
@@ -344,7 +344,7 @@ The `AUN_*` demo and automation hooks ship in release builds today: `AUN_DEMO`, 
 
 ## 10. Decisions (`AGT-D14`–`AGT-D23`)
 
-The owner answered on Lawh ([Agents driving desktop Studio](https://lawh.hamzalabs.dev/p/al-ummah-now/agents-desktop-studio)) on 2026-12-02 between 23:52 and 23:55 ET. AGT-D18 is re-asked in plainer words as revision 2.
+The owner answered on Lawh ([Agents driving desktop Studio](https://lawh.hamzalabs.dev/p/al-ummah-now/agents-desktop-studio)) on 2026-12-02 between 23:52 and 23:55 ET. AGT-D18 was re-asked in plainer words as revision 2, and the owner answered (A) on Lawh on 2026-12-03.
 
 | ID | Question | Decision | Status |
 |---|---|---|---|
@@ -352,7 +352,7 @@ The owner answered on Lawh ([Agents driving desktop Studio](https://lawh.hamzala
 | **AGT-D15** | Is local control on by default? | **(A)** Off on each computer until the person turns on "Agents on this computer", which is shown only when `agentAccess` is on. | **decided** |
 | **AGT-D16** | How is each agent app approved? | **(A)** Once per agent app on each computer, until removed in Settings. Studio asks again if its signer or path changes. | **decided** |
 | **AGT-D17** | Whose identity do server calls from the desktop carry? | **Studio's own sign-in** (owner note: "the studio is the one doing the actual calls"). There's no token exchange and no Auth change. Studio marks agent-session calls with `X-AUN-Agent`. `api-videos` applies the agent gate, the agent limits and "via <assistant> in Studio" audit to marked calls from verified Studio clients. The marking is reported by Studio, not provable ([§4.3](#43-server-calls-audit-and-limits-agt-d17)). | **decided** |
-| **AGT-D18** | When an agent publishes, schedules or edits details while Studio is open, who does it? (revision 2) | **(A)** Studio does it: the CLI asks Studio, so Studio's sign-in is the only one needed for anything Studio's screens can do. · (B) The CLI does it with its own sign-in (or the online connector), and Studio only does computer work and uploads. | **open** (re-asked 2026-12-03) |
+| **AGT-D18** | When an agent publishes, schedules or edits details while Studio is open, who does it? (revision 2) | **(A)** Studio does it. `aun studio …` asks Studio over the pipe or socket, and Studio makes every server call with its own sign-in, the only sign-in needed for anything Studio's screens can do. `aun studio` holds no tokens and does no OAuth of its own. The calls carry the reported `X-AUN-Agent` marker (`AGT-D17`). | **decided** (2026-12-03) |
 | **AGT-D19** | Which files can an agent use? | **(A)** Files the person picks in Studio, or anything inside folders they allow in Settings. Outputs go only to Studio's folder. | **decided** |
 | **AGT-D20** | What does the person see while an agent works? | **(A)** A banner with Stop under the header, changes shown live, editor edits on the same undo stack, and a 30-day activity list. | **decided** |
 | **AGT-D21** | What if Studio isn't open? | **(A)** `aun` opens Studio with its window visible and waits up to 30 s. | **decided** |
