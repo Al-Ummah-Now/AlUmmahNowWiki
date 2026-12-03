@@ -7,7 +7,7 @@
 | **ID** | `AUN-SCHOLAR-SITES` |
 | **Owning repos** | [AlUmmahNowUI](../repos/AlUmmahNowUI.md) (www and the new sites Worker, sharing one render package), [AlUmmahNow](../repos/AlUmmahNow.md) (Studio as the site CMS, site data in the existing R2 buckets, entitlements, community posts, admin), [AlUmmahNowCMS](../repos/AlUmmahNowCMS.md) (scholar pages for scholars without the tier, featuring), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (sign-in on new hosts, branded sign-in) |
 | **Status** | **in progress**: phase 1 **complete** (2026-11-13); phase 2: sites Worker live on production, own domains proven on QA, Studio self-service (SS16) merged; revision 10 |
-| **Last updated** | 2026-11-13 |
+| **Last updated** | 2026-12-03 (code claims re-checked against `main`: every PR cited below is merged; issues #1214, #1216 and UI #55 are still open) |
 
 > **Request (2026-11-13):** *"scholar sites, like mustafa-elbadry.alummahnow.net, which is a tier on its own, where the channel gets a site of its own filled with the channel's videos and community posts; connect the www scholars with channels, and community posts with www posts; and channel community should have the same post types as www."*
 >
