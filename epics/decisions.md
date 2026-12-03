@@ -113,6 +113,7 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [TP-D5](decisions.md#tp-d5-cross-platform-folder-watcher-without-localdb) | Cross-platform folder watcher (Windows, macOS, Linux, nothing extra to install); drop SQL Server LocalDB | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-7`), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-14) |
 | [AH-D1](decisions.md#ah-d1-laws-and-store-rules-in-the-help) | Laws and store rules in the admin help: stated as facts with the official source linked and a "not legal advice" footer | **decided** | 2026-12-03 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
 | [AH-D2](decisions.md#ah-d2-who-edits-the-help-text) | Who edits the admin help text: defaults in code; admins may override any entry from the admin, stored like the translation store overrides and audited | **decided** | 2026-12-03 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
+| [FR-D](decisions.md#fr-d-ranking-featured-related-and-randomness-the-recommended-values) | Home, Explore and featured ranking: every recommendation in the spec (R1–R16, F1–F12, RV1–RV10, RD1–RD7) stands as decided; admins may retune values later | **decided** | 2026-12-03 | [AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md) |
 | [LIC](decisions.md#lic-repo-licence-for-core-and-the-app-repos) | Repo licence for Core and the app repos | **open** | 2026-11-08 | Core 1.0, app repos |
 | [GDPR](decisions.md#gdpr-gdpr-defaults-retention-consent) | GDPR defaults (retention, consent) | **open** | 2026-11-07 | Epic 1 story 1.3 |
 | [AUN-AGENTS](decisions.md#agent-access-aun-agents) | Agent access (decisions `AGT-D1`–`AGT-D13`: stateless KV MCP + DO-free `2025-11-25` compat; conditional MCP Apps; open CIMD with strict validation, tier/revocation gates & audited denylist; `agentAccess` opt-in; explicit channel; caller + owner tiers; upload visibility defaults; `RequestOrigin` `m2m` + `clientId`; Service Binding + RFC 8693; 30d soft delete only, no permanent deletes; masked secrets; filtered `tools/list` + `403` step-up) | **decided** (owner answers `2026-12-02`; `AGT-D2` gated on CSP spike) | 2026-12-02 | [AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md) |
@@ -1245,6 +1246,17 @@ The default help text ships in code: reviewed PRs, English and Arabic together, 
 **Blocks / affects:** [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) §"Content model" (Admin overrides), AH-1 (the loader applies overrides), AH-16 (the overrides screen), AH-13 and AH-14 (vendored into Auth and the CMS)
 
 **Sources:** owner answer on Lawh, page `open-specs`, decision `ah-d2-who-edits-help`, 2026-12-03, with the note "in a db?"; the translation store's overrides (`packages/shared-types/src/i18n-overrides.ts`, [Glossary](../guides/glossary.md))
+## Home, Explore and featured ranking ([AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md))
+
+### FR-D: Ranking, featured, related and randomness: the recommended values
+
+**Status:** decided · **Date:** 2026-12-03
+
+The owner approved the AUN-FEED-RANKING spec with every recommendation in its §9 standing as decided: R1–R16 (ranking), F1–F12 (the featured video), RV1–RV10 (related videos) and RD1–RD7 (randomness and exploration), each at the value the page recommends. R2 (language is a boost, never a filter), R9 (Pause watch history is the "don't personalise" switch) and R14 (Explore is not personalised) were already settled by E07's Discovery ranking (owner brief 2026-11-21) and keep those answers. Admins may change any value later on the spec's tuning page; changing a recommendation in the wiki needs the owner again.
+
+**Blocks / affects:** [AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md) §2–§5 (rollout phases 1–5), [Epic 7](E07-content-discovery.md) (the rails already shipped)
+
+**Sources:** owner answer on Lawh, page `open-specs`, decision `approve-spec-108`, 2026-12-03; the recommendations in the spec's §9
 
 ## Agent access ([AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md))
 

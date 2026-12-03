@@ -6,8 +6,8 @@
 |---|---|
 | **ID** | `AUN-FEED-RANKING` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (api-videos, admin-api, admin-web, web, scheduler, processor, shared-types) |
-| **Status** | **planned**: spec only, waiting on owner decisions R1–R16, F1–F12, RV1–RV10 and RD1–RD7. R2, R9 and R14 are answered by the merged E07 Discovery ranking (see §9); nothing of §3–§5 (hero, admin tuning page, A/B) is built |
-| **Last updated** | 2026-12-03 (§1 re-read against `main`; §2–§9 unchanged since 2026-11-15) |
+| **Status** | **approved** by the owner on 2026-12-03 (Lawh page `open-specs`, decision `approve-spec-108`): every recommendation in §9 stands as decided ([FR-D](decisions.md#fr-d-ranking-featured-related-and-randomness-the-recommended-values)); building has not started, and R2, R9 and R14 keep the answers E07's Discovery ranking already gave |
+| **Last updated** | 2026-12-03 (approved; §1 re-read against `main`) |
 | **Origin** | Owner request 2026-11-15: "spec algorithm for showing videos in main page, explore for guests, registered users and channels, with or without subscriptions, and have an admin page to tune that algorithm". Same day: "cover the FEATURED video too", then "admins must be able to set the featured video MANUALLY". Later: related videos / up next, and controlled randomness plus long-tail exploration. |
 | **Review page** | [claude.ai artifact](https://claude.ai/artifact/DPqrHVEnP1SEmQ5faU2VMG) (private to the owner) |
 
@@ -732,6 +732,8 @@ All on the local stack with seeded data; no paid AI, no deployed QA.
 Each switch is on the admin page, audited, and can go back to `off` (today's order) at once.
 
 ## 9. Owner decisions
+
+**Approved by the owner on 2026-12-03 with every recommendation below standing as decided** ([FR-D](decisions.md#fr-d-ranking-featured-related-and-randomness-the-recommended-values)): R1–R16, F1–F12, RV1–RV10 and RD1–RD7 each take the value in the "Recommendation" column, except R2, R9 and R14, which keep the answers E07's Discovery ranking gave (marked "Answered" below). Admins can change any of these values later on the tuning page of §4; changing a recommendation in this page needs the owner again.
 
 ### Ranking
 
