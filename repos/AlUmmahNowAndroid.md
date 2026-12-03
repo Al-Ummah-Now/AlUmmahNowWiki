@@ -59,7 +59,15 @@ Each app has `qa` and `prod` flavours pointing at the matching API.
 
 No individual owners are named. Security reports go through private vulnerability reporting.
 
-## Current state (2026-11-12)
+## Current state (2026-12-02)
+
+Viewer, Studio and staff tools have distinct app modules. Android TV and Fire TV share the TV target, with Google and Amazon build flavors and a placeholder viewer interface. A standalone Android Auto app is **Unverified**. The December 2 GitHub preview contains Studio builds. Store availability is **Unverified**.
+
+Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main) was **success** at the time of this snapshot.
+
+Latest [GitHub release entry](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/releases/tag/v2026.12.02) is `v2026.12.02`.
+
+## Snapshot from 2026-11-12
 
 The Studio MVP shipped for phone and tablet on aun-core `0.3.0-rc.1`. The first pre-release, `v2026.11.11`, is on GitHub Releases.
 

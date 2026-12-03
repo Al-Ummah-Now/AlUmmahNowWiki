@@ -69,7 +69,15 @@ Some older docs are out of date. `ARCHITECTURE.md` and `USER_MANAGEMENT.md` desc
 
 No individual owners are named and there is no CODEOWNERS file. Security reports go through private vulnerability reporting.
 
-## Current state (2026-11-12)
+## Current state (2026-12-02)
+
+The default branch contains the sign-in issuer, account profile and staff admin. Releases record successful production promotions. Live availability of individual sign-in options is **Unverified**.
+
+Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/tree/main) was **success** at the time of this snapshot.
+
+Latest [GitHub release entry](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/releases/tag/v2026.12.02.3) is `v2026.12.02.3`.
+
+## Snapshot from 2026-11-12
 
 61 open issues, 23 labelled `queue`. 22 open PRs, mostly dependency updates; the shared nav ([#329](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/pull/329)) is a held draft. The fork is pinned at openauth 1.0.47.
 

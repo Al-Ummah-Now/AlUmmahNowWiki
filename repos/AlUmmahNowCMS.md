@@ -74,7 +74,15 @@ A candidate version must answer `/healthz` three times in a row before the smoke
 
 No individual owners are named. Security reports go through private vulnerability reporting.
 
-## Current state (2026-11-12)
+## Current state (2026-12-02)
+
+The default branch contains the editorial admin, page blocks, media and publishing tools. Production availability of optional writing-assist providers is **Unverified**. The newest GitHub entry is a local test bundle.
+
+Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowCMS/tree/main) was **success** at the time of this snapshot.
+
+Latest [GitHub release entry](https://github.com/Al-Ummah-Now/AlUmmahNowCMS/releases/tag/local-stack-e47d4b715953) is `local-stack-e47d4b715953`.
+
+## Snapshot from 2026-11-12
 
 Shipped since 2026-11-09 (migrations now run to `0017`):
 
