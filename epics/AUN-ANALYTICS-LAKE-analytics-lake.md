@@ -32,11 +32,13 @@ queue al-ummah-now-videos ──► processor
                                ▼
 R2 al-ummah-now-analytics-lake[-qa|-stage]
   events/v1/dt=YYYY-MM-DD/hr=HH/<ms>-<uuid>.ndjson.gz     raw batch files (arrival hour)
-  compact/v1/dt=YYYY-MM-DD/hr=HH/<first>-<n>.ndjson.gz     one file per closed hour
-  keys/viewer/<YYYY-MM-DD>                                 the day's viewer key (deleted at D+3)
+  compact/v1/day=YYYY-MM-DD/shard=N/<hour>-<hash>-<n>.ndjson.gz   by event day and shard, never overwritten
+  keys/viewer/<YYYY-MM-DD>                                 the day's viewer key (at most 72 h)
+  state/v1/run=<ms>/…                                       a run's shard checkpoints (deleted at its end)
+  meta/v1/started                                          when the lake began
                                │
 api-videos cron "47 * * * *" ──► admin job analytics.lake-rebuild (Jobs page)
-                               │ compact closed hours → rebuild 5 days → reconcile
+                               │ compact → count per day and shard → publish 5 days (fenced) → reconcile the final day
                                ▼
 notifications D1: lake_totals · lake_viewer_days · lake_days
 ```
@@ -44,6 +46,7 @@ notifications D1: lake_totals · lake_viewer_days · lake_days
 ### L1 Ingest (processor, [#2280](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2280))
 
 - **What is written.** Every message the counters count becomes a flat lake event: tracked views, watch-time reports (capped at 60 s, like the counters), retention reports, site visits and short-link clicks (`apps/processor/src/lake/events.ts`). The mapping applies the same validation as the D1 counters, so the lake never holds a field the counters ignore.
+- **Same envelope check.** A message that fails the processor's envelope check (`lib/envelope.ts`) is dead-lettered without being counted, so the lake skips it too.
 - **One file per queue batch,** written **before** the batch is processed. The file is gzip NDJSON with a Hive-style arrival path, so Cloudflare Pipelines or R2 SQL can read the same layout later.
 - **Exactly once at rebuild time.** Each event carries `event_id`: the queue message id, or `<id>:<index>` for the visit and short-link batches. A redelivered message writes its events again, and the rebuild counts each `event_id` once.
 - **When R2 fails.** The batch's analytics messages are retried (60 s, then 300 s) and the rest of the batch is processed. On the third attempt the messages go through to the counters anyway, and an Errors page item (`analytics-lake-write`) says the lake is missing events. Because the write comes first, a held message has had no side effects yet.
@@ -54,19 +57,30 @@ notifications D1: lake_totals · lake_viewer_days · lake_days
 
 The admin job `analytics.lake-rebuild` (`apps/api-videos/src/lib/analytics/lake-rebuild.ts`) is queued by the hourly cron. It runs in resumable steps on the admin-jobs queue, so a long run never hits a Worker limit. Every run shows on the admin **Jobs** page with its state, attempts, log and Retry.
 
-1. **Compact.** Each closed arrival hour's raw files become one `compact/` file, and the raw files are deleted. A step reads at most 300 files and resumes where it stopped.
-2. **Rebuild.** It reads the compacted hours that can hold events for today and the four days before, and replaces those days' rows. Late events count for 72 hours after their day. The oldest of the five days is then **final** and never changes again.
-   - It writes only the rows whose value changed (bulk upsert and delete through `json_each`).
-   - It reads each day's rows by its primary-key prefix. Nothing scans a table.
-3. **Reconcile.** For every final day the lake fully covers, each total is compared with the same key in `analytics_daily`. The result goes in `lake_days.reconcile`. A mismatch opens an Errors page item (`analytics-lake-reconcile:<day>`), and the next clean run resolves it.
+A run works on one snapshot (`now`, fixed at its first delivery). If that snapshot is more than 2 hours old, for example after a late Retry, the run starts over from a fresh one.
+
+1. **Compact.** Raw files of closed arrival hours, oldest first and at most 300 per step, are split by event day and shard into `compact/` parts. There are 8 shards, chosen by the viewer key or else the event id, so one viewer's events stay together.
+   - A part is named after a hash of the raw files actually read, and is written create-only. Overlapping or interrupted steps can therefore leave duplicate events, which the count drops by `event_id`, but they never overwrite or lose a part.
+   - The raw files are deleted once their parts exist.
+2. **Count.** One day shard at a time, up to 200,000 events per step. Each `event_id` is counted once, and each shard's result is saved in R2 (`state/`).
+   - A shard over 600,000 events fails loudly (see [§5](#5-scale-triggers)).
+3. **Publish.** For today and the four days before, the shards are summed and only the rows whose value changed are written, together with the day's `lake_days` row, in one D1 batch.
+   - The batch applies only while `lake_days.rebuilt_at` is still what the step read. A run therefore never publishes over a newer one, and a concurrent publish makes it read again.
+   - Late events count for 72 hours after their day. The oldest of the five days is then **final**.
+   - Each day is read and written by its primary-key prefix. Nothing scans a table.
+4. **Reconcile** (the final day, once the lake covers all of it). Both directions, in key-ordered pages:
+   - every lake total is looked up in `analytics_daily` by primary key;
+   - every counters total in scope that the lake lacks is found through a partial index (`idx_analytics_daily_day_totals`, migration 0025).
+
+   The result goes in `lake_days.reconcile`. A mismatch opens an Errors page item (`analytics-lake-reconcile:<day>`), and the next clean run resolves it.
 
 | Table (notifications D1, migration 0025) | Holds | Kept |
 |---|---|---|
 | `lake_totals (day, entity_type, entity_id, metric, value)` | `views` and `watch_time` per video and channel; `visits` for the videos site; `clicks` for short links | 35 days |
 | `lake_viewer_days (day, video_id, viewers)` | distinct qualified viewers per video and day (the Popular and Trending input) | 91 days |
-| `lake_days (day, final, events, duplicates, bad_lines, objects, rebuilt_at, reconcile)` | what each rebuild read and how it compared | one row a day, kept |
+| `lake_days (day, final, events, duplicates, bad_lines, objects, rebuilt_at, reconcile)` | what each rebuild read and how it compared (`rebuilt_at` is the publish fence) | 35 days |
 
-The job never runs twice at once, and the cron skips a run when the last one succeeded less than 50 minutes ago. If one run would have to read more than 600 files, it fails loudly (see [§5](#5-scale-triggers)).
+The cron never queues a run while another is active, and skips a run when the last one succeeded less than 50 minutes ago. A run that fails after its retries raises one Errors page item (`analytics-lake-rebuild`), however many runs fail, and the next good run resolves it.
 
 ### L3 Studio totals switch to the hourly numbers (next)
 
@@ -83,9 +97,12 @@ The job never runs twice at once, and the cron skips a run when the last one suc
 
 - **Never in the lake:** a user id, IP address, user agent or session id.
 - **Viewer key.** A view that qualifies for ranking carries only `viewer_key`: an HMAC-SHA256 of the viewer with that UTC day's random key (`keys/viewer/<day>`, 32 random bytes).
-  - The key is deleted three days after its day (hourly purge in the processor). After that the hash can no longer be linked back to anyone, even by us.
+  - Day D's key is used until D+3 00:00 UTC and deleted by the first hourly purge after that, so it exists for at most 72 hours plus one purge interval. After that the hash can no longer be linked back to anyone, even by us.
+  - A failed purge opens an Errors page item (`analytics-lake-key-purge`). A 3-day lifecycle rule on `keys/viewer/` is the backstop.
+  - A qualifying view that arrives after its day's key window is kept without a key: it still counts as a view, but not as a ranked viewer.
   - Distinct viewers are counted per video and day only, never across days.
 - **What remains:** the events hold video, channel, coarse traffic source, referrer host, surface, device class, country and campaign, the same fields the counters keep today.
+- **No IP literals.** A referrer host, embed origin or campaign that is an IP address (IPv4 in any form, or IPv6) is dropped, or recorded as `unknown`.
 - **Deletion.** No personal data means there is nothing to erase per user. The bucket expires after 395 days.
 
 ## 4. Cost (unit prices; Cloudflare list prices, 2026-12)
@@ -93,11 +110,11 @@ The job never runs twice at once, and the cron skips a run when the last one suc
 | Piece | What it uses | Unit price |
 |---|---|---|
 | Raw batch files | 1 R2 Class A write per queue batch (batches of up to 10 messages) | Class A: $4.50 per million |
-| Compaction | 1 list + 1 read per raw file, 1 write per hour, 1 batched delete per step | Class B: $0.36 per million; deletes are free |
-| Rebuild reads | about 5 × 24 compacted files read per hour | Class B |
+| Compaction | 1 read per raw file; 1 write per hour, day and shard that has events; 1 batched delete per step | Class A for the writes, Class B ($0.36 per million) for the reads; deletes are free |
+| Count | each day shard's parts read once per run (5 days × 8 shards); 40 small checkpoint writes per run | Class B for the reads, Class A for the writes |
 | Storage | gzip NDJSON, about 40–60 B per event | $0.015 per GB-month; no egress fees |
 | D1 writes | changed rows only (the open days) | $1.00 per million rows written |
-| D1 reads | primary-key ranges of 5 days | $0.001 per million rows read |
+| D1 reads | primary-key ranges of 5 days; the final day's reconcile (its totals in both tables) | $0.001 per million rows read |
 | Workers | 1 cron run an hour plus its job steps on the admin-jobs queue | within the Workers plan |
 
 No Pipelines, Data Catalog or R2 SQL is used (see [AL-D2](decisions.md#al-analytics-lake-plan)). Each of them could replace a piece later without changing the file layout.
@@ -106,9 +123,10 @@ No Pipelines, Data Catalog or R2 SQL is used (see [AL-D2](decisions.md#al-analyt
 
 | Signal | Action |
 |---|---|
-| A rebuild needs more than 600 files (the job fails and says so) | Compact on its own 10-minute cron, or write compacted parts per day |
+| A day shard holds more than 600,000 events (the job fails and says so) | Raise `LAKE_SHARDS` (16, 32…): each step stays bounded |
+| Compaction falls behind (raw files of closed hours pile up) | Compact on its own 10-minute cron |
 | Raw files per hour exceed about 3,000 | Raise the analytics queue's batch size to 100 (AN-2 in the 2026-11-24 design), cutting writes 10× |
-| One compacted hour exceeds 50,000 events | Already handled: compaction splits it into parts of 50,000 |
+| One hour of one day shard exceeds 50,000 events | Already handled: compaction splits it into parts of 50,000 |
 | `lake_totals` reads are slow for big channels | Add a per-channel monthly rollup |
 
 ## 6. No backfill ([AL-D3](decisions.md#al-analytics-lake-plan))
