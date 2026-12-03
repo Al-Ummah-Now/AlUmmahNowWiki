@@ -31,11 +31,11 @@ queue al-ummah-now-videos ──► processor
                                │ 2. then the counters, inbox, search… as before
                                ▼
 R2 al-ummah-now-analytics-lake[-qa|-stage]
-  events/v1/dt=YYYY-MM-DD/hr=HH/<ms>-<uuid>.ndjson.gz     raw batch files (arrival hour)
+  events/v1/dt=YYYY-MM-DD/hr=HH/<ms>-<uuid>.ndjson.gz     raw batch files (arrival hour; 5-day backstop)
   compact/v1/day=YYYY-MM-DD/shard=N/<hour>-<hash>-<n>.ndjson.gz   events by day and event-id shard, no viewer key, never overwritten
   viewers/v1/day=YYYY-MM-DD/shard=N/<hour>-<hash>-<n>.ndjson.gz   ranked viewer pairs by day and viewer-key shard (deleted when the day is final)
-  quarantine/v1/<key>.json | <key>.corrupt.json           diagnostics of rejected lines / undecodable files, no values (30 days)
-  rejects/v1/<raw key>.lines=<n> | <key>.corrupt           receipts of unreadable lines / undecodable files (until reported)
+  quarantine/v1/<raw key>.json                             diagnostics of rejected lines, no values (30 days)
+  corrupt/v1/<key>.<etag>.json                             markers of files that can't be decoded: key, etag, size, error class
   keys/viewer/<YYYY-MM-DD>                                 the day's viewer key (at most 72 h)
   state/v1/run=<ms>/…                                       a run's shard checkpoints (kept until it cannot resume; 1 day at most)
   meta/v1/started                                          when the lake began
@@ -68,19 +68,16 @@ Every step does bounded work and holds bounded memory (a Worker has 128 MB).
    - Events are sharded by `event_id` only (`compact/v1/`). Every copy of an event therefore lands in one shard, including a copy redelivered after its viewer key expired, which carries no viewer key.
    - **The event parts hold no viewer key.** Each ranked view writes a `{ video_id, viewer_key }` pair to the viewer shard of its key, under its own prefix (`viewers/v1/`). A viewer's pairs share a shard, so per-shard distinct counts add up. A repeated pair changes nothing, so a ranked copy always counts its viewer.
    - A part is named after a hash of the raw files actually read, and is written create-only. Overlapping or interrupted steps can therefore leave duplicate events, which the count drops by `event_id`, but they never overwrite or lose a part.
-   - **Unreadable lines are never dropped silently.** Before a raw file with unreadable lines is deleted, two things are written create-only:
-     - a diagnostic, `quarantine/v1/<raw key>.json`, kept 30 days. For each rejected line (up to 200) it holds only the line's number, its length, the error (`not-json`, `not-an-object`, `invalid-event`) and, for a JSON object, each top-level field's value type and length. A field is named only when its name is in the lake schema (`LAKE_EVENT_FIELDS`); any other field, whose name could itself be an email or an id, is given by its position and type only. **No value and no unknown name is kept, at any depth**, so a viewer key nested anywhere never reaches quarantine;
-     - a receipt, `rejects/v1/<raw key>.lines=<n>`.
-
-     A redelivered step writes the same receipt again, so lines are neither lost nor counted twice.
-   - **A file that can't be decoded** (a corrupt or truncated gzip) is set aside instead of stalling every run: a diagnostic `quarantine/v1/<key>.corrupt.json` (key, size and error class, no content), a receipt `rejects/v1/<key>.corrupt`, then the file is deleted. Its events are lost and reported. The same applies to a compact part; there, its shard is counted again without it.
-     - A file is corrupt only when **every byte of it was read** (its R2 size) and it still fails to decode. A body that ends early is a short read, and an R2 read error is not corruption either: the step fails, the queue retries it, and nothing is set aside or deleted.
-     - R2 has no conditional delete, so the file's etag is read again just before the delete, and a file that is no longer the version that failed is left alone. Lake keys are create-only and unique (raw files are `<ms>-<uuid>`; parts are named after their input), so a replacement under the same key is not expected.
-   - **The Errors page counts every rejected line exactly once.** Each run reports to one item, `analytics-lake-rejected`, whose count is the lines. Every receipt goes as an idempotent receipt (id = a hash of the receipt's key, count = its lines), and the store adds each receipt once (admin-api `error_action_receipts`, migration 0062, kept 35 days). A run whose post was accepted but that stopped before deleting its receipts sends them again next run, and they add nothing. A report whose receipts were all applied changes nothing, not even the occurrence count.
-     - The unreadable or unknown-schema lines found while counting compacted files go in the same item, once per final day (they can't change after that).
-     - Files that could not be decoded go to `analytics-lake-corrupt`, counted one per file the same way.
-     - The receipts are deleted only after the Errors page accepted the report: a run whose reporter has no URL or key, or whose post failed, keeps them for the next run.
-   - The raw files are deleted once their parts and receipts exist.
+   - **Unreadable lines are never dropped silently.** Before a raw file with unreadable lines is deleted, a diagnostic is written create-only: `quarantine/v1/<raw key>.json`, kept 30 days. For each rejected line (up to 200) it holds only the line's number, its length, the error (`not-json`, `not-an-object`, `invalid-event`) and, for a JSON object, each top-level field's value type and length. A field is named only when its name is in the lake schema (`LAKE_EVENT_FIELDS`); any other field, whose name could itself be an email or an id, is given by its position and type only. **No value and no unknown name is kept, at any depth**, so a viewer key nested anywhere never reaches quarantine.
+   - **A file that can't be decoded** (a corrupt or truncated gzip) is **never deleted**. It gets a create-only marker, `corrupt/v1/<key>.<etag>.json` (key, etag, size and error class, no content), and every run skips any file whose current etag has a marker. Its events are lost and reported.
+     - A new version of the file (a new etag) is not skipped: it is read like any other.
+     - The same applies to a compact part. Some of its lines may already be counted when it fails, so its shard is counted again without it (this recount does not count towards the "keeps changing" limit: the marker is progress).
+     - Lifecycle rules remove the file: raw files and viewer pairs, which hold viewer hashes, after 5 days; compact parts after 395 days. Markers sit outside `quarantine/` so they are never removed before the file they mark.
+     - Why never delete: R2 has no conditional delete, so a delete could remove a newer version written under the same key.
+     - A file is corrupt only when **every byte of it was read** (its R2 size) and it still fails to decode. A body that ends early is a short read, and an R2 read error is not corruption either: the step fails, the queue retries it, and nothing is marked. After a decoder error the rest of the body is read to tell the two apart, but only up to its size plus 64 KB and for 5 seconds; past that it is a short read and retried.
+   - **The Errors page hears of each run that found something.** A run that found new unreadable lines sends one plain, unversioned report to `analytics-lake-rejected`, with that run's counts (lines, files) and the quarantine prefix. A run that newly marked files sends one to `analytics-lake-corrupt` the same way. The item's occurrences count runs, not lines; a redelivered report only adds a run.
+     - Unreadable or unknown-schema lines found while counting compacted files are reported once, by the run that makes their day final.
+   - The raw files are deleted once their parts and diagnostics exist.
 2. **Count.** One day shard at a time: its event parts, then its viewer pairs. Each `event_id` is counted once.
    - Each step has a budget: 100 list calls, 200 part reads, 200,000 lines and 64 MB of text. Parts are streamed, never held whole, and a step that runs out inside a part stops at a line and the next step goes on from there.
    - Progress (seen ids, viewer pairs, sums) is checkpointed in R2 as segments of 20,000 entries, with an index written last. The checkpoint records the etag and size of the part it stopped inside. If, on resume, that part is gone or is another version, the shard is counted again from its first part, so a count never mixes two versions of a part.
@@ -143,7 +140,7 @@ The cron never queues a run while another is active, and skips a run when the la
 
   | Place | Holds the hash | Gone |
   |---|---|---|
-  | raw batch files (`events/v1/`) | yes | compacted and deleted within about an hour of their arrival hour |
+  | raw batch files (`events/v1/`) | yes | compacted and deleted within about an hour of their arrival hour; a file that can't be decoded (marked, never read again) or one a stalled rebuild left is removed by a 5-day lifecycle rule |
   | compacted events (`compact/v1/`) | no | 395 days (no hash to keep) |
   | viewer pairs (`viewers/v1/day=D/`) | yes, unlinkable from D+3 (the key is deleted) | until D+4: deleted by the first run after D+4 00:00 UTC, once D's viewer counts are final; a 5-day lifecycle rule is the backstop |
   | quarantine diagnostics (`quarantine/v1/`) | no (no values are kept, only field names, types and lengths) | 30 days |
