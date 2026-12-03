@@ -21,9 +21,9 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [AUN-CHANNEL-ROLES](AUN-CHANNEL-ROLES-channel-roles.md) | [AUN-28](https://linear.app/hamzalabs/issue/AUN-28/aun-channel-roles-per-channel-roles) | 1 | 0 | 0 | 0 | 0 | 1 |
 | [AUN-CHANNEL-SECTIONS](AUN-CHANNEL-SECTIONS-channel-sections.md) | [AUN-30](https://linear.app/hamzalabs/issue/AUN-30/aun-channel-sections-channel-sections-home-tab) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-CMS-PAGE-BUILDER](AUN-CMS-PAGE-BUILDER-cms-page-builder.md) | [AUN-31](https://linear.app/hamzalabs/issue/AUN-31/aun-cms-page-builder-cms-page-builder-pages-from-typed-blocks) | 0 | 0 | 0 | 0 | 0 | 0 |
-| [AUN-COST](AUN-COST-cost-monitoring.md) | [AUN-1](https://linear.app/hamzalabs/issue/AUN-1/aun-cost-cost-monitoring-dashboard-and-alerts) | 5 | 2 | 1 | 0 | 0 | 8 |
-| [AUN-CREATOR-STUDIO](AUN-CREATOR-STUDIO-web-creator-studio.md) | [AUN-32](https://linear.app/hamzalabs/issue/AUN-32/aun-creator-studio-web-creator-studio) | 1 | 0 | 1 | 0 | 0 | 2 |
-| [AUN-D1-SCALING](AUN-D1-SCALING-d1-capacity-and-scaling.md) | [AUN-792](https://linear.app/hamzalabs/issue/AUN-792/aun-d1-scaling-d1-capacity-growth-model-monitoring-and-scaling-plan) | 2 | 1 | 1 | 7 | 0 | 11 |
+| [AUN-COST](AUN-COST-cost-monitoring.md) | [AUN-1](https://linear.app/hamzalabs/issue/AUN-1/aun-cost-cost-monitoring-dashboard-and-alerts) | 6 | 2 | 0 | 0 | 0 | 8 |
+| [AUN-CREATOR-STUDIO](AUN-CREATOR-STUDIO-web-creator-studio.md) | [AUN-32](https://linear.app/hamzalabs/issue/AUN-32/aun-creator-studio-web-creator-studio) | 2 | 0 | 0 | 0 | 0 | 2 |
+| [AUN-D1-SCALING](AUN-D1-SCALING-d1-capacity-and-scaling.md) | [AUN-792](https://linear.app/hamzalabs/issue/AUN-792/aun-d1-scaling-d1-capacity-growth-model-monitoring-and-scaling-plan) | 3 | 1 | 0 | 7 | 0 | 11 |
 | [AUN-DEV-SITE](AUN-DEV-SITE-developer-and-partner-site.md) | [AUN-34](https://linear.app/hamzalabs/issue/AUN-34/aun-dev-site-alummahnowdev-the-project-site-for-developers-and) | 2 | 0 | 0 | 0 | 0 | 2 |
 | [AUN-FEATURES](AUN-FEATURES-feature-switches.md) | [AUN-594](https://linear.app/hamzalabs/issue/AUN-594/aun-features-feature-switches-one-features-page-enforced-everywhere) | 5 | 1 | 0 | 11 | 0 | 17 |
 | [AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md) | [AUN-871](https://linear.app/hamzalabs/issue/AUN-871/aun-feed-ranking-home-explore-and-featured-ranking) | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -77,7 +77,7 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [CMS-AI-ASSIST](CMS-AI-ASSIST-cms-ai-writing-assist.md) | [AUN-171](https://linear.app/hamzalabs/issue/AUN-171/cms-ai-assist-cms-ai-writing-assist) | 9 | 0 | 0 | 0 | 1 | 10 |
 | [CMS-HOME-TIMELINE](CMS-HOME-TIMELINE-www-home-timeline.md) | [AUN-182](https://linear.app/hamzalabs/issue/AUN-182/cms-home-timeline-www-home-timeline-cms-managed-feed) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CMS-PAGE-BLOCKS](CMS-PAGE-BLOCKS-cms-page-blocks.md) | [AUN-183](https://linear.app/hamzalabs/issue/AUN-183/cms-page-blocks-cms-page-builder-blocks-and-card-posts) | 0 | 0 | 0 | 0 | 0 | 0 |
-| [CMS-QUEUE](CMS-QUEUE-cms-www-queue.md) | [AUN-184](https://linear.app/hamzalabs/issue/AUN-184/cms-queue-cms-and-www-post-v1-queue) | 8 | 1 | 2 | 2 | 0 | 13 |
+| [CMS-QUEUE](CMS-QUEUE-cms-www-queue.md) | [AUN-184](https://linear.app/hamzalabs/issue/AUN-184/cms-queue-cms-and-www-post-v1-queue) | 10 | 1 | 0 | 2 | 0 | 13 |
 | [CMS-WWW-V1](CMS-WWW-V1-cms-www-v1.md) | [AUN-197](https://linear.app/hamzalabs/issue/AUN-197/cms-www-v1-www-astro-cms-bknd-v1) | 20 | 0 | 0 | 0 | 0 | 20 |
 | [E01](E01-accessibility-security.md) | [AUN-218](https://linear.app/hamzalabs/issue/AUN-218/e01-critical-accessibility-and-security-compliance) | 5 | 0 | 0 | 0 | 0 | 5 |
 | [E02](E02-player-analytics.md) | [AUN-224](https://linear.app/hamzalabs/issue/AUN-224/e02-advanced-video-player-analytics-phase-3) | 1 | 1 | 0 | 0 | 1 | 3 |
@@ -126,4 +126,4 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [TOOLS-IMPORTER](TOOLS-IMPORTER-tools-visual-importer-roadmap.md) | [AUN-555](https://linear.app/hamzalabs/issue/AUN-555/tools-importer-visual-importer-roadmap-6-sprints-milestones) | 0 | 0 | 0 | 0 | 6 | 6 |
 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) | [AUN-562](https://linear.app/hamzalabs/issue/AUN-562/tools-plans-tools-filescan-consolidation-testing-plan-encoding-and) | 2 | 1 | 0 | 1 | 1 | 5 |
 | [VP-PHASES](VP-PHASES-video-player-enhancement-phases.md) | [AUN-567](https://linear.app/hamzalabs/issue/AUN-567/vp-phases-video-player-enhancement-plan-phases-1-5-phase-nm-issues) | 1 | 0 | 0 | 0 | 2 | 3 |
-| **All** | **118 epics** | **377** | **117** | **17** | **194** | **50** | **755** |
+| **All** | **118 epics** | **382** | **117** | **12** | **194** | **50** | **755** |
