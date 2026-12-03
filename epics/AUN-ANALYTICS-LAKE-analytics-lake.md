@@ -34,8 +34,8 @@ R2 al-ummah-now-analytics-lake[-qa|-stage]
   events/v1/dt=YYYY-MM-DD/hr=HH/<ms>-<uuid>.ndjson.gz     raw batch files (arrival hour)
   compact/v1/day=YYYY-MM-DD/shard=N/<hour>-<hash>-<n>.ndjson.gz   events by day and event-id shard, no viewer key, never overwritten
   viewers/v1/day=YYYY-MM-DD/shard=N/<hour>-<hash>-<n>.ndjson.gz   ranked viewer pairs by day and viewer-key shard (deleted when the day is final)
-  quarantine/v1/<raw key>                                  raw files with unreadable lines, viewer keys removed (30 days)
-  rejects/v1/<raw key>.lines=<n>                           receipts of unreadable lines (until reported)
+  quarantine/v1/<key>.json | <key>.corrupt.json           diagnostics of rejected lines / undecodable files, no values (30 days)
+  rejects/v1/<raw key>.lines=<n> | <key>.corrupt           receipts of unreadable lines / undecodable files (until reported)
   keys/viewer/<YYYY-MM-DD>                                 the day's viewer key (at most 72 h)
   state/v1/run=<ms>/…                                       a run's shard checkpoints (kept until it cannot resume; 1 day at most)
   meta/v1/started                                          when the lake began
@@ -69,22 +69,24 @@ Every step does bounded work and holds bounded memory (a Worker has 128 MB).
    - **The event parts hold no viewer key.** Each ranked view writes a `{ video_id, viewer_key }` pair to the viewer shard of its key, under its own prefix (`viewers/v1/`). A viewer's pairs share a shard, so per-shard distinct counts add up. A repeated pair changes nothing, so a ranked copy always counts its viewer.
    - A part is named after a hash of the raw files actually read, and is written create-only. Overlapping or interrupted steps can therefore leave duplicate events, which the count drops by `event_id`, but they never overwrite or lose a part.
    - **Unreadable lines are never dropped silently.** Before a raw file with unreadable lines is deleted, two things are written create-only:
-     - a copy in `quarantine/v1/` with every viewer key removed (JSON lines lose `viewer_key`; other lines have any 32-hex-digit run replaced), kept 30 days for debugging;
+     - a diagnostic, `quarantine/v1/<raw key>.json`, kept 30 days. For each rejected line (up to 200) it holds only the line's number, its length, the error (`not-json`, `not-an-object`, `invalid-event`) and, for a JSON object, its top-level field names with each value's type and length. **No value is kept, at any depth**, so a viewer key nested anywhere never reaches quarantine. Field names are cut to 64 characters and any run of 32 or more hex digits in them is replaced;
      - a receipt, `rejects/v1/<raw key>.lines=<n>`.
 
-     A redelivered step writes the same receipt again, so lines are neither lost nor counted twice. Each run sums the receipts into one Errors page item (`analytics-lake-rejected`) and deletes them only after the Errors page accepted it. Unreadable or unknown-schema lines found while counting go into the same item.
+     A redelivered step writes the same receipt again, so lines are neither lost nor counted twice.
+   - **A file that can't be decoded** (a corrupt or truncated gzip) is set aside instead of stalling every run: a diagnostic `quarantine/v1/<key>.corrupt.json` (key, size and error class, no content), a receipt `rejects/v1/<key>.corrupt`, then the file is deleted. Its events are lost and reported. An R2 read error is not corruption: the step fails and the queue retries it. The same applies to a compact part; there, its shard is counted again without it.
+   - **The Errors page hears of every rejected line.** Each run reports its receipts, plus the unreadable or unknown-schema lines found while counting, as an item `analytics-lake-rejected:<hash of what it counts>`. The same set reported again (a redelivered run, or a post whose answer was lost) updates the same item, and a different set is its own item, so an older run's report that arrives late still adds its lines and is never discarded as stale. The receipts are deleted only after the Errors page accepted the report: a run whose reporter has no URL or key, or whose post failed, keeps them for the next run.
    - The raw files are deleted once their parts and receipts exist.
 2. **Count.** One day shard at a time: its event parts, then its viewer pairs. Each `event_id` is counted once.
    - Each step has a budget: 100 list calls, 200 part reads, 200,000 lines and 64 MB of text. Parts are streamed, never held whole, and a step that runs out inside a part stops at a line and the next step goes on from there.
-   - Progress (seen ids, viewer pairs, sums) is checkpointed in R2 as segments of 20,000 entries, with an index written last.
+   - Progress (seen ids, viewer pairs, sums) is checkpointed in R2 as segments of 20,000 entries, with an index written last. The checkpoint records the etag and size of the part it stopped inside. If, on resume, that part is gone or is another version, the shard is counted again from its first part, so a count never mixes two versions of a part.
    - A finished shard is written as sorted segments of 2,000 rows, with a fingerprint of its rows.
    - A shard may hold at most 150,000 entries (distinct events, viewer pairs and totals together); above that the run fails loudly (see [§5](#5-scale-triggers)). At that cap the worst case uses about 32 MB; a test runs it under a capped heap.
    - A day whose viewer counts are already final (its pairs are deleted) is counted without them, and keeps its counts.
 3. **Publish.** For today and the four days before, each day is published as a new **generation**.
    - **Write.** The shards' sorted segments are merged in key order, 5,000 rows per step, into `lake_totals` and `lake_viewer_days` under the run's generation (its snapshot time). A day whose fingerprint has not changed is not written again.
-   - **Switch.** One upsert of the day's `lake_days` row points `gen` (and `viewers_gen`) at the new generation. It applies only over an older run's row (`checked_at`), so a run never replaces a newer one.
+   - **Switch.** One upsert of the day's `lake_days` row points `gen` (and `viewers_gen`) at the new generation. It applies only over an older run's row (`checked_at`), so a run never replaces a newer one. Once a day's viewer counts are final, `viewers_gen` never changes again, checked against the stored row inside the upsert. A newer run may have started counting before an older one finalized the day and deleted its pairs, so it saw none or only some of them; its viewer counts are never published.
    - **Readers** join `lake_days` and read only the active generation, in one statement. They therefore see a whole run's totals or the previous run's, never a mix.
-   - **Reclaim.** Generations that can no longer become active are deleted in pages of 2,000 rows: those older than the active one, and any a dead run left (over 3 hours old).
+   - **Reclaim.** Generations that can no longer become active are deleted in pages of 2,000 rows: those older than the active one, those no newer than the day's `checked_at` (the switch is fenced on it, e.g. viewer counts kept out because the day's were final), and any a dead run left (over 3 hours old).
    - Late events count for 72 hours after their day. The oldest of the five days is then **final**: its viewer counts are final too, and its viewer pairs are deleted from R2 in the same run.
    - Every read, write and delete uses a primary-key or index range. Nothing scans a table; a test checks the query plans.
 4. **Retention.** Days past their keep period are deleted in bounded pages.
@@ -95,7 +97,7 @@ Every step does bounded work and holds bounded memory (a Worker has 128 MB).
    The comparison is tied to the generation it started on. `lake_days.gen` is checked before and after each step's pages. If the day switched meanwhile, the comparison is abandoned: the newer run gives the verdict.
 
    The verdict is written to `lake_days.reconcile`, guarded on that same generation. Only once that write has landed does a mismatch open an Errors page item (`analytics-lake-reconcile:<day>`); the next clean run resolves it.
-6. **Errors page calls are awaited and versioned.** Each report and resolve carries the run's snapshot time as its version, and the store ignores any update older than the one it holds (admin-api migration 0062). Queue retries can therefore not reopen or close an item out of order.
+6. **Errors page calls are awaited and versioned.** Each report and resolve carries the run's snapshot time as its version, and the store ignores any update older than the one it holds (admin-api migration 0062). A versioned resolve also leaves its version in `error_action_versions`, whether or not it found an open item (the item may be missing or already resolved). The report's upsert checks that watermark in the same statement, so a delayed older report can't reopen an item a newer resolve closed. Queue retries can therefore not reopen or close an item out of order. Watermarks are pruned with the error data (30 days).
 7. **Checkpoints stay** until the run can no longer resume. If the job runner fails to record a success, the redelivered last step still finds them. Later runs delete checkpoints that are over 3 hours old, and a 1-day lifecycle rule removes any left over.
 
 | Table (notifications D1, migration 0025) | Holds | Kept |
@@ -139,7 +141,7 @@ The cron never queues a run while another is active, and skips a run when the la
   | raw batch files (`events/v1/`) | yes | compacted and deleted within about an hour of their arrival hour |
   | compacted events (`compact/v1/`) | no | 395 days (no hash to keep) |
   | viewer pairs (`viewers/v1/day=D/`) | yes, unlinkable from D+3 (the key is deleted) | until D+4: deleted by the first run after D+4 00:00 UTC, once D's viewer counts are final; a 5-day lifecycle rule is the backstop |
-  | quarantine copies (`quarantine/v1/`) | no (removed before copying) | 30 days |
+  | quarantine diagnostics (`quarantine/v1/`) | no (no values are kept, only field names, types and lengths) | 30 days |
   | run checkpoints (`state/v1/`) | yes, for the days being counted | deleted by a later run after 3 hours; a 1-day lifecycle rule is the backstop |
   | D1 (`lake_viewer_days`) | no, counts only | 91 days |
 
