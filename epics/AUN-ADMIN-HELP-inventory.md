@@ -6,7 +6,9 @@ Every setting an admin can change in the three admin apps, read from the code on
 
 Money values set per environment are not repeated here; the help text describes them in unit terms.
 
-Known gaps found while collecting (filed as issues): the Features page has no admin-web screen yet (the switches are listed from `packages/shared-types/src/feature-registry.ts`); the backfill "One channel" field takes a raw channel id instead of a search picker; three Auth admin mismatches (see the Auth section notes).
+Re-checked on 2026-12-03: the Features page now exists (`/features`, shipped 2026-11-24, O39) and the registry has 42 switches, not 39; the videos admin's pages were regrouped by subject on 2026-12-01 (AlUmmahNow #2217), so some page paths below moved. Counts and paths are refreshed with each area PR.
+
+Known gaps found while collecting (filed as issues): the Features page had no admin-web screen when this was read (the switches are listed from `packages/shared-types/src/feature-registry.ts`; it shipped the same day); the backfill "One channel" field takes a raw channel id instead of a search picker; three Auth admin mismatches (see the Auth section notes).
 
 ## Summary
 
