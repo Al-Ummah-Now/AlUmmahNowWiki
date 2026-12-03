@@ -6,8 +6,8 @@
 |---|---|
 | **ID** | `AUN-ADMIN-HELP` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (videos admin, shared component and content format), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (Auth admin), [AlUmmahNowCMS](../repos/AlUmmahNowCMS.md) (CMS admin) |
-| **Status** | **in progress**: spec, then the component and the Platform settings area first |
-| **Last updated** | 2026-12-03 (revision 1; re-read against `main`: the Features page exists and the admin's pages were regrouped) |
+| **Status** | **approved** by the owner on 2026-12-03 (Lawh page `open-specs`: the spec approved, [AH-D1](decisions.md#ah-d1-laws-and-store-rules-in-the-help) and [AH-D2](decisions.md#ah-d2-who-edits-the-help-text) answered). Building has not started; the component and the Platform settings area come first |
+| **Last updated** | 2026-12-03 (approved; the Features page and the admin regroup noted) |
 | **Related** | [AUN-FEATURES](AUN-FEATURES-feature-switches.md), [AUN-WORKFLOWS](AUN-WORKFLOWS-approval-workflows.md), [AUN-ADMIN-NATIVE](AUN-ADMIN-NATIVE-native-admin-app.md), [E10 surfaces](E10-fanous-design-system.md) |
 
 > Owner (chat, 2026-11-24): "for every admin setting a ? mark with tooltip and a link to help guide on admin to explain the setting and its option, not default tooltip, nope a custom full one, and the link for more is within the tooltip, every single setting, what it is, what changes, what laws or cautions or whatever its about".
@@ -110,7 +110,9 @@ Rules for the text:
 - **Laws and policies** are stated as facts with a `source` link to the official text, never as legal advice. The guide footer says "This guide describes how the setting works. It is not legal advice." in both languages.
 - **No secret values** (keys, tokens) and no internal hostnames beyond what the admin already sees.
 
-**One source, two views.** The popover and the guide render the same entry, so they cannot drift. Native admin apps ([AUN-ADMIN-NATIVE](AUN-ADMIN-NATIVE-native-admin-app.md)) read the same files: they vendor `packages/admin-help/content` at build time, the way they vendor the Fanous tokens, so the help works offline and ships with the app version it describes.
+**One source, two views.** The popover and the guide render the same entry, so they cannot drift. Native admin apps ([AUN-ADMIN-NATIVE](AUN-ADMIN-NATIVE-native-admin-app.md)) read the same files: they vendor `packages/admin-help/content` at build time, the way they vendor the Fanous tokens, so the help works offline and ships with the app version it describes. Overrides (below) apply on the web admins; a native app shows the repo text it bundled.
+
+**Admin overrides ([AH-D2](decisions.md#ah-d2-who-edits-the-help-text), decided 2026-12-03).** The default text ships in code, as above. An admin may override any entry's text (summary, tip caution, what, changes, option texts, cautions, rules) in English and Arabic from the admin, and the override is stored outside the repo the way the translation store keeps its overrides ([Glossary](../guides/glossary.md)): one object per app and area in the environment's `global_settings` bucket (`admin-help/<app>/<area>.json`) with an `overrides` list of the entry ids and fields an admin changed. Only overridden fields beat the repo text; every other field still comes from the repo, so a release that improves the default reaches every entry an admin has not touched. Saving a value equal to the default removes it from `overrides` and returns the field to the repo. Ids, anchors, option values and `sources` can never be overridden: the admin edits text, not structure. Every save is an admin audit entry (who, when, area, entry, language) and uses the same conditional write as the translation store, so two admins saving at once never overwrite each other silently. The same loader serves the popover, the guide and the `GET` the native apps read, so the three cannot drift.
 
 ## The "?" component
 
@@ -151,6 +153,7 @@ Behavior:
 2. **Every control is covered**: in the covered folders, every JSX form control (`input` other than `hidden`, `select`, `textarea`, `NumberField`, `Select`, switches) carries `data-help="<id>"` naming an existing entry, or `data-help-exempt="<reason>"` (a search box, a filter, a file picker). A control with neither fails the build with its file and line.
 3. **Every entry is used**: each id is rendered by a `<HelpTip id=…>` somewhere, so stale entries fail too.
 4. **The covered folders** start with Platform settings and grow with each area PR; the last PR covers all of `apps/admin-web/src`, and the list is removed.
+5. **Overrides change text only**: an override whose entry id or field is not in the repo content is reported on the overrides page and ignored, so a removed setting never leaves a live override behind.
 
 ## Stories
 
@@ -171,6 +174,7 @@ One PR per area per repo. Each area PR adds the content, the "?" on every settin
 | AH-10 | Site theme, sites, social, mobile apps, app config | AlUmmahNow |
 | AH-11 | Users, creators, channels, videos, playlists, categories (entity settings and action options) | AlUmmahNow |
 | AH-12 | Everything left; coverage over all of admin-web | AlUmmahNow |
+| AH-16 | Help text overrides: in each admin, an "Admin help text" screen under Settings that lists every entry of an area, shows the repo text beside the override, edits English and Arabic per field, offers "Reset to default", and writes the override object with an audit entry; the loader applies overrides to the popover, the guide and the native `GET` | AlUmmahNow, AlUmmahNowAuth, AlUmmahNowCMS |
 | AH-13 | Auth admin: vendored component, guide, all areas | AlUmmahNowAuth |
 | AH-14 | CMS admin: vendored component, guide, all areas | AlUmmahNowCMS |
 | AH-15 | Native admin apps show the same "?" from the bundled JSON when their settings screens ship | Apple, Android, Desktop |
@@ -188,7 +192,7 @@ None. This is admin-only help text with no user-facing behavior, so it ships on,
 
 ## Tests
 
-- Unit: the content loader, the coverage check (a fixture with an uncovered control fails), the Arabic digit rule.
+- Unit: the content loader, the coverage check (a fixture with an uncovered control fails), the Arabic digit rule, and the override loader (only overridden fields win; a value equal to the default is dropped; an override for an unknown id or field is ignored and listed).
 - Component: `HelpTip` opens on click, Enter and Space; Esc closes and returns focus; hover preview on a fine pointer only; `aria-expanded`; axe clean in en and ar, light and dark.
 - E2E on the local stack: open a "?" on a phone viewport and check the popover's box is inside the viewport; follow Learn more to the anchor; search the guide.
 
@@ -198,13 +202,13 @@ Static text bundled with each admin: no database reads, no AI calls, no new serv
 
 ## Legal and safety
 
-- Help text states what laws and store rules say, with a link to the official source; it never tells an admin what is legal for them. A fixed footer says it is not legal advice.
+- Help text states what laws and store rules say, with a link to the official source; it never tells an admin what is legal for them. A fixed footer says it is not legal advice ([AH-D1](decisions.md#ah-d1-laws-and-store-rules-in-the-help), decided 2026-12-03).
 - Each `rules` entry is checked by the cross-provider reviewer against its source; the entry records the source URL.
 - No personal data, no secrets in content.
 
 ## Owner decisions
 
-1. **AH-D1: Legal and policy notes in the help.** (a) State the rule as a fact, link the official source, and show a "not legal advice" footer; (b) leave laws out and only describe behavior; (c) have counsel review each note before it ships. **Recommendation: (a)**, because the owner asked for "what laws or cautions", (b) drops that, and (c) blocks every area PR on an outside review. The reviewer on each PR checks every note against its source, and counsel can review the whole set later without changing the design.
-2. **AH-D2: Who edits the help text.** (a) In code, through PRs (reviewed, translated, CI-checked, one source with the setting it describes); (b) editable in the admin like CMS content. **Recommendation: (a)**: the text describes code behavior and must change in the same PR as the code; the coverage check only works when both live together.
+1. **AH-D1: Legal and policy notes in the help. Decided 2026-12-03 (Lawh `open-specs`): (a).** The guide states the rule as a fact, links the official text, and every page shows a "not legal advice" footer in English and Arabic. The reviewer on each PR checks every note against its source; counsel can review the whole set later without changing the design. [Decision log](decisions.md#ah-d1-laws-and-store-rules-in-the-help).
+2. **AH-D2: Who edits the help text. Decided 2026-12-03 (Lawh `open-specs`), with the owner's note "in a db?": the default text lives in code, and admins may override any entry from the admin.** The defaults ship in code through reviewed PRs, English and Arabic together, and the build check that every setting has help stays. On top of that, an admin may change any entry's text from the admin (AH-16); the override is stored outside the repo with the translation store's override pattern: only overridden fields beat the repo text, a value set back to the default returns to the repo, and every save is audited. [Decision log](decisions.md#ah-d2-who-edits-the-help-text).
 
 Routine choices decided by the orchestrator: every admin role reads the guide; hover preview on desktop; no feature switch; the content format above.

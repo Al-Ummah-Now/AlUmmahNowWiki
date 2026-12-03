@@ -111,6 +111,8 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [TP-D3](decisions.md#tp-d3-keep-1080p-default-with-off-by-default-720p-lecture-resolution-limit) | Keep 1080p now; add an admin setting to limit lectures to 720p, off by default, for use only when R2 rendition storage passes ~10 TB | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-4`), [AUN-COST](AUN-COST-cost-monitoring.md), `apps/media` |
 | [TP-D4](decisions.md#tp-d4-remove-legacy-bunny-client-code-from-tools-now) | Remove the old Bunny client code from `AlUmmahNowTools` now (do not wait for TA-14) in a dedicated PR after auditing callers | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-5`, `TP-6`), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-14) |
 | [TP-D5](decisions.md#tp-d5-cross-platform-folder-watcher-without-localdb) | Cross-platform folder watcher (Windows, macOS, Linux, nothing extra to install); drop SQL Server LocalDB | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-7`), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-14) |
+| [AH-D1](decisions.md#ah-d1-laws-and-store-rules-in-the-help) | Laws and store rules in the admin help: stated as facts with the official source linked and a "not legal advice" footer | **decided** | 2026-12-03 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
+| [AH-D2](decisions.md#ah-d2-who-edits-the-help-text) | Who edits the admin help text: defaults in code; admins may override any entry from the admin, stored like the translation store overrides and audited | **decided** | 2026-12-03 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
 | [LIC](decisions.md#lic-repo-licence-for-core-and-the-app-repos) | Repo licence for Core and the app repos | **open** | 2026-11-08 | Core 1.0, app repos |
 | [GDPR](decisions.md#gdpr-gdpr-defaults-retention-consent) | GDPR defaults (retention, consent) | **open** | 2026-11-07 | Epic 1 story 1.3 |
 | [AUN-AGENTS](decisions.md#agent-access-aun-agents) | Agent access (decisions `AGT-D1`–`AGT-D13`: stateless KV MCP + DO-free `2025-11-25` compat; conditional MCP Apps; open CIMD with strict validation, tier/revocation gates & audited denylist; `agentAccess` opt-in; explicit channel; caller + owner tiers; upload visibility defaults; `RequestOrigin` `m2m` + `clientId`; Service Binding + RFC 8693; 30d soft delete only, no permanent deletes; masked secrets; filtered `tools/list` + `403` step-up) | **decided** (owner answers `2026-12-02`; `AGT-D2` gated on CSP spike) | 2026-12-02 | [AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md) |
@@ -1221,6 +1223,28 @@ The folder watcher must be cross-platform, working identically on Windows, macOS
 **Sources:** Owner decision relayed via orchestrator, 2026-11-23; [Tools folder watcher research](../guides/tools-folder-watcher-research.md)
 
 ---
+
+## Admin setting help ([AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md))
+
+### AH-D1: Laws and store rules in the help
+
+**Status:** decided · **Date:** 2026-12-03
+
+The guide states each law or store rule a setting touches as a fact, with a link to the official text, and every guide page shows a "not legal advice" footer in English and Arabic. It never tells an admin what is legal for them. The reviewer on each area PR checks every note against its source; counsel can review the whole set later without changing the design.
+
+**Blocks / affects:** [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) §"Legal and safety", the content format's `rules` field
+
+**Sources:** owner answer on Lawh, page `open-specs`, decision `ah-d1-laws-in-help`, 2026-12-03 (owner request of 2026-11-24: "what laws or cautions")
+
+### AH-D2: Who edits the help text
+
+**Status:** decided · **Date:** 2026-12-03
+
+The default help text ships in code: reviewed PRs, English and Arabic together, and the build check that every setting has help. On top of that, an admin may override any entry's text from the admin (story AH-16). The override is stored outside the repo with the translation store's override pattern: only the overridden fields beat the repo text, a value set back to the default returns to the repo, and every save writes an admin audit entry. Ids, anchors, option values and sources are never overridden. The owner's note on the answer was "in a db?", read as: editable by admins, not only by the team.
+
+**Blocks / affects:** [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) §"Content model" (Admin overrides), AH-1 (the loader applies overrides), AH-16 (the overrides screen), AH-13 and AH-14 (vendored into Auth and the CMS)
+
+**Sources:** owner answer on Lawh, page `open-specs`, decision `ah-d2-who-edits-help`, 2026-12-03, with the note "in a db?"; the translation store's overrides (`packages/shared-types/src/i18n-overrides.ts`, [Glossary](../guides/glossary.md))
 
 ## Agent access ([AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md))
 
