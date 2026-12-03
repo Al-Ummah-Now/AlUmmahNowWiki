@@ -138,12 +138,12 @@ The cron never queues a run while another is active, and skips a run when the la
   |---|---|---|
   | raw batch files (`events/v1/`) | yes | compacted and deleted within about an hour of their arrival hour |
   | compacted events (`compact/v1/`) | no | 395 days (no hash to keep) |
-  | viewer pairs (`viewers/v1/day=D/`) | yes | deleted by the first run after D+4 00:00 UTC, once D's viewer counts are final; a 5-day lifecycle rule is the backstop |
+  | viewer pairs (`viewers/v1/day=D/`) | yes, unlinkable from D+3 (the key is deleted) | until D+4: deleted by the first run after D+4 00:00 UTC, once D's viewer counts are final; a 5-day lifecycle rule is the backstop |
   | quarantine copies (`quarantine/v1/`) | no (removed before copying) | 30 days |
   | run checkpoints (`state/v1/`) | yes, for the days being counted | deleted by a later run after 3 hours; a 1-day lifecycle rule is the backstop |
   | D1 (`lake_viewer_days`) | no, counts only | 91 days |
 
-  The pairs have to outlive the key by one day: views of day D arrive until D+3, and D's distinct viewers can only be counted once all of them are in.
+  Why the pairs may outlive the key (accepted 2026-12-03): views of day D arrive until D+3, so D's distinct viewers can only be counted at D+4, once all of them are in. From D+3 the key that made those hashes is deleted, and a hash whose key is gone can no longer be linked back to anyone, even by us. So the pairs live until D+4, with the 5-day lifecycle rule as the backstop.
 - **What remains:** the events hold video, channel, coarse traffic source, referrer host, surface, device class, country and campaign, the same fields the counters keep today.
 - **No IP literals.** A referrer host or embed origin that is an IP address (IPv6, or IPv4 in any spelling: dotted, hex `0x7f.0.0.1`, octal `0177.0.0.1`, short `127.1`, a single integer) is recorded as `unknown`.
   - A campaign is dropped only when a URL parser reads it as an IP address. So `2026`, `0x` and `127.1` are dropped, while `v1.2`, `launch.2` and `spring-sale.v2` are kept.
