@@ -74,6 +74,7 @@ Owner: *"We need videos to be checked before they are available, for content iss
    - embed and oEmbed, public-play, R2 public access and short links
    - the scheduler
 4. **Studio** shows **In review** in text with an icon, and "usually within 5 minutes" for the automated check (admin-editable); a flagged video reads "a reviewer will check it" with the live queue time (VR6). The owner can still watch the video and edit its metadata.
+   The five-minute admin cron retries temporary R2 failures while publishing the queue estimate. If storage stays unavailable, the previous estimate remains until a successful tick. [AlUmmahNow #2277](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2277)
 5. **Scheduled publishes** wait for approval. If the scheduled time has passed, the video publishes when it is approved (VR8).
 6. **Rejection.** The video stays private. The creator gets a reason from a fixed en/ar list, with the guideline section it breaks. They can edit and resubmit, and can appeal once; a different reviewer handles the appeal.
 7. **Live streams** are never pre-reviewed. Once a stream ends, its VOD is checked post-hoc. An NSFW hit or high risk pulls it back to In review.
