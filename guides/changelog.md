@@ -162,7 +162,7 @@ The counts come from GitHub Search and group merge activity by US Eastern date a
 ## 2026-11-19: one family of error pages in every app (proposed, held for the owner)
 
 - **Why:** the owner asked whether the site has custom error pages. Each app had its own: the videos 404 was a generic gray/blue template with a pulsing "404", Auth's error page a hard-coded navy and amber card, the CMS and scholar sites plain text.
-- **Now (PRs held for screenshots):** 404, 410, 500, 503 and a crashed page are one frosted-glass card on the lantern street inside each app's header and footer, with the same words, "Error 404" / «خطأ ٤٠٤» line, icons and actions (Go to home, Go back, Search, Try again, the reference), noindex and the real status code. Purged videos, Shorts, playlists and channels show the 410 words. See [Error pages](error-pages.md).
+- **Now (PRs held for screenshots):** 404, 410, 500, 503 and a crashed page are one solid card on the lantern street inside each app's header and footer, with the same words, "Error 404" / «خطأ ٤٠٤» line, icons and actions (Home page, Go back, Search, Try again, the reference), noindex and the real status code. Purged videos, Shorts, playlists and channels show the 410 words. See [Error pages](error-pages.md).
 
 ## 2026-11-19: Invite links sign the person straight in
 
