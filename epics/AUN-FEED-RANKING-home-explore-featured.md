@@ -6,12 +6,14 @@
 |---|---|
 | **ID** | `AUN-FEED-RANKING` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (api-videos, admin-api, admin-web, web, scheduler, processor, shared-types) |
-| **Status** | **planned**: spec only, waiting on owner decisions R1–R16, F1–F12, RV1–RV10 and RD1–RD7 |
-| **Last updated** | 2026-11-15 |
+| **Status** | **planned**: spec only, waiting on owner decisions R1–R16, F1–F12, RV1–RV10 and RD1–RD7. R2, R9 and R14 are answered by the merged E07 Discovery ranking (see §9); nothing of §3–§5 (hero, admin tuning page, A/B) is built |
+| **Last updated** | 2026-12-03 (§1 re-read against `main`; §2–§9 unchanged since 2026-11-15) |
 | **Origin** | Owner request 2026-11-15: "spec algorithm for showing videos in main page, explore for guests, registered users and channels, with or without subscriptions, and have an admin page to tune that algorithm". Same day: "cover the FEATURED video too", then "admins must be able to set the featured video MANUALLY". Later: related videos / up next, and controlled randomness plus long-tail exploration. |
 | **Review page** | [claude.ai artifact](https://claude.ai/artifact/DPqrHVEnP1SEmQ5faU2VMG) (private to the owner) |
 
-Written from AlUmmahNow `main` at `62fbbdff0`. The source wins when this page and the source disagree.
+Written from AlUmmahNow `main` at `62fbbdff0` (2026-11-15) and re-read at `22d3c8942` (2026-12-03). The source wins when this page and the source disagree.
+
+> **What changed since 2026-11-15.** Epic 7 shipped a first ranking while this spec waited (owner brief 2026-11-21, [E07 §Discovery ranking](E07-content-discovery.md#discovery-ranking)): an hourly `discovery.rank` job builds rails (`trending:day|week|month`, `popular`, `new`, `featured`, `top`) from a quality × freshness prior blended with qualified engagement, global and per language (ar, en) and per category ([AlUmmahNow #1718](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1718), merged 2026-11-21); the home page shows them between the hero and the grid, served from a precomputed snapshot ([#1723](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1723), merged 2026-11-22; [#2235](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2235), merged 2026-12-02); `/api/trending` reads them, which closed [#990](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/990); and a personal **Recommended** list exists when watch history is on. The admin page for pins, exclusions and home rail order is still the open [AlUmmahNow #1721](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1721). What this spec still adds on top: the hero (featured) rules of §3, per-audience tuning with preview-as and history of §4, the impression and co-watch measurement of §5, related and Up next (§3b), and controlled randomness (§2.9).
 
 ## Goal
 
@@ -28,13 +30,16 @@ and use no third-party AI.
 ### Home (videos app `/`)
 
 - `apps/web/src/app/[locale]/page.tsx` reads the first page on the server with
-  `fetchVideosWithPagination` → `GET /api/videos?limit=15` (default `sort=date`). **The home page is
-  newest first. There is no ranking.** Guests and signed-in viewers get the same list; `useAuth` is
-  imported but unused in `HomePageClient.tsx`.
-- Long videos and Shorts are mixed in one grid, in every language.
+  `fetchVideosWithPagination` → `GET /api/videos?limit=15` (default `sort=date`). **The grid is still
+  newest first.** Since 2026-11-22 the home page also shows ranked rails between the hero and the
+  grid (`getHomeRails` → `GET /api/discovery/home`, E07): `trending`, `popular`, `new` and category
+  rails, in the order the admin sets, each with the label the ranking reports ("New this week" while
+  too few videos have real signal). The rails are for everyone: no audience, no subscriptions, no
+  history. `useAuth` is imported but unused in `HomePageClient.tsx`.
+- Long videos and Shorts are mixed in the grid, in every language; the rails leave Shorts out.
 - The anonymous first page is edge-cached and keyed by a list generation
-  (`apps/api-videos/src/endpoints/video/videoList.ts:116-125`).
-- Above the grid: the Continue Watching shelf (history) and the hero.
+  (`apps/api-videos/src/endpoints/video/videoList.ts:116-125`); the rails come from a precomputed snapshot.
+- Above the grid: the hero, the rails and the "Your library" row (Continue watching, Watch later, Liked videos).
 
 ### Featured (hero) today
 
@@ -42,7 +47,8 @@ and use no third-party AI.
   list**: a video with `isFeatured = true`, else the newest ready landscape video, else the newest
   ready video of any shape (a Short, letterboxed).
 - **No admin or Studio tool sets `isFeatured`.** The flag exists in `packages/shared-types/src/video.ts`
-  but nothing writes it, so in practice the hero is simply the newest landscape video.
+  but nothing writes it (still true on 2026-12-03), so in practice the hero is simply the newest landscape video.
+  The E07 `featured` rail is a list under the hero, not the hero; its admin pins wait on the open #1721.
 - One video id is hard-coded as "never featured" (`HOME_HERO_EXCLUDED` in `HomePageClient.tsx:20`).
 - Everyone sees the same hero, including viewers who already watched it.
 - **Channel page:** the channel owner's `channel_spotlight` section has a trailer (for
@@ -57,13 +63,14 @@ and use no third-party AI.
   falls back to search `sort=popular, date=month` when nothing trends. `GET /api/explore` returns
   category tiles (non-empty, admin-managed order from #1423), the 12 newest channels and seasonal rails
   (`explore/seasonal.json` in the `global_settings` bucket). Live-now comes from `useLiveStreams`.
-- `/api/trending` (`apps/api-videos/src/endpoints/discovery/discovery.ts`) ranks with
-  `trendingScore` in `apps/api-videos/src/lib/discovery.ts:254`:
-  `score = 3·recentLikes + 5·recentComments + 4·log10(1 + viewsVelocity·windowHours)` with decayed
-  event weights. On a cache miss it lists the videos bucket and reads up to 500 objects, so **it ranks
-  only the first 500 keys in R2 key order** (random UUIDs, not the newest). This is issue
-  [#990](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/990). The answer is edge-cached for 120 s.
-- No personalisation; the Explore fetches send no auth.
+- `/api/trending` (`apps/api-videos/src/endpoints/discovery/discovery.ts`) reads the E07 rails
+  (`trending:day|week|month`, global, per language and per category; `lib/ranking/serve.ts`) built
+  hourly by `lib/ranking/job.ts` from `search_videos` and the `discovery_viewers`, `liked_videos` and
+  `channel_comments` tables. It no longer scans R2, so [#990](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/990)
+  is closed (2026-11-21). `?language=` asks for that language's videos only (`only:ar|en`).
+- No personalisation; Explore's trending is the same for everyone. The personal **Recommended** list
+  (`lib/ranking/personal.ts`, `/api/videos/sections/recommended`) is served only when the viewer's
+  watch history is on and is computed per request, nothing stored.
 
 ### Other lists that rank
 
@@ -114,7 +121,8 @@ and per-user indexes. What a ranking can use:
 | Likes | `likes[]` with dates inside the video JSON; NOTIFICATIONS_DB `liked_videos(user_id, video_id, liked_at)` | yes (dislikes are off) |
 | Comments | `comments[]` inside the video JSON | yes |
 | Shares | `sharesCount` exists in the type but is **never written** | no: phase 0 adds share events |
-| Impressions, click-through | **not recorded** (analytics reports them as 0) | no: phase 0 adds them (5.1) |
+| Impressions, click-through | **not recorded** (analytics reports them as 0; still true on 2026-12-03) | no: phase 0 adds them (5.1) |
+| Qualified viewers per day | NOTIFICATIONS_DB `discovery_viewers` (processor, 2026-11-21): owners, staff, test and E2E accounts, bots and autoplay never count | yes: E07's rails already read it |
 | Co-watch ("watched X, then Y") | **not recorded** | no: phase 0 adds it from the existing view event (3b.2) |
 | Watch history | R2 `watch_history/{userId}:{videoId}` (`percentageWatched`, `completed`, `lastWatchedAt`), kept 548 days, pausable (`watchHistoryPaused`) | yes, but listing R2 per request is too costly at scale |
 | Subscriptions | NOTIFICATIONS_DB `channel_subscriptions` (PK `channel_id, subscriber_channel_id`, index `user_id, created_at`); a viewer with no channel is `user:<userId>` | yes |
@@ -730,19 +738,19 @@ Each switch is on the admin page, audited, and can go back to `off` (today's ord
 | # | Question | Recommendation |
 |---|---|---|
 | R1 | Qur'an recitation: no popularity ranking (freshness, language, followed reciters only), no trending badge? | **Yes**, editable list of such categories |
-| R2 | Language: filter to the viewer's languages, or boost them? | **Filter** for long videos (UI language + chosen content languages); videos with no language and the `quran_recitation` category are shown to everyone |
+| R2 | Language: filter to the viewer's languages, or boost them? | **Answered by E07 (owner brief 2026-11-21, #1718): boost.** A language-scoped rail multiplies a match by 1, an unknown language by 0.85 and another language by 0.6 (`LANGUAGE_FACTOR`); nothing is hidden. Explore's `?language=` filter is the one exception (`only:ar|en` rails). Whether a viewer may choose several content languages is still open |
 | R3 | Subscription share on the first home page | **30 %** (7 of 24), 15 % later pages |
 | R4 | What counts as watched (excluded) | finished ≥ 90 %, or ≥ 50 % in the last 30 days |
 | R5 | Channel identity personalisation | the channel's own subscriptions + the account's history; its own videos excluded |
 | R6 | Exploration share | **10 %** home, a "New voices" rail on Explore |
 | R7 | A/B split now? | **No**; build measurement now, A/B at ~50 k daily viewers |
 | R8 | Who may preview as a specific user | **Admins only, audited**; moderators view and preview as guest |
-| R9 | "Don't personalise" switch | **Yes**, Settings › Privacy, off by default; turning it on deletes derived data |
+| R9 | "Don't personalise" switch | **Answered by E07 (#1718): the existing Pause watch history setting is the switch.** With it on there is no personalisation at all, and nothing personal is stored to delete |
 | R10 | Report threshold to drop a video from ranked surfaces | **3** distinct reporters (1 trusted) until a moderator closes them |
-| R11 | Shorts on home | **One Shorts shelf** after row 2; none in the main grid |
+| R11 | Shorts on home | **One Shorts shelf** after row 2; none in the main grid. E07 already keeps Shorts out of every rail (#1718); the shelf and the grid rule are not built |
 | R12 | Embeddings later (Workers AI bge-m3) | **Later**, phase 5, only if affinity misses across languages |
 | R13 | Topic picker for new signed-in viewers | **Not now**; reconsider with data |
-| R14 | Explore personalisation | **Language only**; subscribed channels down-weighted ×0.7 |
+| R14 | Explore personalisation | **Answered for now by E07 (#1718, #1723): none.** Explore's Trending is the same list for everyone, with a content-language filter; there is no subscription down-weighting |
 | R15 | New channels in exploration | after **24 h** and with no open moderation case |
 | R16 | www home timeline | **Keep separate** (CMS-curated); optional "videos for you" block later |
 
@@ -757,7 +765,7 @@ Each switch is on the admin page, audited, and can go back to `off` (today's ord
 | F5 | Who may pin | **admin and super admin**; moderators view (or a new "Editor" role, if wanted) |
 | F6 | Channel page with no spotlight set | **Automatic**: newest landscape in 30 days, else best watch-through |
 | F7 | Shorts as the automatic hero | **Never**; a manual pin may be a Short (letterboxed) |
-| F8 | Remove the hard-coded hero exclusion | **Yes**, move it to the "Never feature" list |
+| F8 | Remove the hard-coded hero exclusion | **Yes**, move it to the "Never feature" list (E07's `discovery_exclusions` table, written by the open #1721, can hold it) |
 | F9 | Automatic hero age limit | **7 days**, 30 when none qualify |
 | F10 | Subscribed viewers' hero | the best fresh (48 h) unwatched upload from a subscription when it scores ≥ 80 % of the best |
 | F11 | Several active pins for one audience | **Highest priority wins**; optional "rotate between pins" toggle per surface |
