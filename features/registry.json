@@ -3029,7 +3029,7 @@
         "AlUmmahNow#2280",
         "AlUmmahNow#2281"
       ],
-      "note": "Public view counts stay live; Studio totals switch to the hourly numbers and Popular/Trending read the lake once the rebuild matches the counters (owner decision 2026-12-03)."
+      "note": "Ingest and the hourly rebuild are merged (#2280, #2281) and run in shadow from 2026-12-03 (US Eastern) for 14 days. Public view counts stay live; Studio totals (#2283, held for screenshots) switch to the hourly numbers and Popular/Trending read the lake once the rebuild matches the counters (owner decision 2026-12-03)."
     }
   ]
 }

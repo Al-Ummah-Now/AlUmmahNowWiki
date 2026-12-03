@@ -6,7 +6,7 @@
 |---|---|
 | **ID** | `AUN-ANALYTICS-LAKE` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
-| **Status** | **building** (no backfill, AL-D3): L1 ingest ([AlUmmahNow#2280](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2280)) and L2 hourly rebuild ([AlUmmahNow#2281](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2281)) in review; L3 Studio reads ([AlUmmahNow#2283](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2283)) built and held for owner screenshots, switched on only after the 14-day clean run. L4 (Popular/Trending reads) start once the rebuild has run in shadow and matches the counters. |
+| **Status** | **shadow** (no backfill, AL-D3): L1 ingest ([AlUmmahNow#2280](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2280)) and L2 hourly rebuild ([AlUmmahNow#2281](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2281)) merged 2026-12-03 (US Eastern). **The 14-day shadow run starts 2026-12-03 (US Eastern)**, when main deploys them, and ends no earlier than 2026-12-17; on production it counts from the first release that carries #2281. L3 Studio reads ([AlUmmahNow#2283](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2283)) are built and held for owner screenshots, switched on only after the 14-day clean run. L4 (Popular/Trending reads) start once the rebuild has run in shadow and matches the counters. |
 | **Last updated** | 2026-12-03 |
 | **Parent** | [AUN-D1-SCALING](AUN-D1-SCALING-d1-capacity-and-scaling.md) (it replaces D1-3b) |
 | **Design** | `research/design-analytics-2026-11-24.md` (the 2026-11-24 analytics design) |
