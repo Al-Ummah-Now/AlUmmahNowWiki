@@ -4,6 +4,26 @@
 
 What changed across the Al Ummah Now repos, grouped by feature. Newest first. Each entry links the pull requests; the guides and repo pages describe how things work now.
 
+## 2026-12-02
+
+- **App downloads and agent access.** The wiki documents the downloads switch and endpoint, and records the agent access design and its decisions. [App downloads](https://github.com/Al-Ummah-Now/AlUmmahNowWiki/pull/329), [agent access design](https://github.com/Al-Ummah-Now/AlUmmahNowWiki/pull/327), [decisions](https://github.com/Al-Ummah-Now/AlUmmahNowWiki/pull/328).
+- **Discovery and media.** Discovery uses a precomputed home snapshot. Media processing retries transient reads, and caption translation retries are bounded. [Discovery](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2235), [media](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2237), [captions](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2236).
+- **Native previews.** Android published a Studio preview and Desktop published Windows, Linux and Tizen preview packages. [Android](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/releases/tag/v2026.12.02), [Desktop](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/releases/tag/v0.1.0-preview.2).
+
+## 2026-12-01
+
+- **Admin.** Pages are grouped by subject, failed jobs can be retried as a batch, and the Processing page offers a retry by video. [Navigation and jobs](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2217), [processing](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2222).
+- **Captions.** Overlapping SRT and SBV cues are accepted with a warning. The wiki describes caption title suggestions and bulk replacement. [Cue handling](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2216), [suggestions](https://github.com/Al-Ummah-Now/AlUmmahNowWiki/pull/312), [bulk replacement](https://github.com/Al-Ummah-Now/AlUmmahNowWiki/pull/315).
+- **Sign-in.** OpenAuth improved how clients reuse signing keys, and Auth and the videos platform adopted version 1.2.4. [OpenAuth](https://github.com/Al-Ummah-Now/openauth/pull/71), [Auth](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/pull/568), [videos platform](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2218).
+
+## 2026-11-30
+
+- **Import tools.** Tools published version `v2026.11.30.7`. [Release](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.11.30.7).
+
+## 2026-11-28
+
+- **Native shared library.** Core published `v0.4.0-rc.14`. [Release](https://github.com/Al-Ummah-Now/AlUmmahNowCore/releases/tag/v0.4.0-rc.14).
+
 ## 2026-11-25: Change photo answers at once; saving a channel never shows the error screen
 
 - **AlUmmahNow:** on profile edit and channel edit, Change photo opens the picker while the photo uploads (it was disabled until the upload was done), and Change photo and Change cover open it before the page has hydrated. The new photo shows at once. Uploads and removals of one photo run one after the other, the last photo picked is the one kept, and a photo picked before the profile has loaded waits for it ([#2077](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2077), open). The session's channel list is refreshed by `POST /api/session/channels`, which does not render the page again. Saving a channel left while that render was still streaming, and Firefox showed the error screen ("Error in input stream"). An error boundary ignores a page stream cut off because the page is being left. An avatar or cover upload waits for six steps one after the other instead of eight for channels and seven for profiles. The cover's buttons wear the theme's media chrome, so they read on any cover in light mode too ([#2085](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2085), open).
