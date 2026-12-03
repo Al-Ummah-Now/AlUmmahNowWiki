@@ -102,6 +102,10 @@ a committed fixture (`tests/fixtures/watch`: a title-card video with in-story En
 as tests, with their screenshots in the `*-scenarios` artifacts. The Windows CI installs ffmpeg with
 retries and stops at that step if it is missing (#66).
 
+## Agents
+
+An approved AI agent can drive the running desktop Studio (files, upload queue, encode and pre-encode, editor, titles, offline captions) through a local bridge: [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md) (planned; decisions `AGT-D14`–`AGT-D23` open). Server-side actions stay on [AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md).
+
 ## Decisions and constraints
 
 - [D3](decisions.md#d3-live-provider): Live provider (pending), see the [D3 page](D3-live-provider.md)

@@ -521,6 +521,12 @@ Every decision is **decided** as of `2026-12-02` and mirrored in [decisions.md](
 
 ---
 
+## 10a. Desktop Studio on the same computer
+
+This spec reaches only server routes. Driving the **running** desktop Studio app (local files, upload queue, hardware and pre-encode, editor, brand-kit titles, offline captions) is specified in the addendum [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md): a signed `aun-studio` stdio bridge talks to Studio over a same-user named pipe or Unix socket (no TCP port), with the same `agentAccess` switch and tier gate, per-agent consent in the app, a delegated down-scoped token for server calls, and "via <client> in Studio" audit. Its decisions continue this page's numbering as `AGT-D14`–`AGT-D23` (**open**).
+
+---
+
 ## 11. Sources
 
 ### Internal Wiki & Decisions
