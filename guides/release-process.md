@@ -12,8 +12,8 @@
 | [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) | Push to `main` | Every merge to `main`; each production release gets a `vYYYY.MM.DD[.N]` GitHub release as its record |
 | [openauth](../repos/openauth.md) | Not applicable | Merge to `master` publishes to GitHub Packages once `test` and `format` pass on that commit and a published file changed; the version comes from git tags and the commits, never a pushed commit ([openauth#27](https://github.com/Al-Ummah-Now/openauth/pull/27), [openauth#59](https://github.com/Al-Ummah-Now/openauth/pull/59)) |
 | [AlUmmahNowCore](../repos/AlUmmahNowCore.md) | Not applicable | `vX.Y.Z` (or `vX.Y.Z-rc.N` pre-release) tag on `main`, matching `Cargo.toml`, publishes the AAR, NuGet, XCFramework and a SwiftPM tag |
-| [AlUmmahNowAndroid](../repos/AlUmmahNowAndroid.md) | QA build flavour | `vYYYY.MM.DD[.N]` tag on `main`: Studio APKs and AAB on a GitHub release (pre-release key until the upload key exists); Play internal once its inputs are set ([Android#10](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/10)) |
-| [AlUmmahNowDesktop](../repos/AlUmmahNowDesktop.md) | QA build default; `vX.Y.Z-<suffix>` tag publishes a QA pre-release | `vX.Y.Z` tag creates a draft release (MSI, portable zip, `.deb`, Flatpak, Tizen) that a person publishes ([Desktop#27](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/27)) |
+| [AlUmmahNowAndroid](../repos/AlUmmahNowAndroid.md) | QA build flavour | `vYYYY.MM.DD[.N]` tag on `main`, pushed daily by CI when main is new and green ([below](#desktop-and-android-daily-tags)): Studio APKs and AAB on a GitHub release (pre-release key until the upload key exists); Play internal once its inputs are set ([Android#10](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/10)) |
+| [AlUmmahNowDesktop](../repos/AlUmmahNowDesktop.md) | QA build default; `vX.Y.Z-preview.N` tag publishes a QA pre-release, pushed daily by CI when main is new and green ([below](#desktop-and-android-daily-tags)) | `vX.Y.Z` tag creates a draft release (MSI, portable zip, `.deb`, Flatpak, Tizen) that a person publishes ([Desktop#27](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/27)) |
 | [AlUmmahNowApple](../repos/AlUmmahNowApple.md) | QA build | `vX.Y.Z` tag on `main`: notarized Studio Mac downloads on a GitHub release and iOS/iPadOS to TestFlight ([Apple#19](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/19)); GitHub hosts the update verification keys only |
 | [AlUmmahNowTools](../repos/AlUmmahNowTools.md) | One build; the app picks QA, stage or production at sign-in | `vYYYY.MM.DD[.N]` tag on `master`: tests, Windows `.msi`/`.zip`, macOS `.dmg` (arm64, x64), Linux `.deb`/`.tar.gz`, each installed and launched, then a published GitHub release ([Tools#56](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/56); [below](#alummahnowtools)) |
 
@@ -105,12 +105,36 @@ Each repo's page describes its pipeline. The common rule is that nothing goes to
 
 ### Native previews and packages
 
-- **Desktop.** A version tag runs the package build. A version with a preview suffix publishes a GitHub prerelease. A full version prepares a draft release. The December 2 preview includes Windows, Linux and unsigned Tizen packages. The [daily preview automation PR](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/123) was open at the time of this snapshot.
-- **Android.** A dated version tag builds the Studio APK and AAB. Deployed QA tests gate publishing. Play internal testing and Amazon uploads depend on store configuration. The December 2 preview contains Studio packages. The default branch release workflow is tag-triggered. The [daily release automation PR](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/92) was open at the time of this snapshot.
+- **Desktop.** A version tag runs the package build. A version with a preview suffix publishes a GitHub prerelease. A full version prepares a draft release. The December 2 preview includes Windows, Linux and unsigned Tizen packages. Since [Desktop#123](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/123) a daily workflow tags previews ([below](#desktop-and-android-daily-tags)).
+- **Android.** A dated version tag builds the Studio APK and AAB. Deployed QA tests gate publishing. Play internal testing and Amazon uploads depend on store configuration. The December 2 preview contains Studio packages. The default branch release workflow is tag-triggered. Since [Android#92](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/92) a daily workflow tags releases ([below](#desktop-and-android-daily-tags)).
 - **Apple.** A version tag builds the apps. Signing and App Store Connect configuration are required for signed distribution and TestFlight. GitHub currently hosts the update verification keys. Public app packages are **Unverified**.
 - **Core.** Version tags run the Rust and bindings release workflow. The latest release candidate is `v0.4.0-rc.14`.
 - **openauth.** The `master` publishing workflow packages changes after CI. See [the publishing workflow](https://github.com/Al-Ummah-Now/openauth/blob/master/.github/workflows/publish-github.yml).
 - **Wiki and organization profile.** The default branches publish the Markdown directly on GitHub.
+
+### Desktop and Android: daily tags
+
+Nobody tagged the native apps for three weeks after their first releases (Desktop `v0.1.0-preview.1` and Android
+`v2026.11.11`, both 2026-11-11), so a scheduled workflow tags them. Every day at 03:00 America/New_York,
+AlUmmahNowDesktop `daily-preview.yml` and AlUmmahNowAndroid `daily-release.yml` check main's head:
+
+- Main has commits since the last release tag, and every push run of that commit (CI on each platform, CodeQL)
+  finished green. Otherwise nothing happens that day.
+- Desktop pushes the next preview: `v0.1.0-preview.2` → `v0.1.0-preview.3`; after a full `vX.Y.Z`,
+  `vX.Y.(Z+1)-preview.1`. Full Desktop releases (`vX.Y.Z`, a draft release a person publishes) stay hand-tagged.
+- Android pushes the US Eastern date, `vYYYY.MM.DD`, or `.2`, `.3` when the day already has a tag.
+- The tag runs each repo's `release.yml` exactly as a hand-pushed tag does: Desktop's `update-signing` signature
+  and on-main check, Android's QA E2E gate.
+- Actions → **Daily preview** / **Daily release** → Run workflow is a dry run by default: it says which tag it would push.
+
+The workflows create the tag with a GitHub App's token. A tag pushed with `GITHUB_TOKEN` starts no workflow, and the
+**release tags** ruleset in both repos lets only the repository admin role create `v*`. **Owner setup, once:** create
+a GitHub App ("Al Ummah Now release tagger", no webhook, repository permission *Contents: Read and write* only) and
+install it on both repos; add it to each repo's **release tags** ruleset bypass list; create the environment
+`release-tagger` (deployment branch `main` only) with variable `RELEASE_TAGGER_APP_ID` and secret
+`RELEASE_TAGGER_PRIVATE_KEY`. Until then each run ends with a warning and tags nothing. A person with the admin role
+can still tag by hand at any time ([Desktop docs/RELEASE.md](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/blob/main/docs/RELEASE.md#daily-preview),
+[Android docs/RELEASE.md](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/blob/main/docs/RELEASE.md#daily-release)).
 
 ### AlUmmahNowTools
 
