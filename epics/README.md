@@ -29,8 +29,8 @@ Related pages include [Community image cards](CARDS-community-image-cards.md), [
 | Status | Epics |
 |---|---|
 | shipped | 32 |
-| in progress | 68 |
-| planned | 5 |
+| in progress | 69 |
+| planned | 4 |
 | deferred | 7 |
 | rejected | 2 |
 | **All** | **114** |
