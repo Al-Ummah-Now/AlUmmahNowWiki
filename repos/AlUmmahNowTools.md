@@ -21,10 +21,8 @@ Until TOOLS-ADMIN's app stories land, the code still has the older direct Bunny 
 | [`AlUmmahNow.Data`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.Data) | Shared models and storage |
 | [`AlUmmahNow.Importer`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.Importer) | Core import logic |
 | [`AlUmmahNow.DataImporter`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.DataImporter) | Command-line client |
-| [`AlUmmahNow.BunnyBulkUploader`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.BunnyBulkUploader) | Command-line bulk uploader |
 | [`AlUmmahNow.FileScanService`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.FileScanService) | Background scanner with a SignalR hub |
 | [`AlUmmahNow.VisualImporterUno`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.VisualImporterUno) | Cross-platform GUI |
-| [`AlUmmahNow.VisualImporterUno.UITests`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.VisualImporterUno.UITests) | GUI tests |
 | [`AlUmmahNow.Tests`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.Tests) | Tests |
 
 ## Run and test locally
