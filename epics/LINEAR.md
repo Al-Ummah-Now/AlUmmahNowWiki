@@ -48,7 +48,7 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [AUN-VIDEO-REVIEW](AUN-VIDEO-REVIEW-pre-publication-review.md) | [AUN-58](https://linear.app/hamzalabs/issue/AUN-58/aun-video-review-pre-publication-video-review-in-review-nsfw-and) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-WORKFLOWS](AUN-WORKFLOWS-approval-workflows.md) | [AUN-661](https://linear.app/hamzalabs/issue/AUN-661/aun-workflows-approval-workflows-one-system-for-sensitive-admin) | 8 | 1 | 0 | 2 | 0 | 11 |
 | [AUN-YT-IMPORT](AUN-YT-IMPORT-move-from-youtube.md) | [AUN-59](https://linear.app/hamzalabs/issue/AUN-59/aun-yt-import-move-from-youtube-a-creator-brings-their-own-channel) | 1 | 0 | 0 | 0 | 0 | 1 |
-| [AUTH-ACCOUNT-HUB](AUTH-ACCOUNT-HUB-account-hub.md) | [AUN-61](https://linear.app/hamzalabs/issue/AUN-61/auth-account-hub-account-hub-al-ummah-now-account) | 5 | 5 | 1 | 3 | 0 | 14 |
+| [AUTH-ACCOUNT-HUB](AUTH-ACCOUNT-HUB-account-hub.md) | [AUN-61](https://linear.app/hamzalabs/issue/AUN-61/auth-account-hub-account-hub-al-ummah-now-account) | 5 | 5 | 0 | 4 | 0 | 14 |
 | [AUTH-APP-PLANS](AUTH-APP-PLANS-auth-app-plans.md) | [AUN-76](https://linear.app/hamzalabs/issue/AUN-76/auth-app-plans-auth-app-plans-admin-enhancement-rbac-ui-refactor-m2m) | 6 | 1 | 0 | 0 | 0 | 7 |
 | [AUTH-ENTERPRISE](AUTH-ENTERPRISE-openauth-enterprise-features.md) | [AUN-84](https://linear.app/hamzalabs/issue/AUN-84/auth-enterprise-openauth-fork-enterprise-features) | 5 | 0 | 0 | 0 | 1 | 6 |
 | [AUTH-IDP](AUTH-IDP-identity-platform.md) | [AUN-91](https://linear.app/hamzalabs/issue/AUN-91/auth-idp-identity-platform-sso-provider-lanes-1-7) | 7 | 0 | 0 | 0 | 0 | 7 |
@@ -127,4 +127,4 @@ Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They mov
 | [TOOLS-IMPORTER](TOOLS-IMPORTER-tools-visual-importer-roadmap.md) | [AUN-555](https://linear.app/hamzalabs/issue/AUN-555/tools-importer-visual-importer-roadmap-6-sprints-milestones) | 0 | 0 | 0 | 0 | 6 | 6 |
 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) | [AUN-562](https://linear.app/hamzalabs/issue/AUN-562/tools-plans-tools-filescan-consolidation-testing-plan-encoding-and) | 2 | 1 | 0 | 1 | 1 | 5 |
 | [VP-PHASES](VP-PHASES-video-player-enhancement-phases.md) | [AUN-567](https://linear.app/hamzalabs/issue/AUN-567/vp-phases-video-player-enhancement-plan-phases-1-5-phase-nm-issues) | 1 | 0 | 0 | 0 | 2 | 3 |
-| **All** | **119 epics** | **388** | **117** | **10** | **193** | **51** | **759** |
+| **All** | **119 epics** | **388** | **117** | **9** | **194** | **51** | **759** |
