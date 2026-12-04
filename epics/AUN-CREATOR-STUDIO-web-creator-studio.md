@@ -48,6 +48,10 @@ After a render succeeds, Studio offers a download and two publishing choices thr
 - **Replace this video's media** keeps the video ID, URL, views, comments, and caption tracks. Keep serving the previous media until the new playback is ready. Realign cues through the EDL wherever the mapping is unambiguous, and flag cues that need review when edits shift or remove their source ranges. Keep the original upload and its caption timing so Studio can revert through the same processing pipeline.
 - **Save as a new video** creates a separate draft on the channel, subject to its normal upload permissions and limits. Its publishing controls follow the existing draft workflow.
 
+### Brand kit and shared files
+
+Open **Studio → Settings → Brand kit**. Account owners can edit the palette and assign a shared image as the logo and shared videos as the intro and outro. The preview uses the chosen lower-third template. Channel teammates can view the kit and download files for the active channel. Removing a file clears any brand kit selection that used it. [AlUmmahNow#2302](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2302)
+
 Each PR targets main in the order above and includes focused tests and English/Arabic Studio screenshots. The render tests check cut boundaries, audio and mixed-direction title overlays against synthetic media.
 
 ## Replacing suggested titles in bulk
