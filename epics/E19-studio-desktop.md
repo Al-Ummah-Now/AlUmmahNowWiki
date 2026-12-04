@@ -35,6 +35,8 @@ Encoding, transcription, batch upload and video editing on the desktop.
 
 Full story text and acceptance criteria are in the source spec. Bilingual (en/ar, RTL) and Epic 1 accessibility are implicit ACs for every UI story.
 
+The owner approved web parity for 19.5 and 19.9 on 2026-12-04. See the [Web Creator Studio delivery plan](AUN-CREATOR-STUDIO-web-creator-studio.md#desktop-studio-parity-on-web).
+
 ## AlUmmahNowTools is not retired
 
 An earlier version of this page planned to retire AlUmmahNowTools once Studio had folder watch and duplicate checks. The owner withdrew that on 2026-11-21: AlUmmahNowTools is the **admin** import app (bulk import into any channel without tier limits, social import and sync, captions and translation requests), signed in through Auth and working only through admin-api. See [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md). Studio's batch upload stays the creator's tool. Folder watch with approvals and SHA-256 duplicate checks are still worth adding to Studio for creators, as Studio stories in their own right.

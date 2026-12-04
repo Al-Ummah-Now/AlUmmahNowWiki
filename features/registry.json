@@ -460,6 +460,39 @@
       "note": "The first Studio shipped in v2026.11.11.4. Completing Studio (AlUmmahNow#1382) is open, held for the owner's screenshot review."
     },
     {
+      "id": "studio-web-brand-kit",
+      "name": {
+        "en": "Web Studio: brand kit and shared assets",
+        "ar": "استوديو الويب: هوية العلامة والملفات المشتركة"
+      },
+      "status": "planned",
+      "apps": ["videos"],
+      "wiki": "epics/AUN-CREATOR-STUDIO-web-creator-studio.md",
+      "note": "The owner manages the kit and shared assets for all their channels in web Studio."
+    },
+    {
+      "id": "studio-web-titles",
+      "name": {
+        "en": "Web Studio: titles and lower thirds",
+        "ar": "استوديو الويب: العناوين والأشرطة السفلية"
+      },
+      "status": "planned",
+      "apps": ["videos", "api"],
+      "wiki": "epics/AUN-CREATOR-STUDIO-web-creator-studio.md",
+      "note": "Add bilingual overlays using the brand kit, preview them and export them with the picture."
+    },
+    {
+      "id": "studio-web-timeline",
+      "name": {
+        "en": "Web Studio: video timeline editor",
+        "ar": "استوديو الويب: محرّر الخط الزمني للمرئيات"
+      },
+      "status": "planned",
+      "apps": ["videos", "api"],
+      "wiki": "epics/AUN-CREATOR-STUDIO-web-creator-studio.md",
+      "note": "Trim, cut, join, move and append clips with undo and redo on Core's EDL, then export on the server."
+    },
+    {
       "id": "studio-comments-and-channel-pages",
       "name": {
         "en": "Studio Comments, channel pages in Studio and scholar articles",
