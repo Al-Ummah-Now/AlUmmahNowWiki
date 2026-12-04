@@ -45,7 +45,7 @@ Add authenticated `GET/PUT /api/studio/projects/:videoId` for loading and saving
 
 After a render succeeds, Studio offers a download and two publishing choices through `POST /api/studio/projects/:videoId/exports/:exportId/publish`. Both pass the rendered media through the normal processing pipeline and report its progress. Retrying the same request must reuse the same processing job and destination video.
 
-- **Replace this video's media** keeps the video ID, URL, views, comments, and caption tracks. Keep serving the previous media until the new playback is ready. Realign cues through the EDL wherever the mapping is unambiguous, and flag cues that need review when edits shift or remove their source ranges. Keep the original upload and its caption timing so Studio can revert through the same processing pipeline.
+- **Replace this video's media** keeps the video ID, URL, views, comments, and caption tracks. Keep serving the previous media until the new playback is ready. Flag the video for caption timing review when edits shift or remove source ranges. Keep the original upload and its caption timing so Studio can revert through the same processing pipeline.
 - **Save as a new video** creates a separate draft on the channel, subject to its normal upload permissions and limits. Its publishing controls follow the existing draft workflow.
 
 ### Brand kit and shared files
@@ -57,6 +57,10 @@ Open **Studio → Settings → Brand kit**. Account owners can edit the palette 
 Open **Titles and lower thirds** from a video's Studio details. Add timed titles in English or Arabic, preview the result with the channel's brand kit, and use Undo or Redo for individual title edits. A finished export can be downloaded, used to replace the original video record's media or saved as a new draft. The replacement retains the source for restore. [AlUmmahNow#2303](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2303)
 
 Each PR targets main in the order above and includes focused tests and English/Arabic Studio screenshots. The render tests check cut boundaries, audio and mixed-direction title overlays against synthetic media.
+
+### Video timeline
+
+Open **Studio → Content → Videos → Edit video timeline**. Trim a clip, split at the playhead, cut a range, join consecutive clips from the same source, move clips, or append a ready video from the channel. Undo and Redo apply to timeline edits and title changes. The source resolver at `GET /api/studio/projects/:videoId/sources/:sourceId` checks channel access. Studio can preview the retained source after a replacement, and Restore original media remains available while working on a newer edit. [AlUmmahNow#2304](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2304)
 
 ## Replacing suggested titles in bulk
 

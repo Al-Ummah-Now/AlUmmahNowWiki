@@ -489,9 +489,10 @@
         "en": "Web Studio: video timeline editor",
         "ar": "استوديو الويب: محرّر الخط الزمني للمرئيات"
       },
-      "status": "planned",
+      "status": "building",
       "apps": ["videos", "api"],
       "wiki": "epics/AUN-CREATOR-STUDIO-web-creator-studio.md",
+      "prs": ["AlUmmahNow#2304"],
       "note": "Trim, cut, join, move and append clips with undo and redo on Core's EDL, then export on the server."
     },
     {
