@@ -55,11 +55,14 @@ The release spec `apps/web/e2e/release/agent-mcp.spec.ts` (AlUmmahNow#2296) runs
 4. The account signs out of all devices (Auth `/account/sign-out-all`). The same call is refused with 401 within 90 seconds, and the refresh token no longer works.
 5. Cleanup: the override goes back to none and the run account is erased (the run's teardown checks it is gone).
 
+A manual QA run (`release-e2e.yml` dispatched with `env=qa`, AlUmmahNow#2297) also gets the seeded QA super admin (`qa-superadmin`, the admin E2E suite's account, password from the `QA_SEED_PASSWORD` secret). When the switch is off, that account turns `agentAccess` on for the run with `PUT /api/features/agentAccess`, step 3 checks the full `aun_whoami` answer plus a second read-only tool, `aun_list_channels`, and cleanup puts the switch back as it was. Stage and release runs never get that account.
+
 Revocation is checked through sign-out everywhere. The per-app Revoke access in Account Hub (AlUmmahNowAuth#584) is held for the owner's review.
 
 | Date | Env | Run | Result |
 |---|---|---|---|
 | 2026-12-03 | QA | 47238270335, 47238952149 | Pass. The `agentAccess` switch is off, so step 3 got the gate's `feature_off`; the refusal after sign-out and the dead refresh token passed; run accounts erased |
+| 2026-12-03 | QA, switch on for the run | 47245367089 | Pass. The QA super admin turned `agentAccess` on; `aun_whoami` answered for the run account as `aun-cli`, `aun_list_channels` answered; after sign-out everywhere the call was refused with 401 within 90 seconds and the refresh token failed; the switch went back to off, the override was cleared and the run accounts were erased |
 | 2026-12-03 | stage | 47238873362 | Not run yet. Stage has Auth's agent access on, but not the videos agent backend (AlUmmahNow#2257) or the gateway: step 1 got 404 and `mcp.stage` doesn't exist. Both reach stage with the next release tag, whose stage E2E runs this spec; run accounts erased, nothing written |
 
 ---
