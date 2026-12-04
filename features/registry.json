@@ -465,9 +465,10 @@
         "en": "Web Studio: brand kit and shared assets",
         "ar": "استوديو الويب: هوية العلامة والملفات المشتركة"
       },
-      "status": "planned",
+      "status": "building",
       "apps": ["videos"],
       "wiki": "epics/AUN-CREATOR-STUDIO-web-creator-studio.md",
+      "prs": ["AlUmmahNow#2302"],
       "note": "The owner manages the kit and shared assets for all their channels in web Studio."
     },
     {
