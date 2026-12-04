@@ -36,6 +36,15 @@ Make the backend safe and complete for public native clients on every platform.
 
 Full story text and acceptance criteria are in the source spec. Bilingual (en/ar, RTL) and Epic 1 accessibility are implicit ACs for every UI story.
 
+
+### Desktop crash reports and privacy
+
+Viewer and Studio on Windows and Linux, and Admin on Windows, offer **Send crash reports** in Settings. It is on by default and independent of usage diagnostics, which is off by default wherever offered.
+
+A report includes the app and version, platform, OS version, app language, time of the crash, exception type, and a scrubbed error message and stack trace. No account identifier, authorization credentials, or personal home-folder names are sent. Full diagnostic logs stay on the device. The delivery envelope uses one random identifier for the batch, event and per-event session fields, a send timestamp, fixed crash labels, and a fingerprint for grouping. The identifier is fresh for each occurrence and stays the same on retry.
+
+The app saves pending reports locally. The separate reporter checks the saved setting before sending to the first-party telemetry endpoint over HTTPS and removes a pending file after successful delivery. Turning crash reporting off stops new sends and deletes unsent reports. The Errors page groups repeated crashes and counts individual occurrences.
+
 ## Decisions and constraints
 
 - [D2](decisions.md#d2-video-delivery): Video delivery (decided), see the [D2 page](D2-video-delivery.md)
