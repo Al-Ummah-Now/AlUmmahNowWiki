@@ -477,9 +477,10 @@
         "en": "Web Studio: titles and lower thirds",
         "ar": "استوديو الويب: العناوين والأشرطة السفلية"
       },
-      "status": "planned",
+      "status": "building",
       "apps": ["videos", "api"],
       "wiki": "epics/AUN-CREATOR-STUDIO-web-creator-studio.md",
+      "prs": ["AlUmmahNow#2303"],
       "note": "Add bilingual overlays using the brand kit, preview them and export them with the picture."
     },
     {

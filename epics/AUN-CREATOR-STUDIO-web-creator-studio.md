@@ -52,6 +52,10 @@ After a render succeeds, Studio offers a download and two publishing choices thr
 
 Open **Studio → Settings → Brand kit**. Account owners can edit the palette and assign a shared image as the logo and shared videos as the intro and outro. The preview uses the chosen lower-third template. Channel teammates can view the kit and download files for the active channel. Removing a file clears any brand kit selection that used it. [AlUmmahNow#2302](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2302)
 
+### Titles and publishing
+
+Open **Titles and lower thirds** from a video's Studio details. Add timed titles in English or Arabic, preview the result with the channel's brand kit, and use Undo or Redo for individual title edits. A finished export can be downloaded, used to replace the original video record's media or saved as a new draft. The replacement retains the source for restore. [AlUmmahNow#2303](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2303)
+
 Each PR targets main in the order above and includes focused tests and English/Arabic Studio screenshots. The render tests check cut boundaries, audio and mixed-direction title overlays against synthetic media.
 
 ## Replacing suggested titles in bulk
