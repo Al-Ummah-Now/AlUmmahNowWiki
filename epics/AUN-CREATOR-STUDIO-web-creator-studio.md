@@ -7,7 +7,7 @@
 | **ID** | `AUN-CREATOR-STUDIO` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **in progress**: Studio shipped in `v2026.11.11.4`; completing it (Comments, and Posts, Playlists, Customisation and Settings moved into Studio) is open in [AlUmmahNow#1382](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1382), held for the owner's screenshots |
-| **Last updated** | 2026-11-30 |
+| **Last updated** | 2026-12-04 |
 
 > Spec merged ([#476](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/476)); the Studio stack #478–#498 merged 2026-11-11 as [#498](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/498). Since then: bulk rename and edit ([#765](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/765), [#809](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/809), [#812](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/812)), creator trash ([#764](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/764)), Studio Live ([#872](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/872)), and the Videos list from cache ([#794](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/794)). In review (WEB-6, 2026-11-14): Studio **Comments** ([#771](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/771)): one inbox for a channel's video and post comments with Inbox, Held and Removed (kept 90 days), search and filters, bulk approve, remove, restore, pin and heart, replies as the channel and per-channel blocks, all by channel role (`comment.moderate`), backend [#1388](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1388); Posts, Playlists, Customisation and Settings moved into Studio with 301s from `/settings/channel/*` ([#772](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/772)) and the scholar Write article / My articles links ([#744](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/744)), [#1382](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1382), held for owner screenshots; channel editors and managers without a tier of their own upload under the owner's tier ([#759](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/759), [#1369](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1369)). The native Studio apps are tracked in [Epic 18](E18-studio-mobile.md) and [Epic 19](E19-studio-desktop.md).
 
@@ -30,6 +30,33 @@ Platform-wide constraints that apply to every epic:
 The editor uses the shared site header and a sticky Save and Back to videos bar in English and Arabic. The bar shows unsaved changes and asks before discarding them. The Videos list is the return destination, and its Upload action remains available there. Add to playlist lives in the Playlists section of the form.
 
 A saved caption title suggestion appears inside the matching language fields when the editor opens. Accept fills the fields for review before Save. Dismiss persists for that video and removes its ready badge from the Videos list. Suggest appears when captions are available and the video has no stored suggestion or dismissal. The workflow applies to placeholder titles. [Editor follow-up](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2168) · [Title suggestions in Studio and Tools](TOOLS-ADMIN-admin-import-tool.md#suggestions-from-transcripts-owner-2026-11-21)
+
+## Desktop Studio parity on web
+
+The owner approved **editor, titles and brand kit on web** on 2026-12-04 (Lawh page `al-ummah-now/waiting-prs-2026-12-04`, decision `studio-web-parity`). Use the existing web Studio Fawanees / Lantern Glass components, with English and Arabic, RTL controls and a left-to-right time axis in both languages. On-device captions and pre-encoding stay desktop-only under [D10](decisions.md#d10-transcription-location) and [D11](decisions.md#d11-who-encodes-renditions).
+
+| Order | Story | API and acceptance |
+|---|---|---|
+| 1 | Brand kit and shared assets | Reuse `GET/PUT /api/studio/brand-kit`, `GET/POST /api/studio/assets` and `GET/DELETE /api/studio/assets/:assetId` with the active channel header. All channels and their teams read the owner's kit and files. The account owner can edit the bilingual name, palette, logo, intro, outro, lower-third template and watermark settings, and upload or remove assets within the existing quotas. [Server #1386](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1386) · [Desktop #45](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/45) |
+| 2 | Titles and lower thirds | Start from one stored source. Use the kit endpoints for defaults and the new project/export APIs below for versioned EDLs. Add, edit, move, retime, remove, undo and redo titles. Preview a centred title or a bar, box or minimal lower third with the kit's colours, side and logo. Shape Arabic and English lines independently and burn them into the export. Ship both publishing choices with this story. [Desktop #48](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/48) |
+| 3 | Video timeline | Extend the same project/export APIs to trim, split and ripple cut, join eligible clips, move and append clips, and undo or redo each edit atomically. Test identical EDL operations and flattened results against Core fixtures. Keep projects portable by resolving source bindings separately from the EDL. Carry caption timing through cuts and other timeline edits when replacing media. [Desktop #46](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/46) · [Core #43](https://github.com/Al-Ummah-Now/AlUmmahNowCore/pull/43) · [Core #46](https://github.com/Al-Ummah-Now/AlUmmahNowCore/pull/46) |
+
+Add authenticated `GET/PUT /api/studio/projects/:videoId` for loading and saving a Core EDL v1 draft with revision checks. Add `POST /api/studio/projects/:videoId/exports` and `GET /api/studio/projects/:videoId/exports/:exportId` to queue a saved revision and report progress, failure or a private download. The server verifies channel edit permissions on the project and access to every source and logo, then resolves stored media IDs and snapshots the render inputs. The media renderer uses the validated EDL's millisecond ranges, composites titles with Arabic shaping, and writes an MP4 to private storage. Repeat requests for the same export are safe to retry.
+
+After a render succeeds, Studio offers a download and two publishing choices through `POST /api/studio/projects/:videoId/exports/:exportId/publish`. Both pass the rendered media through the normal processing pipeline and report its progress. Retrying the same request must reuse the same processing job and destination video.
+
+- **Replace this video's media** keeps the video ID, URL, views, comments, and caption tracks. Keep serving the previous media until the new playback is ready. Realign cues through the EDL wherever the mapping is unambiguous, and flag cues that need review when edits shift or remove their source ranges. Keep the original upload and its caption timing so Studio can revert through the same processing pipeline.
+- **Save as a new video** creates a separate draft on the channel, subject to its normal upload permissions and limits. Its publishing controls follow the existing draft workflow.
+
+### Brand kit and shared files
+
+Open **Studio → Settings → Brand kit**. Account owners can edit the palette and assign a shared image as the logo and shared videos as the intro and outro. The preview uses the chosen lower-third template. Channel teammates can view the kit and download files for the active channel. Removing a file clears any brand kit selection that used it. [AlUmmahNow#2302](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2302)
+
+### Titles and publishing
+
+Open **Titles and lower thirds** from a video's Studio details. Add timed titles in English or Arabic, preview the result with the channel's brand kit, and use Undo or Redo for individual title edits. A finished export can be downloaded, used to replace the original video record's media or saved as a new draft. The replacement retains the source for restore. [AlUmmahNow#2303](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2303)
+
+Each PR targets main in the order above and includes focused tests and English/Arabic Studio screenshots. The render tests check cut boundaries, audio and mixed-direction title overlays against synthetic media.
 
 ## Replacing suggested titles in bulk
 
