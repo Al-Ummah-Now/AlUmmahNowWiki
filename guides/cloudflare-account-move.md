@@ -142,6 +142,58 @@ Maintenance leaves admin-api's error ingest (`POST /internal/errors`) open so th
 3. Dispatch the same cutover again with the same state bucket. The journal resumes at the first unfinished step. Inspect `cutover.jsonl` and the underlying CI run before retrying a failed phase. Reconcile ambiguous writes such as a partially imported D1 database before retrying.
 4. After the registrar gate the runner switches CI credentials, merges the held configs, checks QA and stage and runs the production release. It restores SaaS hostnames, R2 settings and crons, rebuilds indexes and derived KV, re-queues the unfinished admin jobs, hands the source queues to the cutover bridge and verifies the live services.
 
+## If the registrar move happens before the cutover
+
+On 2026-12-05 the six domains were moved to the dedicated account before the cutover ran. Production was down from about 07:30 UTC (02:30 ET). Maintenance pages answered from 10:41 UTC, the real pages from about 15:50 UTC, and writes opened at 16:06 UTC (11:06 ET). This section is the path that recovered it. Use it only in that situation.
+
+What happens: the registry delegates to the target nameservers at once. While a target zone is still pending, Cloudflare's edge keeps serving the hostname from the source zone. When Cloudflare activates the target zone (about ten minutes later for `alummahnow.net`), the source zone stops serving, and every hostname a Worker serves returns an error until that Worker runs in the target. Nothing in the source can answer for those hostnames again.
+
+`dns-interim` does not help after activation. It adds DNS-only A and AAAA records in the target zone that carry the source edge addresses. That works only while the target zone is pending. Against an active zone the edge answers 403 ("DNS points to prohibited IP"). Remove the records with `interim=remove`.
+
+Production goes first, alone. QA and stage wait. Run each step in the **Cloudflare account move** workflow with `env=prod` and `dry_run=false`, one run at a time (the workflow keeps only one waiting run). The **Cloudflare account move - side job** workflow runs next to a long step: it never takes the state lock.
+
+1. `dns-prepare` (`APPLY dns-prepare prod`), then `secrets-relay` (`APPLY secrets-relay prod`).
+2. `freeze/drain` with `allow_freeze=prod` and `source_ingress=closed`. The source hostnames are dead, so a hostname that no longer answers as the application passes the maintenance check; one that still answers must show maintenance. The counter drain and the dead-letter report reach the source Workers through service bindings.
+3. Side job `stubs` (`APPLY stubs prod`). It creates every production Worker the target lacks as a stub and attaches the custom domains, so each hostname answers 503 with a valid certificate, `Retry-After` and a short English and Arabic message (HTML for pages, JSON for APIs) while the copy runs. A stub has no binding and no route.
+4. The two media buckets (about 2 TB) through Super Slurper **from the dashboard** of the dedicated account. The API refuses to start those jobs (403), and the copy on a runner is far too slow for that size. Check the result with the side job `copy` (`APPLY copy <bucket>`): it copies only keys the target lacks, so a finished bucket reports nothing to copy.
+5. `data-copy` with `copy_mode=final`, `allow_freeze=prod`, `source_ingress=closed` and `defer_buckets=al-ummah-now-media,al-ummah-now-media-originals`. It copies and verifies every other bucket, every D1 database row by row, and the selected KV namespaces.
+6. `go-live` (`APPLY go-live prod`) with `phase=recreate-hostnames,rotate-plain-secrets`. It restores the R2 custom domains and event notifications (thumbnails and public media) and generates the plain secrets.
+7. The **Cloudflare account move - first deploy** workflow with `confirm=DEPLOY prod`. It builds Auth, the videos apps, CMS and the sites from the refs production runs, applies the committed ID maps to each checkout in the runner, and deploys with the target credentials. It needs no GitHub token of its own and does not need the held config PRs merged. `only` re-runs one repository. The real Workers replace the stubs and keep their custom domains.
+8. `go-live` with `phase=enable-target-writes,resume-target,bridge-source-queues`. Writes open on the target, crons are restored, each unfinished admin job gets one delivery, and the cutover bridge sends what the paused source queues still hold.
+
+The freeze disables the GitHub-scheduled production workflows. `resume-target` leaves them off: until the organization's `CLOUDFLARE_*` secrets point at the dedicated account they would read and clean the frozen source. Switch the secrets, merge the four held config PRs, then run `go-live` with `phase=restore-workflows`. The release pipelines work again from that point. Until then a push to `main` that changes application code still tries to deploy QA into the old account: cancel that run.
+
+If the freeze or the copy fails, the workflow's cleanup step thaws the source. With the source hostnames dead a thaw brings no traffic back, so fix the cause and run the step again.
+
+### What the first deploy into a new account ran into
+
+Each of these stopped the recovery once. All are handled in the tooling now, except where an owner step is named.
+
+| Problem | Sign | Answer |
+|---|---|---|
+| The production snapshot was older than the newest resources | The search database was marked "rebuild" and not copied; two queues, one bucket, and the MCP Worker with its KV namespaces were never provisioned | Every D1 database is always copied. Run `inventory` again before a cutover. After the registrar move `inventory` keeps everything the earlier snapshot recorded and only adds what it lacks (see below) |
+| Queue creation is flaky | `POST /queues` answers 500, code 10013 | Side job `ensure-queues` (`APPLY queues`, names in `bucket`) tries three times per queue. Both queues were created on a later attempt |
+| A new account only allows SQLite-backed Durable Objects | Deploy fails with code 10099, "key-value backed Durable Object namespaces is no longer supported" | Every class is declared with `new_sqlite_classes`. The migration tags did not change, so the old account's Workers were not migrated again |
+| The `alummahnow.org` zone had no Cloudflare for SaaS | The sites Worker's own-domain route (`*/*`) is refused with code 10022, and Wrangler sends the routes as one set, so every site answers 522 | The first deploy retries the sites Worker without that route. **Owner step:** enable Cloudflare for SaaS on `alummahnow.org` in the dedicated account, then run the first deploy with `only=ui` |
+| A release older than the write freeze has no maintenance endpoint | `resume-target` waits for `cms.alummahnow.net` to report maintenance off and gets 404 | The go-live resume passes such a host and names it in the log |
+| KV accepts no list limit under 10 | The final copy fails with code 10028 | The checkpoint check lists with a limit of 10 |
+| A plain `inventory` run on the frozen source replaced the snapshot | The old account still lists a moved zone, so the step did not see that the zones had left; the new snapshot recorded the cleared crons and the paused queues as the settings | No effect on production: the target's crons come from the Wrangler configs on every deploy, and provisioning reads only retention and delivery delay from a queue. `inventory` now keeps the earlier snapshot whenever the environment is frozen. Do not thaw the old production account: the snapshot no longer holds its crons |
+
+### Cloudflare Access
+
+Neither account uses Cloudflare Access. The side job `access` (read-only, both accounts) reported `access.api.error.not_enabled` for the old and the new account on 2026-12-05: no Zero Trust organization, so no application, identity provider or service token. Each admin hostname is protected by its own sign-in, as before. Run the job again before the QA and stage moves if Access is ever turned on.
+
+### Bringing the snapshot up to date after the registrar move
+
+A resource that joined the configs after the snapshot is brought over like this, with production already live on the target. The MCP Worker came over this way on 2026-12-05, with its two KV namespaces and its Secrets Store secret:
+
+1. `inventory` with `env=prod`. The frozen source shows cleared crons and paused queues, and a source that no longer lists the zones shows no DNS records, rules or custom domains. For a frozen environment the step therefore keeps everything the earlier snapshot recorded and adds only what it lacks. It refuses to drop a resource or Worker.
+2. `provision` with `env=prod`. It creates only what is missing. Download the run's artifact and commit the new `scripts/cf-move/id-maps/prod.json` (no existing ID may change).
+3. `secrets-relay` with `env=prod`.
+4. The first deploy workflow with `only=app`. Its secrets check must pass.
+
+Afterwards `dns-review` (`dry_run=true`) lists every record of the old account with what serves it. Compare the production names with the new nameservers: on 2026-12-05 every production hostname answered, and the MX and TXT records matched in number.
+
 ## Retire only after verification
 
 Wait at least 30 days after successful verification. Recheck the target and get explicit owner confirmation per environment. Dispatch `retire` with `RETIRE retire qa`, `RETIRE retire stage` or `RETIRE retire prod`. It refuses to run until the cutover bridge has run 13 hours and every bridged source queue is empty, and removes the bridge last. The shared store, zones, unrelated resources and all `al-ummah-now-csam-evidence*` buckets remain in place. Retain evidence and its per-object verification logs under the one-year preservation policy.
