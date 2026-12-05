@@ -7,7 +7,7 @@
 | **ID** | `AUN-COST` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **in progress** |
-| **Last updated** | 2026-12-01 |
+| **Last updated** | 2026-12-05 |
 
 > Spec merged (#266, 2026-11-08); phases P0–P4 are open issues #268–#272. On 2026-11-12 a first slice landed: the `apps/cost-monitor` collector (deployed by every release) feeds platform analytics per environment to the admin **Operations** page ([#974](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/974), [#976](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/976)), per the [admin analytics design](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/admin/LIVE_OPS.md). The Delivery page has daily cost inputs per source ([#896](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/896)). QA's own usage was cut in [#863](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/863). On 2026-11-14 COST-1 ([#1400](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1400), owner: "build infra, set a place in admin to set token") added the videos admin **Costs** page: super admins set a read-only Cloudflare token and optional Bunny and Resend keys there (AES-GCM sealed, only the last 4 shown, audited, with a connection test); the collector runs through a queue with retry and a DLQ (failures on the Errors page with Retry) and adds Containers, Bunny billing and Resend; the page shows month to date against the budget, the forecast, products, environments and top movers; budget, spike and weekly digest alerts go by email to admins who opt in and to the Errors page, with thresholds edited on the page. With no token it says so and nothing fails. On 2026-11-22 COST-GAPS ([AlUmmahNow#1729](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1729), building, stacked on [AlUmmahNow#1665](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1665)) makes Costs cover every platform cost:
 - **Every Cloudflare invoice line:** a billing model of 23 meters, with allowances applied once per account per month and whole-unit billing. A unit test reproduces the 2026-10-23 → 11-21 invoice line by line, to the cent.
@@ -28,6 +28,12 @@ On 2026-12-01 the owner asked whether Costs covers the whole Cloudflare bill ($5
 - **Every bill line:** a test rebuilds the 2026-12-01 bill line by line, and its total, to the cent.
 - **The whole account:** with **Account › Billing › Read** on the token, each line also shows the whole account's usage and the other projects' share, plus what the account has been billed so far. That permission is optional, because it also exposes payment details. Without it, the page says so and nothing fails.
 - **Token:** listing the container apps needs **Account › Containers › Read** on the read-only Cloudflare token. Without it, the collector now flags that permission by name, where it used to show $0.
+
+## Admin dashboard
+
+Admins with Costs access can see month-to-date spend, the monthly budget, the month-end forecast, the three largest cost lines and billed meters at or above 70% of their included allowance. The card uses the Costs overview data. It uses whole-account allowance usage when available and links to Costs or Costs › Cloudflare.
+
+Budget, projected spend, allowance and spike alerts appear in the [admin notifications inbox](../guides/admin-notifications.md), alongside their existing presence on Errors. Staff can opt into grouped hourly email. [Implementation PR](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2309)
 
 ## Goal
 
