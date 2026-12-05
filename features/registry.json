@@ -2,6 +2,36 @@
   "version": 1,
   "features": [
     {
+      "id": "admin-notifications",
+      "name": {
+        "en": "Admin notifications",
+        "ar": "إشعارات الإدارة"
+      },
+      "status": "building",
+      "apps": [
+        "videos-admin"
+      ],
+      "wiki": "guides/admin-notifications.md",
+      "prs": [
+        "AlUmmahNow#2309"
+      ]
+    },
+    {
+      "id": "admin-dashboard-costs",
+      "name": {
+        "en": "Costs on the admin dashboard",
+        "ar": "التكاليف في لوحة الإدارة"
+      },
+      "status": "building",
+      "apps": [
+        "videos-admin"
+      ],
+      "wiki": "epics/AUN-COST-cost-monitoring.md",
+      "prs": [
+        "AlUmmahNow#2309"
+      ]
+    },
+    {
       "id": "videos-and-shorts",
       "name": {
         "en": "Videos and Shorts",
