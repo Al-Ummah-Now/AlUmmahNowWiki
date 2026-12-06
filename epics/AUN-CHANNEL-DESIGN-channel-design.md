@@ -105,7 +105,7 @@ interface PublishedChannelDesign extends ChannelDesignInput {
 
 **The platform's theme.** With `themeRef: null` the colours are derived against the site's theme at publish time, recorded as `derivedFor`. A surface applies them only while that theme is the one shown; after the site theme changes, the channel shows the theme's own colours until the owner publishes again. A colour is never shown on a theme it was not checked against.
 
-**Undo.** Studio keeps an undo stack for the draft in the session (Ctrl+Z / ⌘Z, and the Undo button). After a publish, the toast offers **Undo publish** for 10 seconds, and History lists every version with **Restore** (it copies that version into the draft; the owner publishes it).
+**Undo.** Studio keeps an undo stack for the draft in the session (Ctrl+Z / ⌘Z, and the Undo button). After a publish, the toast offers **Undo publish** for 10 seconds, and History lists every version with **Restore**: after a confirm it publishes that version again as a new version, through the same publish job (`POST /api/channels/:id/design/restore`), and the draft is left as it was. Undo publish is a Restore of the version before.
 
 **Erasure and moves.** The design objects are under the channel's prefix, so channel deletion removes them and a channel move carries them (they belong to the channel, not the account).
 
@@ -129,8 +129,9 @@ The contrast preview in Studio shows each token on each surface with its ratio a
 
 ## 6. Theme and modes: the channel prevails
 
-- **Hard load.** Middleware marks channel routes (`/{locale}/@{handle}`, `/{locale}/channels/{id}`, every tab) with a request header. The root layout reads the channel through the same cached loader the page uses (no extra read), and the first HTML already has the channel's `data-theme`, its mode class and its accent and font styles. There is nothing to swap after paint.
-- **Modes.** With `light` or `dark`, the theme provider is forced to that mode on channel pages. The viewer's stored choice is not changed. The sun/moon control stays in the header and says "This channel is shown in light only" / «تُعرض هذه القناة بالوضع الفاتح فقط» (and the dark wording) instead of toggling. With `both`, the control works as everywhere.
+- **Hard load.** Middleware marks channel routes (`/{locale}/@{handle}`, `/{locale}/channels/{id}`, every tab) with a request header. The root layout reads the channel through the same cached loader the page uses (no extra read), and the first HTML already has the channel's `data-theme` and `data-site-theme` (the site's, for the way out). With one mode, an inline script placed after next-themes' own forces that mode before first paint and records the viewer's in `data-viewer-mode`. The accent and font styles render with the page. There is nothing to swap after paint.
+- **Where the colours go.** The accent tokens are set on `html[data-channel-accent]`, an attribute present only while a channel page with colours is shown, not on the channel's content. The app's colours are mapped from the theme tokens on `html` (bridge and materials CSS), and a custom property that names another resolves where it is declared, so tokens set lower down would reach almost nothing. Fonts are scoped to the channel's content (`[data-channel-design]`), so the header keeps the theme's fonts.
+- **Modes.** With `light` or `dark`, the page is forced to that mode on channel pages. The theme provider is not forced (that would persist across soft navigation): the channel scope watches the `html` class and puts the channel's mode back whenever next-themes applies the viewer's. The viewer's stored choice is not changed. The sun/moon control stays in the header and says "This channel is shown in light only" / «تُعرض هذه القناة بالوضع الفاتح فقط» (and the dark wording) instead of toggling. With `both`, the control works as everywhere.
 - **Soft navigation** (a link from a site page to a channel, and back). The channel scope applies the theme, mode and accent in a layout effect, before the new page's first paint, so the old theme is never painted with the new content. The background, surface and text colours cross-fade in 160 ms (`color-scheme` switches at the same moment, so form controls and scrollbars follow). With `prefers-reduced-motion: reduce` the swap is instant. Leaving the channel restores the viewer's theme and mode the same way.
 - **The lantern street and backdrops** follow the channel's theme (Fawanees' street only on a Fawanees channel).
 - **Accessibility first (CD-D6).** `forced-colors: active` drops the accent and theme colours (the system colours win). `prefers-contrast: more` serves a second token set clamped to 7:1 for text, or as close as the theme's surfaces allow, and never below 4.5:1. Reduced motion stops the cross-fade.
@@ -181,8 +182,8 @@ A new area next to Profile and Layout. Only people with `channel.design` see it.
 ## 10. Public render
 
 - **Web channel page**: theme, mode, accent and font from the published design (§6). The banner gets a 3 px edge in the derived `indicator`. Tabs, links, buttons, chips, the subscribe button, focus rings and highlights take the accent through the component tokens.
-- **Embeds** of the channel's videos: the player chrome uses the channel's theme and accent (player tokens), in the channel's mode.
-- **Share cards** (the OG image of the channel and of its videos): the accent bar and badges use the derived accent for the dark variant.
+- **Embeds** of the channel's videos (`/embed/v/{id}`): the frame renders in the channel's theme, accent and font from the server HTML, and in the channel's mode when it has one only (with both, the embed's own default). The design is read anonymously, like the rest of the frame.
+- **Share cards** (the channel's OG image): the card's page colour is the channel theme's page background, dark unless the channel is light only. Built-in themes only, since the card maker doesn't know an installed theme's colours. The colour is part of the stored card's key, so a new design makes a new card. Video cards are the video's thumbnail and don't change.
 - **Without a published design, or without the entitlement**: the platform default, exactly as today.
 
 ## 11. Scholar sites
@@ -258,7 +259,11 @@ A channel's scholar site uses the channel's published design: the theme, modes, 
 
 ## Status evidence
 
-- None yet: planned.
+- CD-1 tokens: AlUmmahNow #2343 (merged).
+- CD-2 entitlement: AlUmmahNow #2345.
+- CD-3 data and API: AlUmmahNow #2347.
+- CD-4 Studio editor: AlUmmahNow #2350.
+- CD-5 public render: AlUmmahNow #2354.
 
 ## Sources
 
