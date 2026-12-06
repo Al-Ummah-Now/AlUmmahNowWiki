@@ -115,9 +115,10 @@
         "AlUmmahNowAndroid#67",
         "AlUmmahNowDesktop#79",
         "AlUmmahNowDesktop#81",
-        "AlUmmahNowDesktop#87"
+        "AlUmmahNowDesktop#87",
+        "AlUmmahNowDesktop#162"
       ],
-      "note": "Server, web viewer, Studio and the native viewers, behind the liveChat, livePremieres, liveReminders and liveEvents switches, all off. #1842 carries #1841 (chat). Still to build: the calendar file (waits for AlUmmahNow#1819), writing and reporting in the apps (AlUmmahNow#1912), and seek-back (E17-9)."
+      "note": "Server, web viewer, Studio and the native viewers, behind the liveChat, livePremieres, liveReminders and liveEvents switches, all off. #1842 carries #1841 (chat). Still to build: the calendar file (waits for AlUmmahNow#1819), writing and reporting in the apps (AlUmmahNow#1912), and seek-back (E17-9). Windows and Linux Studio schedule premieres, start times and event types like web Studio (AlUmmahNowDesktop#162)."
     },
     {
       "id": "posts-playlists-sections",
