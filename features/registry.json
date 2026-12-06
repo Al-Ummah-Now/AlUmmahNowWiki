@@ -1064,7 +1064,8 @@
       "apps": [
         "videos-admin",
         "api",
-        "videos"
+        "videos",
+        "native"
       ],
       "wiki": "epics/AUN-CHANNEL-CLAIM-channel-claim-transfer.md",
       "prs": [
@@ -1072,9 +1073,10 @@
         "AlUmmahNow#1789",
         "AlUmmahNow#1792",
         "AlUmmahNow#1808",
-        "AlUmmahNow#1985"
+        "AlUmmahNow#1985",
+        "AlUmmahNowDesktop#165"
       ],
-      "note": "A move takes every record that names the owner (deleted videos, handle, posts, schedules, live keys, subscriptions), verifies itself and is checked again for 48 hours; both owners are told, with an email each."
+      "note": "A move takes every record that names the owner (deleted videos, handle, posts, schedules, live keys, subscriptions), verifies itself and is checked again for 48 hours; both owners are told, with an email each. Windows and Linux Studio send, show and withdraw the owner's move offer in the app (AlUmmahNowDesktop#165)."
     },
     {
       "id": "channel-transfer-options",
@@ -2195,16 +2197,18 @@
       "status": "building",
       "apps": [
         "videos",
-        "api"
+        "api",
+        "native"
       ],
       "wiki": "epics/AUN-CHANNEL-ROLES-channel-roles.md",
       "prs": [
         "AlUmmahNow#462",
         "AlUmmahNow#625",
         "AlUmmahNow#1374",
-        "AlUmmahNow#1389"
+        "AlUmmahNow#1389",
+        "AlUmmahNowDesktop#165"
       ],
-      "note": "Roles per action are merged (on QA, not yet released). Invitations, the team Activity log and team notifications are in review."
+      "note": "Roles per action are merged (on QA, not yet released). Invitations, the team Activity log and team notifications are in review. Windows and Linux Studio have the same team page, as Settings → Permissions (AlUmmahNowDesktop#165)."
     },
     {
       "id": "studio-desktop-local-encoding",
@@ -2331,9 +2335,10 @@
         "AlUmmahNowApple#36",
         "AlUmmahNowApple#39",
         "AlUmmahNowDesktop#43",
-        "AlUmmahNowDesktop#45"
+        "AlUmmahNowDesktop#45",
+        "AlUmmahNowDesktop#165"
       ],
-      "note": "One brand kit and one shared asset library per account, used by all its channels and their teams."
+      "note": "One brand kit and one shared asset library per account, used by all its channels and their teams. Windows and Linux Studio can download a shared file (AlUmmahNowDesktop#165)."
     },
     {
       "id": "app-links-and-attestation",
