@@ -3085,6 +3085,17 @@
         "AlUmmahNow#2281"
       ],
       "note": "Ingest and the hourly rebuild are merged (#2280, #2281) and run in shadow from 2026-12-03 (US Eastern) for 14 days. Public view counts stay live; Studio totals (#2283, held for screenshots) switch to the hourly numbers and Popular/Trending read the lake once the rebuild matches the counters (owner decision 2026-12-03)."
+    },
+    {
+      "id": "channel-design",
+      "name": {
+        "en": "Channel design: a channel's own theme and modes, one accessible theme colour, a Home tab built from blocks and curated fonts (Unlimited tier by default)",
+        "ar": "تصميم القناة: سمة القناة وأوضاعها، ولون سمة واحد سهل القراءة، وصفحة رئيسية من الكتل، وخطوط مختارة (لفئة غير محدود افتراضيًا)"
+      },
+      "status": "planned",
+      "apps": ["videos", "videos-admin", "api", "sites", "native"],
+      "wiki": "epics/AUN-CHANNEL-DESIGN-channel-design.md",
+      "note": "Spec 2026-12-05 (owner request and decisions the same day)."
     }
   ]
 }
