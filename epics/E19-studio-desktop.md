@@ -7,7 +7,7 @@
 | **ID** | `E19` |
 | **Owning repos** | [AlUmmahNowApple](../repos/AlUmmahNowApple.md), [AlUmmahNowDesktop](../repos/AlUmmahNowDesktop.md), [AlUmmahNowCore](../repos/AlUmmahNowCore.md), [AlUmmahNowTools](../repos/AlUmmahNowTools.md) |
 | **Status** | **in progress** |
-| **Last updated** | 2026-11-21 |
+| **Last updated** | 2026-12-06 |
 
 > Studio MVP shipped on Mac, Windows and Linux (2026-11-11 to 11-12): sign-in with several accounts, channel picker, upload of files or a folder with set-for-all values, manage videos, bulk edit, analytics. Mac downloads, MSI, portable zip, `.deb` and Flatpak come from tag-driven release workflows (Desktop pre-release `v0.1.0-preview.1`; no Apple release cut yet). NAT-S2 (D10/D11 decided 2026-11-14): the server side is merged ([AlUmmahNow#1386](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1386), [AlUmmahNow#1378](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1378); needs an AlUmmahNow release) and Core v0.4.0-rc.1 is out ([AlUmmahNowCore#43](https://github.com/Al-Ummah-Now/AlUmmahNowCore/pull/43), [AlUmmahNowCore#44](https://github.com/Al-Ummah-Now/AlUmmahNowCore/pull/44)). Studio services and Core adapters are merged on Mac ([AlUmmahNowApple#36](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/36), [AlUmmahNowApple#42](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/42)) and Desktop ([AlUmmahNowDesktop#43](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/43)). The screens for captions, analytics, institution mode, the editor and pre-encode wait for the owner's screenshot review: Mac [AlUmmahNowApple#37](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/37), [AlUmmahNowApple#39](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/39), [AlUmmahNowApple#43](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/43); Desktop [AlUmmahNowDesktop#45](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/45), [AlUmmahNowDesktop#46](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/46). 19.7 waits on D3.
 
@@ -36,6 +36,14 @@ Encoding, transcription, batch upload and video editing on the desktop.
 Full story text and acceptance criteria are in the source spec. Bilingual (en/ar, RTL) and Epic 1 accessibility are implicit ACs for every UI story.
 
 The owner approved web parity for 19.5 and 19.9 on 2026-12-04. See the [Web Creator Studio delivery plan](AUN-CREATOR-STUDIO-web-creator-studio.md#desktop-studio-parity-on-web).
+
+## Web Studio parity on Windows and Linux
+
+Windows and Linux Studio are being brought to parity with web Studio, one page at a time. Each page gets en/ar and light/dark review frames in CI, and the header, language, theme and account controls stay the same as in the other apps.
+
+| Web page | Desktop PR | Notes |
+|---|---|---|
+| Move from YouTube (§6) | [AlUmmahNowDesktop#161](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/161) | The five-step wizard; see [Move from YouTube](AUN-YT-IMPORT-move-from-youtube.md#windows-and-linux-studio). |
 
 ## AlUmmahNowTools is not retired
 

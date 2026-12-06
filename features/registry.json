@@ -2458,15 +2458,17 @@
       "apps": [
         "videos",
         "videos-admin",
+        "native",
         "api"
       ],
       "wiki": "epics/AUN-YT-IMPORT-move-from-youtube.md",
       "prs": [
         "AlUmmahNow#1390",
         "AlUmmahNow#1391",
-        "AlUmmahNow#1381"
+        "AlUmmahNow#1381",
+        "AlUmmahNowDesktop#161"
       ],
-      "note": "The import API, queue jobs, admin settings and Studio wizard are merged. The importer stays hidden until Google OAuth is configured and enabled for eligible publishers."
+      "note": "The import API, queue jobs, admin settings and Studio wizard are merged. The importer stays hidden until Google OAuth is configured and enabled for eligible publishers. Windows and Linux Studio have the same five-step wizard (AlUmmahNowDesktop#161): the consent page opens in the browser while Studio waits for the connection, Takeout zip parts are read in place, and this computer uploads the matched files over TUS."
     },
     {
       "id": "hidden-when-off",

@@ -7,7 +7,7 @@
 | **ID** | `AUN-YT-IMPORT` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (api-videos, web Studio, admin-web, admin-api, shared-types) |
 | **Status** | **in progress** (reconciled 2026-11-21; see Status evidence) |
-| **Last updated** | 2026-11-21 |
+| **Last updated** | 2026-12-06 |
 | **Origin** | Owner, 2026-11-14: "if creator want to switch from youtube to us they should be able, spec, design, build" |
 
 ## Goal
@@ -137,6 +137,19 @@ Studio wizard ──OAuth──▶ api-videos /api/youtube-import/oauth/* ──
 - **Tables** (SEARCH_DB, migration `0041_youtube_import.sql`): imports, items, OAuth consent states and staged captions; `creator_tiers.import_counts_limits`.
 - **Settings** in `global_settings` `youtube-import/settings.json`. The client secret set on the admin page is sealed like the cost dashboard's keys (COST-1): AES-256-GCM under a key derived (HKDF-SHA256) from `INTERNAL_API_KEY`, in `global_settings` `youtube-import/client-secret.json`, opened only by api-videos. Without one, the Secrets Store binding `GOOGLE_OAUTH_CLIENT_SECRET` is read (the placeholder `unset` counts as none).
 - **Running cost:** none when idle (a queue with no messages, no cron). Per import: a few hundred queue messages and the uploads' normal cost (originals and transcodes, as any upload).
+
+## Windows and Linux Studio
+
+Windows and Linux Studio have the same five steps as the web wizard ([AlUmmahNowDesktop#161](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/161), E19). The page is shown under the same rule as the web nav: the `youtubeImport` feature is on and the channel can `video.upload`. The desktop wizard differs from the web in a few places:
+
+- **Connect:** Studio opens Google's consent page in the browser. Google returns to the web wizard, which finishes the connection, while Studio checks the import status every 3 s. "Stop waiting" ends the wait, and after 10 minutes Studio shows `connect_expired`.
+- **Files:** Takeout zip parts are indexed where they are and are never unpacked. A zip entry is read from an offset by inflating up to it, so an upload continues after a restart. The match order matches the web: the YouTube id in the file name, then `videos.csv`, then the title. When two videos share a title, Studio leaves the choice to the creator.
+- **Uploads:**
+  - Uploads start with `youtubeImport` and go over TUS, two at a time, with retries after 1, 3, 10, 30 and 60 s.
+  - A gone upload is re-granted once through `upload/resume`.
+  - `terms_required` pauses the queue until the creator accepts the Terms on the web Upload page and presses Continue.
+  - `youtube_item_taken` hands the item back to the server's state.
+- **Done:** the link-back lines and the CSV are the web's, and the CSV is saved through the system save dialog.
 
 ## Tests
 
