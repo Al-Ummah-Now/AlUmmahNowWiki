@@ -511,9 +511,10 @@
         "AlUmmahNow#1382",
         "AlUmmahNow#1388",
         "AlUmmahNow#1369",
-        "AlUmmahNow#2282"
+        "AlUmmahNow#2282",
+        "AlUmmahNow#2342"
       ],
-      "note": "One Comments inbox for a channel's video and post comments (Inbox, Held, Removed for 90 days; bulk approve, remove, restore, pin, heart; reply as the channel; per-channel blocks), moderated by channel role. Posts, Playlists, Customisation and Settings move into Studio with 301s from /settings/channel. Customisation → Profile edits the channel header in place (name, @handle, description, banner, avatar and About details, in English or Arabic), and the old channel settings pages are removed (AlUmmahNow#2282). Scholars get Write article and My articles. Channel editors and managers without a tier upload under the owner's tier."
+      "note": "One Comments inbox for a channel's video and post comments (Inbox, Held, Removed for 90 days; bulk approve, remove, restore, pin, heart; reply as the channel; per-channel blocks), moderated by channel role. Posts, Playlists, Customisation and Settings move into Studio with 301s from /settings/channel. Customisation → Profile edits the channel header in place (name, @handle, description, banner, avatar and About details, in English or Arabic), and the old channel settings pages are removed (AlUmmahNow#2282). Editable avatars and banners use a single entry point per image that opens a Change / Remove menu when an image exists or the file picker directly when empty (AlUmmahNow#2342). Scholars get Write article and My articles. Channel editors and managers without a tier upload under the owner's tier."
     },
     {
       "id": "upload-resilience",
