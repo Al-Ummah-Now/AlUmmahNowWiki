@@ -105,7 +105,7 @@ interface PublishedChannelDesign extends ChannelDesignInput {
 
 ## 5. Theme colour: derived, clamped tokens
 
-`deriveChannelAccent(themePackage, accentHex, modes)` in `packages/shared-types/src/channel-design.ts` (no imports; Studio, api-videos, the scholar sites and tests share it).
+`deriveChannelAccent(themePackage, accentHex, modes)` in `packages/theme-packages/src/channel-accent.ts`, beside the theme compiler and the contrast gate it reuses. The draft types and their validation are in `packages/shared-types/src/channel-design.ts`. Studio, api-videos, the scholar sites and the tests share both.
 
 1. For each enabled mode, read the theme's resolved colours: `background`, `surface`, `surfaceRaised`, and the colours of the primary family.
 2. **Derive** the accent family from the one colour, in OKLCH (hue and chroma kept, lightness moved):
@@ -114,9 +114,10 @@ interface PublishedChannelDesign extends ChannelDesignInput {
    - `primaryEdge`, `focusRing` (UI: 3:1 against background and surface);
    - `link`, `accent` text, tab `activeText` (text: 4.5:1 against background, surface and surface-raised);
    - `indicator` (tab underline, banner edge; UI: 3:1).
-3. **Clamp.** A token that fails its minimum has its lightness moved (darker in light mode, lighter in dark mode) by binary search until it passes. The chroma is lowered only if lightness alone can't pass. Every token is checked against every surface it is painted on. Pure black and white are the last stop, and both always pass.
-4. **Per component, not a recolour.** The theme package's component colours that are painted with the theme's primary family (by reference, or by the same hex) are repainted with the derived value. Everything else in the package (surfaces, materials, glass, the street, radii, elevation, borders) stays the theme's own. The header, drawer and menu sections are skipped (CD-D7).
-5. The result is stored on publish and served as tokens. Studio runs the same function for the live preview, so the preview and the page always agree.
+3. **Clamp.** A token that fails its minimum has its OKLCH lightness moved, in whichever direction needs the smaller change, by binary search until it passes. Hue is kept; chroma is lowered only to stay inside sRGB. Every token is checked against every surface it is painted on. Pure black or white is the last stop.
+4. **The theme gate.** The repainted package then goes through the theme builder's own contrast gate (`contrastIssues`: every text role on every surface, every component pair, primary-button text at 7:1 as for the built-in themes). Any issue the repainting introduced is clamped the same way. If a mode can't be made to pass, that mode keeps the theme's own colours. So a channel can never be less readable than its theme.
+5. **Per component, not a recolour.** The theme package's component colours that are painted with the theme's primary family (by reference, or by the same hex) are repainted with the derived value. Everything else in the package (surfaces, materials, glass, the street, radii, elevation, borders) stays the theme's own. The header, drawer and menu sections are skipped (CD-D7).
+6. The result is stored on publish and served as tokens. Studio runs the same function for the live preview, so the preview and the page always agree.
 
 The contrast preview in Studio shows each token on each surface with its ratio and a ✓, and says "Adjusted for readability" when a token was clamped. There is no warning to ignore: what is shown is what ships.
 
@@ -126,23 +127,28 @@ The contrast preview in Studio shows each token on each surface with its ratio a
 - **Modes.** With `light` or `dark`, the theme provider is forced to that mode on channel pages. The viewer's stored choice is not changed. The sun/moon control stays in the header and says "This channel is shown in light only" / «تُعرض هذه القناة بالوضع الفاتح فقط» (and the dark wording) instead of toggling. With `both`, the control works as everywhere.
 - **Soft navigation** (a link from a site page to a channel, and back). The channel scope applies the theme, mode and accent in a layout effect, before the new page's first paint, so the old theme is never painted with the new content. The background, surface and text colours cross-fade in 160 ms (`color-scheme` switches at the same moment, so form controls and scrollbars follow). With `prefers-reduced-motion: reduce` the swap is instant. Leaving the channel restores the viewer's theme and mode the same way.
 - **The lantern street and backdrops** follow the channel's theme (Fawanees' street only on a Fawanees channel).
-- **Accessibility first (CD-D6).** `forced-colors: active` drops the accent and theme colours (the system colours win). `prefers-contrast: more` uses the theme's own higher-contrast values and pushes clamping to 7:1 for text. Reduced motion stops the cross-fade.
+- **Accessibility first (CD-D6).** `forced-colors: active` drops the accent and theme colours (the system colours win). `prefers-contrast: more` serves a second token set clamped to 7:1 for text, or as close as the theme's surfaces allow, and never below 4.5:1. Reduced motion stops the cross-fade.
 - **Header (CD-D7).** It is the same component, with the same controls and logo, and it takes the channel theme's header tokens, as it would if that theme were the site's. The theme builder already requires a dark header in every theme and mode, so the header looks alike across channels.
 
 ## 7. Layout: the Home tab as blocks
 
-The Home tab is a list of typed blocks from the page-builder model ([AUN-CMS-PAGE-BUILDER](AUN-CMS-PAGE-BUILDER-cms-page-builder.md)): the same shapes, field rules, limits and styles (align, width, tone, spacing).
+The Home tab is a list of entries. An entry is either a typed block from the page-builder model ([AUN-CMS-PAGE-BUILDER](AUN-CMS-PAGE-BUILDER-cms-page-builder.md)), with the same shapes, field rules, limits and styles (align, width, tone, spacing), or one of the channel's existing sections.
 
-| Block | Source |
+| Entry | What it is |
 |---|---|
-| `hero` | page-builder hero (title, eyebrow, subtitle, up to 2 buttons, gradient or image) |
-| `text` (About) | page-builder text (markdown subset), prefilled from the channel's About |
-| `cards` / `cta` (Links) | page-builder blocks; links follow the page builder's URL rules |
-| `channelSection` | **New block type.** It wraps one existing channel section by id: Spotlight (featured video), Single playlist (featured playlist), Community posts, Videos, Shorts, Live, Created playlists, Featured channels, Subscriptions, Liked, and the rest. It renders through the page builder's `slot` hook with the existing shelf components, so every section looks and behaves exactly as it does today. |
+| Hero | page-builder `hero` (title, eyebrow, subtitle, up to 2 buttons; gradient or plain) |
+| About | page-builder `markdown` (the markdown subset), prefilled from the channel's About |
+| Links | page-builder `cardgrid` or `cta`; links follow the page builder's URL rules |
+| Featured video, featured playlist | page-builder `video` (`kind: video` or `playlist`) |
+| Quote, FAQ, highlights, divider | page-builder `quote`, `faq`, `stats`, `divider` |
+| Community, and every other section | **`{ kind: 'section', sectionId }`**: one existing channel section by id (Spotlight, Videos, Shorts, Live, Playlists, Single playlist, Featured channels, Community posts, Subscriptions, Liked, and the rest), rendered by the existing shelf components, so it looks and behaves exactly as it does today |
 
-- **Migration is lossless.** A channel with no `layout` renders its sections in their stored order, as today. The first time the owner opens Layout, Studio shows that order as `channelSection` blocks; nothing is rewritten until they publish. Each section keeps its id, type, settings, privacy opt-in and order. `GET /sections` and `/sections/populated` keep answering, so native apps and older clients are unaffected.
-- Up to 24 blocks per Home tab (the 12-section limit stays for sections).
-- The block picker, cards, reordering (drag and Alt+↑/↓), duplicate and remove with Undo, and the `aria-live` announcements are the page builder's. The renderer and stylesheet are the shared ones (`renderPageBlocks`, `page-blocks.css`), so the blocks take the channel's theme and accent tokens by themselves.
+- A section is a layout entry kind, not a new page-builder type: the page-builder module that the CMS and www vendor byte for byte doesn't change.
+- Blocks that need the CMS media library (image, gallery, image columns, an image hero) and CMS posts are not offered, because a channel has no CMS library.
+
+- **Migration is lossless.** A channel with no `layout` renders its sections in their stored order, as today. The first time the owner opens Layout, Studio shows that order as section entries; nothing is rewritten until they publish. Each section keeps its id, type, settings, privacy opt-in and order. `GET /sections` and `/sections/populated` keep answering, so native apps and older clients are unaffected.
+- Up to 24 entries per Home tab (the 12-section limit stays for sections).
+- The block picker, cards, reordering (drag and Alt+↑/↓), duplicate and remove with Undo, and the `aria-live` announcements are the page builder's. Blocks are drawn by the shared renderer and stylesheet (`renderPageBlocks`, `page-blocks.css`), so they take the channel's theme and accent tokens by themselves.
 
 ## 8. Fonts
 
@@ -224,7 +230,7 @@ A channel's scholar site uses the channel's published design: the theme, modes, 
 | CD-3 ([AUN-896](https://linear.app/hamzalabs/issue/AUN-896)) | Entitlement: tier column, admin switch, enforcement, Upgrade row |
 | CD-4 ([AUN-897](https://linear.app/hamzalabs/issue/AUN-897)) | Studio Design area: theme, modes, colour, fonts, preview, Draft/Publish/Undo |
 | CD-5 ([AUN-898](https://linear.app/hamzalabs/issue/AUN-898)) | Public render: the channel prevails (hard load and soft navigation), accent, fonts, embeds, share cards |
-| CD-6 ([AUN-899](https://linear.app/hamzalabs/issue/AUN-899)) | Layout blocks: `channelSection` block, migration, Studio layout editor, Home renderer |
+| CD-6 ([AUN-899](https://linear.app/hamzalabs/issue/AUN-899)) | Layout: section entries, migration, Studio layout editor, Home renderer |
 | CD-7 ([AUN-900](https://linear.app/hamzalabs/issue/AUN-900)) | Videos admin: Design panel, reset (audited), Errors page entry with Retry |
 | CD-8 ([AUN-901](https://linear.app/hamzalabs/issue/AUN-901)) | Scholar sites carry the design |
 | CD-9 ([AUN-902](https://linear.app/hamzalabs/issue/AUN-902)) | Apple channel screens |
