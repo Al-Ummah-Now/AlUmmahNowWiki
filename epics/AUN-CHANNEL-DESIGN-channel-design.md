@@ -214,7 +214,7 @@ A channel's scholar site uses the channel's published design: the theme, modes, 
 1. **Publish** (`POST /api/channels/:id/design/publish` with the draft's `etag` and an idempotency key): checks the entitlement and the permission, checks the stored draft is still at that `etag` (409 if not), validates it, and creates an admin job with the validated draft as its params of kind `channel.design-publish` (the same jobs system as `card.publish`: `admin_jobs` and `ADMIN_JOBS_QUEUE`). The idempotency key is the job's dedupe key, so a repeated click returns the same job. It answers 202 with the job.
 2. **The job** (idempotent on `jobId`): checks the snapshot again (a theme or a section may have gone meanwhile), derives and clamps the tokens (§5), writes `v/{n}.json` create-only, records `n` on the job, then writes `design` on the channel record (with an `onlyIf` etag, retrying on a race) and moves its `dateModified`, so cached channel views refresh. A replay finds its version already written and only finishes the channel write; an older version never replaces a newer one. The public design read is cached for 60 s, and the scholar site reads the same record (§11).
 3. **Retries** use the jobs queue's backoff and attempts. After the last, the message goes to the jobs DLQ, the job is `failed`, and the videos admin **Errors** page shows "Channel design publish failed" with the channel and **Retry**, which calls the jobs system's retry and re-queues the same job. No separate queue or table is added.
-4. **Admin** (videos admin › Channels › a channel › **Design**): shows the published design (theme, modes, colour, font, contrast table), its version history and the current job. **Reset to platform default** (content:moderate) removes the published design and keeps the draft and history, with a required reason; it is audited (`channel-design:reset`) and the owner gets an in-app notice. An admin can also **Retry** a failed job there.
+4. **Admin** (videos admin › Channels › a channel › **Design**): shows the published design (theme, modes, colour, font, readability checks per mode), its versions, the last publish job and the last reset. **Reset to the site design** (`channels:manage`, as for suspending) removes the published design and keeps the draft and history. It needs a reason of 10 to 500 characters, is audited as `channel-design:reset` with the version it removed, and the owner gets an in-app notice (`channelDesignResetByTeam`) with the reason. The reset is kept on the channel record, and a publish job asked for before it is skipped when it runs, so a pending or replayed job never brings the design back. The owner may publish again. A failed publish job is retried from the Jobs card on the same page.
 
 ## 15. Copy
 
@@ -264,6 +264,7 @@ A channel's scholar site uses the channel's published design: the theme, modes, 
 - CD-3 data and API: AlUmmahNow #2347.
 - CD-4 Studio editor: AlUmmahNow #2350.
 - CD-5 public render: AlUmmahNow #2354.
+- CD-7 admin panel and reset: AlUmmahNow #2368 (review shots review-shots/CHANNEL-DESIGN/2026-12-06/head-f44e05e09).
 
 ## Sources
 
