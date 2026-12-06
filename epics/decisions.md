@@ -1325,3 +1325,23 @@ The owner approved the AUN-FEED-RANKING spec with every recommendation in its §
 | **AL-D3** | **No backfill, and a 14-day gate.** The lake starts from the day it goes live on each environment. Nothing is backfilled on stage or production, because production has one real user and gets no data backfills. Studio (L3) and Popular/Trending (L4) switch to the lake only after 14 consecutive final days with no reconcile mismatches. | **decided** | 2026-12-03 | orchestrator, 2026-12-03 (standing no-backfill rule) |
 
 **Blocks / affects:** [AUN-ANALYTICS-LAKE](AUN-ANALYTICS-LAKE-analytics-lake.md) L1–L4; [AUN-D1-SCALING](AUN-D1-SCALING-d1-capacity-and-scaling.md) D1-3b (superseded unless the safety valve trips); [Epic 7](E07-content-discovery.md) Popular and Trending (L4)
+
+---
+
+## Channel design ([AUN-CHANNEL-DESIGN](AUN-CHANNEL-DESIGN-channel-design.md))
+
+| ID | Topic | Decision | Status | Date | Source |
+|---|---|---|---|---|---|
+| **CD-D1** | Which tiers get it | Per-tier `channelDesign` entitlement in videos admin › Tiers. On by default for **Unlimited only** (super admins hold Unlimited); every other tier, the scholar-sites tier included, off until an admin turns it on. The channel owner's tier decides. | **decided** | 2026-12-05 | owner in chat, 2026-12-05: "unlimited gets it" |
+| **CD-D2** | Who edits | Channel owner and channel admins (`channel.design`); channel roles, never Auth RBAC. | **decided** | 2026-12-05 | orchestrator brief, 2026-12-05 |
+| **CD-D3** | Theme colour | One colour; the server derives the accent tokens per theme and mode and clamps each to WCAG AA (4.5:1 text, 3:1 UI). Unreadable results can't be stored or shown. | **decided** | 2026-12-05 | orchestrator brief, 2026-12-05 |
+| **CD-D4** | Channel theme | Any installed theme package, version-pinned; a full per-component design. | **decided** | 2026-12-05 | orchestrator brief, 2026-12-05 |
+| **CD-D5** | Modes, and who wins | The creator picks Light and dark, Light only or Dark only. The channel's theme **prevails** on its pages over the viewer's site theme, and over the viewer's light/dark choice when it offers one mode. | **decided** | 2026-12-05 | owner in chat, 2026-12-05: "the channel theme should be available in both light or dark or only one and is the prevailing theme" |
+| **CD-D6** | The one exception | OS accessibility signals (forced colours, more contrast, reduced motion) always apply. | **decided** | 2026-12-05 | owner in chat, 2026-12-05 |
+| **CD-D7** | Platform chrome | Header, account menu, language and theme controls and logo stay the platform's (UNIFY) and render in the channel's mode; the theme colour never applies to them. | **decided** | 2026-12-05 | owner in chat, 2026-12-05 |
+| **CD-D8** | Viewer opt-out | None: "Show channels in my own theme" is dropped. | **decided** | 2026-12-05 | owner in chat, 2026-12-05 |
+| **CD-D9** | Layout | The Home tab is typed page-builder blocks plus a `channelSection` block; sections migrate losslessly; no HTML or CSS ([O34](#o34-pages-are-built-from-typed-blocks-never-html)). | **decided** | 2026-12-05 | orchestrator brief, 2026-12-05 |
+| **CD-D10** | Fonts | A short curated list of self-hosted pairs with proper Arabic; no uploads. | **decided** | 2026-12-05 | orchestrator brief, 2026-12-05 |
+| **CD-D11** | Publishing | Versioned with Draft, Publish and Undo; publish is a queued idempotent job with retry, DLQ and an Errors page entry with Retry ([O26](#o26-always-async-with-admin-visible-errors)). Admins can view and reset a design (audited). | **decided** | 2026-12-05 | orchestrator brief, 2026-12-05 |
+| **CD-D12** | Without the entitlement | Studio shows the upgrade state for the Upgrade page's mode (Pay, Request, Closed); the public page renders the platform default; the saved design is kept. | **decided** | 2026-12-05 | orchestrator brief, 2026-12-05 |
+| **CD-D13** | Where it shows | Web channel page, embeds, share cards, the creator's scholar site, the public API as tokens, Apple, Android and Desktop channel screens; all in this epic, not later. | **decided** | 2026-12-05 | orchestrator brief, 2026-12-05 |
