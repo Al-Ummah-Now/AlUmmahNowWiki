@@ -2701,6 +2701,21 @@
       ]
     },
     {
+      "id": "crypto-payments",
+      "name": {
+        "en": "Crypto (stablecoin) payments",
+        "ar": "الدفع بالعملات الرقمية المستقرة"
+      },
+      "status": "planned",
+      "apps": [
+        "videos",
+        "videos-admin",
+        "api"
+      ],
+      "wiki": "epics/AUN-CRYPTO-onchain-provider.md",
+      "note": "Specified 2026-12-05, no code. An optional provider, onchain, off by default: a super admin enables it on the Payments page like PayGood. Tier payments go to the organization's wallet; creator support goes wallet to wallet behind creatorSupport and the provider switch. Nothing goes live before the contract audit and the lawyer, accountant and scholar answers."
+    },
+    {
       "id": "app-updates",
       "name": {
         "en": "App updates",

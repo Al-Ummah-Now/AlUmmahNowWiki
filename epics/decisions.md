@@ -101,6 +101,7 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [O42](decisions.md#o42-paygood-collects-only-creators-paid-through-a-separate-payout-rail) | PayGood only collects support into the organisation's merchant account; creators are paid through a separate payout rail (never Stripe); the organisation holds creators' money in trust, never the owner | **decided** | 2026-11-22 | [AUN-MEMBERS](AUN-MEMBERS-creator-support.md) |
 | [O44](decisions.md#o44-one-approval-workflow-system-for-sensitive-admin-changes) | One generic, admin-configurable approval workflow system for sensitive admin changes (propose, approve or reject, effective; rules per action type; diff; append-only log; notices), used instead of one-off approval code; first for creator-support fee changes and payouts | **decided** | 2026-11-23 | [AUN-WORKFLOWS](AUN-WORKFLOWS-approval-workflows.md), [AUN-MEMBERS](AUN-MEMBERS-creator-support.md), [AUN-FEATURES](AUN-FEATURES-feature-switches.md), [AUN-CHANNEL-CLAIM](AUN-CHANNEL-CLAIM-channel-claim-transfer.md) |
 | [O45](decisions.md#o45-no-in-app-kids-mode-support-the-systems-parental-controls) | No in-app Kids Mode (no PIN, time limits, curated catalog or child profiles); support the parental controls of Apple, Android, Windows and browsers instead. Supersedes D5 and KIDS-D1 to KIDS-D17 | **decided** | 2026-11-24 | Epic 20, E14, E17 |
+| [O46](decisions.md#o46-crypto-stablecoin-payments-are-an-optional-provider-off-by-default) | Crypto (stablecoin) payments are an optional provider, `onchain`, off by default and enabled by a super admin like PayGood; our own adapter and immutable contract, no processor; tiers pay the organization's wallet, creator support goes wallet to wallet (non-custodial); additional to PayGood, every earlier decision stands | **decided** | 2026-12-05 | [AUN-CRYPTO](AUN-CRYPTO-onchain-provider.md), [AUN-SUBS](AUN-SUBS-subscriptions-plan.md), [AUN-MEMBERS](AUN-MEMBERS-creator-support.md) |
 | [APPUPD-D15](decisions.md#appupd-d15-public-app-download-pages-on-www-videos-and-studio-default-off-per-platform-toggles) | App downloads pages live on www and videos behind the `appDownloads` admin switch (default off) plus per-app, per-platform visibility toggles; Studio mentions Studio; phones mention mobile apps and computers mention desktop apps | **decided** | 2026-12-02 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md), www, videos, admin |
 | [APPUPD-D16](decisions.md#appupd-d16-not-signed-does-not-mean-preview) | Release channel (stable, beta, preview) is derived only from pre-release flags/version tags, never from code-signing status; unsigned installers show plain unknown-publisher help text only where `!osSigned` | **decided** | 2026-12-02 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md), www, videos |
 | [RPT-1](decisions.md#rpt-1-a-ban-over-an-item-that-is-gone) | A ban over an item that is gone: a report with no recorded owner says nothing about who made it | **decided** (by the orchestrator) | 2026-11-25 | Content reports (Epic 6) |
@@ -1055,6 +1056,23 @@ There is no Kids Mode in our apps: no PIN, no time limits of our own, no curated
 **Blocks / affects:** [Epic 20](E20-system-parental-controls.md), [Epic 14](E14-offline-listen.md), [Epic 17](E17-live-in-apps.md), [Epic 22](E22-notifications-sharing-events.md), [AUN-PLAYER-LINKS](AUN-PLAYER-LINKS-in-video-links.md)
 
 **Sources:** owner messages relayed by the orchestrator thread, 2026-11-24
+
+### O46: Crypto (stablecoin) payments are an optional provider, off by default
+
+**Status:** decided · **Date:** 2026-12-05
+
+The owner, 2026-12-05: "spec it with crypto as an option that we can turn on as a provider off by default". Earlier the same day: "it doesn't need to be [a US company], and if it's with crypto, we don't care about the user hardships, it's not about ease of use it's about freedom", and on subscriptions: "the system is notified of a payment and gives subscription based on it".
+
+- **One more provider, `onchain`,** in the [AUN-SUBS](AUN-SUBS-subscriptions-plan.md) framework. Off by default; a super admin enables it on the Payments page, audited, with step-up, like PayGood. It counts as an enabled provider for [TIER-O35](#tier-o35-the-upgrade-page-mode-has-two-inputs).
+- **Additional.** PayGood stays ([P1](#p1-first-paid-providers)); never Stripe ([T2](#t2-billing-provider)); card creator support keeps [O42](#o42-paygood-collects-only-creators-paid-through-a-separate-payout-rail).
+- **Our own adapter and a tiny immutable contract** that forwards the stablecoin from payer to recipient in the same transaction, never holds funds and has no admin key. One external audit before use outside QA and testnets.
+- **Tiers** pay the organization's wallet (keys held by its finance list, never the owner). **Creator support** goes wallet to wallet, non-custodial, behind `creatorSupport` plus the provider switch; 0% to the platform ([O41](#o41-creator-support-is-a-gift-0-to-the-platform-never-hold-funds)).
+- **The system grants from what it sees on the chain:** vendor webhooks and our own poller feed one idempotent store; a queued grant job waits for finality and re-checks the receipt.
+- Coins and networks are admin allowlists. Recommended default: BOLD on Ethereum mainnet (freedom); USDC on Base as an optional second entry (liquidity). Nothing goes live until the lawyer, accountant and scholar answer and the organization ([SM-4](#sm-4-legal-entity)) exists.
+
+**Blocks / affects:** [AUN-CRYPTO](AUN-CRYPTO-onchain-provider.md), [AUN-SUBS](AUN-SUBS-subscriptions-plan.md), [AUN-MEMBERS](AUN-MEMBERS-creator-support.md)
+
+**Sources:** owner messages relayed by the orchestrator thread, 2026-12-05
 
 ### E22-D6: Notification quiet hours and prayer-time quiet windows
 
