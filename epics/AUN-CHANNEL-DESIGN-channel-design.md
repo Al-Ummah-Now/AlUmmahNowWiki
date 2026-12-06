@@ -69,7 +69,7 @@ What we did **not** take: free colour palettes (every colour is a chance to brea
 - `CreatorTier.channelDesign?: boolean` (absent = off). The tier editor gets a **Channel design** switch with help text: "Owners on this tier can give their channel its own theme, colour, layout and fonts." / «يستطيع أصحاب القنوات في هذه الفئة أن يمنحوا قناتهم سمة ولونًا وتخطيطًا وخطوطًا خاصة بها.» Changes are audited through admin-api as `creator-tier`.
 - The Upgrade page's tier cards gain a "Channel design" row, so tiers compare line by line.
 - **Enforcement** in api-videos: `PUT /draft` and `POST /publish` answer 403 `channel_design_not_in_tier`. The public read serves the platform default (`design: null`) while the owner's tier lacks it. The stored design stays.
-- `GET /api/channels/:id/design` (Studio) carries `entitled` and `upgrade: 'pay' | 'request' | 'closed'`, so Studio shows the right state without another read.
+- `GET /api/channels/:id/design/draft` (Studio) carries `entitled` and `upgrade: 'pay' | 'request' | 'closed'`, so Studio shows the right state without another read.
 
 ## 4. Data
 
@@ -94,10 +94,16 @@ interface ChannelDesignInput {          // what Studio edits (the draft)
 interface PublishedChannelDesign extends ChannelDesignInput {
   version: number;                      // increments per publish
   publishedAt: string; publishedBy: string;
-  tokens: ByMode<Record<string, string>>; // the clamped accent tokens per enabled mode (§5)
-  contrast: ByMode<{ token: string; ratio: number; min: number; clamped: boolean }[]>;
+  derivedFor: string;                   // the theme the colours were derived against ('nahas@1.0.0')
+  vars: ByMode<Record<string, string>>;     // custom properties for the channel's content (§5)
+  varsMore: ByMode<Record<string, string>>; // the same for prefers-contrast: more
+  tokens: ByMode<ChannelDesignTokens>;      // primary, onPrimary, link, indicator, focusRing, accent
+  checks: ByMode<{ fg: string; bg: string; ratio: number; min: number }[]>;
+  clamped: ('light' | 'dark')[];        // modes whose colours were moved for readability
 }
 ```
+
+**The platform's theme.** With `themeRef: null` the colours are derived against the site's theme at publish time, recorded as `derivedFor`. A surface applies them only while that theme is the one shown; after the site theme changes, the channel shows the theme's own colours until the owner publishes again. A colour is never shown on a theme it was not checked against.
 
 **Undo.** Studio keeps an undo stack for the draft in the session (Ctrl+Z / ⌘Z, and the Undo button). After a publish, the toast offers **Undo publish** for 10 seconds, and History lists every version with **Restore** (it copies that version into the draft; the owner publishes it).
 
@@ -185,7 +191,7 @@ A channel's scholar site uses the channel's published design: the theme, modes, 
 
 ## 12. Public API
 
-`GET /api/channels/:id/design` (public, cached 60 s at the edge, `ETag` on the version) answers:
+`GET /api/channels/:id/design` (public, `Cache-Control: public, max-age=60`) answers `{ design, themeCss, summary }`: the full published design, the stylesheet URL when the theme is an installed package (built-ins ship with every app), and the short form. Its `design` looks like:
 
 ```json
 { "version": 7, "themeRef": "nahas@1.0.0", "modes": "both", "font": "kufi",
@@ -194,7 +200,7 @@ A channel's scholar site uses the channel's published design: the theme, modes, 
               "dark":  { "primary": "#3fbf9b", "onPrimary": "#09151e", "link": "#6fd6b8", "...": "..." } } }
 ```
 
-`design: null` (204) when the channel has none or its owner's tier lacks the entitlement. The channel object in `GET /api/channels/:id` carries a short `design` summary (`version`, `accent`, `modes`, `font`, `themeId`) so the apps need no second read.
+`design: null` when the channel has none or its owner's tier lacks the entitlement. The channel object in `GET /api/channels/:id` carries a short `design` summary (`version`, `accent`, `modes`, `font`, `themeId`) so the apps need no second read.
 
 ## 13. Native apps
 
@@ -204,8 +210,8 @@ A channel's scholar site uses the channel's published design: the theme, modes, 
 
 ## 14. Publishing and operations
 
-1. **Publish** (`POST /api/channels/:id/design/publish` with the draft's `etag` and an idempotency key): checks the entitlement and the permission, validates the draft, and creates an admin job of kind `channel.design-publish` (the same jobs system as `card.publish`: `admin_jobs` and `ADMIN_JOBS_QUEUE`). The idempotency key is the job's dedupe key, so a repeated click returns the same job. It answers 202 with the job.
-2. **The job** (idempotent on `jobId`): re-reads the draft at that `etag`, derives and clamps the tokens (§5), writes `v/{n}.json`, writes `design` on the channel record (with an `onlyIf` etag, retrying on a race), purges the channel's edge-cached pages and design read, and refreshes the scholar site's cached config. A replayed job finds its version already written and stops.
+1. **Publish** (`POST /api/channels/:id/design/publish` with the draft's `etag` and an idempotency key): checks the entitlement and the permission, checks the stored draft is still at that `etag` (409 if not), validates it, and creates an admin job with the validated draft as its params of kind `channel.design-publish` (the same jobs system as `card.publish`: `admin_jobs` and `ADMIN_JOBS_QUEUE`). The idempotency key is the job's dedupe key, so a repeated click returns the same job. It answers 202 with the job.
+2. **The job** (idempotent on `jobId`): checks the snapshot again (a theme or a section may have gone meanwhile), derives and clamps the tokens (§5), writes `v/{n}.json` create-only, records `n` on the job, then writes `design` on the channel record (with an `onlyIf` etag, retrying on a race) and moves its `dateModified`, so cached channel views refresh. A replay finds its version already written and only finishes the channel write; an older version never replaces a newer one. The public design read is cached for 60 s, and the scholar site reads the same record (§11).
 3. **Retries** use the jobs queue's backoff and attempts. After the last, the message goes to the jobs DLQ, the job is `failed`, and the videos admin **Errors** page shows "Channel design publish failed" with the channel and **Retry**, which calls the jobs system's retry and re-queues the same job. No separate queue or table is added.
 4. **Admin** (videos admin › Channels › a channel › **Design**): shows the published design (theme, modes, colour, font, contrast table), its version history and the current job. **Reset to platform default** (content:moderate) removes the published design and keeps the draft and history, with a required reason; it is audited (`channel-design:reset`) and the owner gets an in-app notice. An admin can also **Retry** a failed job there.
 
