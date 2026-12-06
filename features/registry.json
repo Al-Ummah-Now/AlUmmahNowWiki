@@ -3127,6 +3127,22 @@
       "apps": ["videos", "videos-admin", "api", "sites", "native"],
       "wiki": "epics/AUN-CHANNEL-DESIGN-channel-design.md",
       "note": "Spec 2026-12-05 (owner request and decisions the same day)."
+    },
+    {
+      "id": "admin-settings-links",
+      "name": {
+        "en": "Related settings links across videos admin",
+        "ar": "روابط الإعدادات المرتبطة في لوحة إدارة المرئيات"
+      },
+      "status": "rolling",
+      "apps": [
+        "videos-admin"
+      ],
+      "wiki": "guides/admin-settings-relations.md",
+      "prs": [
+        "AlUmmahNow#2359"
+      ],
+      "note": "Merged to main (5429a6f2e): typed bidirectional settings registry (72 settings surfaces), redirect-safe ?focus= anchor highlighting, filtered Costs/Payments links, and RBAC plain-text fallback for inaccessible targets (owner rule 2026-12-06; Linear AUN-905). /captions-settings and /costs wire their side in their own PRs using the shared component."
     }
   ]
 }
