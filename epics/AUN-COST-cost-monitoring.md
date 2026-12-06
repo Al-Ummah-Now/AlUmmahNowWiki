@@ -53,7 +53,7 @@ Owner, 2026-12-06: "costs should have values total and daily, should say estimat
 - **Containers** are billed after the included egress, with the cost per upload and per hour of media.
 - PRs:
   - [AlUmmahNow#2356](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2356): the collector (merged).
-  - [AlUmmahNow#2364](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2364): the page.
+  - [AlUmmahNow#2364](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2364): the page (merged 2026-12-06; waits for a production release).
 - Linear [AUN-1](https://linear.app/hamzalabs/issue/AUN-1/aun-cost-cost-monitoring-dashboard-and-alerts).
 
 ## Admin dashboard
@@ -95,7 +95,7 @@ Platform-wide constraints that apply to every epic:
 - PR [AlUmmahNow#1729](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1729) (COST-GAPS, merged 2026-11-28)
 - PR [AlUmmahNow#2228](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2228) (COST-CONTAINERS, building)
 - PR [AlUmmahNow#2356](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2356) (COSTS-ACCURACY collector, merged 2026-12-06)
-- PR [AlUmmahNow#2364](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2364) (COSTS-ACCURACY page)
+- PR [AlUmmahNow#2364](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2364) (COSTS-ACCURACY page, merged 2026-12-06)
 - Linear [AUN-1](https://linear.app/hamzalabs/issue/AUN-1/aun-cost-cost-monitoring-dashboard-and-alerts)
 - Issue [AlUmmahNow#268](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/268)
 - Issue [AlUmmahNow#269](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/269)
