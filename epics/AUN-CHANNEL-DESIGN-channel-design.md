@@ -190,7 +190,16 @@ A new area next to Profile and Layout. Only people with `channel.design` see it.
 
 ## 11. Scholar sites
 
-A channel's scholar site uses the channel's published design: the theme, modes, accent, fonts and the Home layout. The creator designs once. The site's own "Theme & brand" page shows "Uses your channel design" with a link to Studio › Design, and keeps the site's own logo, name and favicon. A site whose channel has no published design keeps its own pinned theme as before. The sites Worker reads the design from `GET /api/sites/by-host/:host`, which now carries it, and its edge cache key includes the design version.
+A channel's scholar site uses the channel's published design: the theme, modes, accent and fonts. The creator designs once. The site's own "Theme & brand" page shows "Uses your channel design" with a link to Studio › Design, and keeps the site's own logo, name and favicon. A site whose channel has no published design keeps its own pinned theme as before. The sites Worker reads the design from `GET /api/sites/by-host/:host`, which now carries it as `channelDesign` (AlUmmahNow #2371).
+
+As built (AlUmmahNowUI, `apps/sites/src/lib/channel-design.ts`):
+
+- **Theme:** the design's built-in theme prevails over the site's own. An installed theme the Worker can't render yet leaves the site in its own theme, and then the colours don't show (CD-D3).
+- **Mode:** Light only or Dark only sets `data-mode` and `data-mode-lock` on `<html>`. The mode script then doesn't apply the viewer's stored choice (it is kept for other sites), and the header has no Light/Dark toggle. `color-scheme` and `theme-color` follow the single mode. With both modes, the viewer picks, as before.
+- **Colours:** the design's variables apply on `<html>` per mode, normal and `prefers-contrast: more`, never under forced colours. The header's nav tokens are not in the set, so the header stays platform-standard. The sites CSP allows no inline styles, so the Worker answers them at `/_aun/channel-design.css?v=<tag>`, linked in `<head>` before first paint. The linked version is cached immutable and any other for 60 s.
+- **Fonts:** Kufi or Naskh sets the page text's `--font` and `--font-ar`, with the faces the header already vendors. The header keeps its own.
+- **Home:** the site keeps its own Home (Studio › Site › Pages). The channel's Home layout is the channel page's Home tab: its sections are channel shelves a site doesn't have, and a site page has its own block set.
+- **Cache:** the HTML cache key adds the design tag (version, theme, mode, whether colours apply).
 
 ## 12. Public API
 
@@ -240,7 +249,7 @@ A channel's scholar site uses the channel's published design: the theme, modes, 
 | CD-5 ([AUN-898](https://linear.app/hamzalabs/issue/AUN-898)) | Public render: the channel prevails (hard load and soft navigation), accent, fonts, embeds, share cards |
 | CD-6 ([AUN-899](https://linear.app/hamzalabs/issue/AUN-899)) | Layout: section entries, migration, Studio layout editor, Home renderer |
 | CD-7 ([AUN-900](https://linear.app/hamzalabs/issue/AUN-900)) | Videos admin: Design panel, reset (audited), Errors page entry with Retry |
-| CD-8 ([AUN-901](https://linear.app/hamzalabs/issue/AUN-901)) | Scholar sites carry the design |
+| CD-8 ([AUN-901](https://linear.app/hamzalabs/issue/AUN-901)) | Scholar sites carry the design: the API (AlUmmahNow #2371) and the sites Worker (AlUmmahNowUI) |
 | CD-9 ([AUN-902](https://linear.app/hamzalabs/issue/AUN-902)) | Apple channel screens |
 | CD-10 ([AUN-903](https://linear.app/hamzalabs/issue/AUN-903)) | Android channel screens |
 | CD-11 ([AUN-904](https://linear.app/hamzalabs/issue/AUN-904)) | Desktop channel screens |
