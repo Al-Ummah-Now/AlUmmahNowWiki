@@ -1401,7 +1401,8 @@
       "status": "ready",
       "apps": [
         "sites",
-        "cms"
+        "cms",
+        "native"
       ],
       "wiki": "repos/AlUmmahNowUI.md",
       "release": {
@@ -1416,9 +1417,11 @@
         "AlUmmahNowUI#95",
         "AlUmmahNowUI#97",
         "AlUmmahNow#1204",
-        "AlUmmahNow#1272"
+        "AlUmmahNow#1272",
+        "AlUmmahNow#2378",
+        "AlUmmahNowDesktop#164"
       ],
-      "note": "Ready to use; no scholar sites in production yet (QA has one test site). Site pages, own domains and link cards shipped in UI v2026.11.14.2. It moves to live when the first production site is set up."
+      "note": "Ready to use; no scholar sites in production yet (QA has one test site). Site pages, own domains and link cards shipped in UI v2026.11.14.2. It moves to live when the first production site is set up. Windows and Linux Studio have the same Site page (AlUmmahNowDesktop#164)."
     },
     {
       "id": "status-page",

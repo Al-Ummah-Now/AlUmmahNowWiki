@@ -46,6 +46,7 @@ Windows and Linux Studio are being brought to parity with web Studio, one page a
 | Move from YouTube (§6) | [AlUmmahNowDesktop#161](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/161) | The five-step wizard; see [Move from YouTube](AUN-YT-IMPORT-move-from-youtube.md#windows-and-linux-studio). |
 | Live: start times, event types, chat settings and premieres (§5) | [AlUmmahNowDesktop#162](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/162) | An optional start and event type for new streams, a Settings card to change or clear them, and premieres scheduled from a video, with reschedule, swap, start now, end and cancel; see [E17 §6](E17-live-in-apps.md#6-platforms). |
 | Social (§12) | [AlUmmahNowDesktop#163](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/163) | Connected accounts (Telegram by code; X, Bluesky and Mastodon in the browser while Studio waits), each account's rules, the Post text with the per-network preview, recent posts with Try again, feeds and webhooks; see [AUN-SOCIAL](AUN-SOCIAL-social-media-management.md#windows-and-linux-studio). |
+| Site (§13) | [AlUmmahNowDesktop#164](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/164) | The site's address, status and checklist; theme, name, logo and icon, languages, menu, About, home page, search engines and redirects, saved with the site's ETag; pages with the block editor, versions, publish and preview; own domains with their DNS records; see [AUN-SCHOLAR-SITES](AUN-SCHOLAR-SITES-scholar-sites.md#windows-and-linux-studio). |
 
 ## AlUmmahNowTools is not retired
 
