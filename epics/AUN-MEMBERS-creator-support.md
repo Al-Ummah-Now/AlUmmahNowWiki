@@ -7,7 +7,7 @@
 | **ID** | `AUN-MEMBERS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (shared-types, api-videos, admin-api, admin-web, web, processor), [AlUmmahNowApple](../repos/AlUmmahNowApple.md), [AlUmmahNowAndroid](../repos/AlUmmahNowAndroid.md), [AlUmmahNowCore](../repos/AlUmmahNowCore.md), [AlUmmahNowDesktop](../repos/AlUmmahNowDesktop.md), [AlUmmahNowUI](../repos/AlUmmahNowUI.md) (terms pages), [AlUmmahNowWiki](https://github.com/Al-Ummah-Now/AlUmmahNowWiki) |
 | **Status** | **building**, behind the `creatorSupport` switch, which stays **off** in every environment until the organization exists and the lawyer, PayGood, Wise and PayPal sign off |
-| **Last updated** | 2026-11-22 (revision 2: PayGood collects only; payouts through a separate rail) |
+| **Last updated** | 2026-12-05 (crypto as an optional provider: [Crypto (optional provider)](#crypto-optional-provider) and new [§14](#14-questions-for-a-lawyer-an-accountant-and-a-scholar) questions); 2026-11-22 revision 2: PayGood collects only; payouts through a separate rail |
 | **Origin** | Owner request 2026-11-22: "spec members supporting creators, legality, fees, taxes, international, sending funds, partners and vendors needed". Same-day changes: **no paid perks now** (support only; perks are a separate optional section behind their own switch, default off); **the platform takes nothing** (0% cut, no fee, no margin, no float); the platform is held by a **waqf / nonprofit organization** and the owner never touches money; and (revision 2) "how others do it, youtube patreon, **we will not use paygood to pay creators**". |
 | **Linear** | [AUN-612](https://linear.app/hamzalabs/issue/AUN-612/aun-members-supporting-creators-one-time-and-monthly-support-0percent) (stories AUN-613 to AUN-633, AUN-635 and AUN-636) |
 
@@ -797,6 +797,11 @@ Visual stories go through the frames → audit → gallery → owner path. Non-v
 12. GDPR: is a supporter relationship with an Islamic creator special-category data? Do we need a DPIA? Transfer mechanism, now that payee data goes to a payout rail?
 13. Wording: any charitable-solicitation registration risk from "sadaqa", "zakat", "donation" or "support", on the support route and the charity route?
 14. The external support link ([§7.5](#76-creators-no-rail-covers)): any liability for linking to third-party payment pages?
+15. **Crypto, custody** ([AUN-CRYPTO §12.1](AUN-CRYPTO-onchain-provider.md#121-lawyer)): onchain creator support goes wallet to wallet through an immutable contract with no admin key, so the organization never holds it. Does that keep the organization out of money transmission (FinCEN FIN-2019-G001 treats unhosted wallet software as outside it), where custody would need licences? Does the optional monthly pull and its gas-only relayer change that?
+16. **Crypto, jurisdiction and sanctions:** the organization may be outside the US, but the owner is a US person, so US sanctions apply to the owner wherever the organization is, and "facilitation" is a risk. Does the tech-only employee arrangement (no money, signatures or approvals) cover it? Must we screen payer and creator wallet addresses against the OFAC SDN list?
+17. **Crypto, GENIUS Act:** are we a "digital asset service provider" when we only show a payment request and watch the chain? Does the July 2028 rule on stablecoins from non-permitted issuers affect accepting BOLD?
+18. **Crypto, consumer law:** is a signed pull mandate plus an ERC-20 allowance enough consent under ROSCA and California's automatic renewal law?
+19. **Crypto, terms:** what must the supporter terms and creator agreement say about wallet-to-wallet gifts (no refunds, a wrong or changed address, lost keys, coins frozen by their issuer)?
 
 ### 14.2 Accountant or tax adviser
 
@@ -811,6 +816,8 @@ Visual stories go through the frames → audit → gallery → owner path. Non-v
 9. What may we tell creators about their tax without giving advice? US "no tax on tips" eligibility for creator support?
 10. Our own tax and funding with 0% revenue; who pays the payout rail's fixed costs ([§5.3](#53-fixed-vendor-costs)).
 11. How long must we keep the payment, ledger and payout records (US and EU)?
+12. **Crypto** ([AUN-CRYPTO §12.2](AUN-CRYPTO-onchain-provider.md#122-accountant)): how does the organization book tier payments received in a stablecoin, and at what value? Is there anything to report for wallet-to-wallet creator support it never touched?
+13. **Crypto:** can US broker reporting for digital assets (for example Form 1099-DA) reach us? (**Unverified** whether it can apply.)
 
 ### 14.3 Scholar (mufti)
 
@@ -827,6 +834,11 @@ Visual stories go through the frames → audit → gallery → owner path. Non-v
 11. Is "support is a gift and isn't refundable except with the creator's agreement or by law" correct? May an admin refund on its own judgment for fraud or error, and may a chargeback the bank imposes after payout be taken from the creator's future gifts?
 12. Unclaimed money: if a creator never sets up payouts or cannot be found, what should happen to their gifts (return to supporters, hold, give to charity), within what the law allows?
 13. With perks: are member-only posts and videos a valid hire (ijara) given they are recurring and partly unknown in advance?
+14. **Crypto in general** ([AUN-CRYPTO §12.3](AUN-CRYPTO-onchain-provider.md#123-scholar)): rulings differ. Egypt's Dar al-Ifta ruled in December 2017 that dealing in cryptocurrency was haram ([Islamic Law Blog, 5 May 2022](https://islamiclaw.blog/2022/05/05/fatwas-on-cryptocurrency-egypts-dar-al-ifta/), accessed 2026-12-05; a 2021 ruling was mentioned to us but not found: **Unverified**). Do such rulings reach a USD stablecoin used only to pay?
+15. **Stablecoin interest:** Circle earns interest on USDC's reserves (about 96% of its FY2025 revenue); we earn nothing ([§3.4](#34-riba)). BOLD is minted by borrowers who pay interest to depositors. Is either acceptable, and which is better?
+16. **Prepaid periods:** is a prepaid tier (1, 3 or 12 months) a valid sale of a service for a known period? Is monthly onchain support a series of gifts rather than an open-ended debt?
+17. **Gift completion wallet to wallet:** the gift reaches the creator's wallet in the same transaction. Is it complete (qabd) at once, so it can't be taken back?
+18. **The monthly pull:** is a signed mandate a promise (wa'd) of future gifts, like card monthly support ([§3.3](#33-monthly-support-is-a-promise))?
 
 ## 15. Owner decisions
 
@@ -890,6 +902,19 @@ What doesn't need the owner and is decided here: 0% to the platform; PayGood col
 | MEM-23 | [AUN-636](https://linear.app/hamzalabs/issue/AUN-636) | Payout jobs: hold, threshold, batch, approval, funding check, idempotent send, status and returns (§2.6, §9.4) | AlUmmahNow | non-visual |
 
 MEM-20 (perks) stays in Backlog and is not in the [build order](#13-build-order).
+
+## Crypto (optional provider)
+
+The owner, 2026-12-05: *"spec it with crypto as an option that we can turn on as a provider off by default"* ([O46](decisions.md#o46-crypto-stablecoin-payments-are-an-optional-provider-off-by-default)). The design is in [AUN-CRYPTO](AUN-CRYPTO-onchain-provider.md). For creator support it means:
+
+- **Additional, not a replacement.** Card support stays as above: PayGood collects and the organization pays out through the rail ([O42](decisions.md#o42-paygood-collects-only-creators-paid-through-a-separate-payout-rail)).
+- **Wallet to wallet, non-custodial.** A supporter pays the channel's verified wallet directly through our immutable payment contract. The organization never holds the money, so the hold, ledger balance, threshold and payout cycle don't apply to it. Custody would bring money-transmitter licensing.
+- **Two switches.** It needs `creatorSupport` **and** the `onchain` provider, which ships off and is enabled by a super admin on the Payments page.
+- **The channel owner sets the wallet** and proves it by signing. A change starts a cooldown with alerts, and supporters see an "address changed" notice ([AUN-CRYPTO §9](AUN-CRYPTO-onchain-provider.md#9-creator-support-specifics)).
+- **0% to the platform** ([O41](decisions.md#o41-creator-support-is-a-gift-0-to-the-platform-never-hold-funds)). The breakdown shows "Al Ummah Now takes $0.00" and the network fee. The creator receives the full gift.
+- **No refunds by us.** We never held it. Refunds stay a creator's own choice.
+- **Questions** for the lawyer, accountant and scholar are in [§14](#14-questions-for-a-lawyer-an-accountant-and-a-scholar) (lawyer 15–19, accountant 12–13, scholar 14–18).
+- **Apps:** none until Apple and Google answer in writing ([AUN-CRYPTO §12.4](AUN-CRYPTO-onchain-provider.md#124-app-stores)).
 
 ## Build status
 
