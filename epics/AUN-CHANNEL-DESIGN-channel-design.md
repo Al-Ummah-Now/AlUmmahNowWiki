@@ -154,6 +154,8 @@ The Home tab is a list of entries. An entry is either a typed block from the pag
 - Blocks that need the CMS media library (image, gallery, image columns, an image hero) and CMS posts are not offered, because a channel has no CMS library.
 - **Migration is lossless.** A channel with no `layout` renders its sections in their stored order, as today. The first time the owner opens Layout, Studio shows that order as section entries; nothing is rewritten until they publish. Each section keeps its id, type, settings, privacy opt-in and order. `GET /sections` and `/sections/populated` keep answering, so native apps and older clients are unaffected.
 - Up to 24 entries per Home tab (the 12-section limit stays for sections).
+- **A section the layout doesn't name** (one added in Sections after the layout was published) is shown after the layout's entries, in its stored order, so a new section is never invisible. In the layout editor a section moves but isn't removed: its content and removal stay in Sections.
+- Links in channel blocks are https only (a site path would mean another site's page). A featured video or playlist takes a pasted link from this site; one that is no longer public is left out.
 - The block picker, cards, reordering (drag and Alt+↑/↓), duplicate and remove with Undo, and the `aria-live` announcements are the page builder's. Blocks are drawn by the shared renderer and stylesheet (`renderPageBlocks`, `page-blocks.css`), so they take the channel's theme and accent tokens by themselves.
 
 ## 8. Fonts
@@ -264,6 +266,7 @@ A channel's scholar site uses the channel's published design: the theme, modes, 
 - CD-3 data and API: AlUmmahNow #2347.
 - CD-4 Studio editor: AlUmmahNow #2350.
 - CD-5 public render: AlUmmahNow #2354.
+- CD-6 layout (Home renderer and Studio layout editor): AlUmmahNow #2370 (review shots review-shots/CHANNEL-DESIGN/2026-12-06/head-273cbbd3e, head-5d70512c2).
 - CD-7 admin panel and reset: AlUmmahNow #2368 (review shots review-shots/CHANNEL-DESIGN/2026-12-06/head-f44e05e09).
 
 ## Sources
