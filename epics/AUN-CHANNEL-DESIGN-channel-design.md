@@ -80,7 +80,7 @@ A channel's design lives with the channel, in the channel module's existing stor
 | Draft | R2 `channel_sections`: `design/{channelId}/draft.json` | Written by Studio on every change (debounced), with `etag` checks (409 on a stale write) |
 | History | R2 `channel_sections`: `design/{channelId}/v/{n}.json` | Every published version, kept (the last 20; older ones are deleted by the publish job) |
 | Published copy | The channel record (R2 `channels`), field `design` | The compiled, clamped tokens. The channel page already reads this record, so a published design costs **no extra read** |
-| Publish jobs | search D1 `channel_design_jobs` | One row per publish: `id`, `channel_id`, `version`, `status`, `attempts`, `error`, `created_at`, `updated_at` |
+| Publish jobs | the videos admin jobs (`admin_jobs`, `ADMIN_JOBS_QUEUE`) | One job per publish, kind `channel.design-publish`, target the channel, with the draft etag and the version in its params; the jobs system keeps status, attempts and the error |
 
 ```ts
 interface ChannelDesignInput {          // what Studio edits (the draft)
@@ -145,7 +145,6 @@ The Home tab is a list of entries. An entry is either a typed block from the pag
 
 - A section is a layout entry kind, not a new page-builder type: the page-builder module that the CMS and www vendor byte for byte doesn't change.
 - Blocks that need the CMS media library (image, gallery, image columns, an image hero) and CMS posts are not offered, because a channel has no CMS library.
-
 - **Migration is lossless.** A channel with no `layout` renders its sections in their stored order, as today. The first time the owner opens Layout, Studio shows that order as section entries; nothing is rewritten until they publish. Each section keeps its id, type, settings, privacy opt-in and order. `GET /sections` and `/sections/populated` keep answering, so native apps and older clients are unaffected.
 - Up to 24 entries per Home tab (the 12-section limit stays for sections).
 - The block picker, cards, reordering (drag and Alt+↑/↓), duplicate and remove with Undo, and the `aria-live` announcements are the page builder's. Blocks are drawn by the shared renderer and stylesheet (`renderPageBlocks`, `page-blocks.css`), so they take the channel's theme and accent tokens by themselves.
@@ -205,9 +204,9 @@ A channel's scholar site uses the channel's published design: the theme, modes, 
 
 ## 14. Publishing and operations
 
-1. **Publish** (`POST /api/channels/:id/design/publish` with the draft's `etag` and an idempotency key): checks the entitlement and the permission, validates the draft, writes a `channel_design_jobs` row and queues `{ kind: 'channel-design-publish', jobId }` on the existing processor queue. It answers 202 with the job.
+1. **Publish** (`POST /api/channels/:id/design/publish` with the draft's `etag` and an idempotency key): checks the entitlement and the permission, validates the draft, and creates an admin job of kind `channel.design-publish` (the same jobs system as `card.publish`: `admin_jobs` and `ADMIN_JOBS_QUEUE`). The idempotency key is the job's dedupe key, so a repeated click returns the same job. It answers 202 with the job.
 2. **The job** (idempotent on `jobId`): re-reads the draft at that `etag`, derives and clamps the tokens (§5), writes `v/{n}.json`, writes `design` on the channel record (with an `onlyIf` etag, retrying on a race), purges the channel's edge-cached pages and design read, and refreshes the scholar site's cached config. A replayed job finds its version already written and stops.
-3. **Retries** use the queue's backoff (5 attempts). After the last, the message goes to the DLQ, the job is `failed`, and the videos admin **Errors** page shows "Channel design publish failed" with the channel and **Retry** (re-queues the same job).
+3. **Retries** use the jobs queue's backoff and attempts. After the last, the message goes to the jobs DLQ, the job is `failed`, and the videos admin **Errors** page shows "Channel design publish failed" with the channel and **Retry**, which calls the jobs system's retry and re-queues the same job. No separate queue or table is added.
 4. **Admin** (videos admin › Channels › a channel › **Design**): shows the published design (theme, modes, colour, font, contrast table), its version history and the current job. **Reset to platform default** (content:moderate) removes the published design and keeps the draft and history, with a required reason; it is audited (`channel-design:reset`) and the owner gets an in-app notice. An admin can also **Retry** a failed job there.
 
 ## 15. Copy
