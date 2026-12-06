@@ -7,10 +7,10 @@
 | **ID** | `CHAT-SETTINGS-REDESIGN` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **in progress** |
-| **Last updated** | 2026-12-05 |
+| **Last updated** | 2026-12-06 |
 | **Origin** | Chat only: no repo doc defines this epic |
 
-> [#441](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/441) (channel header, edited in place) and [#444](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/444) (profile and account settings headers) merged on 2026-12-04. The channel settings pages had moved into the web Creator Studio, so [#2282](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2282) moved the channel editor into Studio → Customisation → Profile and removed the unreachable `/settings/channel` pages (see [Web Creator Studio](AUN-CREATOR-STUDIO-web-creator-studio.md#editing-the-channel-profile)).
+> [#441](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/441) (channel header, edited in place) and [#444](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/444) (profile and account settings headers) merged on 2026-12-04. The channel settings pages had moved into the web Creator Studio, so [#2282](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2282) moved the channel editor into Studio → Customisation → Profile and removed the unreachable `/settings/channel` pages (see [Web Creator Studio](AUN-CREATOR-STUDIO-web-creator-studio.md#editing-the-channel-profile)). Following owner feedback on 2026-12-05, [#2342](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2342) replaced the separate avatar trash badge and banner Remove button with a single entry point per image: pressing an existing avatar or banner opens a Change / Remove menu (and pressing an empty one opens the file picker directly), keeping the pre-hydration file-picker behaviour, queued uploads and in-app remove confirmation.
 
 ## Goal
 
@@ -28,7 +28,7 @@ Platform-wide constraints that apply to every epic:
 
 ## Status evidence
 
-- Merged: [AlUmmahNow#441](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/441), [AlUmmahNow#444](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/444) (2026-12-04), [AlUmmahNow#2282](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2282) (2026-12-05)
+- Merged: [AlUmmahNow#441](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/441), [AlUmmahNow#444](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/444) (2026-12-04), [AlUmmahNow#2282](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2282) (2026-12-05), [AlUmmahNow#2342](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2342) (2026-12-06, single action menu per editable avatar and banner)
 
 ## Open questions
 
