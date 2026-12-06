@@ -29,6 +29,33 @@ On 2026-12-01 the owner asked whether Costs covers the whole Cloudflare bill ($5
 - **The whole account:** with **Account › Billing › Read** on the token, each line also shows the whole account's usage and the other projects' share, plus what the account has been billed so far. That permission is optional, because it also exposes payment details. Without it, the page says so and nothing fails.
 - **Token:** listing the container apps needs **Account › Containers › Read** on the read-only Cloudflare token. Without it, the collector now flags that permission by name, where it used to show $0.
 
+## Accuracy (COSTS-ACCURACY)
+
+Owner, 2026-12-06: "costs should have values total and daily, should say estimate when its estimate and say its full when its full, should know if we have a plan or not, show exact usage numbers again daily and monthly quotas, should correct estimates when actual data is available in cloudflare, should say when no access".
+
+- **Every figure is labelled.** Each vendor and Cloudflare product has its month to date, today and every day of the month. Each figure carries one label:
+  - **Final**: the provider's figure for a closed day.
+  - **Measured**: the provider's figure so far.
+  - **Estimate**: our own records at list price.
+  - **No access**: nothing could be read, so the figure is unknown, not zero.
+- **Workers AI** uses Cloudflare's measured Neurons where the collector read them, and keeps our estimate beside them ("estimate was X, measured Y").
+  - Measured matches our records within about 3% (about 300K Neurons a day, mostly caption translation).
+- **Plan.** The page knows whether the account is on Workers Paid: a super admin's setting first, then the collector's read, which needs Billing Read.
+  - Without the plan there is no fee, and only R2 bills.
+- **Allowances.** Usage is shown against each daily and monthly allowance.
+- **No access notices** name the credential and the missing permission, for example "No access: Billing Read missing on the Cloudflare token". They link to that credential's card.
+  - Days collected before the 2026-12-05 account move stay Measured.
+- **Filter** by vendor or Cloudflare product, kept in the address (`?vendor=&product=`).
+- **Related settings** come from the shared settings registry.
+- **Projection without bursts.** The month-end projection leaves out a one-time burst and says why.
+  - Example: the 2026-12-01 bulk import, about $104 of Containers in a day, had projected the month at $583.
+  - The page says how many videos were imported that day.
+- **Containers** are billed after the included egress, with the cost per upload and per hour of media.
+- PRs:
+  - [AlUmmahNow#2356](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2356): the collector (merged).
+  - [AlUmmahNow#2364](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2364): the page.
+- Linear [AUN-1](https://linear.app/hamzalabs/issue/AUN-1/aun-cost-cost-monitoring-dashboard-and-alerts).
+
 ## Admin dashboard
 
 Admins with Costs access can see month-to-date spend, the monthly budget, the month-end forecast, the three largest cost lines and billed meters at or above 70% of their included allowance. The card uses the Costs overview data. It uses whole-account allowance usage when available and links to Costs or Costs › Cloudflare.
@@ -67,6 +94,8 @@ Platform-wide constraints that apply to every epic:
 - PR [AlUmmahNow#1400](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1400) (COST-1)
 - PR [AlUmmahNow#1729](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1729) (COST-GAPS, merged 2026-11-28)
 - PR [AlUmmahNow#2228](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2228) (COST-CONTAINERS, building)
+- PR [AlUmmahNow#2356](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2356) (COSTS-ACCURACY collector, merged 2026-12-06)
+- PR [AlUmmahNow#2364](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2364) (COSTS-ACCURACY page)
 - Linear [AUN-1](https://linear.app/hamzalabs/issue/AUN-1/aun-cost-cost-monitoring-dashboard-and-alerts)
 - Issue [AlUmmahNow#268](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/268)
 - Issue [AlUmmahNow#269](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/269)
