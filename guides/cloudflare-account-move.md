@@ -194,6 +194,29 @@ A resource that joined the configs after the snapshot is brought over like this,
 
 Afterwards `dns-review` (`dry_run=true`) lists every record of the old account with what serves it. Compare the production names with the new nameservers: on 2026-12-05 every production hostname answered, and the MX and TXT records matched in number.
 
+### QA and stage: emptied and reseeded, not copied
+
+After the early registrar move, QA and stage were not copied: their target copies were emptied and reseeded. The side job `empty` (`scripts/cf-move/empty.ts`) does this for one environment. Dispatch it with `job=empty` and `env=stage` or `env=qa`. Without a confirm it is a dry run that lists every bucket, table and namespace with its count and what it would do. With `APPLY empty <env>` it deletes. Its guards:
+
+- It acts only on the target account named in `id-maps/<env>.json`, and only on resources whose names end in `-<env>`.
+- It works from allowlists only: 16 R2 buckets of application records and media, and a per-table list for the search and notifications D1. The search D1 also holds config (tiers, categories, switches, rails), admin jobs and comments, so every table not on the list is kept. Of `search_meta` it resets only the `sweep:` and `search:drift:` keys.
+- It never touches CSAM evidence, reports, backups, sourcemaps or the analytics lake. KV namespaces are listed with their class and kept. Durable Objects are only listed.
+- It deletes objects and rows only. Buckets, databases, schemas and migrations stay.
+- The summary also lists, read-only, admin jobs by kind and state, admin deletions, and unfinished jobs grouped by masked error.
+
+Status on 2026-12-06:
+
+- Stage was emptied (run 47607125562) and reseeded (47608993655). The AUN and CMS stage releases were green. The UI release failed only on sites-stage (SaaS hostnames, error 10022).
+- QA was stopped partway on the owner's hold (run 47616816196). Its record buckets are empty. Its message, media and live buckets, its D1 and its KV are untouched.
+
+What the stage run found:
+
+- **A fresh Auth database erases the env's old run accounts.** The E2E run-account sweep (`apps/api-videos/src/lib/e2e/runUserSweep.ts`, every 10 minutes) erases every `e2e+…@e2e.alummahnow.net` profile that has no Auth user row. With a fresh Auth D1, that is every old run account. This is expected. Production never runs the sweep: `BUNNY_TEST_LIBRARY` is `false` and `ENVIRONMENT` is `production` (api-videos `wrangler.jsonc`), and the job checks again before it runs (`lib/admin/service.ts`).
+- **The media CDN token held the old account's token.** The Secrets Store secret `media-cdn-api-token` still held a token for the old account's zone. Cache purges answered 401 and 50 `user.erase-media` jobs failed. The token was replaced through `media-cdn.yml`. Failed jobs of one kind are retried through the app's own Retry all failed with the **Admin jobs - retry failed** workflow (`admin-jobs-retry.yml`, QA or stage, confirm `APPLY retry <env> <kind>`). Without the confirm it only counts them.
+- **A burst of erasures hits the zone's purge rate limit.** Fifty jobs retried at once spent the zone's purge-by-prefix budget, and 28 failed again with 429. Since AlUmmahNow#2357, a round stopped only by the rate limit waits one to two minutes without using a try.
+- **Emptying a video bucket hides that env's Bunny videos from it.** QA and stage share a Bunny test library. The hourly test-library purge (`lib/uploads/testLibraryPurge.ts`) deletes every Bunny video that has no record in its own env. Once a `videos-<env>` bucket is emptied, that env's purge treats every video in the library as leaked, the other env's included. Pause the purge in both envs before an `empty` and until the reseed is done. On 2026-12-06 it was paused until 2026-12-08 after the stage videos' Bunny copies were lost. The cause is being investigated separately.
+- **Skew protection on Workers deployed before the move.** A Worker's serving version deployed under the old account's workers.dev subdomain cannot be mapped for skew protection. The release skips it and logs that it was not checked (AlUmmahNow#2335).
+
 ## Retire only after verification
 
 Wait at least 30 days after successful verification. Recheck the target and get explicit owner confirmation per environment. Dispatch `retire` with `RETIRE retire qa`, `RETIRE retire stage` or `RETIRE retire prod`. It refuses to run until the cutover bridge has run 13 hours and every bridged source queue is empty, and removes the bridge last. The shared store, zones, unrelated resources and all `al-ummah-now-csam-evidence*` buckets remain in place. Retain evidence and its per-object verification logs under the one-year preservation policy.
