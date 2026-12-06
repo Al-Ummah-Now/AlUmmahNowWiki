@@ -92,7 +92,7 @@ Transcription plus one translation language, including the Quran pipeline (≈ $
 | Languages per video | 10 | hidden constant (admin import) | Translation card; Studio, admin import and automatic translation all use it |
 | Translation model and fallback | DeepSeek, then Gemma | R2 settings file | Translation card, with prices |
 | DeepL and its languages | off | R2 settings file | Translation card, with price and key status |
-| Inline translation: on, items per day, monthly budget | on, 20/day, $2 | R2 settings file | Inline card |
+| Inline translation: on, items per day, monthly budget | on, 100 items a day, $20 production ($2 QA and stage) | R2 settings file | Inline card |
 
 Fixed values shown read-only: 10-minute audio chunks, 24 h maximum video length, 4 attempts per job. Related settings link to each other and scroll to the exact setting (owner rule 2026-12-06): Costs › Cloudflare › Workers AI, AI moderation's daily cap, Category suggestions' usage, Creator tiers, Translations, Fixed costs (DeepL) and the Features switches, with links back. With no daily limit the budget notice reports once per UTC month, with the reset on the 1st. The Budget card counts the jobs waiting for the budget and the failed ones, each linking to its tab of **Operations → Captions jobs** (Retry is there); with no daily limit that view shows the monthly cap and the reset on the 1st.
 
