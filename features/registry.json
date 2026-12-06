@@ -642,7 +642,7 @@
         "AlUmmahNow#1751",
         "AlUmmahNow#2365"
       ],
-      "note": "Caption translation, inline English and Arabic translation, translated titles and translation from published caption tracks are merged. Publisher caption translation depends on provider configuration and tier caption minutes. Workers AI is supported, with optional DeepL. Admin › Captions & translation shows every caption setting with its source (default, admin, Features page or environment): monthly budget with a daily limit (1/30 by default, or none), automatic transcription and translation, auto-detected source language, target languages in order (automatic or on request), the per-video language cap, models with prices and DeepL (#2365, in review)."
+      "note": "Caption translation, inline English and Arabic translation, translated titles and translation from published caption tracks are merged. Publisher caption translation depends on provider configuration and tier caption minutes. Workers AI is supported, with optional DeepL. Admin › Captions & translation shows every caption setting with its source (default, admin, Features page or environment): monthly budget with a daily limit (1/30 by default, or none), automatic transcription and translation, auto-detected source language, target languages in order (automatic or on request), the per-video language cap, models with prices and DeepL (#2365, in review). The caption budget goes to the oldest videos first, four jobs at a time, with a fair cap of a quarter of the period per job (AlUmmahNow#2365)."
     },
     {
       "id": "transcript-search",
