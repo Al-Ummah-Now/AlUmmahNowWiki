@@ -1583,7 +1583,7 @@
         "en": "Costs that say where each figure comes from",
         "ar": "تكاليف تذكر مصدر كل رقم"
       },
-      "status": "building",
+      "status": "rolling",
       "apps": [
         "videos-admin"
       ],
@@ -1592,7 +1592,7 @@
         "AlUmmahNow#2356",
         "AlUmmahNow#2364"
       ],
-      "note": "Every vendor and Cloudflare product with its month to date, today and every day, each labelled Final, Measured, Estimate or No access; Workers AI as Cloudflare measures it with our estimate beside it; whether the account is on Workers Paid; usage against daily and monthly allowances; No access notices that name the missing permission and link to the credential; a vendor and product filter in the address; a month-end projection that leaves out a one-time burst such as a bulk import and says so; the transcoder's cost per upload. The collector (#2356) is merged; the page (#2364) is in review."
+      "note": "Every vendor and Cloudflare product with its month to date, today and every day, each labelled Final, Measured, Estimate or No access; Workers AI as Cloudflare measures it with our estimate beside it; whether the account is on Workers Paid; usage against daily and monthly allowances; No access notices that name the missing permission and link to the credential; a vendor and product filter in the address; a month-end projection that leaves out a one-time burst such as a bulk import and says so; the transcoder's cost per upload. Merged to main (AlUmmahNow#2356, #2364); waits for a production release."
     },
     {
       "id": "dev-site",
