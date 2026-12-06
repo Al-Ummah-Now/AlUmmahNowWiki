@@ -6,11 +6,11 @@
 |---|---|
 | **ID** | `CHAT-SETTINGS-REDESIGN` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
-| **Status** | **rejected** |
-| **Last updated** | 2026-11-08 |
+| **Status** | **in progress** |
+| **Last updated** | 2026-12-05 |
 | **Origin** | Chat only: no repo doc defines this epic |
 
-> Superseded by the web Creator Studio; PRs #441 and #444 remain open.
+> [#441](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/441) (channel header, edited in place) and [#444](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/444) (profile and account settings headers) merged on 2026-12-04. The channel settings pages had moved into the web Creator Studio, so [#2282](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2282) moved the channel editor into Studio → Customisation → Profile and removed the unreachable `/settings/channel` pages (see [Web Creator Studio](AUN-CREATOR-STUDIO-web-creator-studio.md#editing-the-channel-profile)).
 
 ## Goal
 
@@ -28,7 +28,7 @@ Platform-wide constraints that apply to every epic:
 
 ## Status evidence
 
-- PRs [AlUmmahNow#441](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/441), [AlUmmahNow#444](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/444)
+- Merged: [AlUmmahNow#441](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/441), [AlUmmahNow#444](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/444) (2026-12-04), [AlUmmahNow#2282](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2282) (2026-12-05)
 
 ## Open questions
 
@@ -36,7 +36,7 @@ Platform-wide constraints that apply to every epic:
 
 ## Conflicts between sources
 
-- Recorded as rejected because chat says the web Creator Studio superseded it. The two PRs are still open, so the owner may want them closed.
+- Recorded as rejected on 2026-11-08 because chat said the web Creator Studio superseded it. The owner merged both PRs on 2026-12-04, so the epic is in progress again; it ships with the next release.
 
 ## Sources
 
