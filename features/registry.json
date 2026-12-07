@@ -296,7 +296,8 @@
       "status": "live",
       "apps": [
         "videos",
-        "api"
+        "api",
+        "native"
       ],
       "wiki": "epics/CHAT-AI-CATEGORIES-ai-categories.md",
       "release": {
@@ -304,8 +305,10 @@
         "tag": "v2026.11.10.15"
       },
       "prs": [
-        "AlUmmahNow#605"
-      ]
+        "AlUmmahNow#605",
+        "AlUmmahNowDesktop#168"
+      ],
+      "note": "Windows and Linux Studio ask for the category on the upload form, before the video exists (draft key), as web Studio does (AlUmmahNowDesktop#168, in review)."
     },
     {
       "id": "admin-managed-categories",
@@ -334,7 +337,8 @@
       "status": "live",
       "apps": [
         "videos",
-        "api"
+        "api",
+        "native"
       ],
       "wiki": "repos/AlUmmahNow.md",
       "release": {
@@ -343,8 +347,10 @@
       },
       "prs": [
         "AlUmmahNow#1167",
-        "AlUmmahNow#1183"
-      ]
+        "AlUmmahNow#1183",
+        "AlUmmahNowDesktop#168"
+      ],
+      "note": "Windows and Linux Studio upload as Unlisted, and save as a draft (AlUmmahNowDesktop#168, in review; isDraft through Core in AlUmmahNowCore#83)."
     },
     {
       "id": "help-pages",
@@ -2280,6 +2286,23 @@
         "AlUmmahNowDesktop#46"
       ],
       "note": "Trim, cut and join on Core's edit list, with undo and export."
+    },
+    {
+      "id": "studio-desktop-upload-form",
+      "name": {
+        "en": "Desktop Studio: upload form parity",
+        "ar": "الاستوديو المكتبي: نموذج الرفع كما في الويب"
+      },
+      "status": "building",
+      "apps": [
+        "native"
+      ],
+      "wiki": "epics/E19-studio-desktop.md",
+      "prs": [
+        "AlUmmahNowDesktop#168",
+        "AlUmmahNowCore#83"
+      ],
+      "note": "Per-file English and Arabic titles and descriptions, upload templates with their input variables, the AI's category, Short or video, Unlisted and Save as draft, a frame or an image as the thumbnail, and the comments setting, as on web Studio's upload page."
     },
     {
       "id": "studio-desktop-titles",
