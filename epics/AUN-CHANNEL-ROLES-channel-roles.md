@@ -7,7 +7,7 @@
 | **ID** | `AUN-CHANNEL-ROLES` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **in progress** (reconciled 2026-11-21; see Status evidence) |
-| **Last updated** | 2026-11-21 |
+| **Last updated** | 2026-12-06 (Windows and Linux Studio, [AlUmmahNowDesktop#165](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/165)) |
 
 > Spec merged ([AlUmmahNow#462](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/462)). Roles enforced per action across videos, posts, comments and live, merged ([AlUmmahNow#1374](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1374), on QA, not yet released). Invitations, the team Activity log and team notifications are in review ([AlUmmahNow#1389](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1389)).
 
@@ -18,6 +18,7 @@
 - **Invitations** ([AlUmmahNow#1389](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1389)): a role is given only when the person accepts on `/settings/channel-invites`, which the account menu links to with a count. An invitation lasts 14 days. An email invitation never tells the inviter which account owns the address. A cancel, a demotion of the inviter or an account erasure during an accept always wins.
 - **Activity log**: every team change is logged, newest first, and kept for a year. It never stores email addresses.
 - **Losing a role** cancels the invitations that person sent and, if they could manage live, gives the channel a new stream key.
+- **Windows and Linux Studio** ([AlUmmahNowDesktop#165](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/165), E19 §14): a Permissions page with the same Team and Activity, shown to owners and channel admins (`members.view`). Invite by email or @handle with matching public channels, change a role, remove, cancel an invitation, leave, and the activity log with Show more. Admins can't manage admins.
 - **Ownership** is never transferred here: only a super admin can, from the videos admin ([O16](decisions.md#o16-channel-roles-separate-from-site-roles-only-super-admins-transfer-ownership)).
 - No new paid resources: invitations and the log are two tables in the existing search D1, swept by the existing daily cron.
 
@@ -39,6 +40,7 @@ Platform-wide constraints that apply to every epic:
 ## Status evidence
 
 - Merged [AlUmmahNow#462](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/462) (spec), [AlUmmahNow#625](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/625) (My channels), [AlUmmahNow#1374](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1374) (roles enforced per action); open [AlUmmahNow#1389](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1389) (invitations, Activity, notifications)
+- Windows and Linux Studio: [AlUmmahNowDesktop#165](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/165) (Permissions page)
 
 ### Reconciled 2026-11-21
 

@@ -7,7 +7,7 @@
 | **ID** | `AUN-CHANNEL-CLAIM` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (shared-types, api-videos, admin-api, admin-web, web, processor), [AlUmmahNowCore](../repos/AlUmmahNowCore.md), [AlUmmahNowApple](../repos/AlUmmahNowApple.md), [AlUmmahNowAndroid](../repos/AlUmmahNowAndroid.md), [AlUmmahNowDesktop](../repos/AlUmmahNowDesktop.md) |
 | **Status** | **in progress**. The admin transfer exists ([§2](#2-what-exists-today-inventory-2026-11-23)). Phase A (complete the admin transfer, handle tools) is merged, apart from the approval of moves of channels with creator support ([CC-D10](#13-owner-decisions)) and native notices (CC-5); Phase B's owner moves on the API, the web and the videos admin are merged with the `channelMove` switch off; native offers (CC-8) aren't built ([§14](#14-stories)). The owner answered CC-D1 to CC-D12 on 2026-11-23 ([§13](#13-owner-decisions)); Phase B's approval step and Phase C's review run on the approval workflow system ([AUN-WORKFLOWS](README.md)), which is being built |
-| **Last updated** | 2026-11-25 |
+| **Last updated** | 2026-12-06 (Windows and Linux Studio Move channel, [AlUmmahNowDesktop#165](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/165)) |
 | **Replaces** | The draft spec in [AlUmmahNow#460](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/460) (2026-11-08). Most of its design is kept here; the parts that were built differently follow the code |
 
 ## Goal
@@ -314,6 +314,8 @@ User routes return `404 feature_off` when their switch is off (`requireFeature`)
 | Web | New `account` notices; channel list reloads on them | Move channel (settings), offer page, pending offers | Claim button and form, my claims |
 | Apple / Android / Desktop | Render `account` notifications; refetch channels | Show offers with Accept/Decline (Studio), owner offer opens the web page in v1 | Claim opens the web page in v1 |
 | Native admin | — | — | Through the workflow screens when AUN-ADMIN-NATIVE has them |
+
+Windows and Linux Studio build the owner's **Move channel** in the app, not the web page ([AlUmmahNowDesktop#165](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/165), E19 §14). It sits in Settings → General behind `channelMove`. The owner picks the new owner from the channel's admins, chooses whether to keep the contact email and types the @handle. Studio then sends the offer, and can show it and withdraw it. When the API answers `reauth_required`, Studio asks, signs in again (prompt=login) and sends once more. Every `move_*` code has its own text in both languages.
 
 ## 9. Feature switches and tiers
 

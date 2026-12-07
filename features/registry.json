@@ -115,9 +115,10 @@
         "AlUmmahNowAndroid#67",
         "AlUmmahNowDesktop#79",
         "AlUmmahNowDesktop#81",
-        "AlUmmahNowDesktop#87"
+        "AlUmmahNowDesktop#87",
+        "AlUmmahNowDesktop#162"
       ],
-      "note": "Server, web viewer, Studio and the native viewers, behind the liveChat, livePremieres, liveReminders and liveEvents switches, all off. #1842 carries #1841 (chat). Still to build: the calendar file (waits for AlUmmahNow#1819), writing and reporting in the apps (AlUmmahNow#1912), and seek-back (E17-9)."
+      "note": "Server, web viewer, Studio and the native viewers, behind the liveChat, livePremieres, liveReminders and liveEvents switches, all off. #1842 carries #1841 (chat). Still to build: the calendar file (waits for AlUmmahNow#1819), writing and reporting in the apps (AlUmmahNow#1912), and seek-back (E17-9). Windows and Linux Studio schedule premieres, start times and event types like web Studio (AlUmmahNowDesktop#162)."
     },
     {
       "id": "posts-playlists-sections",
@@ -295,7 +296,8 @@
       "status": "live",
       "apps": [
         "videos",
-        "api"
+        "api",
+        "native"
       ],
       "wiki": "epics/CHAT-AI-CATEGORIES-ai-categories.md",
       "release": {
@@ -303,8 +305,10 @@
         "tag": "v2026.11.10.15"
       },
       "prs": [
-        "AlUmmahNow#605"
-      ]
+        "AlUmmahNow#605",
+        "AlUmmahNowDesktop#168"
+      ],
+      "note": "Windows and Linux Studio ask for the category on the upload form, before the video exists (draft key), as web Studio does (AlUmmahNowDesktop#168, in review)."
     },
     {
       "id": "admin-managed-categories",
@@ -333,7 +337,8 @@
       "status": "live",
       "apps": [
         "videos",
-        "api"
+        "api",
+        "native"
       ],
       "wiki": "repos/AlUmmahNow.md",
       "release": {
@@ -342,8 +347,10 @@
       },
       "prs": [
         "AlUmmahNow#1167",
-        "AlUmmahNow#1183"
-      ]
+        "AlUmmahNow#1183",
+        "AlUmmahNowDesktop#168"
+      ],
+      "note": "Windows and Linux Studio upload as Unlisted, and save as a draft (AlUmmahNowDesktop#168, in review; isDraft through Core in AlUmmahNowCore#83)."
     },
     {
       "id": "help-pages",
@@ -1063,7 +1070,8 @@
       "apps": [
         "videos-admin",
         "api",
-        "videos"
+        "videos",
+        "native"
       ],
       "wiki": "epics/AUN-CHANNEL-CLAIM-channel-claim-transfer.md",
       "prs": [
@@ -1071,9 +1079,10 @@
         "AlUmmahNow#1789",
         "AlUmmahNow#1792",
         "AlUmmahNow#1808",
-        "AlUmmahNow#1985"
+        "AlUmmahNow#1985",
+        "AlUmmahNowDesktop#165"
       ],
-      "note": "A move takes every record that names the owner (deleted videos, handle, posts, schedules, live keys, subscriptions), verifies itself and is checked again for 48 hours; both owners are told, with an email each."
+      "note": "A move takes every record that names the owner (deleted videos, handle, posts, schedules, live keys, subscriptions), verifies itself and is checked again for 48 hours; both owners are told, with an email each. Windows and Linux Studio send, show and withdraw the owner's move offer in the app (AlUmmahNowDesktop#165)."
     },
     {
       "id": "channel-transfer-options",
@@ -1400,7 +1409,8 @@
       "status": "ready",
       "apps": [
         "sites",
-        "cms"
+        "cms",
+        "native"
       ],
       "wiki": "repos/AlUmmahNowUI.md",
       "release": {
@@ -1415,9 +1425,11 @@
         "AlUmmahNowUI#95",
         "AlUmmahNowUI#97",
         "AlUmmahNow#1204",
-        "AlUmmahNow#1272"
+        "AlUmmahNow#1272",
+        "AlUmmahNow#2378",
+        "AlUmmahNowDesktop#164"
       ],
-      "note": "Ready to use; no scholar sites in production yet (QA has one test site). Site pages, own domains and link cards shipped in UI v2026.11.14.2. It moves to live when the first production site is set up."
+      "note": "Ready to use; no scholar sites in production yet (QA has one test site). Site pages, own domains and link cards shipped in UI v2026.11.14.2. It moves to live when the first production site is set up. Windows and Linux Studio have the same Site page (AlUmmahNowDesktop#164)."
     },
     {
       "id": "status-page",
@@ -2191,16 +2203,18 @@
       "status": "building",
       "apps": [
         "videos",
-        "api"
+        "api",
+        "native"
       ],
       "wiki": "epics/AUN-CHANNEL-ROLES-channel-roles.md",
       "prs": [
         "AlUmmahNow#462",
         "AlUmmahNow#625",
         "AlUmmahNow#1374",
-        "AlUmmahNow#1389"
+        "AlUmmahNow#1389",
+        "AlUmmahNowDesktop#165"
       ],
-      "note": "Roles per action are merged (on QA, not yet released). Invitations, the team Activity log and team notifications are in review."
+      "note": "Roles per action are merged (on QA, not yet released). Invitations, the team Activity log and team notifications are in review. Windows and Linux Studio have the same team page, as Settings → Permissions (AlUmmahNowDesktop#165)."
     },
     {
       "id": "studio-desktop-local-encoding",
@@ -2274,6 +2288,23 @@
       "note": "Trim, cut and join on Core's edit list, with undo and export."
     },
     {
+      "id": "studio-desktop-upload-form",
+      "name": {
+        "en": "Desktop Studio: upload form parity",
+        "ar": "الاستوديو المكتبي: نموذج الرفع كما في الويب"
+      },
+      "status": "building",
+      "apps": [
+        "native"
+      ],
+      "wiki": "epics/E19-studio-desktop.md",
+      "prs": [
+        "AlUmmahNowDesktop#168",
+        "AlUmmahNowCore#83"
+      ],
+      "note": "Per-file English and Arabic titles and descriptions, upload templates with their input variables, the AI's category, Short or video, Unlisted and Save as draft, a frame or an image as the thumbnail, and the comments setting, as on web Studio's upload page."
+    },
+    {
       "id": "studio-desktop-titles",
       "name": {
         "en": "Desktop Studio: titles and lower thirds",
@@ -2327,9 +2358,10 @@
         "AlUmmahNowApple#36",
         "AlUmmahNowApple#39",
         "AlUmmahNowDesktop#43",
-        "AlUmmahNowDesktop#45"
+        "AlUmmahNowDesktop#45",
+        "AlUmmahNowDesktop#165"
       ],
-      "note": "One brand kit and one shared asset library per account, used by all its channels and their teams."
+      "note": "One brand kit and one shared asset library per account, used by all its channels and their teams. Windows and Linux Studio can download a shared file (AlUmmahNowDesktop#165)."
     },
     {
       "id": "app-links-and-attestation",
@@ -2364,14 +2396,16 @@
       "apps": [
         "videos",
         "videos-admin",
-        "api"
+        "api",
+        "native"
       ],
       "wiki": "epics/AUN-SOCIAL-social-media-management.md",
       "prs": [
         "AlUmmahNow#1396",
-        "AlUmmahNow#1402"
+        "AlUmmahNow#1402",
+        "AlUmmahNowDesktop#163"
       ],
-      "note": "Channels connect accounts in Studio → Social and choose what to post (videos, Shorts, live, community posts) in English or Arabic. Delivery is queued with retry, failures show in Studio and on the admin Errors page. Admins set the X spend cap (default $0). No Meta networks (SM-6). Studio previews each post per network, cut as the sender cuts it. Merged 2026-11-18; waiting for the next videos release."
+      "note": "Channels connect accounts in Studio → Social and choose what to post (videos, Shorts, live, community posts) in English or Arabic. Delivery is queued with retry, failures show in Studio and on the admin Errors page. Admins set the X spend cap (default $0). No Meta networks (SM-6). Studio previews each post per network, cut as the sender cuts it. Merged 2026-11-18; waiting for the next videos release. Windows and Linux Studio have the same Social page (AlUmmahNowDesktop#163)."
     },
     {
       "id": "social-scheduler-tools",
@@ -2382,14 +2416,16 @@
       "status": "rolling",
       "apps": [
         "videos",
-        "api"
+        "api",
+        "native"
       ],
       "wiki": "epics/AUN-SOCIAL-social-media-management.md",
       "prs": [
         "AlUmmahNow#1396",
-        "AlUmmahNow#1402"
+        "AlUmmahNow#1402",
+        "AlUmmahNowDesktop#163"
       ],
-      "note": "RSS feeds per channel, oEmbed for videos and channels, signed webhooks, a Studio share kit and a help page for Hootsuite, Buffer, Zapier, Make and IFTTT. Merged 2026-11-18; waiting for the next videos release."
+      "note": "RSS feeds per channel, oEmbed for videos and channels, signed webhooks, a Studio share kit and a help page for Hootsuite, Buffer, Zapier, Make and IFTTT. Merged 2026-11-18; waiting for the next videos release. Windows and Linux Studio show the feeds and webhooks too (AlUmmahNowDesktop#163)."
     },
     {
       "id": "r2-backfill",
@@ -2458,15 +2494,17 @@
       "apps": [
         "videos",
         "videos-admin",
+        "native",
         "api"
       ],
       "wiki": "epics/AUN-YT-IMPORT-move-from-youtube.md",
       "prs": [
         "AlUmmahNow#1390",
         "AlUmmahNow#1391",
-        "AlUmmahNow#1381"
+        "AlUmmahNow#1381",
+        "AlUmmahNowDesktop#161"
       ],
-      "note": "The import API, queue jobs, admin settings and Studio wizard are merged. The importer stays hidden until Google OAuth is configured and enabled for eligible publishers."
+      "note": "The import API, queue jobs, admin settings and Studio wizard are merged. The importer stays hidden until Google OAuth is configured and enabled for eligible publishers. Windows and Linux Studio have the same five-step wizard (AlUmmahNowDesktop#161): the consent page opens in the browser while Studio waits for the connection, Takeout zip parts are read in place, and this computer uploads the matched files over TUS."
     },
     {
       "id": "hidden-when-off",

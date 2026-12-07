@@ -7,7 +7,7 @@
 | **ID** | `AUN-SOCIAL` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **shipped** (reconciled 2026-11-21; see Status evidence) |
-| **Last updated** | 2026-11-21 |
+| **Last updated** | 2026-12-06 |
 
 > Spec and owner decisions merged 2026-11-09/10 (#569, #581). SOC-1 (2026-11-14): auto-post to X, Telegram, Bluesky and Mastodon, plus scheduler-tool support, in [AlUmmahNow#1396](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1396) (API, queues, feeds, oEmbed, webhooks) and [AlUmmahNow#1402](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1402) (Studio, share kit, help, admin page; owner approved and merged 2026-11-18, ships in the next videos release). No Meta networks ([SM-6](decisions.md#sm-6-register-a-business-for-meta)).
 
@@ -49,10 +49,21 @@ Platform-wide constraints that apply to every epic:
 - **Cost**: X charges $0.015 per post, $0.20 with a link, up to the admin cap (default $0). Telegram, Bluesky and Mastodon are free. Queue and D1 use is negligible.
 - **Setup the owner does once**: an X developer app with the callback `https://videos.api.alummahnow.net/api/social/oauth/x/callback` (and the qa/stage hosts), its client ID and secret entered in admin; a Telegram bot from BotFather, its token entered in admin.
 
+## Windows and Linux Studio
+
+Studio on Windows and Linux has the same **Social** page ([AlUmmahNowDesktop#163](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/163), E19 §12), shown to owners and channel admins when the feature is on:
+
+- Connected accounts. Telegram shows the code to send the bot and waits for it. X, Bluesky and Mastodon open the sign-in page in the browser, where the web Studio confirms the link, while the app waits for the account to appear. Bluesky asks for the handle and Mastodon for the server first.
+- Each account's language and rules per event (on or off, the video or a link, with or without the link), saved at once and put back if saving fails.
+- The Post text per event and language: placeholder chips at the cursor, the web's problems, and the same per-network preview, counted and cut the way each network counts.
+- Recent posts with the failure reason, **Try again**, and **Post as a link instead** when the video was the problem.
+- Feeds with **Copy**, and webhooks (add, secret shown once, test, new secret, remove).
+
 ## Status evidence
 
 - PRs [AlUmmahNow#569](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/569), [AlUmmahNow#581](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/581)
 - SOC-1: [AlUmmahNow#1396](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1396), [AlUmmahNow#1402](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1402)
+- Windows and Linux Studio: [AlUmmahNowDesktop#163](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/163)
 
 ## Conflicts between sources
 

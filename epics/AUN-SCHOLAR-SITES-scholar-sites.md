@@ -7,7 +7,7 @@
 | **ID** | `AUN-SCHOLAR-SITES` |
 | **Owning repos** | [AlUmmahNowUI](../repos/AlUmmahNowUI.md) (www and the new sites Worker, sharing one render package), [AlUmmahNow](../repos/AlUmmahNow.md) (Studio as the site CMS, site data in the existing R2 buckets, entitlements, community posts, admin), [AlUmmahNowCMS](../repos/AlUmmahNowCMS.md) (scholar pages for scholars without the tier, featuring), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (sign-in on new hosts, branded sign-in) |
 | **Status** | **in progress**: phase 1 **complete** (2026-11-13); phase 2: sites Worker live on production, own domains proven on QA, Studio self-service (SS16) merged; revision 10 |
-| **Last updated** | 2026-12-03 (code claims re-checked against `main`: every PR cited below is merged; issues #1214, #1216 and UI #55 are still open) |
+| **Last updated** | 2026-12-06 (Windows and Linux Studio, [AlUmmahNowDesktop#164](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/164)); code claims re-checked against `main` 2026-12-03: every PR cited below is merged; issues #1214, #1216 and UI #55 are still open |
 
 > **Request (2026-11-13):** *"scholar sites, like mustafa-elbadry.alummahnow.net, which is a tier on its own, where the channel gets a site of its own filled with the channel's videos and community posts; connect the www scholars with channels, and community posts with www posts; and channel community should have the same post types as www."*
 >
@@ -411,7 +411,7 @@ Applies to every CMS post with `author_sub` set (scholar posts), per environment
 
 A scholar without a channel can't be converted. The script lists them, and admins link a channel first. QA, then stage, then production, each with the owner's go-ahead for production (data change).
 
-## 7. Studio as the site's CMS## 7. Studio as the site's CMS
+## 7. Studio as the site's CMS
 
 ### 7.1 Scope
 
@@ -448,6 +448,23 @@ Preview: an iframe of the real site with a signed, 10-minute, channel-bound prev
 ### 7.4 Home layout = the channel's Home sections
 
 The site home renders the channel's existing Home sections (`channel_sections`, up to 12) in their order: spotlight, Shorts, live, playlists, community posts and the rest. Two section types are added that only the site renders: `page` (a site page's blocks) and `cta`. The videos channel page skips them.
+
+### 7.5 Windows and Linux Studio
+
+Studio on Windows and Linux has the same **Site** page ([AlUmmahNowDesktop#164](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/164), E19 §13). It shows to owners and channel admins of a channel that has a site.
+
+- **Overview:** the address, the status, **Open site** and the checklist.
+- **Settings:**
+  - the theme, with the note and link when the site uses the channel design
+  - the name in both languages, the logo and browser icon (upload or remove), and the languages
+  - the menu, About, the home page, search engines and redirects
+- **Saving:** settings are saved with the site's ETag. A conflict asks you to reload. **Preview** opens the signed preview link in the browser (no web views).
+- **Pages:**
+  - a new page with a suggested address
+  - the list
+  - the block editor per language (text, image, video, button, quote, divider, latest posts, latest or playlist videos)
+  - the last 10 versions, publish or back to draft, preview and delete
+- **Domains:** each domain's DNS records with **Copy**, **Check now** (and every 30 s while one is waiting and on screen), the main address and remove. Domains are hidden when the feature is off. They use api-videos' `/api/sites/channel/:id/domains` routes ([AlUmmahNow#2378](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2378)).
 
 ## 8. Admin UX
 
@@ -617,6 +634,7 @@ Every decision is answered (revision 9).
     - #1213: channel admins and editors may upload images.
     - Engineering call: "Home" reuses the channel's sections plus one site page above them (the spec's `page` section). A `cta` is a block in that page, not a new channel-section type.
   - **Release token check (Sites zone workflow, AlUmmahNowUI #93, run 43503680139):** it can read the zone and Worker routes and set Always Use HTTPS. It is **missing** Zone → DNS: Edit (and Read), which the wildcard and the record setup need, and Zone → SSL and Certificates: Edit, which the fallback origin needs, with Cloudflare for SaaS enabled. Worker routes are attached by every sites deploy.
+- **Windows and Linux Studio:** [AlUmmahNowDesktop#164](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/164), with the domain routes in [AlUmmahNow#2378](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2378).
 
 ## Sources
 
