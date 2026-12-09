@@ -110,6 +110,16 @@ language, such as `lecture.ar.vtt` over `lecture.vtt` inferred as Arabic. Equiva
 SRT and SBV cues are kept once. When the cues differ, review names both the file used and the
 file left out. [Desktop changes](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/136)
 
+### Caption files named without a language (owner, 2026-12-09)
+
+The folder scan no longer asks for one language for every caption file named without one; the **Caption files with no language in their name** list is gone. A caption file's language comes from, in order:
+
+1. its name (`lecture.ar.srt`);
+2. the video's metadata language (`lecture.json`, `lecture.info.json`, the folder's CSV);
+3. its text, read on the computer: the first 64 KB at most, UTF-8 or UTF-16, without timings, cue numbers, tags or the WebVTT header. **Arabic** when 80 % or more of the letters are Arabic script with no Urdu or Persian letters (پ چ ژ گ ٹ ڈ ڑ ں ہ ۂ ے, or ی ک used in place of ي ك); **English** when 80 % or more are Latin and at least a fifth of the words are common English words. Under 20 letters, mixed scripts, Urdu, Persian, French, Malay, Turkish and other languages stay **unknown**. No AI and no network.
+
+Review shows a detected language as "Arabic (detected)" / «العربية (مكتشفة)». An unknown file keeps its note, and under it the admin chooses **Arabic**, **English** or **Leave it out** (the default) for that file. A language the video already has is not taken twice: the row says the file stays out. [Tools PR #147](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/147)
+
 ## Suggestions from transcripts (owner, 2026-11-21)
 
 The caption-title follow-up stores a review per video when Studio or the import API generates a suggestion with a video ID. Studio reads the stored pair on open and places each language beside its own title input. The Videos list shows a ready badge only for a reviewable saved pair. Dismiss clears that badge across visits, and saving an accepted suggestion checks that the original placeholder titles still match. [AlUmmahNow#2168](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2168)
