@@ -2305,6 +2305,23 @@
       "note": "Per-file English and Arabic titles and descriptions, upload templates with their input variables, the AI's category, Short or video, Unlisted and Save as draft, a frame or an image as the thumbnail, and the comments setting, as on web Studio's upload page."
     },
     {
+      "id": "studio-desktop-bulk-upload",
+      "name": {
+        "en": "Desktop Studio: bulk upload like the Tools importer",
+        "ar": "الاستوديو المكتبي: رفع المرئيات بالجملة كما في أداة الاستيراد"
+      },
+      "status": "building",
+      "apps": [
+        "native"
+      ],
+      "wiki": "epics/E19-studio-desktop.md",
+      "prs": [
+        "AlUmmahNowDesktop#175",
+        "AlUmmahNowDesktop#176"
+      ],
+      "note": "Windows and Linux Studio read a video's sidecar files (captions, chapters, thumbnail, yt-dlp info.json, metadata.csv and name.json) as the Tools importer does, skip files already uploaded using the server's upload fingerprint, transcribe each uploaded video on this computer into a caption draft with optional server translation from the plan's caption minutes, and set how many files are checked, pre-encoded and uploaded at once. For the creator's own channels, within tier limits. No Quran recognition: Core does not expose it."
+    },
+    {
       "id": "studio-desktop-titles",
       "name": {
         "en": "Desktop Studio: titles and lower thirds",
