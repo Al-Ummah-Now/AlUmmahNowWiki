@@ -53,7 +53,7 @@ Platform-wide constraints that apply to every epic:
 
 Owner, 2026-11-30: "pages like delivery should be split to tabs if not more pages". [AlUmmahNow#2183](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2183), merged 2026-11-30 (not yet released). Regrouped the next day: see the next section.
 
-- **Split.** Four long, multi-section pages became areas with one tab bar and a route per tab: **Delivery** (Overview, Live now, Transcodes, Troubleshooting, HDR check), **Operations** (Overview, then one tab per resource kind), **Costs** (Overview, Cloudflare, Trend and drivers, Fixed costs, Databases, Alerts and connections) and **Newsletter** (Issues, Subscribers). Each tab loads only its own data. A failed read shows its error in that tab and the other tabs still open.
+- **Split.** Four long, multi-section pages became areas with one tab bar and a route per tab: **Delivery** (Overview, Live now, Transcodes, Troubleshooting, HDR check), **Operations** (Overview, then one tab per resource kind), **Costs** (Overview, Cloudflare, Trend and drivers, Fixed costs, Databases, Alerts and connections; Databases later moved to Operations › D1, and Alerts and connections became two tabs on 2026-12-09, see below) and **Newsletter** (Issues, Subscribers). Each tab loads only its own data. A failed read shows its error in that tab and the other tabs still open.
 - **One component.** `components/PageTabs.tsx` builds on PriorityTabs (#1669): one row, the tabs that don't fit go under More, never wraps, and the phone page never scrolls sideways. It is a nav of links with `aria-current="page"`, works by keyboard and mirrors in Arabic. The tab list lives in `nav-model.ts` `SUB_PAGES`, which also feeds the breadcrumb (it names the tab) and ⌘K (it jumps to a tab as "Area › Tab"). The sidebar keeps one entry per area. Tabs a role cannot use are hidden, by the same rules as the sidebar: moderators see Delivery's Live now and HDR check, not the manager tabs.
 - **Old links keep working.** `/delivery?video=` goes to Troubleshooting and `?status=` to Transcodes. `/operations?tab=<kind>` goes to `/operations/<kind>`, keeping env and range. `/newsletter?tab=subscribers` goes to Subscribers. Old Costs anchors (`/costs#connections`, `#thresholds`, `#databases`, `#trend` and the rest) go to the tab that now holds them.
 - **Left as one page.** Web vitals is one report from one query. The error, video and channel detail pages show one record, and triage needs its sections together. Settings is a single list. Live streaming is one control panel whose sections share one settings state with Undo. Platform and caption settings are forms.
@@ -92,6 +92,27 @@ Owner, 2026-12-01: "why processing is not made into 2 tab or even better why its
   - It retries only the kinds this admin's own Retry may rerun. Child-safety jobs are retried only for super admins.
   - The page shows progress (queued again, done, failed again) and refreshes the list.
   - It is separate from the Errors page "Retry all".
+
+## Costs: Alerts and Connections (2026-12-09)
+
+Owner, 2026-12-09: "Why are alerts and connections one tab?" The 2026-11-30 split put four unrelated sections in one Costs tab: My alerts, Thresholds, Vendor and Cloudflare rates, and Connections. [AlUmmahNow#2450](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2450) (open, held for the owner).
+
+- **Two tabs.** The Costs tabs are now Overview, Cloudflare, Trend and drivers, Fixed costs, Alerts and Connections.
+  - **Alerts** (`/costs/alerts`, «التنبيهات»): every admin's own alert emails (My alerts). Super admins also see the budget and thresholds.
+  - **Connections** (`/costs/connections`, «الاتصالات»): vendor setup. It shows the collector's keys first, then the vendor and Cloudflare rates that every estimate uses.
+- **Who sees what.** The permissions are unchanged: Thresholds, Rates and Connections need ops:manage (super admins), and only super admins can edit rates.
+  - Connections holds only super-admin sections, so the tab is hidden from every other admin.
+  - If another admin opens a link to Connections, they land on their first Costs tab. They never see an empty page.
+- **Old links.**
+  - `middleware.ts` answers `/costs/settings` with a 307 to `/costs/alerts`. A link with `?focus=connection…` or `?focus=rates` goes to `/costs/connections` instead.
+  - The browser keeps the hash, and Alerts forwards `#connections`, `#rates` and `#connection-<provider>` to Connections. It skips this for an admin who can't open Connections, so they stay on Alerts.
+  - The old one-page anchors move too: `/costs#connections` and `#rates` go to Connections, and `#thresholds` to Alerts.
+  - Every link to the old tab now points at the new tab:
+    - the banners;
+    - Delivery's budget link;
+    - the ledger's "No access" fixes;
+    - the settings-relations registry.
+  - The copy names the new tab.
 
 ## Open questions
 

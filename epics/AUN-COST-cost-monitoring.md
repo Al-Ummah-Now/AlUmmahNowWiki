@@ -58,6 +58,11 @@ Owner, 2026-12-06: "costs should have values total and daily, should say estimat
 
 ## Admin dashboard
 
+**Costs tabs (2026-12-09).** Overview, Cloudflare, Trend and drivers, Fixed costs, **Alerts** and **Connections**.
+- Alerts (`/costs/alerts`) shows each admin's own alert emails. Super admins also see the budget and thresholds.
+- Connections (`/costs/connections`) is for super admins only; the tab is hidden from other admins. It shows the collector's keys first, then the vendor and Cloudflare rates.
+- The old "Alerts and connections" tab (`/costs/settings`) redirects to the new tabs. [AlUmmahNow#2450](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2450).
+
 Admins with Costs access can see month-to-date spend, the monthly budget, the month-end forecast, the three largest cost lines and billed meters at or above 70% of their included allowance. The card uses the Costs overview data. It uses whole-account allowance usage when available and links to Costs or Costs › Cloudflare.
 
 Budget, projected spend, allowance and spike alerts appear in the [admin notifications inbox](../guides/admin-notifications.md), alongside their existing presence on Errors. Staff can opt into grouped hourly email. [Implementation PR](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2309)
@@ -70,7 +75,7 @@ Admin cost/usage dashboard with register-based alerts, built from the CloudFlare
 
 | Story | What | Status / acceptance notes |
 |---|---|---|
-| P0 | Verify data sources, read-only token, CF notifications | Open #268; the read-only token is set in Costs → Connections and tested there ([#1400](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1400)); CF notifications not set up |
+| P0 | Verify data sources, read-only token, CF notifications | Open #268; the read-only token is set in Costs → Connections (its own tab since 2026-12-09) and tested there ([#1400](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1400)); CF notifications not set up |
 | P1 | Collector worker, costs D1, minimal overview | Done — both audits agree: AlUmmahNow#974, #976 (merged): collector and Operations page; AlUmmahNow#1400 (merged): queue-backed collector and Costs page; AlUmmahNow#974; AlUmmahNow#976; AlUmmahNow#1400 |
 | P2 | Alert engine | Done — both audits agree: AlUmmahNow#1400 (merged): budget, spike, forecast and digest alerts; AlUmmahNow#1400 |
 | P3 | Full dashboard | Done — both audits agree: AlUmmahNow#1400 (merged): Costs budget, forecast, products, environments, trends and movers; AlUmmahNow#1400 |
