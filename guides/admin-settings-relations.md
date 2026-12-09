@@ -21,7 +21,7 @@ Lives in `apps/admin-web/src/components/settings/`:
 Two settings areas owned by parallel workstreams share the same registry and `SettingAnchorFocus` mount:
 
 - **Captions & translation (`/captions-settings`):** section anchors `caption-budget`, `caption-transcription`, `caption-translation`, `caption-deepl`.
-- **Costs (`/costs`, `/costs/settings`, `/costs/fixed`):** filtered ledger links `?vendor=<cloudflare|bunny|deepl|resend>&product=<workers_ai|containers|r2>` (matching `packages/shared-types/src/cost-ledger.ts`), plus `/costs/settings#connections`, `/costs/settings#thresholds`, and `/costs/fixed#fixed-costs`.
+- **Costs (`/costs`, `/costs/alerts`, `/costs/connections`, `/costs/fixed`):** filtered ledger links `?vendor=<cloudflare|bunny|deepl|resend>&product=<workers_ai|containers|r2>` (matching `packages/shared-types/src/cost-ledger.ts`), plus `/costs/connections#connections`, `/costs/alerts#thresholds`, and `/costs/fixed#fixed-costs`. The old `/costs/settings` ("Alerts and connections", split on 2026-12-09) redirects to `/costs/alerts`, or to `/costs/connections` for `?focus=connection…`.
 
 ## Adding a new setting
 
