@@ -99,7 +99,41 @@ flowchart LR
 
 ## Public MP4
 
-Each R2 rendition also has one progressive MP4, `pub/<id>/<rev>/video.mp4` (a stream copy of the 480p rung, 360p for a smaller source), which public videos give search engines as `contentUrl` ([D-SEO-11](../epics/AUN-SEO-search-visibility.md#d-seo-11-a-stable-contenturl), [#1181](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1181), [#1201](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1201)). Renditions made before it got the MP4 from a remux-only backfill on 2026-11-13 ([#1243](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1243), `scripts/release/mp4-backfill.ts`). Downloads are limited per IP by a zone rate-limit rule kept in `scripts/media-cdn/apply.ts` (10 per 10 s, block), which goes live once the release token has Zone WAF Edit. The Operations page shows the MP4 reads as their own R2 line.
+Each R2 rendition also has one progressive MP4, `pub/<id>/<rev>/video.mp4` (a stream copy of the 360p rung with the shared audio; renditions from before the three-rung ladder keep their 480p), which public videos give search engines as `contentUrl` ([D-SEO-11](../epics/AUN-SEO-search-visibility.md#d-seo-11-a-stable-contenturl), [#1181](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1181), [#1201](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1201)). Renditions made before it got the MP4 from a remux-only backfill on 2026-11-13 ([#1243](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1243), `scripts/release/mp4-backfill.ts`). Downloads are limited per IP by a zone rate-limit rule kept in `scripts/media-cdn/apply.ts` (10 per 10 s, block), which goes live once the release token has Zone WAF Edit. The Operations page shows the MP4 reads as their own R2 line.
+
+## Rendition layout
+
+Since ENCODE_LADDER v3 ([#2401](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2401)), the transcoder writes:
+
+- **Rungs 360p, 720p and 1080p**, never above the source. 480p was dropped.
+- **One file per rung.** Each rung is `<rung>/index.m3u8` plus one byte-range fMP4, `<rung>/stream.mp4` (`EXT-X-BYTERANGE`), instead of an init file and one file per 6 s segment. A rung that would be over 4 GiB (one R2 upload) falls back to init + segments.
+- **One shared audio rendition.** The rungs are video only. The sound is encoded once, as `audio/index.m3u8` plus `audio/stream.mp4` (AAC stereo, 128 kb/s), and every rung points at it with `#EXT-X-MEDIA TYPE=AUDIO,GROUP-ID="aud"`. Each rung's `BANDWIDTH` in the master includes the audio.
+
+Older renditions (init + segments, sound in every rung, 480p) keep playing unchanged.
+
+### Pre-encoded uploads (D11)
+
+Renditions encoded on the creator's computer (Desktop Studio, Tools) are accepted in the same layout, so they get the same storage saving. The older layout (init + segments, sound in every rung) is still accepted from clients that have not updated.
+
+- **What the server checks.** It checks the single-file layout as strictly as the segment layout:
+  - the playlist's byte ranges start at 0, follow each other with no gap or overlap, and end at the file's last byte (`byte_ranges`);
+  - no file is over 4 GiB (`file_too_large`);
+  - every rung is video only, and the audio rendition is AAC stereo with no video, within its bitrate;
+  - the codecs, durations, keyframes, bitrates, colours and the ladder match;
+  - the pictures and the sound match the original.
+
+  Anything else is refused with its reason, and the server encodes the file itself.
+- **Large files are uploaded in parts.** A `stream.mp4` over 32 MiB is uploaded in 32 MiB parts (`?part=1` … `?part=n`). The media Worker serves the parts to the container as one file.
+- **Clients.** Tools uses the new layout when the server's `/encoding` settings include `hls.singleFile` and `hls.sharedAudio`. Desktop uses it once its Core pin includes `hls_package_rendition`. Apple and Android do not pre-encode.
+
+**Objects stored per 1-hour pre-encoded video** (3 rungs, 6 s segments):
+
+| | Objects | Audio stored |
+|---|---|---|
+| Before (init + segments per rung) | about 1,810 (600 segments + init + playlist per rung, plus the master) | 3 times, once in each rung |
+| After (single file + shared audio) | 9 (playlist + `stream.mp4` for 3 rungs and the audio, plus the master) | once |
+
+R2 charges every upload as one write. Uploading parts does not change the number of objects stored.
 
 ## Costs
 
