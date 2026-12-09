@@ -170,6 +170,22 @@ A repo leaves "no keys yet" as soon as its root key is configured on the server,
 
 **When a repo counts as having no keys**: only while `UPDATE_ROOT_KEYS` names no key for it **and** KV `releases` has neither an accepted key list for it nor a record that a root key was ever configured. Both `GET /api/v1/app-config` and the indexer check all three, so the unsigned notice ends with the deploy that adds the key, before any indexer run. A variable that isn't a JSON object, or a malformed key, counts as configured (nothing is offered), and an emptied variable never brings the notice back. Reads are a few small HTTPS requests per hour.
 
+#### 3.2.1 GitHub limits, health and a stale index
+
+Every read is **anonymous and tokenless**, from Cloudflare's shared egress IPs, so GitHub sometimes answers with a rate limit. The index is built so that no single read path can keep a release out, and so that a stale index is never silent:
+
+- **Discovery.** Tags come from the Atom feed. When the feed can't be read (any error, a 429 included), the indexer asks `https://github.com/Al-Ummah-Now/<repo>/releases/latest` without following the redirect: its `Location` names the newest published release's tag. Only a `github.com` location for the same repo and a valid app tag is taken. That tag then goes through the normal path below, so nothing about trust changes.
+- **Manifests and key lists** are release downloads (`…/releases/download/<tag>/…`), never the REST API.
+- **The REST API** (`api.github.com`, 60 anonymous requests an hour per IP, shared with every other Worker on that IP) is asked only for the optional GitHub prerelease flag. A refusal there is ignored, and the API isn't asked again in that run.
+- **A rate limit** (429, or 403 with no requests left) on the feed, the latest redirect, a key list or a manifest stops the run's GitHub reads at once; nothing is marked seen, so the next run reads it again.
+- **Catch-up.** The 10-minute cron runs the index again when the last run left a repo unread for a reason that passes (a rate limit, a feed or a download that failed), at least 9 minutes after the last run. A refused key list doesn't qualify. Otherwise the 10-minute cron costs one small KV read.
+- **Health.** Each run writes `releases:health` in `APP_CONFIG`: for each GitHub repo, when it was last read in full (`okAt`, and whether through the feed or the latest redirect), and when and why it last wasn't (`failedAt`, `reason`: `rate_limited`, `feed_http_<status>`, `manifest_unreadable`, `key_list_not_accepted`; `failingSince`). It is one small write per run, apart from the index, which is still written only when it changes.
+- **Stale.** A repo that hasn't been read in full for **6 hours** (or, never read in full, whose failures started 6 hours ago, or whose last good read is 6 hours old because the cron stopped) makes the index stale. No health record yet (a new environment) is not stale. While it is stale:
+  - the admin **Errors** page has one needs-action item, *App release index is stale*, naming each repo, its last full read and the reason. The first run that reads everything again resolves it;
+  - the **Releases** tab shows a warning with the same list, and the header shows *Last checked GitHub* (the last run) next to *Last change* (the last time the index changed). The last change alone can be days old on a healthy index;
+  - an update check that would otherwise hear "nothing newer" isn't told so ([§4.1](#41-get-apiv1app-config-public-extended-backwards-compatible)).
+- A feed that can't be read at all is logged at **warn** (it used to be info, which production doesn't keep).
+
 Why pull instead of CI pushing to an endpoint: pulling needs **no write credential in four repos**, and the signature means the server, not GitHub, decides what to trust. Apps that self-install also verify the manifest **themselves** with the public key compiled into the app, so a compromised API can point at a release but cannot make an app install anything that was not signed in CI.
 
 ### 3.3 Store availability
@@ -264,6 +280,8 @@ New optional query: `channel` (`stable|beta`, default `stable`), `source` (§2.3
 - New `POST /api/v1/app-config/update-failure` (public, rate-limited per IP, no user data): an app reports a failed verification (`repo`, `tag`, `reason`); the server turns it into one admin **Errors** item per repo, tag and reason.
 - `notes` returns **both** languages; the app shows the one matching its own UI language ([English default](../guides/product-rules.md)).
 - Still public, cacheable 300 s, no user data. `installId` stays optional and random per install.
+- `stale` (boolean): the index hasn't read this build's repo in full for 6 hours ([§3.2.1](#321-github-limits-health-and-a-stale-index)), so a newer version may be out that the answer doesn't name.
+- **"Couldn't confirm" instead of "up to date".** When `stale` is true, the build was downloaded (`source=direct` or `managed`, whose only source of truth is the index) and the answer would be `status: "ok"`, the endpoint answers **503** `service_unavailable` with `error: "release_index_stale"`, `Retry-After: 600` and `Cache-Control: no-store`. Apps already treat a failed answer as a failed check: Tools shows *The update server returned an error* and checks again within the hour, instead of *You're up to date*. An answer that offers an update, or holds a build below its minimum, is still given (with `stale: true`). Store builds are answered as before.
 
 #### 4.1.1 The no-keys answer (`action: notice`)
 
@@ -370,7 +388,9 @@ admin-api (audited in `site_settings_log`):
 - `PUT /api/app-config/releases/available` (**super admin**) → marks a TestFlight or Amazon upload available.
 - `PUT /api/app-config/versions` (now **super admin** only; was `settings:manage`): minimum version, notes overrides and message. `flags` and `config` keep `settings:manage` until #1434's remaining rows decide otherwise.
 
-The admin page **App config** gains a **Releases** tab (default tab): a table per app (viewer, studio, tools, admin, kids hidden until it exists) with rows per platform and channel: *Latest*, *Released*, *Signature* (signed, not signed: notice only, quarantined), *Available* per source, *Minimum*, and for super admins an **Edit** action that opens the existing version editor for that row, prefilled, and **Mark available** for TestFlight and Amazon uploads. A minimum above what every source can get is refused under the field, naming the source. **Refresh now** at the top. English and Arabic, ٠–٩ in Arabic.
+The admin page **App config** gains a **Releases** tab (default tab): a table per app (viewer, studio, tools, admin, kids hidden until it exists) with rows per platform and channel: *Latest*, *Released*, *Signature* (signed, not signed: notice only, quarantined), *Available* per source, *Minimum*, and for super admins an **Edit** action that opens the existing version editor for that row, prefilled, and **Mark available** for TestFlight and Amazon uploads. A minimum above what every source can get is refused under the field, naming the source. **Refresh now** at the top, with *Last checked GitHub* (the last run) and *Last change*. When the index is stale, a warning above the tables lists each repo, its last full read and why ([§3.2.1](#321-github-limits-health-and-a-stale-index)). English and Arabic, ٠–٩ in Arabic.
+
+`GET /api/app-config/releases` also returns `health` (the `releases:health` record, null before the first run) and `staleness` (`stale`, the stale repos with their last full read and reason, and `afterHours`).
 
 ## 5. Desktop self-update
 
