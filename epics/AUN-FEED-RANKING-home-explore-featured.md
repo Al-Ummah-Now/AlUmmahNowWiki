@@ -462,8 +462,9 @@ Held for the owner's review (Lawh page `admin-discovery`). What it does:
     least 80 % of the best (F10). A paused history means nothing personal (R9).
   - Then the newest video.
 - **Admins** (Videos admin › Discovery › Featured):
-  - Home and Explore, each Automatic or Manual. The first pin switches its surface to Manual (F1).
-    Since 2026-12-10 the setting no longer hides pins ([FR-D2](decisions.md#fr-d2-a-pinned-featured-video-is-the-featured-video)).
+  - Home and Explore. A live pin always shows to the viewers it targets; the automatic pick fills in
+    where none applies. The old Manual/Automatic setting (F1) no longer hides pins and is retired from
+    the admin page ([FR-D2](decisions.md#fr-d2-a-pinned-featured-video-is-the-featured-video)).
   - "Showing now" for guests and signed-in viewers in English and Arabic, with a "Fallback showing"
     warning.
   - Pins with Live / Scheduled / Expired / Unavailable chips, Edit, and Unpin with Undo (a soft
@@ -575,9 +576,11 @@ New admin-web page **Videos admin › Feed & featured** (`/feed-tuning`).
 - **Rules**: diversity caps, watched thresholds, exploration share, subscription share σ, freshness
   half-lives (6–336 h), language mode, report threshold, "no popularity ranking" categories.
 - **Safety** (read-only): the hard filters of 2.7.
-- **Featured**: the Manual/Automatic switch per surface, the pin list (thumbnail, audience, language,
-  schedule, state chip: Live · Scheduled · Expired · Unavailable · Fallback showing) and the "never
-  feature" list.
+- **Featured**: the pin list (thumbnail, audience, language, schedule, state chip: Live · Scheduled ·
+  Expired · Unavailable · Fallback showing) and the "never feature automatically" list. There is no
+  Manual/Automatic switch: a live pin always shows to the viewers it targets, and the automatic pick
+  fills in where no pin applies ([FR-D2](decisions.md#fr-d2-a-pinned-featured-video-is-the-featured-video)).
+  The stored setting is kept for history and changes nothing.
 - **Presets**: Balanced (default), Fresh, Community favourites (engagement-heavy), Discovery
   (exploration 25 %), Calm (no momentum, no trending badges). Applying a preset fills the draft; it
   is not live until published.
