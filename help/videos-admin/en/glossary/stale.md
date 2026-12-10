@@ -11,7 +11,7 @@ see_also: [term.dataAsOf, job.costs.collector, costs.connections]
 
 ## What it looks like {#looks}
 
-`[Data as of …: more than two hours old](badge:warning)` or `[Cloudflare figures as of …: later collections were refused](badge:warning)` at the top of Costs. Operations says "Data is more than two hours old: the collector may be failing."
+[Data as of …: more than two hours old](badge:warning) or [Cloudflare figures as of …: later collections were refused](badge:warning) at the top of Costs. Operations says "Data is more than two hours old: the collector may be failing."
 
 ## What it means {#means}
 

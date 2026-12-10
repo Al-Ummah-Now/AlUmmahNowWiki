@@ -11,7 +11,7 @@ see_also: [term.resolved, term.itemDismissed, term.groupNew, errors.page]
 
 ## What it looks like {#looks}
 
-`[Ignored](badge:neutral)` on an error group's row and page.
+[Ignored](badge:neutral) on an error group's row and page.
 
 ## What it means {#means}
 

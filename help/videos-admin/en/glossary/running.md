@@ -11,7 +11,7 @@ see_also: [term.queued, term.succeeded, term.failed, operations.jobs, platform.s
 
 ## What it looks like {#looks}
 
-`[Running](badge:info)` with a pulsing dot on the [Jobs page](../operations/jobs.md#jobs-table), and **Attempt n of max** under it. On a purge's card on [Platform settings](../platform-settings.md#retention-purge-status) it is `[Running](badge:warning)`, with a bar of the steps done.
+[Running](badge:info) with a pulsing dot on the [Jobs page](../operations/jobs.md#jobs-table), and **Attempt n of max** under it. On a purge's card on [Platform settings](../platform-settings.md#retention-purge-status) it is [Running](badge:warning), with a bar of the steps done.
 
 ## What it means {#means}
 

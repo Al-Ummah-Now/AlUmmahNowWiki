@@ -13,10 +13,10 @@ see_also: [term.noAccess, costs.connections, job.costs.collector]
 
 On each provider's card:
 
-- `[Set](badge:success)`, followed by the key's last four characters.
-- `[Not set](badge:warning)` for Cloudflare, which is required. For an optional provider, Not set is grey.
-- `[Can't be read — set it again](badge:danger)`.
-- `[Required](badge:neutral)` on Cloudflare, `[Optional](badge:neutral)` on the others.
+- [Set](badge:success), followed by the key's last four characters.
+- [Not set](badge:warning) for Cloudflare, which is required. For an optional provider, Not set is grey.
+- [Can't be read — set it again](badge:danger).
+- [Required](badge:neutral) on Cloudflare, [Optional](badge:neutral) on the others.
 
 When no Cloudflare token is stored but the shared release token is there, the card says "Not set here: the collector uses the shared release token".
 

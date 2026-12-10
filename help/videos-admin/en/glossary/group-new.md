@@ -11,7 +11,7 @@ see_also: [term.groupAcknowledged, term.resolved, term.groupIgnored, term.quiet,
 
 ## What it looks like {#looks}
 
-`[New](badge:danger)` on an error group's row and page.
+[New](badge:danger) on an error group's row and page.
 
 ## What it means {#means}
 

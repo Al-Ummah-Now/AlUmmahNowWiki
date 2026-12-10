@@ -11,7 +11,7 @@ see_also: [term.groupNew, term.resolved, term.groupIgnored, errors.page]
 
 ## What it looks like {#looks}
 
-`[Acknowledged](badge:info)` on an error group's row and page.
+[Acknowledged](badge:info) on an error group's row and page.
 
 ## What it means {#means}
 

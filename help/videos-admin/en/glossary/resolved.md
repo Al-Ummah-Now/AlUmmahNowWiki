@@ -11,7 +11,7 @@ see_also: [term.groupNew, term.quiet, term.itemOpen, term.succeeded, errors.page
 
 ## What it looks like {#looks}
 
-`[Resolved](badge:success)` on an error group's row and page, and on a needs-action item.
+[Resolved](badge:success) on an error group's row and page, and on a needs-action item.
 
 ## What it means {#means}
 

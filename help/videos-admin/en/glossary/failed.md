@@ -11,7 +11,7 @@ see_also: [term.retrying, term.deadLetterQueue, task.jobs.retry, operations.jobs
 
 ## What it looks like {#looks}
 
-`[Failed — Retry](badge:danger)` on the [Jobs page](../operations/jobs.md#jobs-table), with the **Last error**. `[Failed](badge:danger)` on a purge's card on [Platform settings](../platform-settings.md#retention-purge-status), with the reason of each failed step.
+[Failed — Retry](badge:danger) on the [Jobs page](../operations/jobs.md#jobs-table), with the **Last error**. [Failed](badge:danger) on a purge's card on [Platform settings](../platform-settings.md#retention-purge-status), with the reason of each failed step.
 
 ## What it means {#means}
 

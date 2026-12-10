@@ -11,7 +11,7 @@ see_also: [term.itemOpen, term.itemRetrying, term.itemDismissed, term.resolved, 
 
 ## What it looks like {#looks}
 
-`[2 open items](badge:danger)` in red under an error group on **All errors**, with the number of items. The **Needs action** tab shows the number of causes.
+[2 open items](badge:danger) in red under an error group on **All errors**, with the number of items. The **Needs action** tab shows the number of causes.
 
 ## What it means {#means}
 

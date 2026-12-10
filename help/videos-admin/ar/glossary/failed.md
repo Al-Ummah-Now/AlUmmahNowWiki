@@ -6,7 +6,7 @@ summary: "توقفت بخطأ. تفشل المهمة بعد محاولتها ا�
 
 ## كيف يبدو {#looks}
 
-`[فشلت — إعادة المحاولة](badge:danger)` في [صفحة المهام](../operations/jobs.md#jobs-table)، مع **آخر خطأ**. و`[فشل](badge:danger)` على بطاقة الحذف في [إعدادات المنصة](../platform-settings.md#retention-purge-status)، مع سبب كل خطوة فاشلة.
+[فشلت — إعادة المحاولة](badge:danger) في [صفحة المهام](../operations/jobs.md#jobs-table)، مع **آخر خطأ**. و[فشل](badge:danger) على بطاقة الحذف في [إعدادات المنصة](../platform-settings.md#retention-purge-status)، مع سبب كل خطوة فاشلة.
 
 ## ما معناه {#means}
 

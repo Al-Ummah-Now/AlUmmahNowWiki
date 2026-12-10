@@ -11,7 +11,7 @@ see_also: [term.failed, term.resolved, operations.jobs, platform.settings]
 
 ## What it looks like {#looks}
 
-`[Done](badge:success)` on the [Jobs page](../operations/jobs.md#jobs-table), and on a purge's card on [Platform settings](../platform-settings.md#retention-purge-status) with how many items each step removed.
+[Done](badge:success) on the [Jobs page](../operations/jobs.md#jobs-table), and on a purge's card on [Platform settings](../platform-settings.md#retention-purge-status) with how many items each step removed.
 
 ## What it means {#means}
 

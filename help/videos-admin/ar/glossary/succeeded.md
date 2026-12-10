@@ -6,7 +6,7 @@ summary: "انتهت: نجحت كل خطوة. ولا شيء مطلوب منك."
 
 ## كيف يبدو {#looks}
 
-`[تمت](badge:success)` في [صفحة المهام](../operations/jobs.md#jobs-table)، و`[انتهى](badge:success)` على بطاقة الحذف في [إعدادات المنصة](../platform-settings.md#retention-purge-status) مع عدد ما حذفته كل خطوة.
+[تمت](badge:success) في [صفحة المهام](../operations/jobs.md#jobs-table)، و[انتهى](badge:success) على بطاقة الحذف في [إعدادات المنصة](../platform-settings.md#retention-purge-status) مع عدد ما حذفته كل خطوة.
 
 ## ما معناه {#means}
 

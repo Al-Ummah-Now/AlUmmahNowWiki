@@ -11,7 +11,7 @@ see_also: [term.estimate, term.listPrice, costs.connections]
 
 ## What it looks like {#looks}
 
-`[Changed](badge:success)` beside a rate on **Vendor and Cloudflare rates**, with its **Built-in price**, the price **In use today** and **Your price (USD)**.
+[Changed](badge:success) beside a rate on **Vendor and Cloudflare rates**, with its **Built-in price**, the price **In use today** and **Your price (USD)**.
 
 ## What it means {#means}
 

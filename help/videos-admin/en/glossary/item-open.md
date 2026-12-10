@@ -11,7 +11,7 @@ see_also: [term.needsAction, term.itemRetrying, term.resolved, term.itemDismisse
 
 ## What it looks like {#looks}
 
-`[Open](badge:warning)` on an item in the **Needs action** section of a group page, with its source, attempts and last result.
+[Open](badge:warning) on an item in the **Needs action** section of a group page, with its source, attempts and last result.
 
 ## What it means {#means}
 

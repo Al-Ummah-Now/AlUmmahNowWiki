@@ -14,11 +14,11 @@ Five tones, the same on every page:
 
 | Tone | Example | Meaning |
 |---|---|---|
-| Neutral (grey) | `[Measured](badge:neutral)` | A plain fact: nothing to do. |
-| Information (blue) | `[Queued](badge:info)` | Something is in progress or noted. |
-| Success (green) | `[Final](badge:success)` | Done, fixed or working. |
-| Warning (amber) | `[Estimate](badge:warning)` | Worth a look: not exact, behind, or waiting. |
-| Danger (red) | `[No access](badge:danger)` | A problem that needs someone. |
+| Neutral (grey) | [Measured](badge:neutral) | A plain fact: nothing to do. |
+| Information (blue) | [Queued](badge:info) | Something is in progress or noted. |
+| Success (green) | [Final](badge:success) | Done, fixed or working. |
+| Warning (amber) | [Estimate](badge:warning) | Worth a look: not exact, behind, or waiting. |
+| Danger (red) | [No access](badge:danger) | A problem that needs someone. |
 
 ## What it means {#means}
 
