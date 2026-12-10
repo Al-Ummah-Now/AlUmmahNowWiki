@@ -1,10 +1,10 @@
 # Al Ummah Now Wiki
 
-Al Ummah Now (الأمة الآن) is an Islamic video and community platform, available in English and Arabic. It includes a public website, a video site, shared sign-in, editorial tools and native app projects. Android Studio and Desktop previews are available from GitHub Releases.
+Al Ummah Now (الأمة الآن) is an Islamic video and community platform, available in English and Arabic. It includes a public website, a video site, shared sign-in, editorial tools and native app projects. Android and Desktop releases are available from GitHub Releases.
 
 This wiki explains how the [Al-Ummah-Now](https://github.com/Al-Ummah-Now) repositories fit together. It links to the source instead of copying it. If a page and the code disagree, the code wins, and a fix to the page is welcome.
 
-The repository snapshots were refreshed on 2026-12-02. "Current state" sections are snapshots from the date in their heading. What changed is in the [changelog](guides/changelog.md). Anything that couldn't be confirmed is marked **Unverified**.
+The repository snapshots were refreshed on 2026-12-10. "Current state" sections are snapshots from the date in their heading. What changed is in the [changelog](guides/changelog.md). Anything that couldn't be confirmed is marked **Unverified**.
 
 ## Index
 
