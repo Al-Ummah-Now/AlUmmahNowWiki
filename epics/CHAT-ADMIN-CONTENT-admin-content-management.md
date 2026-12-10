@@ -129,7 +129,7 @@ Owner, 2026-12-09: "Why are alerts and connections one tab?" The 2026-11-30 spli
   - Totals and notices come from maintained counters. A tier filter combined with a status filter answers the total as -1 ("not known").
   - No admin-web screen calls this list now (the Creators page redirects to Users, whose search is unchanged). Only the admin-api pass-through `/api/content/creators` reaches it.
 - **Operations › Indices**: the video total is one counter row (`search_videos:visible`), kept by triggers, instead of a `COUNT(*)` over every video.
-- **Filling them once.** Existing data is counted by the `search.rebuild-admin-lists` job, started with **Rebuild** in Errors › **Admin list counts not filled yet** ([CHAT-ERRORS](CHAT-ERRORS-error-reporting.md#index-rebuilds-from-the-errors-page-2026-12-09)). Until it finishes, the Creators list, the Posts list and the video total keep their previous paths. QA ran it on 2026-12-09.
+- **Filling them once.** Existing data is counted by the `search.rebuild-admin-lists` job, started with **Rebuild** in Errors › **Admin list counts not filled yet**, or at any time by a super admin in Errors › **Index rebuilds** › **Admin list counts** ([CHAT-ERRORS](CHAT-ERRORS-error-reporting.md#index-rebuilds-from-the-errors-page-2026-12-09)). Until it finishes, the Creators list, the Posts list and the video total keep their previous paths. QA ran it on 2026-12-09.
 
 ## Open questions
 

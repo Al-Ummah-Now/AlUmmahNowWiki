@@ -55,7 +55,7 @@ Videos admin → Tiers sets, per tier, **Live streaming: allowed / not allowed**
 
 - The Tiers page counts per tier, the "needs a tier" notice and the limit-hit notices (24 hours and 7 days) come from counters that triggers keep on the ownership index, tier assignments and limit hits (`creator_totals` and `index_counters` `creators:tier:<id>`), or from bounded index ranges. A test checks them equal to the previous queries.
 - A tier counter that drops to 0 is deleted; a missing one reads as 0.
-- They are used once the **admin list counts** job has filled them: Errors › **Admin list counts not filled yet** › **Rebuild** ([CHAT-ERRORS](CHAT-ERRORS-error-reporting.md#index-rebuilds-from-the-errors-page-2026-12-09)). Until then the previous queries answer. QA ran the job on 2026-12-09.
+- They are used once the **admin list counts** job has filled them: Errors › **Admin list counts not filled yet** › **Rebuild**, or Errors › **Index rebuilds** › **Admin list counts** › **Rebuild** (super admins, any time) ([CHAT-ERRORS](CHAT-ERRORS-error-reporting.md#index-rebuilds-from-the-errors-page-2026-12-09)). Until then the previous queries answer. QA ran the job on 2026-12-09.
 
 ## Status evidence
 

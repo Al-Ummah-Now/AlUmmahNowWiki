@@ -72,21 +72,35 @@ PR: [AlUmmahNow#2215](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2215) (in 
 
 ## Index rebuilds from the Errors page (2026-12-09)
 
-The Errors page starts the index rebuild jobs. Each **Rebuild** button calls admin-api `POST /api/processing/index-rebuild` with a `kind` (audited under `processing:video:ownership-index`), which queues an admin job on the admin-jobs queue, or returns the one already running. Failed steps get that queue's retries, backoff and DLQ, and show on this page.
+The Errors page starts the index rebuild jobs. A **Rebuild** button queues an admin job on the admin-jobs queue, or returns the one already running. Failed steps get that queue's retries, backoff and DLQ, and show on this page.
 
-| Kind | Job | Where the button is |
+There are two places to press it:
+
+- **Index rebuilds** «إعادة بناء الفهارس», at the end of the Needs action tab, for super admins only ([AlUmmahNow#2458](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2458)). It lists **every** index, flagged or not, so every rebuild job always has a manual trigger (owner rule, 2026-12-09). Each row shows:
+  - the index's name and what reads it;
+  - its flag, if a check raised one ("Out of sync" «غير متزامن», or "Not filled yet" «لم يُملأ بعد» for the admin list counts);
+  - its last run: status, when, who started it (an admin or the weekly maintenance), the result or why it failed, and **Open job** (Operations › Jobs filtered to that index's runs);
+  - **Rebuild**, behind the in-app confirm.
+
+  While a run goes, the row shows live progress ("Step 5 of 9: …" for the admin list counts, "N items checked in P pages so far" for the others) from the admin:jobs live events and a 3-second poll. When it ends, the page refreshes, so a flag it cleared goes away. The section reads admin-api `GET /api/processing/index-rebuilds` and starts runs with `POST /api/processing/index-rebuilds` `{kind}`. Both answer 403 to anyone but a super admin. The POST is the same handler as the flagged buttons' endpoint, audited the same way.
+- **The flagged sections** below, for any admin who can manage errors. Each calls admin-api `POST /api/processing/index-rebuild` with a `kind`, audited under `processing:video:ownership-index` (action `rebuild_ownership_index`).
+
+| Kind | Job | Flagged section |
 |---|---|---|
 | `video`, `channel`, `profile`, `playlist`, `stream` | `search.rebuild-ownership`: walks the bucket and rewrites the kind's ownership index rows | **Index out of sync**, only for a kind the ownership pass flagged as out of sync |
 | `search:video`, `search:channel`, `search:playlist`, `search:post` | `search.reconcile`: the search table | **Search index out of sync**, only for a flagged table |
 | `admin-lists` | `search.rebuild-admin-lists`: fills the admin list counts and indexes of migration `0154` | **Admin list counts not filled yet** «أعداد قوائم الإدارة لم تُملأ بعد», only until the job has filled them |
 
+Every kind in the table is also on the **Index rebuilds** section, flagged or not.
+
 - **Admin list counts not filled yet** lists what is still unfilled: the total videos on Operations › Indices, the Creators totals and tier counts, and the community Posts list. Until the job finishes, those lists keep their previous, slower path, and Operations › Indices shows the video total as "Not counted yet". The section and the note disappear once the job has run.
 - **`search.rebuild-admin-lists` phases**, one bounded step per delivery, each queuing the next: `videos-count` (the visible-video counter, counted in rowid batches of 2,000), then users named by `profiles`, `channel-owners`, `video-owners`, `tiers` and `limit-hitters`, then every `existing-rows` row of `creator_totals` (batches of 100 users), then `posts` (one R2 page of 50 posts per step), then `finish`. `finish` sets the filled markers `admin-index:complete:creators` and `admin-index:complete:posts` in `search_meta`. Every step is idempotent, so a redelivered step never counts twice. Only an admin starts it. A brand-new database is marked filled by the migration.
-- **No button for an ownership kind that is in sync.** The weekly index maintenance (Sundays, UTC) queues a full ownership pass of every kind, playlists included, as `system`. An admin can also call the endpoint above with `kind: "playlist"` (the same request the button sends).
+- **An index that is in sync** (no flag) is rebuilt from **Index rebuilds**: for example the playlist ownership rebuild, **Playlists** › **Rebuild**. The weekly index maintenance (Sundays, UTC) still queues a full ownership pass of every kind as `system`, and its runs show on the same rows as "Weekly maintenance".
 - **Runs:** QA ran both jobs on 2026-12-09, after the deploy of [AlUmmahNow#2431](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2431). The admin list counts job finished in 13 seconds (33 users, 2 posts, 8 visible videos), and the playlist ownership rebuild in 7 seconds (2 playlists). Stage and production run them once the release that contains it is deployed there.
 
 ## Status evidence
 
+- 2026-12-09: [AlUmmahNow#2458](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2458) (Index rebuilds section: every index with Rebuild and live progress, in review)
 - 2026-12-09: [AlUmmahNow#2431](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2431) (admin list counts rebuild, merged; run on QA)
 - 2026-12-01: [AlUmmahNow#2215](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2215) (needs action by cause, in review)
 - 2026-11-18: [AlUmmahNow#1574](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1574), [AlUmmahNow#1575](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1575), [AlUmmahNow#1576](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1576), [AlUmmahNowAuth#435](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/pull/435)
