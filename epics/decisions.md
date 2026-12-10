@@ -121,6 +121,7 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [AH-D6](decisions.md#ah-d6-no-guided-tours-in-the-admin) | No guided tours in the admin | **decided** | 2026-12-09 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
 | [AH-D7](decisions.md#ah-d7-no-was-this-helpful-feedback) | No "Was this helpful?" feedback in the admin help | **decided** | 2026-12-09 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
 | [AH-D8](decisions.md#ah-d8-pictures-on-every-page-article-and-task-guide) | Pictures on every page article and task guide: 8 versions from the real admin on the local stack, sample data only, stored in the wiki, refreshed on each release | **decided** | 2026-12-09 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
+| [FR-D2](decisions.md#fr-d2-a-pinned-featured-video-is-the-featured-video) | A pinned featured video is the featured video for everyone it targets, watched or not, whatever the surface's Manual/Automatic setting (overrides F2 for pins; the mode no longer hides pins). A pinned rail video takes its slot when it is published and fits the row; a pin that can't is never dropped silently | **decided** | 2026-12-10 | [AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md) §3.2, [Epic 7](E07-content-discovery.md#discovery-ranking) |
 | [FR-D](decisions.md#fr-d-ranking-featured-related-and-randomness-the-recommended-values) | Home, Explore and featured ranking: every recommendation in the spec (R1–R16, F1–F12, RV1–RV10, RD1–RD7) stands as decided; admins may retune values later | **decided** | 2026-12-03 | [AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md) |
 | [AUN-SCHOLAR-SITES](AUN-SCHOLAR-SITES-scholar-sites.md#12-decisions-for-the-owner) | White-label scholar sites (every decision SS1–SS18 answered by the owner on 2026-11-13, revision 9) | **decided** | 2026-11-13 | Scholar sites phases 1–3, the shared post and block schema |
 | [LIC](decisions.md#lic-repo-licence-for-core-and-the-app-repos) | Repo licence for Core and the app repos | **open** | 2026-11-08 | Core 1.0, app repos |
@@ -1335,6 +1336,24 @@ Every page article and every task guide shows the admin page it describes. The p
 ---
 
 ## Home, Explore and featured ranking ([AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md))
+
+### FR-D2: A pinned featured video is the featured video
+
+**Status:** decided · **Date:** 2026-12-10
+
+The owner reported that the videos they pinned did not show: "pinned was supposed to be the featured video on home, but its not", "same for explore". Two rules hid them. On a surface set to Automatic, pins were kept but not shown (Explore was on Automatic). A signed-in viewer who had finished a pinned video skipped it (F2), and the owner had watched their own pinned ad.
+
+Decision:
+
+- A live pin (inside its schedule, video public) is the featured video on its surface for every viewer it targets (audience and language), signed in or not, and whether or not they already watched it. This overrides F2 for pins. Only the automatic pick still skips what a signed-in viewer watched (R4).
+- The surface's Manual/Automatic setting no longer hides pins. When no pin applies to a viewer, the automatic pick shows. The admin's unified Pins page drops the switch.
+- Rail pins (Discovery › Pinned): a pinned video takes its slot when it is published and fits the row's own rules: no Shorts in rows that leave Shorts out, the row's category, and Explore's content-language filter. An old video, an imported one, or one the ranking would not list all count. A pin that can't be placed is never dropped silently: each ranking run records the pin and the reason, and the admin shows it.
+
+**Blocks / affects:** [AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md) §3.2, §3.5, §7, §9 (F1, F2); [Epic 7](E07-content-discovery.md#discovery-ranking) admin pins
+
+**Sources:** the owner in chat, 2026-12-10, through the orchestrator
+
+---
 
 ### FR-D: Ranking, featured, related and randomness: the recommended values
 

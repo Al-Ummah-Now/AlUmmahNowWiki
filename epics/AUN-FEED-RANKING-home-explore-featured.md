@@ -371,21 +371,26 @@ Exploration needs impressions, which are recorded cheaply as described in 5.1.
 ### 3.2 Resolution order (per request)
 
 ```
-manual pins for this surface, active now, matching audience + language, by priority
+pins for this surface, active now, matching audience + language, by priority
    └─ skip a pin that is unavailable (not publicly visible, in review, deleted, reported-hidden)
-   └─ skip a pin this viewer finished (F2)
 automatic pick (3.4)
    └─ skip watched, unsafe, Shorts (F7)
 newest ready landscape video in the viewer's language (today's rule, last resort)
 ```
 
-The **mode switch** per surface is **Manual** or **Automatic**:
+**A live pin always wins** ([FR-D2](decisions.md#fr-d2-a-pinned-featured-video-is-the-featured-video), owner, 2026-12-10): a
+pin that is active and meant for the viewer is the featured video, whether or not that viewer
+already watched it, and whatever the surface's Manual/Automatic setting. Only the automatic pick
+skips what a viewer watched. When the surface has live pins but none applies to the viewer (none for
+their audience or language, or every one unavailable), the slot **falls back to the algorithm**,
+never to an empty frame, and the admin page shows "No pin applies to guests in Arabic now:
+Automatic is showing" with the video it fell back to.
 
-- **Automatic**: pins are ignored; the algorithm picks.
-- **Manual**: pins win while one applies to the viewer; when none applies (none active, all
-  expired, all unavailable or all watched by this viewer), the slot **falls back to the algorithm**,
-  never to an empty frame. The admin page shows a warning "No pin applies to guests in Arabic now:
-  Automatic is showing" with the video it fell back to.
+The Manual/Automatic setting is still stored, but it no longer hides pins. It used to: on
+Automatic, pins were "kept but not shown", and a signed-in viewer who had finished a pin skipped it
+(F2). In production on 2026-12-10, Explore was on Automatic, so its pin never showed. The owner,
+signed in, had watched the pinned home ad to the end, so they never saw the home pin either. The
+admin's unified Pins page (phase 1b) removes the switch from the admin.
 
 ### 3.3 Manual pins (admins)
 
@@ -447,9 +452,9 @@ Held for the owner's review (Lawh page `admin-discovery`). What it does:
   the list's first ready landscape video only when the API cannot be read. The hard-coded
   `HOME_HERO_EXCLUDED` is gone.
 - **Resolution** follows §3.2 to §3.4:
-  - Manual pins: audience × language, active window, highest priority, then the newest pin (F11).
-    The video is re-checked for public visibility on every request. A pin the viewer finished is
-    skipped (F2, R4).
+  - Pins: audience × language, active window, highest priority, then the newest pin (F11).
+    The video is re-checked for public visibility on every request. Since 2026-12-10 a live pin
+    shows whatever the surface's mode, and to a viewer who already watched it ([FR-D2](decisions.md#fr-d2-a-pinned-featured-video-is-the-featured-video)).
   - Then the automatic pick: the E07 `top` rail in the viewer's language. It takes landscape videos
     of 2 minutes or more with a thumbnail, never Shorts (F7). Videos must be 7 days old at most, or
     30 when none qualify (F9). The pick rotates among the top 5 every 6 hours (F3), skips what a
@@ -458,6 +463,7 @@ Held for the owner's review (Lawh page `admin-discovery`). What it does:
   - Then the newest video.
 - **Admins** (Videos admin › Discovery › Featured):
   - Home and Explore, each Automatic or Manual. The first pin switches its surface to Manual (F1).
+    Since 2026-12-10 the setting no longer hides pins ([FR-D2](decisions.md#fr-d2-a-pinned-featured-video-is-the-featured-video)).
   - "Showing now" for guests and signed-in viewers in English and Arabic, with a "Fallback showing"
     warning.
   - Pins with Live / Scheduled / Expired / Unavailable chips, Edit, and Unpin with Undo (a soft
@@ -745,8 +751,9 @@ All on the local stack with seeded data; no paid AI, no deployed QA.
 - **Cost guards**: every feed SQL runs through `EXPLAIN QUERY PLAN` (fails on `SCAN`); a request
   budget test asserts rows read per signed-in request ≤ 300 and zero D1 writes per request.
 - **Featured**: schedule start and end with a fake clock; unpublish, review hold, delete and report-hide
-  each fall back; a viewer who finished the pin sees the next pin; Manual with no applicable pin shows
-  Automatic; audience and language targeting.
+  each fall back; a signed-in viewer who finished the pin still sees it, on Home and Explore, in
+  English and Arabic; a pin shows on a surface set to Automatic; live pins with none for the viewer
+  show Automatic; audience and language targeting.
 - **Randomness**: with a fixed seed the order is reproducible; across 3 pages with one seed, there are
   no duplicates and no skips; no item moves more than d places; pinned, series and playlist slots
   never move; guests get at most K distinct orders.
@@ -802,8 +809,8 @@ Each switch is on the admin page, audited, and can go back to `off` (today's ord
 
 | # | Question | Recommendation |
 |---|---|---|
-| F1 | Default mode | **Automatic** on Home and Explore; switch to Manual when a pin is added |
-| F2 | Hide a manual pin from a viewer who watched it? | **Yes, when finished (≥ 90 %)**: that viewer gets the next pin, then Automatic. Guests always see it (no history). |
+| F1 | Default mode | **Automatic** on Home and Explore; switch to Manual when a pin is added. *Since 2026-12-10 the mode no longer hides pins: a live pin always wins ([FR-D2](decisions.md#fr-d2-a-pinned-featured-video-is-the-featured-video)).* |
+| F2 | Hide a manual pin from a viewer who watched it? | ~~Yes, when finished (≥ 90 %)~~ **No** (owner, 2026-12-10, [FR-D2](decisions.md#fr-d2-a-pinned-featured-video-is-the-featured-video)): a pin is the featured video for every viewer it targets, watched or not. Only the automatic pick skips watched videos. |
 | F3 | Automatic rotation | every **6 h** among the top 5 |
 | F4 | Pin targeting | Everyone · Guests · Signed-in · Subscribers of the video's channel · Not subscribed; × Any/en/ar |
 | F5 | Who may pin | **admin and super admin**; moderators view (or a new "Editor" role, if wanted) |
