@@ -68,5 +68,8 @@ jobs:
           printf '# help-dist\n\nBuilt from AlUmmahNowWiki %s by .github/workflows/help.yml. Do not edit: change help/ on main.\n' "${GITHUB_SHA}" > README.md
           git add -A
           git commit -q -m "help-dist from ${GITHUB_SHA}"
-          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" help-dist
+          # The token goes in a request header, never in the URL (which git can print or keep in config)
+          AUTH="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          echo "::add-mask::${AUTH}"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic ${AUTH}" push -q --force "https://github.com/${GITHUB_REPOSITORY}.git" help-dist
           echo "Published help-dist from ${GITHUB_SHA::7}"

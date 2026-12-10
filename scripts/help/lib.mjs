@@ -42,9 +42,34 @@ export function arabicProblems(text) {
   if (digits.length) out.push(`0–9 in Arabic (${digits.join(', ')}): write ٠–٩`);
   if (/٬/.test(text) || /[٠-٩][,،][٠-٩]{3}(?![٠-٩])/.test(text)) out.push('a grouped number: Arabic numbers are never grouped (١٤١٢, not ١٬٤١٢)');
   if (/·/.test(text)) out.push('«·» between values: separate them with «،»');
-  if (/فيديو/.test(text)) out.push('«فيديو»: the word for video is «مرئي / مرئيات»');
-  if (/[\u0600-\u06FF]\s*,/.test(text)) out.push('a Latin comma after Arabic text: use «،»');
+  if (/في?ديو/.test(text)) out.push('«فيديو»: the word for video is «مرئي / مرئيات»');
+  if (LATIN_COMMA_AFTER_ARABIC.test(text)) out.push(LATIN_COMMA_MESSAGE);
   return out;
+}
+
+const LATIN_COMMA_AFTER_ARABIC = /[\u0600-\u06FF][^\S\n]*[»"”)\]]*[^\S\n]*,/;
+const LATIN_COMMA_MESSAGE = 'a Latin comma after Arabic text: use «،»';
+
+// ── Links and paths ───────────────────────────────────────────────────────────────────────────────
+
+/** A path on the admin: /costs, /help/costs/overview#budget. Never //host, a backslash, spaces or control characters. */
+export function isAdminPath(path) {
+  return typeof path === 'string' && /^\/(?!\/)/.test(path) && !/[\\\s\u0000-\u001f\u007f]/.test(path);
+}
+
+/** An outside page the admin may link to: https, a dotted host name, no user name or password. */
+export function externalUrlProblem(url) {
+  if (typeof url !== 'string' || /[\s\u0000-\u001f\u007f\\]/.test(url)) return 'must be an https:// link with no spaces';
+  let u;
+  try {
+    u = new URL(url);
+  } catch {
+    return 'is not a valid link';
+  }
+  if (u.protocol !== 'https:') return 'must be an https:// link';
+  if (u.username || u.password) return 'must not carry a user name or password';
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(u.hostname)) return 'must name a host like example.com';
+  return null;
 }
 
 // ── Loading ───────────────────────────────────────────────────────────────────────────────────────
@@ -103,13 +128,16 @@ function headingsOf(blocks) {
 
 /** Resolves a link target written in `fromRel` to a page and anchor, or an admin or web link. */
 export function resolveLink(href, fromRel, byPath) {
-  if (/^https:\/\//.test(href)) return { to: 'external', url: href };
-  if (/^http:\/\//.test(href)) return { error: 'use https:// links' };
+  if (/^https?:/i.test(href)) {
+    const bad = externalUrlProblem(href);
+    return bad ? { error: `link "${href}" ${bad}` } : { to: 'external', url: href };
+  }
   if (href.startsWith('admin:')) {
     const path = href.slice(6);
-    if (!path.startsWith('/')) return { error: `admin links look like admin:/costs, not ${href}` };
+    if (!isAdminPath(path)) return { error: `admin links look like admin:/costs (one leading /, no spaces or backslashes), not ${href}` };
     return { to: 'admin', path };
   }
+  if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return { error: `link "${href}": only https://, admin:/ and help page links are allowed` };
   if (href.startsWith('#')) return { to: 'page', rel: fromRel, anchor: href.slice(1) };
   const [path, anchor] = href.split('#');
   if (!path.endsWith('.md')) return { error: `link "${href}": link to another help page (…/page.md), an admin page (admin:/path) or an https:// page` };
@@ -137,8 +165,8 @@ function checkPage(page, meta, ctx, p) {
     if (!meta.areaIds.has(data.area)) p(page, `area "${data.area}" is not in help/_meta/areas.yml`);
     if (!Array.isArray(data.roles) || !data.roles.length || data.roles.some((r) => !meta.roleIds.has(r))) p(page, `roles must list who can use the page: ${[...meta.roleIds].join(', ')}`);
     if (data.feature !== undefined && data.feature !== null && !(typeof data.feature === 'string' && SLUG.test(data.feature.replace(/[A-Z]/g, (c) => c.toLowerCase())))) p(page, 'feature is a feature switch id, or null');
-    if (['page', 'task'].includes(data.kind) && !(typeof data.route === 'string' && data.route.startsWith('/'))) p(page, `a ${data.kind} names the admin page it explains: route: /path`);
-    if (data.route !== undefined && data.route !== null && !(typeof data.route === 'string' && data.route.startsWith('/'))) p(page, 'route must start with /');
+    if (['page', 'task'].includes(data.kind) && !isAdminPath(data.route)) p(page, `a ${data.kind} names the admin page it explains: route: /path`);
+    else if (data.route !== undefined && data.route !== null && !isAdminPath(data.route)) p(page, 'route is a path on the admin: one leading /, no spaces or backslashes');
     if (data.kind === 'runbook' && !(typeof data.job === 'string' && ID.test(data.job))) p(page, 'a runbook names its job: job: costs.collector');
     if (data.kind !== 'runbook' && data.job !== undefined && data.job !== null) p(page, 'only runbooks have a job');
     if (data.kind === 'glossary' && !data.id.startsWith('term.')) p(page, 'glossary ids start with term.');
@@ -229,7 +257,8 @@ function checkPage(page, meta, ctx, p) {
         }
       } else {
         if (!meta.providerIds.has(r.provider)) p(page, `reference ${r.id}: provider "${r.provider}" is not in help/_meta/providers.yml`);
-        if (!/^https:\/\/[^\s]+$/.test(r.url ?? '')) p(page, `reference ${r.id}: url must be an https:// link`);
+        const bad = externalUrlProblem(r.url);
+        if (bad) p(page, `reference ${r.id}: the url ${bad}`);
       }
     }
     if (en) {
@@ -249,14 +278,17 @@ function checkPage(page, meta, ctx, p) {
   } else {
     if (PICTURE_KINDS.includes(data.kind) && !(Array.isArray(shots) && shots.length)) p(page, `a ${data.kind} shows the admin page: list at least one picture under screenshots`);
     if (shots !== undefined && !Array.isArray(shots)) p(page, 'screenshots is a list');
+    const pageShots = new Set();
     for (const x of Array.isArray(shots) ? shots : []) {
       if (!x || !SLUG.test(x.id ?? '')) {
         p(page, 'each screenshot has an id of lower-case words joined by -');
         continue;
       }
+      if (pageShots.has(x.id)) p(page, `screenshot id ${x.id} is listed twice on this page`);
+      pageShots.add(x.id);
       if (ctx.shotIds.has(x.id) && ctx.shotIds.get(x.id) !== page.rel) p(page, `screenshot id ${x.id} is also used by ${ctx.shotIds.get(x.id)}`);
       ctx.shotIds.set(x.id, page.rel);
-      if (!(typeof x.route === 'string' && x.route.startsWith('/'))) p(page, `screenshot ${x.id}: route is the admin path to capture`);
+      if (!isAdminPath(x.route)) p(page, `screenshot ${x.id}: route is the admin path to capture (one leading /, no spaces or backslashes)`);
       if (x.anchor !== undefined && !anchors.has(x.anchor)) p(page, `screenshot ${x.id}: anchor "${x.anchor}" is not a section of this page`);
       if (x.focus !== undefined && !(typeof x.focus === 'string' && ID.test(x.focus))) p(page, `screenshot ${x.id}: focus is the help id of the card to outline`);
       for (const k of Object.keys(x)) if (!['id', 'route', 'caption', 'anchor', 'focus', 'scroll'].includes(k)) p(page, `screenshot ${x.id}: unknown field ${k}`);
@@ -281,10 +313,12 @@ function checkPage(page, meta, ctx, p) {
     }
   });
 
-  // Ids this page names must exist
+  for (const id of refIds) if (!cited.has(id)) p(page, `reference ${id} is never cited: cite it in the text as [^${id}] or remove it`);
+
+  // Ids this page names must be pages
   for (const k of ['see_also', 'parent']) {
     const ids = k === 'parent' ? (s.parent ? [s.parent] : []) : (s[k] ?? []);
-    if (!en) for (const id of ids) if (!ctx.allIds.has(id)) p(page, `${k}: no help page has the id ${id}`);
+    if (!en) for (const id of ids) if (!ctx.pageIds.has(id)) p(page, `${k}: no help page has the id ${id} (tips and badges are not pages)`);
   }
 
   // Arabic rules on every text a reader sees
@@ -293,6 +327,11 @@ function checkPage(page, meta, ctx, p) {
     for (const tip of Object.values(data.tips ?? {})) texts.push(tip?.text, tip?.caution);
     for (const r of refs) texts.push(r?.title, r?.why);
     for (const x of shots ?? []) texts.push(x?.caption);
+    // A comma can follow Arabic across a link or bold: check each block's text as one line too
+    for (const b of blocks) {
+      const joined = visibleTexts([b]).join('');
+      if (LATIN_COMMA_AFTER_ARABIC.test(joined) && !texts.some((t) => typeof t === 'string' && LATIN_COMMA_AFTER_ARABIC.test(t))) p(page, `${LATIN_COMMA_MESSAGE}: «${joined.slice(0, 80)}»`);
+    }
     const seen = new Set();
     for (const t of texts) {
       if (typeof t !== 'string') continue;
@@ -326,31 +365,27 @@ export function checkApp(root, loaded, usedIds = null) {
   const problems = [...loaded.problems];
   const p = (page, message, line) => problems.push({ file: page.file, line, message });
 
-  const ids = new Map();
-  const allIds = new Set();
-  const tipOwners = new Map();
+  // One owner per help id, whatever it names: a page, an alias, a tip or a badge
+  const owners = new Map();
+  const pageIds = new Set();
+  const own = (page, id, what) => {
+    if (owners.has(id)) p(page, `${what} ${id} is already ${owners.get(id)}`);
+    else owners.set(id, `the ${what} of ${page.rel}`);
+  };
   for (const page of loaded.pages.en.values()) {
     const id = page.data.id;
     if (typeof id !== 'string') continue;
-    if (ids.has(id)) p(page, `id ${id} is also used by ${ids.get(id)}`);
-    ids.set(id, page.rel);
-    allIds.add(id);
+    own(page, id, 'id');
+    pageIds.add(id);
     for (const a of page.data.aliases ?? []) {
-      if (allIds.has(a)) p(page, `alias ${a} is already an id`);
-      allIds.add(a);
+      own(page, a, 'alias');
+      pageIds.add(a);
     }
-    for (const t of Object.keys(page.data.tips ?? {})) {
-      if (tipOwners.has(t) || ids.has(t)) p(page, `tip id ${t} is also used by ${tipOwners.get(t) ?? ids.get(t)}`);
-      tipOwners.set(t, page.rel);
-      allIds.add(t);
-    }
-    for (const b of page.data.badges ?? []) {
-      if (tipOwners.has(b)) p(page, `badge ${b} is also listed by ${tipOwners.get(b)}`);
-      tipOwners.set(b, page.rel);
-      allIds.add(b);
-    }
+    for (const t of Object.keys(page.data.tips ?? {})) own(page, t, 'tip id');
+    for (const b of page.data.badges ?? []) own(page, b, 'badge');
   }
-  const ctx = { pages: loaded.pages, allIds, shotIds: new Map() };
+  const allIds = new Set(owners.keys());
+  const ctx = { pages: loaded.pages, allIds, pageIds, shotIds: new Map() };
   for (const page of loaded.pages.en.values()) {
     if (!loaded.pages.ar.has(page.rel)) p(page, `no Arabic page at help/${loaded.app}/ar/${page.rel}`);
     checkPage(page, m, ctx, p);
@@ -406,7 +441,9 @@ function numberRefs(blocks, refs) {
  * backlinks, references numbered, and when and in which change each page was last updated.
  * `history(file)` returns { date, sha, pr } for a wiki file; `pictures` maps a picture file name to its bytes' hash.
  */
-export function buildApp(root, loaded, { commit, builtAt, history, pictures }) {
+const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+export function buildApp(root, loaded, { commit, history, pictures }) {
   const meta = loadMeta(root);
   const byId = new Map([...loaded.pages.en.values()].map((pg) => [pg.data.id, pg]));
   const idOf = (rel) => loaded.pages.en.get(rel)?.data.id ?? null;
@@ -471,7 +508,7 @@ export function buildApp(root, loaded, { commit, builtAt, history, pictures }) {
         aliases: d.aliases ?? [],
         badges: d.badges ?? [],
         see_also: d.see_also ?? [],
-        backlinks: [...(backlinks.get(d.id) ?? [])].sort(),
+        backlinks: [...(backlinks.get(d.id) ?? [])].sort(cmp),
         path: pg.file,
         updated: history(pg.file),
         headings: headingsOf(pg.blocks).map(({ line, ...h }) => h),
@@ -481,7 +518,8 @@ export function buildApp(root, loaded, { commit, builtAt, history, pictures }) {
         body,
       });
     }
-    pages.sort((a, b) => a.area.localeCompare(b.area) || (a.order ?? 999) - (b.order ?? 999) || a.id.localeCompare(b.id));
+    // Code-point order: the same bundle bytes on every machine, whatever its locale
+    pages.sort((a, b) => cmp(a.area, b.area) || (a.order ?? 999) - (b.order ?? 999) || cmp(a.id, b.id));
     const l = (v) => (v && typeof v === 'object' ? (v[locale] ?? v.en) : v);
     bundles[locale] = {
       schema: SCHEMA,
@@ -494,7 +532,7 @@ export function buildApp(root, loaded, { commit, builtAt, history, pictures }) {
       pages,
     };
   }
-  return { bundles, builtAt };
+  return { bundles };
 }
 
 /** The help ids defined by an app (page ids, aliases, tip and badge ids): what the admin may use. */

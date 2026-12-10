@@ -30,27 +30,22 @@ const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 const commit = withHistory ? git('rev-parse', 'HEAD') : '0000000000000000000000000000000000000000';
 const commitDate = withHistory ? git('log', '-1', '--format=%cI', 'HEAD') : new Date(0).toISOString();
 
-/** The PR that brought a commit to main, from GitHub (the wiki merges by rebase, so the subject has no number). */
+/**
+ * The PR that brought a commit to main ("Updated … in wiki #N"), from GitHub's API: the wiki merges by
+ * rebase, so commit subjects carry no number. With GITHUB_TOKEN (CI) every lookup must succeed, or the build
+ * stops: a guessed number would change the bundles' bytes for the same commit. Without it (a local build)
+ * no page names a PR.
+ */
 const prCache = new Map();
+const token = process.env.GITHUB_TOKEN;
+if (!token && withHistory) console.warn('::notice::GITHUB_TOKEN is not set: pages will not name the pull request they came in');
 async function prFor(sha) {
+  if (!token) return null;
   if (prCache.has(sha)) return prCache.get(sha);
-  let pr = null;
-  const token = process.env.GITHUB_TOKEN;
-  if (token) {
-    try {
-      const res = await fetch(`https://api.github.com/repos/${REPO}/commits/${sha}/pulls`, { headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'aun-help-build' } });
-      if (res.ok) {
-        const list = await res.json();
-        pr = list.find((x) => x.merged_at)?.number ?? list[0]?.number ?? null;
-      }
-    } catch {
-      pr = null;
-    }
-  }
-  if (pr === null) {
-    const m = (withHistory ? git('log', '-1', '--format=%s', sha) : '').match(/\(#(\d+)\)$|Merge pull request #(\d+)/);
-    pr = m ? Number(m[1] ?? m[2]) : null;
-  }
+  const res = await fetch(`https://api.github.com/repos/${REPO}/commits/${sha}/pulls`, { headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'aun-help-build' } });
+  if (!res.ok) throw new Error(`GitHub answered ${res.status} for the pull request of ${sha}; run the build again`);
+  const list = await res.json();
+  const pr = list.find((x) => x.merged_at)?.number ?? null;
   prCache.set(sha, pr);
   return pr;
 }
@@ -68,8 +63,8 @@ function lastChange(file) {
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-const builtAt = new Date().toISOString();
-const index = { schema: SCHEMA, commit, commitDate, builtAt, apps: [] };
+// No build time anywhere: the same commit builds the same bytes (the admin compares SHA-256s)
+const index = { schema: SCHEMA, commit, commitDate, apps: [] };
 let failed = 0;
 
 for (const app of listApps(root)) {
@@ -109,8 +104,8 @@ for (const app of listApps(root)) {
     }
   }
 
-  const { bundles } = buildApp(root, loaded, { commit, builtAt, history: (f) => history.get(f) ?? { sha: null, date: null, pr: null }, pictures });
-  const manifest = { schema: SCHEMA, app, commit, commitDate, builtAt, repo: REPO, pages: loaded.pages.en.size, bundles: {}, pictures, ids: [...definedIds(loaded)].sort() };
+  const { bundles } = buildApp(root, loaded, { commit, history: (f) => history.get(f) ?? { sha: null, date: null, pr: null }, pictures });
+  const manifest = { schema: SCHEMA, app, commit, commitDate, repo: REPO, pages: loaded.pages.en.size, bundles: {}, pictures, ids: [...definedIds(loaded)].sort() };
   for (const [locale, bundle] of Object.entries(bundles)) {
     const text = JSON.stringify(bundle);
     const file = `bundle.${locale}.json`;

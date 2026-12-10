@@ -3,7 +3,7 @@ id: platform.settings
 kind: page
 area: site
 route: /platform-settings
-roles: [admin, super_admin]
+roles: [moderator, admin, super_admin]
 order: 4
 title: "Platform settings"
 summary: "Site-wide behavior: the notification menu, download limits, the YouTube import connection, Qaf source search, platform credentials and how long deleted items and errors are kept."
@@ -24,16 +24,16 @@ tips:
   platform.qaf.limits: { anchor: qaf-rate-limits, kind: setting, text: "Caps how many Qaf searches one creator and the whole site can run per minute and per week." }
   platform.credentials.token: { anchor: platform-credentials-token, kind: setting, text: "Replaces a platform Cloudflare API token manually. Stored encrypted, tested against required permissions, and never shown again.", caution: "For a Secrets Store token, Replace updates the entry shared by QA, stage and production. Missing permissions break media jobs." }
 references:
-  - { id: google-oauth-verification, provider: google, title: "OAuth app verification", url: "https://support.google.com/cloud/answer/13463073" }
-  - { id: google-user-data-policy, provider: google, title: "Google API Services User Data Policy", url: "https://developers.google.com/terms/api-services-user-data-policy" }
-  - { id: youtube-api-terms, provider: google, title: "YouTube API Services Terms of Service", url: "https://developers.google.com/youtube/terms/api-services-terms-of-service" }
+  - { id: google-oauth-verification, provider: google, title: "OAuth app verification", url: "https://support.google.com/cloud/answer/13463073", why: "Why Google must verify the app before every creator can use the YouTube import." }
+  - { id: google-user-data-policy, provider: google, title: "Google API Services User Data Policy", url: "https://developers.google.com/terms/api-services-user-data-policy", why: "What the import may do with what it reads from a creator's YouTube account." }
+  - { id: youtube-api-terms, provider: google, title: "YouTube API Services Terms of Service", url: "https://developers.google.com/youtube/terms/api-services-terms-of-service", why: "The terms every request of the import runs under." }
 screenshots:
   - { id: platform-settings, route: "/platform-settings", caption: "Platform settings" }
   - { id: platform-settings-retention, route: "/platform-settings#retention", anchor: retention, caption: "Retention, with Purge now" }
 see_also: []
 ---
 
-Site-wide behavior for every user of the videos site and apps: what opening the notification menu does, how many download requests a viewer can make, the Google connection creators use to move their channel from YouTube, Qaf source search for creators, and the platform's Cloudflare credentials. Admins and super admins can change the notification, download and Google settings; Qaf search and the platform credentials are for super admins only. Every change is in the audit log.
+Site-wide behavior for every user of the videos site and apps: what opening the notification menu does, how many download requests a viewer can make, the Google connection creators use to move their channel from YouTube, Qaf source search for creators, the platform's Cloudflare credentials, and how long deleted items and errors are kept (Retention). Moderators can read the page but change nothing. Admins and super admins can change the notification, download and Google settings. Qaf search and the platform credentials are for super admins only, and only super admins edit Retention and use its Purge now. Every change is in the audit log.
 
 ## Notifications {#notifications}
 
@@ -238,7 +238,7 @@ Where the latest run of this purge is: waiting to start, running, done, or faile
 **Choices:**
 
 - **Queued**: Started, waiting for its first step (a few seconds).
-- **Running** (default): Working through its steps; the bar shows how many are done.
+- **Running**: Working through its steps; the bar shows how many are done.
 - **Done**: Every step finished; the counts say how many items each removed.
 - **Failed**: At least one step failed or could not remove some items; the reason is shown.
 
@@ -248,7 +248,7 @@ Steps done of the run's steps, and the step running now.
 
 **What it is:** Each step is one kind of data. Under the bar, each finished step shows how many items it removed. The videos step waits for its job on the Jobs page, so it can take a few minutes.
 
-**What changes:** Read only. A run left open by a stopped server carries on by itself within five minutes.
+**What changes:** Read only. A run left open by a stopped server carries on by itself within a few minutes.
 
 **Default:** Empty until a run starts.
 
@@ -260,7 +260,7 @@ Starts this purge at once instead of waiting for its schedule. While a run is go
 
 **What changes:** Only super admins see it. Each run started by the button is in the audit log with who pressed it.
 
-**Default:** Off while a run is going.
+**Default:** Ready whenever no run is going; while one is, it waits for that run to finish.
 
 > [!CAUTION]
 > What a run removes cannot be restored.
