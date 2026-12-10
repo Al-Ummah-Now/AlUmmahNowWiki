@@ -1346,7 +1346,7 @@ The owner reported that the videos they pinned did not show: "pinned was suppose
 Decision:
 
 - A live pin (inside its schedule, video public) is the featured video on its surface for every viewer it targets (audience and language), signed in or not, and whether or not they already watched it. This overrides F2 for pins. Only the automatic pick still skips what a signed-in viewer watched (R4).
-- The surface's Manual/Automatic setting no longer hides pins. When no pin applies to a viewer, the automatic pick shows. The admin's unified Pins page drops the switch.
+- The surface's Manual/Automatic setting no longer hides pins. When no pin applies to a viewer, the automatic pick shows. The switch stays on the admin page for now (it changes nothing a viewer sees); the Pins redesign removes it.
 - Rail pins (Discovery › Pinned): a pinned video takes its slot when it is published and fits the row's own rules: no Shorts in rows that leave Shorts out, the row's category, and Explore's content-language filter. An old video, an imported one, or one the ranking would not list all count. A pin that can't be placed is never dropped silently: each ranking run records the pin and the reason, and the admin shows it.
 
 **Blocks / affects:** [AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md) §3.2, §3.5, §7, §9 (F1, F2); [Epic 7](E07-content-discovery.md#discovery-ranking) admin pins
