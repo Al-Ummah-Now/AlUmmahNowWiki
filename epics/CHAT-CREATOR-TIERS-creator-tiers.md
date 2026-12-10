@@ -7,7 +7,7 @@
 | **ID** | `CHAT-CREATOR-TIERS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **shipped** |
-| **Last updated** | 2026-11-14 |
+| **Last updated** | 2026-12-09 |
 | **Origin** | Chat only: no repo doc defines this epic |
 
 > Merged 2026-11-10 (#630, #660, #623, #659).
@@ -49,8 +49,17 @@ Videos admin → Tiers sets, per tier, **Live streaming: allowed / not allowed**
 - **Editing:** turning live off keeps the limits. Changes are audited through admin-api.
 - **Studio** shows the month's usage. When the tier doesn't allow live, it shows why, with **Request access** → `/{lang}/upgrade`.
 
+## Tier counts from maintained counters (2026-12-09)
+
+[AlUmmahNow#2431](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2431), merged 2026-12-09 (not yet released).
+
+- The Tiers page counts per tier, the "needs a tier" notice and the limit-hit notices (24 hours and 7 days) come from counters that triggers keep on the ownership index, tier assignments and limit hits (`creator_totals` and `index_counters` `creators:tier:<id>`), or from bounded index ranges. A test checks them equal to the previous queries.
+- A tier counter that drops to 0 is deleted; a missing one reads as 0.
+- They are used once the **admin list counts** job has filled them: Errors › **Admin list counts not filled yet** › **Rebuild** ([CHAT-ERRORS](CHAT-ERRORS-error-reporting.md#index-rebuilds-from-the-errors-page-2026-12-09)). Until then the previous queries answer. QA ran the job on 2026-12-09.
+
 ## Status evidence
 
+- 2026-12-09: [AlUmmahNow#2431](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2431)
 - PRs [AlUmmahNow#630](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/630), [AlUmmahNow#660](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/660), [AlUmmahNow#623](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/623), [AlUmmahNow#659](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/659), [AlUmmahNow#675](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/675)
 
 ## Open questions

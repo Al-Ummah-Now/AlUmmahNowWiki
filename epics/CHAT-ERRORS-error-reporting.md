@@ -7,7 +7,7 @@
 | **ID** | `CHAT-ERRORS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **shipped** |
-| **Last updated** | 2026-11-19 |
+| **Last updated** | 2026-12-09 |
 | **Origin** | Chat only: no repo doc defines this epic |
 
 > Merged 2026-11-10 (#588, #589, #607, #608). 2026-11-18: error context on the detail page and the read-only **Prod errors** workflow (below).
@@ -70,8 +70,24 @@ Owner rule (AlUmmahNow#2198): one notice per cause, with one Retry; items close 
 
 PR: [AlUmmahNow#2215](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2215) (in review). How it works in code: `docs/features/error-reporting.md` → "Needs action: one notice per cause".
 
+## Index rebuilds from the Errors page (2026-12-09)
+
+The Errors page starts the index rebuild jobs. Each **Rebuild** button calls admin-api `POST /api/processing/index-rebuild` with a `kind` (audited under `processing:video:ownership-index`), which queues an admin job on the admin-jobs queue, or returns the one already running. Failed steps get that queue's retries, backoff and DLQ, and show on this page.
+
+| Kind | Job | Where the button is |
+|---|---|---|
+| `video`, `channel`, `profile`, `playlist`, `stream` | `search.rebuild-ownership`: walks the bucket and rewrites the kind's ownership index rows | **Index out of sync**, only for a kind the ownership pass flagged as out of sync |
+| `search:video`, `search:channel`, `search:playlist`, `search:post` | `search.reconcile`: the search table | **Search index out of sync**, only for a flagged table |
+| `admin-lists` | `search.rebuild-admin-lists`: fills the admin list counts and indexes of migration `0154` | **Admin list counts not filled yet** «أعداد قوائم الإدارة لم تُملأ بعد», only until the job has filled them |
+
+- **Admin list counts not filled yet** lists what is still unfilled: the total videos on Operations › Indices, the Creators totals and tier counts, and the community Posts list. Until the job finishes, those lists keep their previous, slower path, and Operations › Indices shows the video total as "Not counted yet". The section and the note disappear once the job has run.
+- **`search.rebuild-admin-lists` phases**, one bounded step per delivery, each queuing the next: `videos-count` (the visible-video counter, counted in rowid batches of 2,000), then users named by `profiles`, `channel-owners`, `video-owners`, `tiers` and `limit-hitters`, then every `existing-rows` row of `creator_totals` (batches of 100 users), then `posts` (one R2 page of 50 posts per step), then `finish`. `finish` sets the filled markers `admin-index:complete:creators` and `admin-index:complete:posts` in `search_meta`. Every step is idempotent, so a redelivered step never counts twice. Only an admin starts it. A brand-new database is marked filled by the migration.
+- **No button for an ownership kind that is in sync.** The weekly index maintenance (Sundays, UTC) queues a full ownership pass of every kind, playlists included, as `system`. An admin can also call the endpoint above with `kind: "playlist"` (the same request the button sends).
+- **Runs:** QA ran both jobs on 2026-12-09, after the deploy of [AlUmmahNow#2431](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2431). The admin list counts job finished in 13 seconds (33 users, 2 posts, 8 visible videos), and the playlist ownership rebuild in 7 seconds (2 playlists). Stage and production run them once the release that contains it is deployed there.
+
 ## Status evidence
 
+- 2026-12-09: [AlUmmahNow#2431](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2431) (admin list counts rebuild, merged; run on QA)
 - 2026-12-01: [AlUmmahNow#2215](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2215) (needs action by cause, in review)
 - 2026-11-18: [AlUmmahNow#1574](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1574), [AlUmmahNow#1575](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1575), [AlUmmahNow#1576](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1576), [AlUmmahNowAuth#435](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/pull/435)
 - PRs [AlUmmahNow#588](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/588), [AlUmmahNow#589](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/589), [AlUmmahNow#607](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/607), [AlUmmahNow#608](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/608)
