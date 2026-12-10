@@ -54,4 +54,4 @@ Every day at 03:17 UTC[^cf-cron]. A super admin's **Purge now** on [Platform set
 ## Where progress shows {#progress}
 
 - The purge's card on [Platform settings](../platform-settings.md#retention-purge-progress): [Queued](../glossary/queued.md), [Running](../glossary/running.md), [Done](../glossary/succeeded.md) or [Failed](../glossary/failed.md), with the steps done, the step running now, and how many items each finished step removed. It updates by itself while the run is open.
-- A run left open by a stopped server carries on by itself within five minutes.
+- A run left open by a stopped server carries on by itself within a few minutes.

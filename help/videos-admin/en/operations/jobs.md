@@ -14,7 +14,7 @@ tips:
   operations.jobs.retry: { anchor: retry, kind: card, text: "Retry puts a failed or canceled job back in the queue with a fresh set of tries. You see it only on jobs whose action you may do yourself." }
 references:
   - { id: cf-queues, provider: cloudflare, title: "Cloudflare Queues", url: "https://developers.cloudflare.com/queues/", why: "The queue every admin job runs from." }
-  - { id: cf-dlq, provider: cloudflare, title: "Dead letter queues", url: "https://developers.cloudflare.com/queues/configuration/dead-letter-queues/", why: "Where a job's message goes after its last attempt fails." }
+  - { id: cf-dlq, provider: cloudflare, title: "Dead letter queues", url: "https://developers.cloudflare.com/queues/configuration/dead-letter-queues/", why: "The backstop that keeps a job's message when its failure could not be recorded." }
 screenshots:
   - { id: operations-jobs, route: /operations/jobs, caption: "Operations, the Jobs tab, on Failed" }
   - { id: operations-jobs-all, route: "/operations/jobs?status=all", anchor: jobs-table, focus: operations.jobs.table, caption: "Every job, with its status and attempts" }
@@ -50,7 +50,7 @@ One row per job:
 - **Last error**: what went wrong, in plain words, such as "A service took too long to answer". **Technical details** opens the job's own message.
 - **Updated**: when the job last changed.
 
-Each job has up to 6 attempts: the first and 5 retries, with a growing wait between them, from seconds up to a few minutes. After the last one it is marked failed, its message goes to the [dead letter queue](../glossary/dead-letter-queue.md)[^cf-dlq], and an item opens on the Errors page.
+Each job has up to 6 attempts: the first and 5 retries, with a growing wait between them, from seconds up to a few minutes. After the last one it is marked failed and an item opens on the Errors page. Its message goes to the [dead letter queue](../glossary/dead-letter-queue.md)[^cf-dlq] only if that failure could not be recorded.
 
 ## Retry and cancel {#retry}
 

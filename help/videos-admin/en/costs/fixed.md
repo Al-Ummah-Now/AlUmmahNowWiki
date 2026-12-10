@@ -15,7 +15,7 @@ screenshots:
 see_also: [costs.overview, costs.alerts, term.forecast]
 ---
 
-Some costs never show in any usage the [collector](../runbooks/cost-collector.md) reads: Apple Developer, domains, GitHub, Linear, AI subscriptions, DeepL, ElevenLabs and the like. Fixed costs lists them, so the [Budget](overview.md#budget), the [forecast](../glossary/forecast.md) and the budget alerts count them too. Every admin with Costs reads the list; super admins add, change and remove items.
+Some costs never show in any usage the [collector](../runbooks/cost-collector.md) reads: Apple Developer, domains, GitHub, Linear, AI subscriptions, DeepL's monthly base fee, ElevenLabs and the like. DeepL's characters are already counted as an [estimate](../glossary/estimate.md), so enter only its base fee here. Fixed costs lists them, so the [Budget](overview.md#budget), the [forecast](../glossary/forecast.md) and the budget alerts count them too. Every admin with Costs reads the list; super admins add, change and remove items.
 
 ## Fixed and other costs {#fixed-costs}
 

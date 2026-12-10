@@ -1,7 +1,7 @@
 ---
 id: task.retention.purge-now
 kind: task
-area: operations
+area: site
 route: /platform-settings
 roles: [super_admin]
 title: "Purge deleted items now"

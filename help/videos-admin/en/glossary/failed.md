@@ -15,7 +15,7 @@ see_also: [term.retrying, term.deadLetterQueue, task.jobs.retry, operations.jobs
 
 ## What it means {#means}
 
-A job ran out of tries: its message goes to the [dead letter queue](dead-letter-queue.md) and an item opens on the [Errors page](../errors.md#needs-action). A purge run went on with its other steps, but at least one did not finish its work.
+A job ran out of tries: it is marked failed and an item opens on the [Errors page](../errors.md#needs-action). Its message goes to the [dead letter queue](dead-letter-queue.md) only if that failure could not be recorded. A purge run went on with its other steps, but at least one did not finish its work.
 
 ## How it changes {#changes}
 

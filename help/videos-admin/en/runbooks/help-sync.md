@@ -10,7 +10,7 @@ summary: "Every 5 minutes the admin checks the wiki for a new copy of this guide
 references:
   - { id: mdn-etag, provider: mdn, title: "ETag", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag", why: "How an unchanged copy costs one small request." }
   - { id: cf-queues, provider: cloudflare, title: "Cloudflare Queues", url: "https://developers.cloudflare.com/queues/", why: "The sync runs as a queued job with retries." }
-see_also: [job.help.links, errors.page, operations.jobs, guide.shortcuts, term.runNow]
+see_also: [errors.page, operations.jobs, guide.shortcuts, term.runNow]
 ---
 
 ## What it does {#what-it-does}
@@ -25,11 +25,11 @@ This guide is written in the wiki, not in the admin. The help sync brings each n
 
 ## When it runs {#schedule}
 
-Every 5 minutes. **Sync now** on [Help status](admin:/help/status) runs it at once. A change merged in the wiki shows in every environment within about 15 minutes, with no release.
+Every 5 minutes. After a sync fails, **Sync now** on its [Errors page](../errors.md#needs-action) item runs it at once. A change merged in the wiki shows in every environment within about 15 minutes, with no release.
 
 ## What you see when it fails {#symptoms}
 
-- [Help status](admin:/help/status) shows the step that failed and why.
+- On the [Jobs page](../operations/jobs.md#jobs-table), the job "Sync the admin guide from the wiki" is Failed or Retrying, with its **Last error**.
 - The guide keeps showing the copy it had: a change merged in the wiki does not show.
 - An item on the [Errors page](../errors.md#needs-action), with **Sync now**:
   - "The admin guide from the wiki failed its check": at once, when a copy fails its check;
@@ -44,20 +44,19 @@ Every 5 minutes. **Sync now** on [Help status](admin:/help/status) runs it at on
 
 ## What to do {#fix}
 
-1. Open [Help status](admin:/help/status) and read the reason.
+1. Open the item on the [Errors page](../errors.md#group-page) and read the reason. The job's **Log** on the [Jobs page](../operations/jobs.md#jobs-table) shows the step that failed.
 2. If a check failed, the fix is in the wiki: open a pull request that restores the missing id or language, or fixes the file. The wiki's own check normally catches this before a merge.
 3. If a step failed, wait a few minutes and press **Sync now**.
-4. Check [Help status](admin:/help/status) again: the last sync should have worked.
+4. Check the job on the [Jobs page](../operations/jobs.md#jobs-table): the last sync should be Done.
 
 ## Run it by hand {#run-by-hand}
 
-- **Sync now** on [Help status](admin:/help/status), or on its Errors page item, runs the sync at once, even when the wiki has not changed. Admins and super admins.
-- Any admin can read Help status.
+- **Sync now** on its Errors page item runs the sync at once, even when the wiki has not changed. Admins and super admins. In Arabic the button reads **إعادة المحاولة**.
+- If a sync is already running, it shows that run instead of starting a second one.
 - Running it again is safe: files it already has are not downloaded again, and the admin never switches to a copy that failed a check.
 - After a sync fails, the 5-minute check waits 30 minutes before starting another one. **Sync now** does not wait.
 
 ## Where progress shows {#progress}
 
-- [Help status](admin:/help/status): each of the five steps as it runs, the wiki version being copied, and a short log.
-- [Jobs](../operations/jobs.md): each sync is a job named "Sync the admin guide from the wiki", with up to 5 retries and a growing wait between them[^cf-queues].
+- [Jobs](../operations/jobs.md#jobs-table): each sync is a job named "Sync the admin guide from the wiki", with up to 5 retries and a growing wait between them[^cf-queues]. Its **Log** shows each step as it is done, and **Next step** shows while it waits for GitHub's cache.
 - The [Errors page](../errors.md#needs-action): an item when a sync fails, as above.

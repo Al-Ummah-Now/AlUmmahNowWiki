@@ -19,11 +19,11 @@ Anything deleted in the admin or in Studio can be restored for a while: the [res
 1. Contact messages.
 2. Themes.
 3. Creator tiers.
-4. Revoked invites.
+4. Revoked invites. These keep Auth's fixed 30 days, not the restore window.
 5. Status incidents and webhooks.
 6. Videos, channels and other content: admin and creator deletes, and Islamic seasons. This step runs as a job on the [Jobs page](../operations/jobs.md), and the run waits for it.
 
-Each step deletes only what is due now. Items still inside their window are never touched, and each item keeps the window it was deleted under.
+Each step deletes only what is due now. Items still inside their window are never touched, and each deleted item keeps the window it was deleted under.
 
 ## When it runs {#schedule}
 
@@ -61,4 +61,4 @@ Every hour on its own[^cf-cron]. A super admin's **Purge now** on [Platform sett
 
 - The purge's card on [Platform settings](../platform-settings.md#retention-purge-progress): [Queued](../glossary/queued.md), [Running](../glossary/running.md), [Done](../glossary/succeeded.md) or [Failed](../glossary/failed.md), with the steps done, the step running now, and how many items each finished step removed. It updates by itself while the run is open.
 - The [Jobs page](../operations/jobs.md): the videos step's job.
-- A run left open by a stopped server carries on by itself within five minutes.
+- A run left open by a stopped server carries on by itself within a few minutes.

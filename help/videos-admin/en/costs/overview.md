@@ -12,6 +12,8 @@ tips:
   costs.overview.collectorFailures: { anchor: collector-failures, kind: card, text: "Collector jobs whose last run failed, with when. Until they run again, the figures they feed can be late or missing." }
   costs.overview.budget: { anchor: budget, kind: card, text: "Month to date against the monthly budget, every source included, with the month-end forecast, the idle cost, where the money goes and the open cost alerts." }
   costs.overview.ledger: { anchor: ledger, kind: card, text: "Every vendor and Cloudflare product: month to date, today and end of month, each labelled Final, Measured, Estimate or No access, with every day and every allowance." }
+  costs.collection.daysNotRead: { anchor: days-not-read, kind: badge, text: "Some days of this figure could not be read from the provider, so it leaves them out. They are read again once the missing credential is set." }
+  costs.collection.readAgain: { anchor: read-again, kind: setting, text: "Queues the jobs that read these days from Cloudflare again, with the credential set now. Its progress shows beside it." }
   costs.overview.plans: { anchor: plans, kind: card, text: "Whether the Cloudflare account is on Workers Paid and R2 pay as you go. It decides the plan fee and which allowances apply." }
   costs.overview.byProduct: { anchor: by-product, kind: card, text: "This month, month end and the last 7 days against the 7 before, per product. Cloudflare products are at list price; the last line reconciles them with the budget." }
   costs.overview.byEnvironment: { anchor: by-environment, kind: card, text: "This month per environment: Production, Stage and QA are Cloudflare at list price; Account-wide is everything not split by environment." }
@@ -27,7 +29,7 @@ screenshots:
   - { id: costs-overview, route: /costs, caption: "Costs, the Overview tab" }
   - { id: costs-overview-budget, route: /costs, anchor: budget, focus: costs.overview.budget, caption: "The Budget card" }
   - { id: costs-overview-ledger, route: "/costs#costs-ledger", anchor: ledger, focus: costs.overview.ledger, caption: "Every vendor and product, with where each figure comes from" }
-see_also: [costs.cloudflare, costs.trend, costs.alerts, job.costs.collector, job.costs.daily, term.estimate, term.measured, term.final, term.noAccess, term.listPrice, term.billed, term.forecast, task.costs.set-budget]
+see_also: [costs.cloudflare, costs.trend, costs.alerts, costs.connections, job.costs.collector, job.costs.daily, term.runNow, term.estimate, term.measured, term.final, term.noAccess, term.listPrice, term.billed, term.forecast, task.costs.set-budget]
 ---
 
 The Overview tab of Costs answers three questions: how much the platform has cost this month, whether the month will stay inside the [monthly budget](../tasks/set-monthly-budget.md), and where the money goes. Every figure carries its source: [Final](../glossary/final.md), [Measured](../glossary/measured.md), [Estimate](../glossary/estimate.md) or [No access](../glossary/no-access.md).
@@ -89,6 +91,16 @@ Every vendor and Cloudflare product, each figure labelled with where it comes fr
 - **Usage against the allowances**: each meter's use against what is included. Workers AI's allowance is per day; the others are per month. The bar turns amber at 80% and red past the allowance. Meters with no usage this month are folded away.
 
 The allowances are Cloudflare's published ones[^cf-workers-pricing][^cf-r2-pricing][^cf-workers-ai-pricing]. They belong to the whole Cloudflare account, so other projects on it use them up too.
+
+### Days not read {#days-not-read}
+
+When only some days of a figure could not be read, its source badge becomes an amber pill that counts and names them, such as [3 days not read](badge:warning) (each run of days on its own). It shows on the tiles, on a line or on an allowance. The figure beside it counts only the days that were read, so it is partial, not final; an allowance bar says "Counts only the days read". **Why, and read them again** under it says which key was missing and why. When every day is missing, the line shows [No access](../glossary/no-access.md) instead.
+
+The pill goes away by itself once those days are read: after the key is set and tested, the collector reads them within minutes, or at the latest on the next hourly pass. While that runs, the notice says the key was set and that the days are being read again.
+
+### Read again now {#read-again}
+
+**Read again now** queues the jobs that read the missing days from Cloudflare again (Containers and Workers AI), with the token set now: up to 10 days a run, the rest on the next hourly pass. Saving or testing the token runs them too; this button runs them again by hand. Their [progress](connections.md#job-progress) shows beside it. It shows on a No access notice and under **Why, and read them again**, for the Cloudflare tokens only. It only reads, changes no setting, and a second press while it runs shows the same run. Super admins only; every press is in the audit log.
 
 ## Plans {#plans}
 
