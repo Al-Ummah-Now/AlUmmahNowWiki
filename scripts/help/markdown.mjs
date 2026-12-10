@@ -27,6 +27,7 @@ const ANCHOR = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const UL = /^(\s*)[-*]\s+(.*)$/;
 const OL = /^(\s*)(\d+)[.)]\s+(.*)$/;
 const FENCE = /^```\s*([A-Za-z0-9_-]*)\s*$/;
+const BLOCK_HTML = /^\s*<([A-Za-z/]|[!?])/;
 const TABLE_SEP = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
 
 function merge(nodes) {
@@ -77,13 +78,16 @@ export function parseInline(s, line) {
       i += 2;
       continue;
     }
-    if (c === '<' && /^<\/?[A-Za-z]/.test(s.slice(i))) throw new MarkdownError(`raw HTML is not allowed: ${s.slice(i, i + 20)}`, line);
+    if (c === '<' && /^<(\/?[A-Za-z]|[!?])/.test(s.slice(i))) throw new MarkdownError(`raw HTML is not allowed: ${s.slice(i, i + 20)}`, line);
     if (c === '!' && s[i + 1] === '[') throw new MarkdownError('images are not allowed in the text; list pictures under "screenshots" in the frontmatter', line);
     if (c === '`') {
       const end = s.indexOf('`', i + 1);
       if (end < 0) throw new MarkdownError('unclosed `code`', line);
+      const v = s.slice(i + 1, end);
+      // `[Label](badge:tone)` in backticks shows as code, not as a badge
+      if (/^\[[^\]]+\]\(badge:/.test(v)) throw new MarkdownError(`a badge in backticks shows as code: write ${v} without the backticks`, line);
       flush();
-      out.push({ t: 'code', v: s.slice(i + 1, end) });
+      out.push({ t: 'code', v });
       i = end + 1;
       continue;
     }
@@ -211,85 +215,96 @@ export function parseMarkdown(body, firstLine = 1) {
     while (i < lines.length) {
       const raw = lines[i];
       if (stop && stop(raw)) break;
-      if (raw.trim() === '') {
-        i++;
-        continue;
-      }
-      const fence = raw.match(FENCE);
-      if (fence) {
-        const start = ln();
-        i++;
-        const body = [];
-        while (i < lines.length && !/^```\s*$/.test(lines[i])) body.push(lines[i++]);
-        if (i >= lines.length) throw new MarkdownError('unclosed ``` code block', start);
-        i++;
-        blocks.push({ t: 'codeblock', lang: fence[1] || null, v: body.join('\n') });
-        continue;
-      }
-      const h = raw.match(HEADING);
-      if (h) {
-        const level = h[1].length;
-        if (level === 1) throw new MarkdownError('no # title: the title is in the frontmatter; start sections with ##', ln());
-        if (level > 3) throw new MarkdownError('use ## and ### only', ln());
-        const anchor = h[3];
-        if (anchor === undefined) throw new MarkdownError(`the heading "${h[2]}" needs an anchor: ${h[1]} ${h[2]} {#some-anchor}`, ln());
-        if (!ANCHOR.test(anchor)) throw new MarkdownError(`anchor {#${anchor}} must be lower-case words joined by -`, ln());
-        blocks.push({ t: 'h', level, id: anchor, c: parseInline(h[2], ln()), line: ln() });
-        i++;
-        continue;
-      }
-      if (/^(-{3,}|\*{3,}|_{3,})\s*$/.test(raw)) throw new MarkdownError('horizontal rules are not allowed', ln());
-      if (/^\s*<[A-Za-z!/]/.test(raw)) throw new MarkdownError('raw HTML is not allowed', ln());
-      if (/^\s*\[\^[^\]]+\]:/.test(raw)) throw new MarkdownError('footnote definitions are not allowed; references go in the frontmatter', ln());
-      if (/^\s*>/.test(raw)) {
-        const start = ln();
-        const inner = [];
-        while (i < lines.length && /^\s*>/.test(lines[i])) inner.push(lines[i++].replace(/^\s*> ?/, ''));
-        let kind = null;
-        const alert = inner[0]?.match(/^\[!([A-Z]+)\]\s*$/);
-        if (alert) {
-          kind = ALERTS[alert[1]];
-          if (!kind) throw new MarkdownError(`unknown alert [!${alert[1]}]; use ${Object.keys(ALERTS).join(', ')}`, start);
-          inner.shift();
-        }
-        const children = parseMarkdown(inner.join('\n'), start + (alert ? 1 : 0));
-        if (children.some((b) => b.t === 'h')) throw new MarkdownError('no headings inside a quote', start);
-        blocks.push(kind ? { t: 'callout', kind, c: children } : { t: 'quote', c: children });
-        continue;
-      }
-      if (/^\s*\|/.test(raw) && i + 1 < lines.length && TABLE_SEP.test(lines[i + 1])) {
-        const start = ln();
-        const head = splitRow(raw).map((c) => parseInline(c, start));
-        const align = splitRow(lines[i + 1]).map((c) => (c.startsWith(':') && c.endsWith(':') ? 'center' : c.endsWith(':') ? 'end' : null));
-        if (align.length !== head.length) throw new MarkdownError('the table separator has a different number of columns', start + 1);
-        i += 2;
-        const rows = [];
-        while (i < lines.length && /^\s*\|/.test(lines[i])) {
-          const cells = splitRow(lines[i]);
-          if (cells.length !== head.length) throw new MarkdownError(`this row has ${cells.length} cells; the header has ${head.length}`, ln());
-          rows.push(cells.map((c) => parseInline(c, ln())));
-          i++;
-        }
-        blocks.push({ t: 'table', align, head, rows });
-        continue;
-      }
-      if (UL.test(raw) || OL.test(raw)) {
-        blocks.push(parseList(0));
-        continue;
-      }
-      if (/^\s+\S/.test(raw) && /^ {4,}/.test(raw)) throw new MarkdownError('indented code blocks are not allowed; use ``` fences', ln());
-      // Paragraph: until a blank line or another block starts
-      const start = ln();
-      const para = [];
-      while (i < lines.length) {
-        const l = lines[i];
-        if (l.trim() === '' || HEADING.test(l) || FENCE.test(l) || /^\s*>/.test(l) || UL.test(l) || OL.test(l) || /^\s*\|/.test(l)) break;
-        para.push(l.trim());
-        i++;
-      }
-      blocks.push({ t: 'p', c: parseInline(para.join(' '), start) });
+      const before = i;
+      parseBlock(raw, blocks);
+      // Every block consumes at least one line; one that did not would loop for ever
+      if (i === before) throw new MarkdownError(`could not read this line: ${raw.slice(0, 40)}`, ln());
     }
     return blocks;
+  }
+
+  function parseBlock(raw, blocks) {
+    if (raw.trim() === '') {
+      i++;
+      return;
+    }
+    const fence = raw.match(FENCE);
+    if (fence) {
+      const start = ln();
+      i++;
+      const body = [];
+      while (i < lines.length && !/^```\s*$/.test(lines[i])) body.push(lines[i++]);
+      if (i >= lines.length) throw new MarkdownError('unclosed ``` code block', start);
+      i++;
+      blocks.push({ t: 'codeblock', lang: fence[1] || null, v: body.join('\n') });
+      return;
+    }
+    const h = raw.match(HEADING);
+    if (h) {
+      const level = h[1].length;
+      if (level === 1) throw new MarkdownError('no # title: the title is in the frontmatter; start sections with ##', ln());
+      if (level > 3) throw new MarkdownError('use ## and ### only', ln());
+      const anchor = h[3];
+      if (anchor === undefined) throw new MarkdownError(`the heading "${h[2]}" needs an anchor: ${h[1]} ${h[2]} {#some-anchor}`, ln());
+      if (!ANCHOR.test(anchor)) throw new MarkdownError(`anchor {#${anchor}} must be lower-case words joined by -`, ln());
+      blocks.push({ t: 'h', level, id: anchor, c: parseInline(h[2], ln()), line: ln() });
+      i++;
+      return;
+    }
+    if (/^(-{3,}|\*{3,}|_{3,})\s*$/.test(raw)) throw new MarkdownError('horizontal rules are not allowed', ln());
+    if (BLOCK_HTML.test(raw)) throw new MarkdownError('raw HTML is not allowed', ln());
+    if (/^\s*\[\^[^\]]+\]:/.test(raw)) throw new MarkdownError('footnote definitions are not allowed; references go in the frontmatter', ln());
+    if (/^\s*>/.test(raw)) {
+      const start = ln();
+      const inner = [];
+      while (i < lines.length && /^\s*>/.test(lines[i])) inner.push(lines[i++].replace(/^\s*> ?/, ''));
+      let kind = null;
+      const alert = inner[0]?.match(/^\[!([A-Z]+)\]\s*$/);
+      if (alert) {
+        kind = ALERTS[alert[1]];
+        if (!kind) throw new MarkdownError(`unknown alert [!${alert[1]}]; use ${Object.keys(ALERTS).join(', ')}`, start);
+        inner.shift();
+      }
+      const children = parseMarkdown(inner.join('\n'), start + (alert ? 1 : 0));
+      if (children.some((b) => b.t === 'h')) throw new MarkdownError('no headings inside a quote', start);
+      blocks.push(kind ? { t: 'callout', kind, c: children } : { t: 'quote', c: children });
+      return;
+    }
+    if (/^\s*\|/.test(raw) && i + 1 < lines.length && TABLE_SEP.test(lines[i + 1])) {
+      const start = ln();
+      const head = splitRow(raw).map((c) => parseInline(c, start));
+      const align = splitRow(lines[i + 1]).map((c) => (c.startsWith(':') && c.endsWith(':') ? 'center' : c.endsWith(':') ? 'end' : null));
+      if (align.length !== head.length) throw new MarkdownError('the table separator has a different number of columns', start + 1);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && /^\s*\|/.test(lines[i])) {
+        const cells = splitRow(lines[i]);
+        if (cells.length !== head.length) throw new MarkdownError(`this row has ${cells.length} cells; the header has ${head.length}`, ln());
+        rows.push(cells.map((c) => parseInline(c, ln())));
+        i++;
+      }
+      blocks.push({ t: 'table', align, head, rows });
+      return;
+    }
+    if (/^\s*\|/.test(raw)) throw new MarkdownError('a line that starts with | must be a table: a header row, then a separator row like |---|---|', ln());
+    const li = raw.match(UL) ?? raw.match(OL);
+    if (li) {
+      if (li[1].length) throw new MarkdownError('a list starts at the left margin (nested items are indented under an item)', ln());
+      blocks.push(parseList(0));
+      return;
+    }
+    if (/^\s+\S/.test(raw) && /^ {4,}/.test(raw)) throw new MarkdownError('indented code blocks are not allowed; use ``` fences', ln());
+    // Paragraph: until a blank line or another block starts
+    const start = ln();
+    const para = [];
+    while (i < lines.length) {
+      const l = lines[i];
+      if (para.length && (l.trim() === '' || HEADING.test(l) || FENCE.test(l) || /^\s*>/.test(l) || UL.test(l) || OL.test(l) || /^\s*\|/.test(l) || BLOCK_HTML.test(l))) break;
+      if (!para.length && l.trim() === '') break;
+      para.push(l.trim());
+      i++;
+    }
+    blocks.push({ t: 'p', c: parseInline(para.join(' '), start) });
   }
 
   function parseList(indent) {

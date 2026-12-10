@@ -123,6 +123,20 @@ describe('markdown subset', () => {
     assert.throws(() => parseMarkdown('<div>x</div>'), /raw HTML/);
     assert.throws(() => parseMarkdown('![pic](x.png)'), /images are not allowed/);
   });
+  test('lines it cannot read are errors, never an endless loop', () => {
+    // A | line with no separator row after it, and a list indented 1–3 spaces at the top level
+    assert.throws(() => parseMarkdown('Text\n\n| a | b |\nnot a separator\n'), /must be a table/);
+    assert.throws(() => parseMarkdown('| only one row |'), /must be a table/);
+    assert.throws(() => parseMarkdown('  - indented item\n  - another'), /left margin/);
+    assert.throws(() => parseMarkdown(' 1. indented'), /left margin/);
+    assert.throws(() => parseMarkdown('Some text\n<!-- note -->'), /raw HTML/);
+    assert.throws(() => parseInline('a <!-- b --> c', 1), /raw HTML/);
+    assert.throws(() => parseInline('a <?php x ?> c', 1), /raw HTML/);
+  });
+  test('a badge in backticks is an error, not code', () => {
+    assert.throws(() => parseInline('`[Estimate](badge:warning)` is amber', 4), /badge in backticks/);
+    assert.equal(parseInline('`[x](y.md)` stays code', 1)[0].t, 'code');
+  });
   test('inline: links, references, badges, emphasis', () => {
     const n = parseInline('See [the *page*](a.md#b)[^ref-1] and [Estimate](badge:warning), _em_ here.', 1);
     assert.equal(n[1].t, 'link');
@@ -144,6 +158,8 @@ describe('Arabic rules', () => {
     assert.match(arabicProblems('فيديو جديد').join(), /مرئي/);
     assert.match(arabicProblems('التكاليف, الأخطاء').join(), /«،»/);
     assert.deepEqual(arabicProblems('١٤١٢ صفحة، و٩٠ يومًا'), []);
+    assert.match(arabicProblems('فديو جديد').join(), /مرئي/);
+    assert.match(arabicProblems('«التكاليف», الأخطاء').join(), /«،»/);
   });
 });
 
@@ -177,6 +193,37 @@ describe('checks', () => {
     assert.match(m, /list at least one picture/);
     assert.match(m, /screenshots differ/);
   });
+  test('admin links, routes and outside links cannot leave the admin', () => {
+    for (const [from, to] of [
+      ['(admin:/costs)', '(admin://evil.com)'],
+      ['(admin:/costs)', '(admin:/\\evil.com)'],
+      ['(admin:/costs)', '(javascript:alert(1))'],
+      ['(admin:/costs)', '(https://user:pw@example.com/x)'],
+      ['(admin:/costs)', '(https://localhost/x)'],
+      ['(admin:/costs)', '(http://example.com/x)'],
+      ['route: /costs\nroles', 'route: //evil.com\nroles'],
+      ['{ id: costs-overview, route: /costs }', '{ id: costs-overview, route: "//evil.com" }'],
+      ['url: "https://developers.cloudflare.com/workers/platform/pricing/"', 'url: "https://user@developers.cloudflare.com/x"'],
+    ]) {
+      const page = EN_PAGE.replace(from, to);
+      assert.notEqual(page, EN_PAGE, from);
+      assert.notDeepEqual(messages(wiki({ ...GOOD, 'en/costs/overview.md': page })), [], to);
+    }
+  });
+  test('one owner per help id; see_also names pages; pictures and references are not repeated or unused', () => {
+    const dupTip = EN_TERM.replace('badges: [badge.cost.estimate]', 'badges: [costs.overview.budget]');
+    assert.match(messages(wiki({ ...GOOD, 'en/glossary/estimate.md': dupTip })).join('\n'), /badge costs.overview.budget is already the tip id of costs\/overview.md/);
+    const toTip = EN_PAGE.replace('see_also: [term.estimate]', 'see_also: [costs.overview.budget]');
+    assert.match(messages(wiki({ ...GOOD, 'en/costs/overview.md': toTip })).join('\n'), /see_also: no help page has the id costs.overview.budget/);
+    const twoShots = EN_PAGE.replace('  - { id: costs-overview, route: /costs }', '  - { id: costs-overview, route: /costs }\n  - { id: costs-overview, route: /costs }');
+    assert.match(messages(wiki({ ...GOOD, 'en/costs/overview.md': twoShots })).join('\n'), /listed twice on this page/);
+    const uncited = EN_PAGE.replace('billed[^cf-pricing]', 'billed');
+    assert.match(messages(wiki({ ...GOOD, 'en/costs/overview.md': uncited })).join('\n'), /reference cf-pricing is never cited/);
+  });
+  test('a Latin comma after Arabic is caught across a link', () => {
+    const ar = AR_PAGE.replace('كما في الفاتورة[^cf-pricing]،', 'كما في [الفاتورة](admin:/costs)[^cf-pricing],');
+    assert.match(messages(wiki({ ...GOOD, 'ar/costs/overview.md': ar })).join('\n'), /Latin comma/);
+  });
   test('structure in the Arabic page must match English', () => {
     const m = messages(wiki({ ...GOOD, 'ar/costs/overview.md': AR_PAGE.replace('title:', 'route: /other\ntitle:') })).join('\n');
     assert.match(m, /route differs from the English page/);
@@ -193,7 +240,7 @@ describe('build', () => {
     const root = wiki(GOOD);
     const loaded = loadApp(root, 'videos-admin');
     const pictures = Object.fromEntries(['en', 'ar'].flatMap((l) => ['desktop', 'phone'].flatMap((d) => ['dark', 'light'].map((s) => [`costs-overview.${l}.${d}.${s}.webp`, 'abc']))));
-    const { bundles } = buildApp(root, loaded, { commit: 'c'.repeat(40), builtAt: 'now', history: () => ({ sha: 'deadbeef', date: '2026-12-08T10:00:00Z', pr: 418 }), pictures });
+    const { bundles } = buildApp(root, loaded, { commit: 'c'.repeat(40), history: () => ({ sha: 'deadbeef', date: '2026-12-08T10:00:00Z', pr: 418 }), pictures });
     const page = bundles.en.pages.find((p) => p.id === 'costs.overview');
     const term = bundles.ar.pages.find((p) => p.id === 'term.estimate');
     const links = JSON.stringify(page.body);

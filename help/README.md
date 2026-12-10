@@ -97,9 +97,9 @@ screenshots:
 ### Text
 
 - **Headings** are `##` and `###` only, each with an anchor written out: `## Budget {#budget}` in English and `## الميزانية {#budget}` in Arabic, so a link works in both. The title is in the frontmatter, never `#`. The admin adds References, See also and What links here itself.
-- **Links** are ordinary relative links to other help pages (`[Estimate](../glossary/estimate.md)`, with `#anchor` for a section), so they also work on GitHub. Links to a glossary page show as terms (a dotted underline and a tooltip). `admin:/costs` links to an admin page. `https://` links open in a new tab.
-- **References** to providers' documentation go in the frontmatter, and are cited in the text as `[^cf-pricing]`. The admin numbers them in list order and shows each with its provider's badge. Prefer the provider's official documentation.
-- **Badges** in the text: `[Estimate](badge:warning)`. Tones: `neutral`, `info`, `success`, `warning`, `danger`.
+- **Links** are ordinary relative links to other help pages (`[Estimate](../glossary/estimate.md)`, with `#anchor` for a section), so they also work on GitHub. Links to a glossary page show as terms (a dotted underline and a tooltip). `admin:/costs` links to an admin page: one leading `/`, no spaces or backslashes (`admin://host` is refused). `https://` links open in a new tab and must name a real host, with no user name or password; no other kind of link is allowed.
+- **References** to providers' documentation go in the frontmatter, and are cited in the text as `[^cf-pricing]`. The admin numbers them in list order and shows each with its provider's badge. Prefer the provider's official documentation. Every reference must be cited at least once; one that is never cited fails the check.
+- **Badges** in the text: `[Estimate](badge:warning)`, written without backticks (in backticks it is code, and the check refuses it). Tones: `neutral`, `info`, `success`, `warning`, `danger`.
 - **Callouts**: `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`.
 - Also allowed: paragraphs, **bold**, *italic*, `code`, lists (one nested level), tables and fenced code. Not allowed: raw HTML, images, footnote definitions and horizontal rules.
 - "Updated 8 Dec 2026 in wiki #418" comes from git when the help is built. Never type dates by hand.
@@ -119,13 +119,14 @@ screenshots:
 
 - a page has no Arabic or English twin, or the two differ in id, sections, tips, references or pictures;
 - the frontmatter has an unknown field or a missing one, a tip is longer than 220 characters, or an area, role or provider is not in `_meta`;
-- a link, a citation, a `see_also` id or an anchor does not resolve;
+- a link, a citation or an anchor does not resolve, `see_also` or `parent` names something that is not a page, or a reference is never cited;
+- two things share one help id (a page, an alias, a tip or a badge), or a page lists the same picture twice;
 - Arabic text breaks a rule above;
-- an id the videos admin uses on main is gone.
+- an id the videos admin uses on main is gone. If the admin's list cannot be read (other than not existing yet), the check fails; `--offline` skips it on purpose.
 
-Run it locally with `node scripts/help/check.mjs` and the tests with `node --test scripts/help/*.test.mjs`. Neither needs an install.
+Run it locally with `node scripts/help/check.mjs --offline` and the tests with `node --test scripts/help/*.test.mjs`. Neither needs an install.
 
-Links to providers' documentation are checked by the admin's daily **Help links check** job (Help status shows broken ones), not on pull requests.
+Whether providers' pages still exist is not checked on pull requests. A daily check in the admin is planned with Help status.
 
 ## How a change reaches the admin
 

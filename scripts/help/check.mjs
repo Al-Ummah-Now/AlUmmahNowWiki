@@ -17,21 +17,26 @@ import { checkApp, listApps, loadApp } from './lib.mjs';
 const root = resolve(fileURLToPath(import.meta.url), '../../..');
 const USED_IDS_URL = 'https://raw.githubusercontent.com/Al-Ummah-Now/AlUmmahNow/main/packages/admin-help/used-ids.json';
 
+/**
+ * The help ids the admin's code uses on its main branch. Only a 404 (the list is not published yet) skips
+ * the check; any other failure fails it, since a pull request could otherwise remove an id the admin shows.
+ * --offline skips it on purpose (local runs).
+ */
 async function readUsed(arg) {
   const src = arg ?? USED_IDS_URL;
+  if (!/^https:\/\//.test(src)) return JSON.parse(readFileSync(src, 'utf8'));
+  let res;
   try {
-    const text = /^https:\/\//.test(src) ? await fetch(src).then((r) => (r.status === 404 ? null : r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status}`)))) : readFileSync(src, 'utf8');
-    if (text === null) {
-      console.warn(`::notice::${src} does not exist yet; skipping the check that pages the admin uses are kept`);
-      return null;
-    }
-    const json = JSON.parse(text);
-    return json;
+    res = await fetch(src);
   } catch (e) {
-    if (arg) throw e;
-    console.warn(`::warning::could not read the admin's help ids (${e.message}); skipping that check`);
+    throw new Error(`could not read the admin's help ids from ${src} (${e.message}); run again, or pass --offline to skip that check locally`);
+  }
+  if (res.status === 404) {
+    console.warn(`::notice::${src} does not exist yet; skipping the check that pages the admin uses are kept`);
     return null;
   }
+  if (!res.ok) throw new Error(`could not read the admin's help ids from ${src} (HTTP ${res.status}); run again, or pass --offline to skip that check locally`);
+  return JSON.parse(await res.text());
 }
 
 const args = process.argv.slice(2);
