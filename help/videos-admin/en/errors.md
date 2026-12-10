@@ -15,7 +15,7 @@ tips:
 screenshots:
   - { id: errors-all, route: /errors, caption: "Errors, the All errors tab" }
   - { id: errors-needs-action, route: "/errors?tab=needs-action", anchor: needs-action, focus: errors.page.needsAction, caption: "Errors, the Needs action tab" }
-see_also: [operations.jobs, task.jobs.retry, job.costs.collector, job.costs.daily, job.help.sync, job.help.links, term.needsAction, term.itemOpen, term.itemRetrying, term.resolved, term.itemDismissed, term.groupNew, term.groupAcknowledged, term.groupIgnored, term.quiet, term.testGroup, term.colours]
+see_also: [operations.jobs, task.jobs.retry, job.costs.collector, job.costs.daily, job.help.sync, term.needsAction, term.itemOpen, term.itemRetrying, term.resolved, term.itemDismissed, term.groupNew, term.groupAcknowledged, term.groupIgnored, term.quiet, term.testGroup, term.colours]
 ---
 
 The Errors page collects what went wrong across the videos apps: the site, the admin, the services behind them and the scheduled jobs. Errors of the same kind are grouped, so one row stands for every time it happened. Some failures also need an admin to do something, such as a [job](operations/jobs.md) that ran out of tries or a cost collection that failed; these are **needs-action items**.
@@ -52,7 +52,7 @@ Opening a row opens its group:
 - **Facts**: culprit, route, app, environment, occurrences, users affected, first and last seen, first and last release.
 - **Manage**: **Acknowledge**, **Resolve**, **Ignore** or **Reopen** the group, **Assign to me**, and **Add note**. Notes are seen by admins only. Resolving a group resolves its open items; ignoring it dismisses them.
 - **Needs action**: the group's items, each with its source, attempts, last result and [status](glossary/item-open.md), and its **Retry** and **Dismiss** buttons.
-- **Occurrences in the last 48 hours**, **Releases**, **Stack trace**, **Sample events** (kept 30 days) and **Activity**: who changed what, and when.
+- **Occurrences in the last 48 hours**, **Releases**, **Stack trace**, **Sample events** (kept for the [Errors window](platform-settings.md#retention-errors), 7 to 90 days, 30 by default) and **Activity**: who changed what, and when.
 
 A resolved group comes back as **New** when the error happens again in a newer release. An item that fails again opens itself and its group again.
 
@@ -60,7 +60,7 @@ A resolved group comes back as **New** when the error happens again in a newer r
 
 **Retry** on an item runs the failed work again: the job, the cost collection, the email or whatever the item stands for. Some items name the button after what it does, such as **Run again** on a cost job or **Retry job** on an admin job. If it works, the item is [resolved](glossary/resolved.md); if not, it stays [open](glossary/item-open.md) with the new result. **Dismiss** closes the item without running it.
 
-A Retry shows only when you may do that work yourself. The runbooks say what each scheduled job's Retry does: [cost collector](runbooks/cost-collector.md#run-by-hand), [daily cost close](runbooks/cost-daily-close.md#run-by-hand), [help sync](runbooks/help-sync.md#run-by-hand) and [help links check](runbooks/help-links-check.md#run-by-hand).
+A Retry shows only when you may do that work yourself. The runbooks say what each scheduled job's Retry does: [cost collector](runbooks/cost-collector.md#run-by-hand), [daily cost close](runbooks/cost-daily-close.md#run-by-hand) and [help sync](runbooks/help-sync.md#run-by-hand).
 
 ## When something fails {#when-fails}
 

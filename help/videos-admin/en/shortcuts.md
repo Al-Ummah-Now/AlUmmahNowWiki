@@ -4,7 +4,7 @@ kind: guide
 area: site
 roles: [moderator, admin, super_admin]
 title: "Keyboard shortcuts"
-summary: "The keys that open help, search the admin and this guide, and close panels. Press ? anywhere to see them."
+summary: "The keys that open search across the admin and this guide, move through lists, and close panels."
 see_also: [term.colours, term.runNow, errors.page]
 ---
 
@@ -12,10 +12,9 @@ see_also: [term.colours, term.runNow, errors.page]
 
 | Keys | What they do |
 |---|---|
-| `?` | Shows the keyboard shortcuts. |
-| `⌘K` (Mac) or `Ctrl K` | Searches everywhere: the admin's pages and this guide. |
-| `F1` or `⌘/` | Opens the help for the page you are on, beside it. |
-| `Esc` | Closes the help panel or a tooltip. |
+| `⌘K` (Mac) or `Ctrl K` | Opens or closes search: the admin's pages, people, channels, videos and more, and this guide under **Admin guide**. |
+| `Esc` | Closes the search, a help tooltip, the side menu on a phone or the account menu. |
+| `u` | Undoes the last change while its **Undo** button still shows. |
 
 ## In search {#search}
 
@@ -23,12 +22,18 @@ In the `⌘K` search:
 
 | Keys | What they do |
 |---|---|
+| `↑` and `↓` | Move between results. |
 | `Enter` | Opens the selected result. |
-| `Shift Enter` | Opens the result beside the page, so you keep your place. |
-| `?` at the start | Searches only this guide. |
+| `Esc` | Closes the search. |
 
-## In the guide {#guide}
+## In lists {#lists}
+
+In the lists of **Videos** and **Contact messages**, while you are not typing in a field:
 
 | Keys | What they do |
 |---|---|
-| `/` | Puts the cursor in the guide's search box. |
+| `j` and `k` | Move between rows. |
+| `x` | Selects the row. |
+| `Enter` | Opens the row. |
+| `/` | Puts the cursor in the search box. |
+| `u` | Undoes the last change. |
