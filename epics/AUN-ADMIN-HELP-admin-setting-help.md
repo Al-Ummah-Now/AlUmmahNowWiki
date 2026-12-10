@@ -13,6 +13,8 @@
 > Owner (chat, 2026-11-24): "for every admin setting a ? mark with tooltip and a link to help guide on admin to explain the setting and its option, not default tooltip, nope a custom full one, and the link for more is within the tooltip, every single setting, what it is, what changes, what laws or cautions or whatever its about".
 >
 > Owner, same day: "the tooltip should still be brief and full info on the full guide, each admin has its full guide within it".
+>
+> Owner (2026-12-09): "all cards should have ! in a circle showing tooltip and linking to admin help, all tags, icons, colors, progress bars, charts should have tooltips". How the videos admin meets it: [Every card and sign has help](../help/README.md#card-rule).
 
 ## Goal
 
