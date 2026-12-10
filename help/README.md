@@ -113,6 +113,34 @@ screenshots:
 - English is US English, plain and short. Follow the [copy tone guide](../guides/copy-tone.md).
 - The help states what a law or a store rule says, with the official source as a reference. It is not legal advice, and every page in the admin says so.
 
+## Every card and sign has help {#card-rule}
+
+> Owner (2026-12-09): "all cards should have ! in a circle showing tooltip and linking to admin help, all tags, icons, colors, progress bars, charts should have tooltips".
+
+The videos admin does this on every page ([#2456](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2456), [#2459](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2459), [#2460](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2460), [#2461](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2461), [#2462](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2462)):
+
+- **A card** has a "!" in a circle in the same corner on every card (the end side, so it moves in Arabic). It opens on hover, keyboard focus or a tap. Escape closes it and leaves focus on the "!"; nothing traps focus. It shows one or two sentences and **More in the admin guide**. Its name is in English and Arabic, and it works in light and dark, every theme and right to left.
+- **A tag, icon, colour, progress bar or chart mark** has the same shared tooltip, never the browser's `title`. A chart mark shows its value with its unit and the date in the reader's language, with ٠–٩ in Arabic; the arrow keys move between marks.
+- **An icon button or a link** that needs a tooltip is its own trigger, because a tooltip cannot sit inside a control.
+
+### Help ids {#card-rule-ids}
+
+- One registry holds every id: `apps/admin-web/src/lib/help/ids.ts` in AlUmmahNow. An id is `<area>.<name>` in lower-case words, such as `costs.budget` or `status.uptime`, with a kind: `card`, `badge`, `icon`, `colour`, `bar` or `chart`.
+- **More in the admin guide** resolves through the registry to the area's guide at the id's section: `/help/<area>#<name>`.
+- The tooltip is the short version of that section: at most 220 characters, plain language, what it shows and what its colours mean.
+- For now the text is in the admin's messages, `apps/admin-web/src/i18n/messages/help/<area>.{en,ar}.ts` (label, tooltip and section). It moves to this folder with the help build, and the ids become `tips:` keys in the frontmatter. That is why an id never changes once it is used.
+- To settle when the text moves here: the check's tip kinds are `card`, `setting`, `badge`, `chart`, `progress` and `field`, so `icon`, `colour` and `bar` need a kind here (or `bar` becomes `progress`). The admin's ids have two parts, while the tips here are keyed by page id (`costs.overview.budget`), so each admin id needs its page.
+
+### The check {#card-rule-check}
+
+`apps/admin-web/test/card-help.test.ts` in AlUmmahNow scans all of admin-web's `src` on every pull request. It fails when:
+
+- a card has no "!", or a tag, icon, colour, bar or chart has no tooltip;
+- a tooltip is a `title=` attribute, or sits inside a link, button, summary or label;
+- an id has no label, tooltip or section in English or Arabic, or no page uses it.
+
+Something that is not a card or a sign on purpose says why, on the element: `data-help-exempt="<reason>"`, or `data-help-exempt-within="<reason>"` on a control for the tags inside it. A plain icon next to its own text is the usual case.
+
 ## Checks
 
 `node scripts/help/check.mjs` runs on every pull request that touches `help/` (`.github/workflows/help.yml`). It fails when:
