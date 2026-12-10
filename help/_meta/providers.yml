@@ -1,0 +1,13 @@
+# Where external references point: each reference names one of these. The admin shows the badge
+# (two letters at most) and the name beside every reference, so an admin can see whose
+# documentation a link opens. `tone` picks the badge colour from the admin's theme.
+providers:
+  cloudflare: { name: { en: Cloudflare docs, ar: وثائق Cloudflare }, badge: CF, tone: orange }
+  bunny: { name: { en: Bunny docs, ar: وثائق Bunny }, badge: B, tone: orange }
+  resend: { name: { en: Resend, ar: Resend }, badge: R, tone: neutral }
+  deepl: { name: { en: DeepL docs, ar: وثائق DeepL }, badge: D, tone: blue }
+  github: { name: { en: GitHub docs, ar: وثائق GitHub }, badge: GH, tone: neutral }
+  apple: { name: { en: Apple Developer, ar: Apple Developer }, badge: A, tone: neutral }
+  google: { name: { en: Google docs, ar: وثائق Google }, badge: G, tone: green }
+  mdn: { name: { en: MDN Web Docs, ar: MDN Web Docs }, badge: M, tone: neutral }
+  wiki: { name: { en: Al Ummah Now wiki, ar: ويكي الأمة الآن }, badge: W, tone: gold }

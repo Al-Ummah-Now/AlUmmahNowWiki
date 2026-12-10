@@ -6,8 +6,8 @@
 |---|---|
 | **ID** | `AUN-ADMIN-HELP` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (videos admin, shared component and content format), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (Auth admin), [AlUmmahNowCMS](../repos/AlUmmahNowCMS.md) (CMS admin) |
-| **Status** | **approved** by the owner on 2026-12-03 (Lawh page `open-specs`: the spec approved, [AH-D1](decisions.md#ah-d1-laws-and-store-rules-in-the-help) and [AH-D2](decisions.md#ah-d2-who-edits-the-help-text) answered). Building has not started; the component and the Platform settings area come first |
-| **Last updated** | 2026-12-03 (approved; the Features page and the admin regroup noted) |
+| **Status** | **approved** by the owner on 2026-12-03 (Lawh page `open-specs`: the spec, [AH-D1](decisions.md#ah-d1-laws-and-store-rules-in-the-help), [AH-D2](decisions.md#ah-d2-who-edits-the-help-text)); the **full admin guide design** approved on 2026-12-09 with [AH-D3 to AH-D8](decisions.md#ah-d3-no-overrides-the-wiki-is-the-only-source). AH-1 (the "?" on Platform settings) shipped in AlUmmahNow [#1900](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1900). The guide is being built: [the full guide](#the-full-admin-guide-design-approved-2026-12-09) |
+| **Last updated** | 2026-12-09 (the full admin guide design and decisions AH-D3 to AH-D8; the wiki `help/` folder) |
 | **Related** | [AUN-FEATURES](AUN-FEATURES-feature-switches.md), [AUN-WORKFLOWS](AUN-WORKFLOWS-approval-workflows.md), [AUN-ADMIN-NATIVE](AUN-ADMIN-NATIVE-native-admin-app.md), [E10 surfaces](E10-fanous-design-system.md) |
 
 > Owner (chat, 2026-11-24): "for every admin setting a ? mark with tooltip and a link to help guide on admin to explain the setting and its option, not default tooltip, nope a custom full one, and the link for more is within the tooltip, every single setting, what it is, what changes, what laws or cautions or whatever its about".
@@ -26,6 +26,43 @@ Each admin app has its own guide inside it: the videos admin's in admin-web, the
 Both read **one content entry per setting**, in English and Arabic, so the popover and the guide can never say different things. A CI check fails when a setting has no entry.
 
 "Every single setting" is literal: the [inventory](#inventory) lists each one.
+
+## The full admin guide (design approved 2026-12-09)
+
+The owner approved the full design on 2026-12-09: one guide inside the admin that explains every page, card, badge, colour and job, says what to do when something fails, and links to the providers' own documentation. The rest of this page (the "?" on settings, the coverage check) still holds, except where this section changes it.
+
+**Owner decisions, 2026-12-09:**
+
+- [AH-D3](decisions.md#ah-d3-no-overrides-the-wiki-is-the-only-source): **the wiki is the only source.** Help text lives in this wiki's [`help/`](../help/README.md) folder. No overrides of any kind; AH-16 is dropped. A fix is a wiki pull request, linked from **Edit on GitHub** on every page.
+- [AH-D4](decisions.md#ah-d4-a-merged-change-shows-within-15-minutes-everywhere): **a merged change shows within 15 minutes, everywhere.** The admin's Help sync job (scheduled, queued, retried, with a DLQ, Sync now and step progress) reads the public `help-dist` branch without a token.
+- [AH-D5](decisions.md#ah-d5-every-admin-sees-every-help-page-tagged-by-role): **every admin sees every page**, tagged with the roles that can use it.
+- [AH-D6](decisions.md#ah-d6-no-guided-tours-in-the-admin): **no guided tours.**
+- [AH-D7](decisions.md#ah-d7-no-was-this-helpful-feedback): **no "Was this helpful?"** row.
+- [AH-D8](decisions.md#ah-d8-pictures-on-every-page-article-and-task-guide): **pictures on every page article and task guide**, 8 versions each, captured from the real admin on the local stack with sample data, stored in the wiki and refreshed on each release.
+
+**What the admin gets:**
+
+- **Articles in the admin's own look** (the active site theme, light and dark, RTL): breadcrumbs, "Updated … in wiki #N", "Synced … from &lt;commit&gt;", **Edit on GitHub**, an *On this page* outline, a **Live on this admin** panel, Page info (area, roles, help id, wiki file), numbered References with each provider's badge, See also and What links here.
+- **Help beside the page**: the header's help button, a card's "!" and a tooltip's **More in the admin guide** open a panel beside the page at the matching section, with its own search, back and **Open the full article**. The panel's state is in the URL (`?help=costs.overview#budget`). On a phone it is a bottom sheet, and **Help for this page** is the first item in the Menu.
+- **A glossary** entry for every badge, state and colour.
+- **A runbook for every scheduled job, pipeline and alert**, headed by the job's live panel: state, the reason for the last failure, the last runs, the next run, **Run now** behind an in-app confirmation with live step progress, the logs, and who can run it.
+- **Search and ⌘K** over the guide, the glossary, settings and admin pages, in both languages, with Arabic letter folding (أ إ آ ا, diacritics).
+- **A help home** that follows the admin's menu groups, and **Help status**: the wiki sync and the reference link check, each with its schedule, a manual button and step progress.
+
+**How the text is written and reaches the admin:** [help/README.md](../help/README.md). Pages are Markdown with frontmatter (help id, kind, area, roles, tips, references, pictures), checked on every wiki pull request by `scripts/help/check.mjs` and built into `help-dist` on every push to main.
+
+**Build order** (one small pull request each):
+
+| # | Story | Repo |
+|---|---|---|
+| AH-20 | The `help/` format, its check and build, help-dist, and the Platform settings entries moved from `packages/admin-help` | Wiki |
+| AH-21 | Seed content: Costs (every tab and card), Operations › Jobs, Errors, Platform settings › Retention; runbooks for the cost collector and the retention purges; the glossary terms they use | Wiki |
+| AH-22 | Help sync job and storage: the scheduled, queued job with retry and DLQ, Sync now with step progress, the synced copy in R2, the loader | AlUmmahNow |
+| AH-23 | Articles and the help panel (drawer and phone sheet), the header button, the help home | AlUmmahNow |
+| AH-24 | Search and ⌘K over the guide, with one Arabic letter-folding function | AlUmmahNow |
+| AH-25 | Runbooks: the shared job panel with Run now and live progress | AlUmmahNow |
+| AH-26 | Help status: wiki sync and the reference links check job | AlUmmahNow |
+| AH-27 | Pictures: the capture run on the local stack, 8 versions, a wiki PR on each release | AlUmmahNow, Wiki |
 
 ## What exists today
 
@@ -112,7 +149,7 @@ Rules for the text:
 
 **One source, two views.** The popover and the guide render the same entry, so they cannot drift. Native admin apps ([AUN-ADMIN-NATIVE](AUN-ADMIN-NATIVE-native-admin-app.md)) read the same files: they vendor `packages/admin-help/content` at build time, the way they vendor the Fanous tokens, so the help works offline and ships with the app version it describes. Overrides (below) apply on the web admins; a native app shows the repo text it bundled.
 
-**Admin overrides ([AH-D2](decisions.md#ah-d2-who-edits-the-help-text), decided 2026-12-03).** The default text ships in code, as above. An admin may override any entry's text (summary, tip caution, what, changes, option texts, cautions, rules) in English and Arabic from the admin, and the override is stored outside the repo the way the translation store keeps its overrides ([Glossary](../guides/glossary.md)): one object per app and area in the environment's `global_settings` bucket (`admin-help/<app>/<area>.json`) with an `overrides` list of the entry ids and fields an admin changed. Only overridden fields beat the repo text; every other field still comes from the repo, so a release that improves the default reaches every entry an admin has not touched. Saving a value equal to the default removes it from `overrides` and returns the field to the repo. Ids, anchors, option values and `sources` can never be overridden: the admin edits text, not structure. Every save is an admin audit entry (who, when, area, entry, language) and uses the same conditional write as the translation store, so two admins saving at once never overwrite each other silently. The same loader serves the popover, the guide and the `GET` the native apps read, so the three cannot drift.
+**Admin overrides ([AH-D2](decisions.md#ah-d2-who-edits-the-help-text), decided 2026-12-03; dropped on 2026-12-09 by [AH-D3](decisions.md#ah-d3-no-overrides-the-wiki-is-the-only-source): the wiki is the only source and nothing below is built).** The default text ships in code, as above. An admin may override any entry's text (summary, tip caution, what, changes, option texts, cautions, rules) in English and Arabic from the admin, and the override is stored outside the repo the way the translation store keeps its overrides ([Glossary](../guides/glossary.md)): one object per app and area in the environment's `global_settings` bucket (`admin-help/<app>/<area>.json`) with an `overrides` list of the entry ids and fields an admin changed. Only overridden fields beat the repo text; every other field still comes from the repo, so a release that improves the default reaches every entry an admin has not touched. Saving a value equal to the default removes it from `overrides` and returns the field to the repo. Ids, anchors, option values and `sources` can never be overridden: the admin edits text, not structure. Every save is an admin audit entry (who, when, area, entry, language) and uses the same conditional write as the translation store, so two admins saving at once never overwrite each other silently. The same loader serves the popover, the guide and the `GET` the native apps read, so the three cannot drift.
 
 ## The "?" component
 
@@ -174,7 +211,7 @@ One PR per area per repo. Each area PR adds the content, the "?" on every settin
 | AH-10 | Site theme, sites, social, mobile apps, app config | AlUmmahNow |
 | AH-11 | Users, creators, channels, videos, playlists, categories (entity settings and action options) | AlUmmahNow |
 | AH-12 | Everything left; coverage over all of admin-web | AlUmmahNow |
-| AH-16 | Help text overrides: in each admin, an "Admin help text" screen under Settings that lists every entry of an area, shows the repo text beside the override, edits English and Arabic per field, offers "Reset to default", and writes the override object with an audit entry; the loader applies overrides to the popover, the guide and the native `GET` | AlUmmahNow, AlUmmahNowAuth, AlUmmahNowCMS |
+| ~~AH-16~~ | **Dropped 2026-12-09 ([AH-D3](decisions.md#ah-d3-no-overrides-the-wiki-is-the-only-source)).** Help text overrides: in each admin, an "Admin help text" screen under Settings that lists every entry of an area, shows the repo text beside the override, edits English and Arabic per field, offers "Reset to default", and writes the override object with an audit entry; the loader applies overrides to the popover, the guide and the native `GET` | AlUmmahNow, AlUmmahNowAuth, AlUmmahNowCMS |
 | AH-13 | Auth admin: vendored component, guide, all areas | AlUmmahNowAuth |
 | AH-14 | CMS admin: vendored component, guide, all areas | AlUmmahNowCMS |
 | AH-15 | Native admin apps show the same "?" from the bundled JSON when their settings screens ship | Apple, Android, Desktop |
@@ -209,6 +246,8 @@ Static text bundled with each admin: no database reads, no AI calls, no new serv
 ## Owner decisions
 
 1. **AH-D1: Legal and policy notes in the help. Decided 2026-12-03 (Lawh `open-specs`): (a).** The guide states the rule as a fact, links the official text, and every page shows a "not legal advice" footer in English and Arabic. The reviewer on each PR checks every note against its source; counsel can review the whole set later without changing the design. [Decision log](decisions.md#ah-d1-laws-and-store-rules-in-the-help).
-2. **AH-D2: Who edits the help text. Decided 2026-12-03 (Lawh `open-specs`), with the owner's note "in a db?": the default text lives in code, and admins may override any entry from the admin.** The defaults ship in code through reviewed PRs, English and Arabic together, and the build check that every setting has help stays. On top of that, an admin may change any entry's text from the admin (AH-16); the override is stored outside the repo with the translation store's override pattern: only overridden fields beat the repo text, a value set back to the default returns to the repo, and every save is audited. [Decision log](decisions.md#ah-d2-who-edits-the-help-text).
+2. **AH-D2 (superseded on 2026-12-09 by AH-D3: no overrides): Who edits the help text. Decided 2026-12-03 (Lawh `open-specs`), with the owner's note "in a db?": the default text lives in code, and admins may override any entry from the admin.** The defaults ship in code through reviewed PRs, English and Arabic together, and the build check that every setting has help stays. On top of that, an admin may change any entry's text from the admin (AH-16); the override is stored outside the repo with the translation store's override pattern: only overridden fields beat the repo text, a value set back to the default returns to the repo, and every save is audited. [Decision log](decisions.md#ah-d2-who-edits-the-help-text).
+
+3. **AH-D3 to AH-D8, decided 2026-12-09** on the full admin guide design: no overrides (the wiki is the only source), a merged change within 15 minutes everywhere, every page for every admin tagged by role, no tours, no "Was this helpful?", pictures on every page article and task guide. See [the full guide](#the-full-admin-guide-design-approved-2026-12-09).
 
 Routine choices decided by the orchestrator: every admin role reads the guide; hover preview on desktop; no feature switch; the content format above.

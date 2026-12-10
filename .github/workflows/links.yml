@@ -64,6 +64,7 @@ jobs:
             --max-retries 3
             --retry-wait-time 5
             --accept 200,206,429
+            --exclude '^(admin|badge):'
             ${{ steps.files.outputs.inputs }}
           fail: true
           failIfEmpty: false

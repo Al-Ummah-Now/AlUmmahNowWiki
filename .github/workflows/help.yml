@@ -1,0 +1,72 @@
+name: Admin help
+
+# The admin help lives in help/ (help/README.md). Every pull request that touches it is checked:
+# both languages match, links, ids and references resolve, the Arabic rules hold, and no help id
+# the videos admin uses on main disappears. Every push to main builds help-dist, the checked copy
+# each admin syncs every few minutes, and publishes it to the help-dist branch, which is public and
+# read without a token.
+
+on:
+  pull_request:
+    paths: ['help/**', 'scripts/help/**', '.github/workflows/help.yml']
+  push:
+    branches: [main]
+    paths: ['help/**', 'scripts/help/**', '.github/workflows/help.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: help-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check the help
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '22'
+      - run: node --test scripts/help/*.test.mjs
+      - run: node scripts/help/check.mjs
+
+  publish:
+    name: Build and publish help-dist
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '22'
+      - name: Build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/help/build.mjs --out "$RUNNER_TEMP/help-dist"
+      - name: Publish to the help-dist branch
+        env:
+          DIST: ${{ runner.temp }}/help-dist
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # One commit on an orphan branch, replaced each time: the admin reads the newest copy and
+          # checks every file against the manifest's SHA-256, so history is not needed.
+          cd "$DIST"
+          git init -q -b help-dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '# help-dist\n\nBuilt from AlUmmahNowWiki %s by .github/workflows/help.yml. Do not edit: change help/ on main.\n' "${GITHUB_SHA}" > README.md
+          git add -A
+          git commit -q -m "help-dist from ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" help-dist
+          echo "Published help-dist from ${GITHUB_SHA::7}"
