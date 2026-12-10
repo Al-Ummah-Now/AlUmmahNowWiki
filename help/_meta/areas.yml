@@ -1,0 +1,47 @@
+# The admin guide's areas, one per group of the videos admin's menu, in menu order
+# (AlUmmahNow apps/admin-web/src/components/shell/nav-model.ts NAV_GROUPS). The help home shows them
+# in this order. `routes` are the admin pages in the area: the help panel uses them to find the
+# area of the page an admin is on. Icons are names from the admin's icon set.
+areas:
+  - id: overview
+    order: 1
+    icon: home
+    title: { en: Overview, ar: نظرة عامة }
+    summary: { en: "Dashboard, Analytics", ar: "لوحة التحكم، التحليلات" }
+    routes: [/dashboard, /analytics]
+  - id: moderation
+    order: 2
+    icon: flag
+    title: { en: Moderation, ar: الإشراف }
+    summary: { en: "Reports, AI moderation, CSAM cases, review alerts, comments, community, contact", ar: "البلاغات، الإشراف الآلي، حالات الاستغلال، تنبيهات المراجعة، التعليقات، المجتمع، التواصل" }
+    routes: [/moderation, /review-alerts, /comments, /community, /contact]
+  - id: content
+    order: 3
+    icon: film
+    title: { en: Content, ar: المحتوى }
+    summary: { en: "Videos, channels, playlists, imports, categories, discovery, translations", ar: "المرئيات، القنوات، قوائم التشغيل، الاستيراد، التصنيفات، الاستكشاف، الترجمات" }
+    routes: [/videos, /channels, /playlists, /imports, /categories, /category-suggestions, /discovery, /translations, /captions-settings]
+  - id: people
+    order: 4
+    icon: user
+    title: { en: People, ar: الأشخاص }
+    summary: { en: "Users, tiers, tier requests, payments, sign-in requests", ar: "المستخدمون، الفئات، طلبات الفئات، المدفوعات، طلبات المصادقة" }
+    routes: [/users, /tiers, /tier-requests, /payments, /auth-requests, /profile-emails, /legacy-profiles]
+  - id: media
+    order: 5
+    icon: cpu
+    title: { en: Media, ar: الوسائط }
+    summary: { en: "Media pipeline, delivery, providers, live streaming", ar: "مسار المرئيات، التوصيل، المزوّدون، البث المباشر" }
+    routes: [/media, /live-streaming]
+  - id: operations
+    order: 6
+    icon: activity
+    title: { en: Operations, ar: التشغيل }
+    summary: { en: "Operations, jobs, costs, audit log, errors, status page", ar: "العمليات، المهام، التكاليف، سجل التدقيق، الأخطاء، صفحة الحالة" }
+    routes: [/operations, /costs, /audit, /errors, /status]
+  - id: site
+    order: 7
+    icon: sliders
+    title: { en: Site, ar: الموقع }
+    summary: { en: "Approvals, theme, features, platform settings, emails, apps", ar: "الموافقات، المظهر، الميزات، إعدادات المنصة، رسائل البريد، التطبيقات" }
+    routes: [/approvals, /site-theme, /features, /platform-settings, /settings/emails, /mobile-apps, /app-config, /age-rules, /social, /sites, /newsletter, /deleted, /help]

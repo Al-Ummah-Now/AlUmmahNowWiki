@@ -50,6 +50,7 @@ The repository snapshots were refreshed on 2026-12-02. "Current state" sections 
 | [Localized fields](guides/localized-fields.md) | Staff-set text needs English and Arabic, with Translate; no fallback (user content exempt) |
 | [Email templates](guides/email-templates.md) | Settings › Emails: the creator invite's wording in en + ar, placeholders, preview, test send, versions; how Auth gets the copy |
 | [Help and the identity tour](guides/help-and-tour.md) | The videos site's Help pages, the first-run tour, acting as yourself or a channel, how the pictures are made |
+| [Writing the admin help](help/README.md) | The admin guide's source: `help/<app>/{en,ar}/` pages with frontmatter, the check on every PR, help-dist and how a merged change reaches every admin within 15 minutes |
 | [Cloudflare account migration](guides/cloudflare-account-move.md) | Cloudflare account migration |
 | [Thumbnail storage choices](guides/r2-thumbnail-choices.md) | Thumbnail storage choices |
 | [Bunny.net research for import tools](guides/tools-bunny-research.md) | Bunny.net research for import tools |

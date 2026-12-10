@@ -3099,14 +3099,15 @@
         "en": "Help on every admin setting and an admin guide",
         "ar": "مساعدة لكل إعداد في الإدارة ودليل للإدارة"
       },
-      "status": "planned",
+      "status": "building",
       "apps": [
         "videos-admin",
         "auth-admin",
         "cms"
       ],
       "wiki": "epics/AUN-ADMIN-HELP-admin-setting-help.md",
-      "note": "Spec and inventory: 1,252 settings across the videos, Auth and CMS admins. Each gets a \"?\" with a brief popover and a Learn more link into its own admin's guide, which holds the full entry (what it is, what changes, options and default, cautions, laws and policies), in English and Arabic from one source per setting. A CI check fails when a setting has no help. First story: the component, the guide and Platform settings. Owner approved the spec on 2026-12-03 (Lawh): laws and store rules are stated with their official source and a \"not legal advice\" footer; the default text ships in code and admins may override any entry from the admin, stored like the translation store overrides and audited."
+      "prs": ["AlUmmahNow#1900"],
+      "note": "Spec and inventory: 1,252 settings across the videos, Auth and CMS admins, each with a \"?\" and a Learn more link into its own admin's guide. The \"?\" on Platform settings shipped in AlUmmahNow#1900. The owner approved the full admin guide on 2026-12-09: articles, a help panel beside each page, a glossary, a runbook with Run now for every scheduled job, search and ⌘K, Help status, and pictures on every page article and task guide. The text lives only in the wiki's help/ folder (no overrides) and reaches every environment within 15 minutes through the admin's Help sync job."
     },
     {
       "id": "agent-access",

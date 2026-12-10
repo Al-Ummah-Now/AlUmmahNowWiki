@@ -114,7 +114,13 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [TP-D4](decisions.md#tp-d4-remove-legacy-bunny-client-code-from-tools-now) | Remove the old Bunny client code from `AlUmmahNowTools` now (do not wait for TA-14) in a dedicated PR after auditing callers | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-5`, `TP-6`), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-14) |
 | [TP-D5](decisions.md#tp-d5-cross-platform-folder-watcher-without-localdb) | Cross-platform folder watcher (Windows, macOS, Linux, nothing extra to install); drop SQL Server LocalDB | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-7`), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-14) |
 | [AH-D1](decisions.md#ah-d1-laws-and-store-rules-in-the-help) | Laws and store rules in the admin help: stated as facts with the official source linked and a "not legal advice" footer | **decided** | 2026-12-03 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
-| [AH-D2](decisions.md#ah-d2-who-edits-the-help-text) | Who edits the admin help text: defaults in code; admins may override any entry from the admin, stored like the translation store overrides and audited | **decided** | 2026-12-03 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
+| [AH-D2](decisions.md#ah-d2-who-edits-the-help-text) | Who edits the admin help text: defaults in code; admins may override any entry from the admin. **Replaced on 2026-12-09 by [AH-D3](decisions.md#ah-d3-no-overrides-the-wiki-is-the-only-source)** | superseded | 2026-12-03 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
+| [AH-D3](decisions.md#ah-d3-no-overrides-the-wiki-is-the-only-source) | Admin help text comes only from the wiki's `help/` folder: no in-admin editing, no emergency override; a fix is a wiki PR | **decided** | 2026-12-09 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
+| [AH-D4](decisions.md#ah-d4-a-merged-change-shows-within-15-minutes-everywhere) | A merged help change shows in every environment (QA, stage, production) within 15 minutes, with no release: a scheduled, queued sync job with retry, a DLQ, Sync now and step progress | **decided** | 2026-12-09 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
+| [AH-D5](decisions.md#ah-d5-every-admin-sees-every-help-page-tagged-by-role) | Every admin sees every help page, tagged with the roles that can use it; nothing is hidden by role | **decided** | 2026-12-09 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
+| [AH-D6](decisions.md#ah-d6-no-guided-tours-in-the-admin) | No guided tours in the admin | **decided** | 2026-12-09 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
+| [AH-D7](decisions.md#ah-d7-no-was-this-helpful-feedback) | No "Was this helpful?" feedback in the admin help | **decided** | 2026-12-09 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
+| [AH-D8](decisions.md#ah-d8-pictures-on-every-page-article-and-task-guide) | Pictures on every page article and task guide: 8 versions from the real admin on the local stack, sample data only, stored in the wiki, refreshed on each release | **decided** | 2026-12-09 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
 | [FR-D](decisions.md#fr-d-ranking-featured-related-and-randomness-the-recommended-values) | Home, Explore and featured ranking: every recommendation in the spec (R1–R16, F1–F12, RV1–RV10, RD1–RD7) stands as decided; admins may retune values later | **decided** | 2026-12-03 | [AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md) |
 | [AUN-SCHOLAR-SITES](AUN-SCHOLAR-SITES-scholar-sites.md#12-decisions-for-the-owner) | White-label scholar sites (every decision SS1–SS18 answered by the owner on 2026-11-13, revision 9) | **decided** | 2026-11-13 | Scholar sites phases 1–3, the shared post and block schema |
 | [LIC](decisions.md#lic-repo-licence-for-core-and-the-app-repos) | Repo licence for Core and the app repos | **open** | 2026-11-08 | Core 1.0, app repos |
@@ -1259,13 +1265,73 @@ The guide states each law or store rule a setting touches as a fact, with a link
 
 ### AH-D2: Who edits the help text
 
-**Status:** decided · **Date:** 2026-12-03
+**Status:** superseded by [AH-D3](#ah-d3-no-overrides-the-wiki-is-the-only-source) on 2026-12-09 · **Date:** 2026-12-03
 
 The default help text ships in code: reviewed PRs, English and Arabic together, and the build check that every setting has help. On top of that, an admin may override any entry's text from the admin (story AH-16). The override is stored outside the repo with the translation store's override pattern: only the overridden fields beat the repo text, a value set back to the default returns to the repo, and every save writes an admin audit entry. Ids, anchors, option values and sources are never overridden. The owner's note on the answer was "in a db?", read as: editable by admins, not only by the team.
 
 **Blocks / affects:** [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) §"Content model" (Admin overrides), AH-1 (the loader applies overrides), AH-16 (the overrides screen), AH-13 and AH-14 (vendored into Auth and the CMS)
 
 **Sources:** owner answer on Lawh, page `open-specs`, decision `ah-d2-who-edits-help`, 2026-12-03, with the note "in a db?"; the translation store's overrides (`packages/shared-types/src/i18n-overrides.ts`, [Glossary](../guides/glossary.md))
+
+### AH-D3: No overrides: the wiki is the only source
+
+**Status:** decided · **Date:** 2026-12-09
+
+Admin help text comes only from the wiki's [`help/`](../help/README.md) folder. There is no in-admin editing of help text, no emergency override and no override store: [AH-D2](#ah-d2-who-edits-the-help-text) and its story AH-16 are dropped. A fix is a wiki pull request; every page in the admin links to its file with **Edit on GitHub**. The wiki and the admin can never disagree.
+
+**Blocks / affects:** [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) (content model, AH-16 removed); the `packages/admin-help` JSON in AlUmmahNow moves to the wiki
+
+**Sources:** owner answers on the approved admin help design, 2026-12-09 (the design page and its frames are in the owner's review folder `admin-help-design/2026-12-09`)
+
+### AH-D4: A merged change shows within 15 minutes everywhere
+
+**Status:** decided · **Date:** 2026-12-09
+
+A merged wiki change to the help shows in every environment (QA, stage and production) within 15 minutes, with no release. The sync is a scheduled admin job: queued, with retry and a dead letter queue, a **Sync now** button and live step-by-step progress. Help status shows the last sync, the wiki commit it synced from, and any errors. The wiki is public, so the job reads it without a token. Pages about a feature that is switched off in an environment stay hidden there.
+
+**Blocks / affects:** [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) (help-dist, the Help sync job, Help status)
+
+**Sources:** owner answers on the approved admin help design, 2026-12-09 (the design page and its frames are in the owner's review folder `admin-help-design/2026-12-09`)
+
+### AH-D5: Every admin sees every help page, tagged by role
+
+**Status:** decided · **Date:** 2026-12-09
+
+Every admin role sees every help page. Each page says which roles can use what it describes ("For: Admins, super admins"), so a moderator knows what to ask for and whom to ask. Buttons inside the help, such as Run now, still follow the admin's own permissions.
+
+**Blocks / affects:** [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) (the `roles` field, the panel and articles)
+
+**Sources:** owner answers on the approved admin help design, 2026-12-09 (the design page and its frames are in the owner's review folder `admin-help-design/2026-12-09`)
+
+### AH-D6: No guided tours in the admin
+
+**Status:** decided · **Date:** 2026-12-09
+
+The admin has no guided tours: the help panel, the tooltips and the articles only.
+
+**Blocks / affects:** [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md)
+
+**Sources:** owner answers on the approved admin help design, 2026-12-09 (the design page and its frames are in the owner's review folder `admin-help-design/2026-12-09`)
+
+### AH-D7: No "Was this helpful?" feedback
+
+**Status:** decided · **Date:** 2026-12-09
+
+The admin help has no "Was this helpful?" row and stores no feedback. Fixes go through the wiki.
+
+**Blocks / affects:** [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) (articles, the help panel and Help status show no feedback)
+
+**Sources:** owner answers on the approved admin help design, 2026-12-09 (the design page and its frames are in the owner's review folder `admin-help-design/2026-12-09`)
+
+### AH-D8: Pictures on every page article and task guide
+
+**Status:** decided · **Date:** 2026-12-09
+
+Every page article and every task guide shows the admin page it describes. The pictures are generated from the real admin on the local stack, the way the videos site's help pictures are: 8 versions each (English and Arabic, light and dark, desktop and phone), with realistic sample data only, never real user data. They are stored in the wiki and refreshed automatically on each release.
+
+**Blocks / affects:** [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) (the `screenshots` field, the capture run)
+
+**Sources:** owner answers on the approved admin help design, 2026-12-09 (the design page and its frames are in the owner's review folder `admin-help-design/2026-12-09`)
 ---
 
 ## Home, Explore and featured ranking ([AUN-FEED-RANKING](AUN-FEED-RANKING-home-explore-featured.md))

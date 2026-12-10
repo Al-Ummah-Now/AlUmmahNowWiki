@@ -1,0 +1,8 @@
+# The roles each admin has, for the "For:" line on every help page (owner decision 2026-12-09:
+# every admin sees every page, tagged with the roles that can use it). Buttons inside help, such
+# as Run now, always follow the admin's own permissions.
+apps:
+  videos-admin:
+    moderator: { en: Moderators, ar: مشرفو المحتوى }
+    admin: { en: Admins, ar: المشرفون }
+    super_admin: { en: Super admins, ar: المشرفون العامّون }
