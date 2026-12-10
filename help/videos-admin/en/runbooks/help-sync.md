@@ -10,19 +10,18 @@ summary: "Every 5 minutes the admin checks the wiki for a new copy of this guide
 references:
   - { id: mdn-etag, provider: mdn, title: "ETag", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag", why: "How an unchanged copy costs one small request." }
   - { id: cf-queues, provider: cloudflare, title: "Cloudflare Queues", url: "https://developers.cloudflare.com/queues/", why: "The sync runs as a queued job with retries." }
-  - { id: cf-dlq, provider: cloudflare, title: "Dead letter queues", url: "https://developers.cloudflare.com/queues/configuration/dead-letter-queues/", why: "Where a sync goes after its last retry." }
-see_also: [job.help.links, errors.page, guide.shortcuts, term.runNow, term.deadLetterQueue]
+see_also: [job.help.links, errors.page, operations.jobs, guide.shortcuts, term.runNow]
 ---
 
 ## What it does {#what-it-does}
 
-This guide is written in the wiki, not in the admin. The help sync brings each new version of it into the admin:
+This guide is written in the wiki, not in the admin. The help sync brings each new version of it into the admin, in five steps:
 
-1. Reads the wiki's list of the latest help files. No token is needed. When nothing changed, this is one small request[^mdn-etag].
-2. Downloads the English and Arabic copies.
-3. Checks them: each file matches the fingerprint in the list, has the right shape, exists in both languages, and contains every help id the admin uses.
-4. Stores the new copy in this environment's storage.
-5. Switches the admin to the new copy.
+1. **Manifest.** Reads the wiki's list of the latest help files. No token is needed. When nothing changed, this is one small request[^mdn-etag] and the sync ends here.
+2. **Download.** Downloads the English and Arabic copies, each checked against the fingerprint in the list.
+3. **Check.** Each copy has the right shape, both languages have the same pages, and every help id the admin uses is there.
+4. **Pictures.** Copies the pictures this environment does not have yet.
+5. **Switch.** Switches the admin to the new copy. The copy before it is kept; older ones are deleted.
 
 ## When it runs {#schedule}
 
@@ -30,14 +29,18 @@ Every 5 minutes. **Sync now** on [Help status](admin:/help/status) runs it at on
 
 ## What you see when it fails {#symptoms}
 
-- [Help status](admin:/help/status) shows why the last sync was refused or failed.
+- [Help status](admin:/help/status) shows the step that failed and why.
 - The guide keeps showing the copy it had: a change merged in the wiki does not show.
-- After 3 failed runs in a row, an item appears on the [Errors page](../errors.md#needs-action).
+- An item on the [Errors page](../errors.md#needs-action), with **Sync now**:
+  - "The admin guide from the wiki failed its check": at once, when a copy fails its check;
+  - "The admin guide could not be synced from the wiki": when a sync still fails after its retries.
+- The item closes by itself after the next sync that works.
 
 ## Why it happens {#causes}
 
-- **A check failed.** A file does not match its fingerprint, has the wrong shape, is missing in one language, or a help id the admin uses is missing. The admin keeps its current copy, and Help status shows the reason.
-- **A step failed**: the wiki could not be read, or the copy could not be stored.
+- **A check failed.** A help id the admin uses is missing, a page is missing in one language, or a file has the wrong shape. Retrying cannot fix this, so the sync stops at once and the admin keeps its current copy.
+- **The wiki could not be read.** GitHub did not answer, or answered with an error. The sync retries with a growing wait; the 5-minute check also starts a sync after 3 checks in a row could not read the wiki, so the problem is flagged.
+- **GitHub served two versions at once.** Just after a wiki merge, GitHub's cache can return a new list with an old file. The sync waits a minute and starts again, up to 10 times. This is normal and needs nothing from you.
 
 ## What to do {#fix}
 
@@ -48,12 +51,13 @@ Every 5 minutes. **Sync now** on [Help status](admin:/help/status) runs it at on
 
 ## Run it by hand {#run-by-hand}
 
-- **Sync now** on [Help status](admin:/help/status) runs the sync at once. Admins and super admins.
+- **Sync now** on [Help status](admin:/help/status), or on its Errors page item, runs the sync at once, even when the wiki has not changed. Admins and super admins.
 - Any admin can read Help status.
-- Running it again is safe: when nothing changed, nothing is downloaded, and the admin never switches to a copy that failed a check.
+- Running it again is safe: files it already has are not downloaded again, and the admin never switches to a copy that failed a check.
+- After a sync fails, the 5-minute check waits 30 minutes before starting another one. **Sync now** does not wait.
 
 ## Where progress shows {#progress}
 
-- [Help status](admin:/help/status): the result of the last sync, and the reason when it failed.
-- The sync is queued with up to 5 retries and a growing wait between them[^cf-queues]; after the last one it goes to the [dead letter queue](../glossary/dead-letter-queue.md)[^cf-dlq].
-- The [Errors page](../errors.md#needs-action): an item after 3 failed runs in a row.
+- [Help status](admin:/help/status): each of the five steps as it runs, the wiki version being copied, and a short log.
+- [Jobs](../operations/jobs.md): each sync is a job named "Sync the admin guide from the wiki", with up to 5 retries and a growing wait between them[^cf-queues].
+- The [Errors page](../errors.md#needs-action): an item when a sync fails, as above.
