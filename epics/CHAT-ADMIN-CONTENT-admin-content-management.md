@@ -7,7 +7,7 @@
 | **ID** | `CHAT-ADMIN-CONTENT` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **shipped** |
-| **Last updated** | 2026-12-01 |
+| **Last updated** | 2026-12-09 |
 | **Origin** | Chat only: no repo doc defines this epic |
 
 > API (#576) and UI (#627) merged 2026-11-10. ADM-1 completeness (2026-11-14): purge completeness merged (#1370 and, for revoked invites, #1413; needs release); audit log page and names instead of ids (#1403), channel transfer with the shared autocomplete (#1405) and the remote config editor (#1410) are held for owner screenshots.
@@ -113,6 +113,23 @@ Owner, 2026-12-09: "Why are alerts and connections one tab?" The 2026-11-30 spli
     - the ledger's "No access" fixes;
     - the settings-relations registry.
   - The copy names the new tab.
+
+## Creators and Posts lists read indexes (2026-12-09)
+
+[AlUmmahNow#2431](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2431), merged 2026-12-09 (not yet released; fixes #191, #689). The admin lists no longer read whole tables or buckets on each request.
+
+- **Posts** (community posts) come from `admin_posts`, one row per post that is not deleted, drafts and scheduled posts included. Every post write keeps it current: the API bucket wrapper, the processor and the repair job.
+  - Newest first, with a keyset cursor (`pk:`). The channel and owner filters read their own indexes.
+  - Search matches words and word prefixes, as site search does (`buildIndexText` / `buildFtsQuery`). Arabic letter forms are folded, so «الفقه» and «فقه» find each other. The exact post id also matches. A fragment from the middle of a word no longer matches. A search reads the newest 2,000 matches.
+  - A post marked deleted leaves the list and comes back when restored. A real delete leaves a tombstone, so a late, older write can't bring it back.
+- **Creators** come from `creator_totals`, one row per videos user, kept by triggers: profile flag, channel and video counts, tier, last limit hit, and the name, @handle and email search keys. A row with nothing left is deleted.
+  - Order: needs a tier first, then the most videos and channels. "Hit a limit in 7 days" is a filter (`filter=limited`, newest hit first) and a per-row badge, no longer a sort.
+  - Search: a prefix of the name, @handle or email, or the exact user id (it used to be a substring match).
+  - Each page is one keyset seek (cursor `ct:`). Old `?page=` links work up to 10,000 rows.
+  - Totals and notices come from maintained counters. A tier filter combined with a status filter answers the total as -1 ("not known").
+  - No admin-web screen calls this list now (the Creators page redirects to Users, whose search is unchanged). Only the admin-api pass-through `/api/content/creators` reaches it.
+- **Operations › Indices**: the video total is one counter row (`search_videos:visible`), kept by triggers, instead of a `COUNT(*)` over every video.
+- **Filling them once.** Existing data is counted by the `search.rebuild-admin-lists` job, started with **Rebuild** in Errors › **Admin list counts not filled yet** ([CHAT-ERRORS](CHAT-ERRORS-error-reporting.md#index-rebuilds-from-the-errors-page-2026-12-09)). Until it finishes, the Creators list, the Posts list and the video total keep their previous paths. QA ran it on 2026-12-09.
 
 ## Open questions
 
