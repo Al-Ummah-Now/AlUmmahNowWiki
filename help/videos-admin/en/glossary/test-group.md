@@ -11,7 +11,7 @@ see_also: [term.groupNew, errors.page]
 
 ## What it looks like {#looks}
 
-`[Test](badge:warning)` beside an error group's message, and on its causes on the **Needs action** tab.
+[Test](badge:warning) beside an error group's message, and on its causes on the **Needs action** tab.
 
 ## What it means {#means}
 

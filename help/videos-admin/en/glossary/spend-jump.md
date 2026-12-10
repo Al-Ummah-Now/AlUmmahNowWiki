@@ -11,7 +11,7 @@ see_also: [term.budgetAlertLevels, term.idleCost, costs.trend, costs.alerts, err
 
 ## What it looks like {#looks}
 
-`[Jump: … against … a day](badge:danger)` beside a resource in **Biggest drivers**. In **Open cost alerts** it is a line with an amber dot, such as "Spend jumped on a resource" or "Daily spend jumped in Production".
+[Jump: … against … a day](badge:danger) beside a resource in **Biggest drivers**. In **Open cost alerts** it is a line with an amber dot, such as "Spend jumped on a resource" or "Daily spend jumped in Production".
 
 ## What it means {#means}
 

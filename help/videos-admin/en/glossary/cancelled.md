@@ -11,7 +11,7 @@ see_also: [term.failed, task.jobs.retry, operations.jobs]
 
 ## What it looks like {#looks}
 
-`[Canceled](badge:neutral)` on the [Jobs page](../operations/jobs.md#jobs-table). Its log ends with "Canceled by an admin".
+[Canceled](badge:neutral) on the [Jobs page](../operations/jobs.md#jobs-table). Its log ends with "Canceled by an admin".
 
 ## What it means {#means}
 

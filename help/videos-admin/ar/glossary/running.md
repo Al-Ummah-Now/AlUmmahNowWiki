@@ -6,7 +6,7 @@ summary: "يعمل الآن. تعرضه المهمة ما دامت محاولة 
 
 ## كيف يبدو {#looks}
 
-`[قيد التشغيل](badge:info)` مع نقطة نابضة في [صفحة المهام](../operations/jobs.md#jobs-table)، وتحته رقم **المحاولة** من أصل حدّها الأقصى. وعلى بطاقة الحذف في [إعدادات المنصة](../platform-settings.md#retention-purge-status) يظهر `[يعمل](badge:warning)`، مع شريط للخطوات المنتهية.
+[قيد التشغيل](badge:info) مع نقطة نابضة في [صفحة المهام](../operations/jobs.md#jobs-table)، وتحته رقم **المحاولة** من أصل حدّها الأقصى. وعلى بطاقة الحذف في [إعدادات المنصة](../platform-settings.md#retention-purge-status) يظهر [يعمل](badge:warning)، مع شريط للخطوات المنتهية.
 
 ## ما معناه {#means}
 

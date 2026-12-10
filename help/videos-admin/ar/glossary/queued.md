@@ -6,7 +6,7 @@ summary: "ينتظر خطوته الأولى أو التالية. والمهمة
 
 ## كيف يبدو {#looks}
 
-`[في الانتظار](badge:info)` في [صفحة المهام](../operations/jobs.md#jobs-table) مع نقطة نابضة، وعلى بطاقة الحذف في [إعدادات المنصة](../platform-settings.md#retention-purge-status).
+[في الانتظار](badge:info) في [صفحة المهام](../operations/jobs.md#jobs-table) مع نقطة نابضة، وعلى بطاقة الحذف في [إعدادات المنصة](../platform-settings.md#retention-purge-status).
 
 ## ما معناه {#means}
 

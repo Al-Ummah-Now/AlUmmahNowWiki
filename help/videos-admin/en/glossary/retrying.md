@@ -11,7 +11,7 @@ see_also: [term.failed, term.waiting, term.itemRetrying, operations.jobs]
 
 ## What it looks like {#looks}
 
-`[Retrying](badge:warning)` with a pulsing dot on the [Jobs page](../operations/jobs.md#jobs-table), with **Attempt n of max**, **Next try** and a time, and the **Last error** in plain words.
+[Retrying](badge:warning) with a pulsing dot on the [Jobs page](../operations/jobs.md#jobs-table), with **Attempt n of max**, **Next try** and a time, and the **Last error** in plain words.
 
 ## What it means {#means}
 

@@ -11,7 +11,7 @@ see_also: [term.groupNew, term.resolved, errors.page]
 
 ## What it looks like {#looks}
 
-`[Quiet](badge:neutral)` beside an error group's message.
+[Quiet](badge:neutral) beside an error group's message.
 
 ## What it means {#means}
 

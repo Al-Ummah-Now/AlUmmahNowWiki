@@ -11,7 +11,7 @@ see_also: [term.estimate, term.connectionStatus, costs.connections, costs.overvi
 
 ## What it looks like {#looks}
 
-`[No access](badge:danger)` beside a line of **Costs: every vendor**. A note names the key and the reason, such as "No access: Cloudflare token, none is set" or "No access: Billing Read missing on the Cloudflare token", the days that could not be read, and the fix.
+[No access](badge:danger) beside a line of **Costs: every vendor**. A note names the key and the reason, such as "No access: Cloudflare token, none is set" or "No access: Billing Read missing on the Cloudflare token", the days that could not be read, and the fix.
 
 ## What it means {#means}
 

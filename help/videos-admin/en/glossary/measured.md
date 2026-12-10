@@ -11,7 +11,7 @@ see_also: [term.final, term.estimate, job.costs.collector, job.costs.daily, cost
 
 ## What it looks like {#looks}
 
-`[Measured](badge:neutral)` beside a line of **Costs: every vendor**, in the **Source** column. In the daily bars, a day that is not final yet is faded.
+[Measured](badge:neutral) beside a line of **Costs: every vendor**, in the **Source** column. In the daily bars, a day that is not final yet is faded.
 
 ## What it means {#means}
 

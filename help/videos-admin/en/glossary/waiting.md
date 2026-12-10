@@ -10,7 +10,7 @@ see_also: [term.queued, term.retrying, operations.jobs]
 
 ## What it looks like {#looks}
 
-No badge of its own: the job stays `[Queued](badge:info)`, with **Next step** and a time under it. Its **Log** has a line "Step done; the next one starts in …".
+No badge of its own: the job stays [Queued](badge:info), with **Next step** and a time under it. Its **Log** has a line "Step done; the next one starts in …".
 
 ## What it means {#means}
 

@@ -11,7 +11,7 @@ see_also: [term.running, term.waiting, term.retrying, operations.jobs, platform.
 
 ## What it looks like {#looks}
 
-`[Queued](badge:info)` on the [Jobs page](../operations/jobs.md#jobs-table), with a pulsing dot, and on a purge's card on [Platform settings](../platform-settings.md#retention-purge-status).
+[Queued](badge:info) on the [Jobs page](../operations/jobs.md#jobs-table), with a pulsing dot, and on a purge's card on [Platform settings](../platform-settings.md#retention-purge-status).
 
 ## What it means {#means}
 

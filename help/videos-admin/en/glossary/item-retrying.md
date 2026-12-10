@@ -11,7 +11,7 @@ see_also: [term.itemOpen, term.needsAction, term.retrying, errors.page]
 
 ## What it looks like {#looks}
 
-`[Retrying](badge:info)` on an item, and **retrying now** with a count on its cause on the **Needs action** tab.
+[Retrying](badge:info) on an item, and **retrying now** with a count on its cause on the **Needs action** tab.
 
 ## What it means {#means}
 

@@ -11,7 +11,7 @@ see_also: [term.measured, term.final, term.noAccess, term.listPrice, costs.overv
 
 ## What it looks like {#looks}
 
-`[Estimate](badge:warning)` beside a line of **Costs: every vendor**, in the **Source** column. Small type under the line says what the estimate is made from.
+[Estimate](badge:warning) beside a line of **Costs: every vendor**, in the **Source** column. Small type under the line says what the estimate is made from.
 
 ## What it means {#means}
 

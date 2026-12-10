@@ -11,7 +11,7 @@ see_also: [term.itemOpen, term.groupIgnored, term.needsAction, errors.page]
 
 ## What it looks like {#looks}
 
-`[Dismissed](badge:neutral)` on a needs-action item.
+[Dismissed](badge:neutral) on a needs-action item.
 
 ## What it means {#means}
 

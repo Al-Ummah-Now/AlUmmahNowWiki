@@ -11,7 +11,7 @@ see_also: [term.stale, job.costs.collector, costs.overview]
 
 ## What it looks like {#looks}
 
-`[Data as of …](badge:success)` at the top of every Costs tab, with the time of the last collection that worked.
+[Data as of …](badge:success) at the top of every Costs tab, with the time of the last collection that worked.
 
 ## What it means {#means}
 
