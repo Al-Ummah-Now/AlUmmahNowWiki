@@ -6,8 +6,12 @@ route: /platform-settings
 roles: [moderator, admin, super_admin]
 order: 4
 title: "Platform settings"
-summary: "Site-wide behavior: the notification menu, download limits, the YouTube import connection, Qaf source search, platform credentials and how long deleted items and errors are kept."
+summary: "Site-wide settings for notifications, downloads, rate limits, community uploads, alert recipients, YouTube import, Qaf search, platform credentials and data retention."
 tips:
+  platform.rateLimits.perMinute: { anchor: rate-limits-per-minute, kind: setting, text: "Sets how many times per minute one visitor or account can perform each action, such as commenting or searching. The highest choice is the configured limit for that action." }
+  platform.communityUploads.imageMb: { anchor: community-uploads-image, kind: setting, text: "Sets the largest image file a creator can attach to a new community post, in MB. Studio shows the limit when the file is too large." }
+  platform.communityUploads.gifMb: { anchor: community-uploads-gif, kind: setting, text: "Sets the largest GIF a creator can attach to a new community post, in MB. The GIF limit is separate from the image limit." }
+  platform.alertRecipients.lists: { anchor: alert-recipients, kind: setting, text: "Choose who receives error, outage, cost and contact emails. Enter one address per line in the list for that kind of email." }
   platform.notifications.menuOpen: { anchor: notifications-menu-open, kind: setting, text: "Chooses whether opening the bell menu only clears the badge, or also marks the notifications it shows as read." }
   platform.downloads.perDay: { anchor: downloads-per-day, kind: setting, text: "The most offline downloads one signed-in viewer can start in a UTC day. Requests over the limit are refused until the next day.", caution: "Too low blocks real viewers saving videos for a trip; too high lets one account pull many files." }
   platform.downloads.burstPerMinute: { anchor: downloads-burst, kind: setting, text: "The most download requests one viewer can make in any minute. It stops scripts that grab a whole channel at once." }
@@ -33,7 +37,7 @@ screenshots:
 see_also: []
 ---
 
-Site-wide behavior for every user of the videos site and apps: what opening the notification menu does, how many download requests a viewer can make, the Google connection creators use to move their channel from YouTube, Qaf source search for creators, the platform's Cloudflare credentials, and how long deleted items and errors are kept (Retention). Moderators can read the page but change nothing. Admins and super admins can change the notification, download and Google settings. Qaf search and the platform credentials are for super admins only, and only super admins edit Retention and use its Purge now. Every change is in the audit log.
+Site-wide behavior for every user of the videos site and apps: what opening the notification menu does, how many download requests a viewer can make, the Google connection creators use to move their channel from YouTube, Qaf source search for creators, the platform's Cloudflare credentials, and how long deleted items and errors are kept (Retention). Moderators can read the page but change nothing. Admins and super admins can change the notification, download, community upload and Google settings. Only super admins change rate limits and alert recipients. Qaf search and the platform credentials are for super admins only, and only super admins edit Retention and use its Purge now. Every change is in the audit log.
 
 ## Notifications {#notifications}
 
@@ -83,6 +87,30 @@ The most download requests one viewer can make in any minute. It stops scripts t
 
 > [!CAUTION]
 > “Download all” on a playlist sends one request per video. A burst limit below a typical playlist length makes the app pause and continue later.
+
+## Rate limits {#rate-limits-per-minute}
+
+Each action has its own limit. A super admin can choose how many times one visitor or account may comment, post, search or perform another listed action per minute. Select a value in the action's menu and save. The highest choice is the default. A visitor who reaches the limit can try again the next minute.
+
+## Community post uploads {#community-uploads}
+
+Admins and super admins can set separate file size limits for images and GIFs. Studio checks the file before upload, and the API checks it again when it arrives.
+
+### Largest image (MB) {#community-uploads-image}
+
+Set the maximum size of one image attached to a community post. If the image exceeds the limit, the creator sees the limit in Studio and can choose a smaller file.
+
+### Largest GIF (MB) {#community-uploads-gif}
+
+Set the maximum size of one animated GIF attached to a community post. This limit applies to new GIF uploads. It can be changed independently of the image limit.
+
+## Alert recipients {#alert-recipients}
+
+Admins can read the lists and super admins can edit them. Enter one address per line under the kind of email it should receive.
+
+- **Errors and cost** go to listed admin accounts according to their notification preferences. The form flags listed addresses without an admin account.
+- **Status** goes to the outage list when a status check fails.
+- **Contact** receives messages from the contact form. Its first address is used for replies.
 
 ## YouTube import {#youtube-import}
 
