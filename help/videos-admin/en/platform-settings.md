@@ -92,7 +92,7 @@ The most download requests one viewer can make in any minute. It stops scripts t
 
 Each action has its own limit. A super admin can choose how many times one visitor or account may comment, post, search or perform another listed action per minute. Select a value in the action's menu and save. The highest choice is the default. A visitor who reaches the limit can try again the next minute.
 
-## Community post uploads {#community-uploads}
+## Community post uploads {#community-post-uploads}
 
 Admins and super admins can set separate file size limits for images and GIFs. Studio checks the file before upload, and the API checks it again when it arrives.
 
@@ -108,9 +108,9 @@ Set the maximum size of one animated GIF attached to a community post. This limi
 
 Admins can read the lists and super admins can edit them. Enter one address per line under the kind of email it should receive.
 
-- **Errors and cost** go to listed admin accounts according to their notification preferences. The form flags listed addresses without an admin account.
-- **Status** goes to the outage list when a status check fails.
-- **Contact** receives messages from the contact form. Its first address is used for replies.
+- **Errors and cost** supply the default recipients; individual admin notification preferences can override whether each account receives email. The form flags listed addresses without an admin account.
+- **Status** is used by the status worker to send direct production email when an outage alert opens and the admin API is also in outage.
+- **Contact** sends an admin notification to listed active admins (with email governed by their notification preferences) and emails other listed addresses directly. Its first address is used as reply-to.
 
 ## YouTube import {#youtube-import}
 
