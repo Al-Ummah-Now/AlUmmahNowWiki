@@ -33,13 +33,13 @@ references:
   - { id: youtube-api-terms, provider: google, title: "YouTube API Services Terms of Service", url: "https://developers.google.com/youtube/terms/api-services-terms-of-service", why: "The terms every request of the import runs under." }
 screenshots:
   - { id: platform-settings, route: "/platform-settings", caption: "Platform settings" }
-  - { id: platform-settings-retention, route: "/platform-settings#retention", anchor: retention, caption: "Retention, with Purge now" }
+  - { id: platform-settings-retention, route: "/platform-settings#retention", anchor: data-retention, caption: "Retention, with Purge now" }
 see_also: []
 ---
 
 Site-wide behavior for every user of the videos site and apps: what opening the notification menu does, how many download requests a viewer can make, the Google connection creators use to move their channel from YouTube, Qaf source search for creators, the platform's Cloudflare credentials, and how long deleted items and errors are kept (Retention). Moderators can read the page but change nothing. Admins and super admins can change the notification, download, community upload and Google settings. Only super admins change rate limits and alert recipients. Qaf search and the platform credentials are for super admins only, and only super admins edit Retention and use its Purge now. Every change is in the audit log.
 
-## Notifications {#notifications}
+## Notifications {#notification-settings}
 
 ### When the notification menu is opened {#notifications-menu-open}
 
@@ -108,11 +108,11 @@ Set the maximum size of one animated GIF attached to a community post. This limi
 
 Admins can read the lists and super admins can edit them. Enter one address per line under the kind of email it should receive.
 
-- **Errors and cost** supply the default recipients; individual admin notification preferences can override whether each account receives email. The form flags listed addresses without an admin account.
+- **Errors** supply default recipients in production, and **Cost** supplies default recipients in every environment; individual admin notification preferences take precedence for both. The form flags listed addresses without an admin account.
 - **Status** is used by the status worker to send direct production email when an outage alert opens and the admin API is also in outage.
 - **Contact** sends an admin notification to listed active admins (with email governed by their notification preferences) and emails other listed addresses directly. Its first address is used as reply-to.
 
-## YouTube import {#youtube-import}
+## YouTube import {#youtube-import-settings}
 
 ### Google OAuth client ID {#youtube-import-client-id}
 
@@ -152,7 +152,7 @@ The secret of the same Google client. It is stored encrypted and never shown aga
 > [!CAUTION]
 > If the server key it was encrypted with changes, the page says the secret can no longer be read; set it again.
 
-## Qaf source search {#qaf}
+## Qaf source search {#qaf-search}
 
 ### Qaf API key {#qaf-api-key}
 
@@ -201,7 +201,7 @@ Replaces a platform Cloudflare API token manually. Stored encrypted, tested agai
 > [!CAUTION]
 > When the credential is managed through the Secrets Store, Replace writes the shared Secrets Store entry used by QA, stage and production: the new token takes effect in all three, not only here.
 
-## Retention {#retention}
+## Retention {#data-retention}
 
 ### Deleted items can be restored for (days) {#retention-restore}
 
