@@ -229,3 +229,11 @@ Ref: [QF FAQ: what attribution or copyright information should I show](https://a
 - [D10](decisions.md#d10-transcription-location): Transcription location (decided 2026-11-14: server by default, on-device option in desktop Studio)
 - [QF1](decisions.md#qf1-quran-foundation-content-use): Quran Foundation content use (decided 2026-11-22: index never for ML, one-video downloads, `mushafs:4`)
 - The open owner decisions O1–O15 (O12: QF granular scopes work, Search scope pending; **O13: answered by QF 2026-11-21, see [QF terms](#qf-terms-2026-11-21)**; O14: creator confirms Quran) (ElevenLabs/DeepL keys, tier minutes, budget, viewer-side titles, Quran editions) are in spec §14.
+
+## Subtitle upload compatibility
+
+The client parity changes are in review. Web Studio previews SRT, WebVTT and SBV using the API parser, including short Whisper timestamps and Arabic cues. The limit for one track is 1,048,576 bytes of UTF-8 text. Tools and Desktop Studio measure the text after decoding. They support marked Unicode, recognizable BOM-less UTF-16 and identifiable Windows-1256 or Latin-1 text. If the encoding is ambiguous, save the file as UTF-8.
+
+Track keys retain their language, script, region and exporter subtags. For example, `ar_EG` becomes `ar-eg` and `zh-Hans-CN` becomes `zh-hans-cn`. Translation reads the selected published track and uses its base language when choosing targets. Tools sends groups of up to 20 tracks and records each attachment job before sending the next group. A regression fixture covers converting an Arabic lecture with 6,001 cues to a draft.
+
+Implementation and verification are tracked in [web Studio and API #2501](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2501), [Tools #164](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/164) and [Desktop Studio #181](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/181).
