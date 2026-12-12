@@ -7,7 +7,7 @@
 | **ID** | `AUN-ADMIN-HELP` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (videos admin, shared component and content format), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (Auth admin), [AlUmmahNowCMS](../repos/AlUmmahNowCMS.md) (CMS admin) |
 | **Status** | **approved** by the owner on 2026-12-03 (Lawh page `open-specs`: the spec, [AH-D1](decisions.md#ah-d1-laws-and-store-rules-in-the-help), [AH-D2](decisions.md#ah-d2-who-edits-the-help-text)); the **full admin guide design** approved on 2026-12-09 with [AH-D3 to AH-D8](decisions.md#ah-d3-no-overrides-the-wiki-is-the-only-source). AH-1 (the "?" on Platform settings) shipped in AlUmmahNow [#1900](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1900). The guide is being built: [the full guide](#the-full-admin-guide-design-approved-2026-12-09) |
-| **Last updated** | 2026-12-09 (the full admin guide design and decisions AH-D3 to AH-D8; the wiki `help/` folder) |
+| **Last updated** | 2026-12-12 (Discovery coverage, help publication checks and sync) |
 | **Related** | [AUN-FEATURES](AUN-FEATURES-feature-switches.md), [AUN-WORKFLOWS](AUN-WORKFLOWS-approval-workflows.md), [AUN-ADMIN-NATIVE](AUN-ADMIN-NATIVE-native-admin-app.md), [E10 surfaces](E10-fanous-design-system.md) |
 
 > Owner (chat, 2026-11-24): "for every admin setting a ? mark with tooltip and a link to help guide on admin to explain the setting and its option, not default tooltip, nope a custom full one, and the link for more is within the tooltip, every single setting, what it is, what changes, what laws or cautions or whatever its about".
@@ -52,6 +52,12 @@ The owner approved the full design on 2026-12-09: one guide inside the admin tha
 - **A help home** that follows the admin's menu groups, and **Help status**: the wiki sync and the reference link check, each with its schedule, a manual button and step progress.
 
 **How the text is written and reaches the admin:** [help/README.md](../help/README.md). Pages are Markdown with frontmatter (help id, kind, area, roles, tips, references, pictures), checked on every wiki pull request by `scripts/help/check.mjs` and built into `help-dist` on every push to main.
+
+### Discovery coverage and publication
+
+Wiki [#399](https://github.com/Al-Ummah-Now/AlUmmahNowWiki/pull/399) added the 25 bilingual Discovery and Platform settings IDs required by the videos admin. When adding an admin help ID, merge the bilingual wiki entry and let the Admin help workflow publish it before merging the app change. The app release checks compare its generated inventory with the published manifest. The wiki check reads the admin inventory on main to protect IDs already in use.
+
+The scheduled sync uses a conditional request to the public `help-dist` manifest. The manifest gives the wiki commit and the fingerprints for both languages and the pictures. If GitHub serves files from different builds during publication, the queued sync starts again from the manifest. The [Help sync runbook](../help/videos-admin/en/runbooks/help-sync.md) describes the job, the Errors item and its retry action.
 
 **Build order** (one small pull request each):
 

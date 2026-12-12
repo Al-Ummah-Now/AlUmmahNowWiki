@@ -17,7 +17,7 @@ see_also: [errors.page, operations.jobs, guide.shortcuts, term.runNow]
 
 This guide is written in the wiki, not in the admin. The help sync brings each new version of it into the admin, in five steps:
 
-1. **Manifest.** Reads the wiki's list of the latest help files. No token is needed. When nothing changed, this is one small request[^mdn-etag] and the sync ends here.
+1. **Manifest.** Reads the public list of the latest help files directly. The scheduled check uses its ETag[^mdn-etag] when the admin already shows that version. The queued sync reads the list again before downloading files.
 2. **Download.** Downloads the English and Arabic copies, each checked against the fingerprint in the list.
 3. **Check.** Each copy has the right shape, both languages have the same pages, and every help id the admin uses is there.
 4. **Pictures.** Copies the pictures this environment does not have yet.
@@ -45,7 +45,7 @@ Every 5 minutes. After a sync fails, **Sync now** on its [Errors page](../errors
 ## What to do {#fix}
 
 1. Open the item on the [Errors page](../errors.md#group-page) and read the reason. The job's **Log** on the [Jobs page](../operations/jobs.md#jobs-table) shows the step that failed.
-2. If a check failed, the fix is in the wiki: open a pull request that restores the missing id or language, or fixes the file. The wiki's own check normally catches this before a merge.
+2. If a check failed, the fix is in the wiki: open a pull request that restores the missing id or language, or fixes the file. The wiki checks the IDs already in use. For a new admin ID, publish the bilingual entry before merging the admin change.
 3. If a step failed, wait a few minutes and press **Sync now**.
 4. Check the job on the [Jobs page](../operations/jobs.md#jobs-table): the last sync should be Done.
 

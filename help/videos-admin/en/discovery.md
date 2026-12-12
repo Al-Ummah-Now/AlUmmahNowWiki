@@ -44,7 +44,7 @@ Read the status beside the video to see whether all or some of its intended view
 
 ## Featured video {#featured-video}
 
-Select **Home** or **Explore** to change how that page picks its featured video. A live pin takes precedence for viewers it matches. You can also keep a video out of automatic picks while keeping it available to pin by hand.
+Select **Home** or **Explore** to change how that page picks its featured video. Matching live pins take precedence in both **Automatic** and **Manual** mode. Viewers without a matching pin see the automatic pick, which rotates every six hours, or the newest video if there is no automatic pick. Use **Never feature automatically** to keep a video out of automatic picks while keeping it available for a manual pin.
 
 ### Showing now {#showing-now}
 
@@ -64,7 +64,7 @@ Move a row up or down to change its order on Home. Use **Hide** or **Show** to c
 
 ## Promote a channel {#channels}
 
-Choose a channel, list and position for its best video. You can add start and end dates and a note for other admins. Find the channel under its list to check the position and dates, change the promotion or stop it. The state badge tracks the promotion's schedule.
+Choose a channel, list and position for its best video. You can add start and end dates and a note for other admins. Find the channel under its list to check the position and dates, change the promotion or stop it. The state badge shows whether the promotion is active, scheduled to start later, or ended. An ended promotion stays in the list of promotions until an admin removes it.
 
 ## Kept off the lists {#excluded-content}
 
