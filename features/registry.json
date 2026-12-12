@@ -2519,9 +2519,10 @@
         "AlUmmahNow#1390",
         "AlUmmahNow#1391",
         "AlUmmahNow#1381",
-        "AlUmmahNowDesktop#161"
+        "AlUmmahNowDesktop#161",
+        "AlUmmahNow#2500"
       ],
-      "note": "The import API, queue jobs, admin settings and Studio wizard are merged. The importer stays hidden until Google OAuth is configured and enabled for eligible publishers. Windows and Linux Studio have the same five-step wizard (AlUmmahNowDesktop#161): the consent page opens in the browser while Studio waits for the connection, Takeout zip parts are read in place, and this computer uploads the matched files over TUS."
+      "note": "The import API, queue jobs, admin settings and Studio wizard are merged. The importer stays hidden until Google OAuth is configured and enabled for eligible publishers. Windows and Linux Studio have the same five-step wizard (AlUmmahNowDesktop#161): the consent page opens in the browser while Studio waits for the connection, Takeout zip parts are read in place, and this computer uploads the matched files over TUS. Ready videos hold the import open through caption downloads, quota waits and attachment. Attachment retries use staged tracks, and a final failure appears in Errors with Retry (AlUmmahNow#2500)."
     },
     {
       "id": "hidden-when-off",
@@ -2632,9 +2633,10 @@
         "AlUmmahNowTools#53",
         "AlUmmahNow#1752",
         "AlUmmahNowTools#54",
-        "AlUmmahNowTools#127"
+        "AlUmmahNowTools#127",
+        "AlUmmahNow#2498"
       ],
-      "note": "Desktop staff app (Windows, macOS, Linux) signed in through Auth, working only through admin-api: bulk import into any channel without tier limits, local-first transcoding, transcription and suggestions (the server verifies), sidecar captions/chapters/thumbnails/metadata, fallback thumbnails from .thumbs when no matching image is beside the video, yt-dlp .info.json for metadata and fallback chapters, translated caption tracks, bilingual SEO keywords, social import as community posts with scheduled sync, and a Suggest action on the site's edit pages. Live in production since release v2026.11.22: the server side of the app's error reports (TA-11) and of local encoding (TA-12), with the app's pages for them pending. Merged: the admin-api import surface (TA-3 to TA-7) and the app's sign-in and shell (TA-10), the bulk import engine, its local work queue and the Import page that drives them (TA-11), the app's local encoding with the server's verdict (TA-12), the videos admin Imports view with each job's attempts, next try, log and Cancel (TA-8), and the Quran verse index and on-computer speech to text (TA-13). Scheduled social imports, Cancel for a running sync, and YouTube Takeout file matching shipped in v2026.11.24 (TA-9, AlUmmahNow#1741 and #1752). The Tools Social sources page also merged (TA-13, AlUmmahNowTools#54)."
+      "note": "Desktop staff app (Windows, macOS, Linux) signed in through Auth, working only through admin-api: bulk import into any channel without tier limits, local-first transcoding, transcription and suggestions (the server verifies), sidecar captions/chapters/thumbnails/metadata, fallback thumbnails from .thumbs when no matching image is beside the video, yt-dlp .info.json for metadata and fallback chapters, translated caption tracks, bilingual SEO keywords, social import as community posts with scheduled sync, and a Suggest action on the site's edit pages. Live in production since release v2026.11.22: the server side of the app's error reports (TA-11) and of local encoding (TA-12), with the app's pages for them pending. Merged: the admin-api import surface (TA-3 to TA-7) and the app's sign-in and shell (TA-10), the bulk import engine, its local work queue and the Import page that drives them (TA-11), the app's local encoding with the server's verdict (TA-12), the videos admin Imports view with each job's attempts, next try, log and Cancel (TA-8), and the Quran verse index and on-computer speech to text (TA-13). Scheduled social imports, Cancel for a running sync, and YouTube Takeout file matching shipped in v2026.11.24 (TA-9, AlUmmahNow#1741 and #1752). The Tools Social sources page also merged (TA-13, AlUmmahNowTools#54). The queued attachment job keeps completed sidecars when a caption language fails. Imports shows the affected language and reason, and Retry resumes unfinished work (AlUmmahNow#2498)."
     },
     {
       "id": "discovery-ranking",
