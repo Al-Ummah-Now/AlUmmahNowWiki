@@ -1430,3 +1430,13 @@ The owner approved the AUN-FEED-RANKING spec with every recommendation in its §
 | **CD-D11** | Publishing | Versioned with Draft, Publish and Undo; publish is a queued idempotent job with retry, DLQ and an Errors page entry with Retry ([O26](#o26-always-async-with-admin-visible-errors)). Admins can view and reset a design (audited). | **decided** | 2026-12-05 | orchestrator brief, 2026-12-05 |
 | **CD-D12** | Without the entitlement | Studio shows the upgrade state for the Upgrade page's mode (Pay, Request, Closed); the public page renders the platform default; the saved design is kept. | **decided** | 2026-12-05 | orchestrator brief, 2026-12-05 |
 | **CD-D13** | Where it shows | Web channel page, embeds, share cards, the creator's scholar site, the public API as tokens, Apple, Android and Desktop channel screens; all in this epic, not later. | **decided** | 2026-12-05 | orchestrator brief, 2026-12-05 |
+
+## AUN-DUPLICATES
+
+See the [epic and API contract](AUN-DUPLICATES-find-and-remove-duplicates.md).
+
+| ID | Decision | Date |
+|---|---|---|
+| DUP-D1 | Keep counters and comments with the original. Duplicate removal uses recoverable trash and transfers only the specified playlist and metadata relationships. | 2026-12-12 |
+| DUP-D2 | Cross-channel video matches are staff review flags only. Bulk removal is limited to exact, same-channel evidence. | 2026-12-12 |
+| DUP-D3 | The duplicates switch defaults off. Every creator and signed-in viewer is eligible while it is enabled. | 2026-12-12 |

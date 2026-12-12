@@ -2,6 +2,21 @@
   "version": 1,
   "features": [
     {
+      "id": "duplicate-management",
+      "name": {
+        "en": "Find and remove duplicates",
+        "ar": "البحث عن التكرارات وإزالتها"
+      },
+      "status": "planned",
+      "apps": [
+        "videos",
+        "api",
+        "videos-admin",
+        "native"
+      ],
+      "wiki": "epics/AUN-DUPLICATES-find-and-remove-duplicates.md"
+    },
+    {
       "id": "admin-notifications",
       "name": {
         "en": "Admin notifications",

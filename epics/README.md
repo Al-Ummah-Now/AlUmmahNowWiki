@@ -30,15 +30,16 @@ Related pages include [Community image cards](CARDS-community-image-cards.md), [
 |---|---|
 | shipped | 32 |
 | in progress | 72 |
-| planned | 7 |
+| planned | 8 |
 | deferred | 7 |
 | rejected | 1 |
-| **All** | **119** |
+| **All** | **120** |
 
 ## All epics
 
 | # | Title | Owning repos | Status | Sources | Last updated |
 |---|---|---|---|---|---|
+| [AUN-DUPLICATES](AUN-DUPLICATES-find-and-remove-duplicates.md) | Find and remove duplicates | AlUmmahNow, Core, Desktop, Android, Apple | planned | Owner request | 2026-12-12 |
 | [Epic 1](E01-accessibility-security.md) | Critical accessibility & security compliance | AlUmmahNow | shipped | [docs/epics.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/56811623fceb866a556aabaef1bb6bc8bf6a1362/docs/epics.md); [docs/archive/epics-original.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/56811623fceb866a556aabaef1bb6bc8bf6a1362/docs/archive/epics-original.md); [docs/tech-spec-epic-1.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/56811623fceb866a556aabaef1bb6bc8bf6a1362/docs/tech-spec-epic-1.md) | 2026-11-08 |
 | [Epic 2](E02-player-analytics.md) | Advanced video player analytics (Phase 3) | AlUmmahNow | in progress | [docs/epics.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/56811623fceb866a556aabaef1bb6bc8bf6a1362/docs/epics.md); [docs/archive/epics-original.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/56811623fceb866a556aabaef1bb6bc8bf6a1362/docs/archive/epics-original.md); [docs/epics/STATUS-1-4.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/56811623fceb866a556aabaef1bb6bc8bf6a1362/docs/epics/STATUS-1-4.md) | 2026-11-08 |
 | [Epic 3](E03-i18n-enhancement.md) | Internationalization enhancement (Phase 2) | AlUmmahNow | in progress | [docs/epics.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/56811623fceb866a556aabaef1bb6bc8bf6a1362/docs/epics.md); [docs/archive/epics-original.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/56811623fceb866a556aabaef1bb6bc8bf6a1362/docs/archive/epics-original.md); [docs/epics/STATUS-1-4.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/56811623fceb866a556aabaef1bb6bc8bf6a1362/docs/epics/STATUS-1-4.md) | 2026-11-08 |
