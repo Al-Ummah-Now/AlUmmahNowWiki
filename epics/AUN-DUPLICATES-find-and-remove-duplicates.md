@@ -5,7 +5,8 @@
 | | |
 |---|---|
 | **ID** | `AUN-DUPLICATES` |
-| **Status** | Planned |
+| **Status** | In progress |
+| **Linear** | [AUN-916](https://linear.app/hamzalabs/issue/AUN-916) |
 | **Last updated** | 2026-12-12 |
 | **Owning repos** | Videos monorepo, Core, Desktop, Android, Apple |
 | **Switch** | `duplicates`, initially off, entitled for every creator and signed-in viewer |
@@ -127,16 +128,18 @@ Use signed-in Studio/admin shells and existing solid Fawanees cards, dark by def
 
 ## Stories and implementation order
 
-| Story title | Description and screens |
-|---|---|
-| AUN-DUPLICATES: Implement duplicate evidence and management API | Ship indexed storage and backfill, ingest hashing, queues and Errors retry, feature switch, OpenAPI and shared models, permissions, trash lifecycle, data merge and redirects. Verify with local seeded fixtures. |
-| AUN-DUPLICATES: Review and remove duplicate videos in web Studio | Studio › Content › Duplicates list and filters, comparison, bulk confirmation, trash and restore. Add Find duplicates to the Studio playlist editor. |
-| AUN-DUPLICATES: Clean up duplicate entries in the web viewer library | Library › personal playlists and Watch later, with a Remove duplicates action, entry comparison and confirmation, queued status and refreshed playlist. |
-| AUN-DUPLICATES: Review duplicates and job failures in videos admin | Videos › Duplicates with channel and confidence filters, cross-channel review, compare, bulk confirmation and Trash. Features › switch. Errors › job details, logs and Retry. |
-| AUN-DUPLICATES: Add Core duplicate-management client and upload fingerprint | Add Rust wire models and clients for every API route, feature read, pagination and jobs. Compute and send the existing initiate fingerprint for single/batch uploads per AlUmmahNowCore #93. No app screen. |
-| AUN-DUPLICATES: Review videos and playlist duplicates in Desktop | Windows and Linux Studio › Content › Duplicates list, compare, bulk confirm and Trash; Studio playlist editor › Find duplicates; Viewer library collections › Remove duplicates. Use Core. |
-| AUN-DUPLICATES: Review videos and playlist duplicates on Android | Studio › Content › Duplicates list, compare, bulk confirm and Trash; Studio playlist editor › Find duplicates; Viewer library collections › Remove duplicates. Use Core. |
-| AUN-DUPLICATES: Review videos and playlist duplicates on Apple | Studio › Content › Duplicates list, compare, bulk confirm and Trash; Studio playlist editor › Find duplicates; Viewer library collections › Remove duplicates. Use Core. |
+| Linear | Story title | Description and screens |
+|---|---|---|
+| [AUN-917](https://linear.app/hamzalabs/issue/AUN-917) | AUN-DUPLICATES: Implement duplicate evidence and management API | Ship indexed storage and backfill, ingest hashing, queues and Errors retry, feature switch, OpenAPI and shared models, permissions, trash lifecycle, data merge and redirects. Verify with local seeded fixtures. |
+| [AUN-918](https://linear.app/hamzalabs/issue/AUN-918) | AUN-DUPLICATES: Review and remove duplicate videos in web Studio | Studio › Content › Duplicates list and filters, comparison, bulk confirmation, trash and restore. Add Find duplicates to the Studio playlist editor. |
+| [AUN-919](https://linear.app/hamzalabs/issue/AUN-919) | AUN-DUPLICATES: Clean up duplicate entries in the web viewer library | Library › personal playlists and Watch later, with a Remove duplicates action, entry comparison and confirmation, queued status and refreshed playlist. |
+| [AUN-920](https://linear.app/hamzalabs/issue/AUN-920) | AUN-DUPLICATES: Review duplicates and job failures in videos admin | Videos › Duplicates with channel and confidence filters, cross-channel review, compare, bulk confirmation and Trash. Features › switch. Errors › job details, logs and Retry. |
+| [AUN-921](https://linear.app/hamzalabs/issue/AUN-921) | AUN-DUPLICATES: Add Core duplicate-management client and upload fingerprint | Add Rust wire models and clients for every API route, feature read, pagination and jobs. Compute and send the existing initiate fingerprint for single/batch uploads per AlUmmahNowCore #93. No app screen. |
+| [AUN-922](https://linear.app/hamzalabs/issue/AUN-922) | AUN-DUPLICATES: Review videos and playlist duplicates in Desktop | Windows and Linux Studio › Content › Duplicates list, compare, bulk confirm and Trash; Studio playlist editor › Find duplicates; Viewer library collections › Remove duplicates. Use Core. |
+| [AUN-923](https://linear.app/hamzalabs/issue/AUN-923) | AUN-DUPLICATES: Review videos and playlist duplicates on Android | Studio › Content › Duplicates list, compare, bulk confirm and Trash; Studio playlist editor › Find duplicates; Viewer library collections › Remove duplicates. Use Core. |
+| [AUN-924](https://linear.app/hamzalabs/issue/AUN-924) | AUN-DUPLICATES: Review videos and playlist duplicates on Apple | Studio › Content › Duplicates list, compare, bulk confirm and Trash; Studio playlist editor › Find duplicates; Viewer library collections › Remove duplicates. Use Core. |
+
+Native tracking: [Core #95](https://github.com/Al-Ummah-Now/AlUmmahNowCore/issues/95), [Desktop #183](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/issues/183), [Android #102](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/102) and [Apple #146](https://github.com/Al-Ummah-Now/AlUmmahNowApple/issues/146).
 
 Land the server story before its consumers. Web Studio and Viewer may share changes in one reviewable PR. Land videos admin in its own PR. Update the epic and registry with merge commits as each lands. Verify exact, near and possible evidence, dismissals, permissions including cross-channel flags, bulk idempotency, stale revisions, redirect visibility, restore and purge, playlist order, and queue retry. Local E2E seeds isolated fixtures and cleans them up on failure too. Test switch off with hidden entry points in both locales and a direct API call returning `feature_off`. Capture and inspect signed-in dark and light frames in English and Arabic, desktop and phone.
 
