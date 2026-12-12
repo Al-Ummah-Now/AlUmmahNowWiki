@@ -15,6 +15,10 @@
 
 Channel Home tab as an owner-curated stack of up to 12 sections, with privacy opt-in for Subscriptions/Liked.
 
+## Channels tab count
+
+The public tabs endpoint counts distinct featured channels and a subscription section with owner consent. It reuses this count in the data centre for up to five minutes. Every read lists the channel’s current R2 section keys and ETags. Adding, editing or removing a section makes the old count ineligible immediately, including a withdrawal of subscription consent. Each API origin and channel has its own entry. The channel visibility check, tab configuration and indexed video, post and playlist counts run on every request.
+
 ## Scope
 
 - Fix the 7 existing types; add Spotlight, Shorts, Live, Created playlists, Featured channels, Community posts

@@ -40,6 +40,12 @@ Every playlist is public (listed and searchable), unlisted (link only: never in 
 
 The Subscriptions feed, the manage page and the side menu are per account: each channel is listed once. **Unsubscribe** on the manage page removes every subscription the account has to that channel. The new-video bell is also per account.
 
+## Social network names
+
+Help search and the Social topic use the anonymous list of networks that a creator can connect. The web worker reuses a successful list for the time left in the API’s five-minute freshness window. A settings change can take that long to appear. A failed read leaves the network names out and the next request can retry.
+
+The Help home renders while search waits for its optional network entries. The Social topic streams its network-specific sections when the list arrives. Other topics skip this request.
+
 ## Pictures and clips
 
 The capture script is `apps/web/e2e/help-capture/capture.help.ts`. It runs in `.github/workflows/help-pictures.yml`:

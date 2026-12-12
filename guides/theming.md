@@ -35,7 +35,7 @@ Each app reads the setting from the admin API's public site-theme endpoint at ru
 | Apple apps | Yes (foundation and first screens) | [Apple#13](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/13), [Apple#14](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/14) |
 | Android and Desktop | Not yet. The native theme registry is an open PR. | [#500](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/500) |
 
-If the read fails, the app renders Fawanees. On www and the CMS, `?theme=<id>` previews a built-in theme on QA, stage and local; production ignores it.
+The videos site shares one theme read across the layouts of a render. A fresh theme lasts 30 seconds. A data centre can serve its last successful theme for up to 24 hours while refreshing it. On a completely cold read, the first render waits up to 500 ms for the upstream result, then renders Fawanees. The same read can finish in the background and populate the cache for later visits. On www and the CMS, `?theme=<id>` previews a built-in theme on QA, stage and local; production ignores it.
 
 www and the CMS don't import the monorepo. Each vendors the compiled theme CSS with `npm run sync:fanous`, pinned to a monorepo commit in its `fanous.lock.json`, and `npm run check:fanous` fails on drift. After a theme change on the monorepo's `main`, both repos need a sync PR.
 
