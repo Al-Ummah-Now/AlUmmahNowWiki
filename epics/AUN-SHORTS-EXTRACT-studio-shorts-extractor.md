@@ -531,6 +531,15 @@ What we avoided: downloading the whole source (SE2) would add the source's full 
 - Admin video page: "Shorts made from this video" (from `short_extractions`) and, on a Short, "Made from <video> at 12:34–14:04".
 - Dead-letter: `al-ummah-now-transcode-dlq`, as every `TRANSCODE_QUEUE` kind.
 
+### 11.1 Shorts jobs page
+
+Videos admin → Operations → **Shorts jobs** (`/operations/shorts-jobs`, AlUmmahNow#2524) lists the exports of this epic beside the Short suggestion runs of AUN-SHORTS-SUGGEST:
+
+- **Numbers for a range**: made, failed, working, cancelled, success rate, usual and average time, failures by reason, and how many came from a suggestion; this month's Shorts made against each creator's tier.
+- **List** by state with counts and a channel filter; **an export's page** shows its part of the video, attempts, the media worker's render ("Cut, waiting for Studio" for a ready render), the Short and the month it counted in, the current attempt's log and **Earlier attempts**. Opening it marks a render that failed or went missing as `render_failed`, so it can be retried.
+- **Retry** (a failed export whose video is still there; the owner's monthly Shorts checked again) and **Cancel** (stops the media worker and deletes an orphaned draft) need `creators:manage` and are audited.
+- **Errors page**: an export that fails for a reason other than the creator's own limits or a cancel is `short-extract:<extractId>` with Retry (`POST /internal/shorts/extracts/retry`); a later success resolves it together with the media worker's `studio-export:<id>`.
+
 ## 12. Tests
 
 - **Unit (shared-types):** `shortExtractSpecSchema` bounds; `framedSize` for 16:9, 4:3, 21:9, 9:16, 1:1, rotated phone video and small sources; `sliceCaptionCues` edge cases; `parseShortQuery` clamping and bad input.

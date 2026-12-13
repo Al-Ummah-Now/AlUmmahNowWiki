@@ -127,6 +127,19 @@ Studio editor "Suggest Shorts"          Phase 2: video ready + transcript ready 
 
 - **Admin → AI → Shorts suggestions** settings: model choice, monthly budget and daily share, auto share, length bounds, the runs list with Retry and Cancel, and the Errors-page items.
 
+#### Shorts jobs page
+
+Videos admin → Operations → **Shorts jobs** (`/operations/shorts-jobs`, AlUmmahNow#2524) shows the runs of this epic next to the Shorts exports of AUN-SHORTS-EXTRACT, without Cloudflare access:
+
+- **Numbers for a range** (day, 7/30/90 days or custom): runs on a press and automatic, success rate (cancelled runs are not failures), usual and average time to ready, AI cost (the `shorts_suggest` row of `ai_usage_daily`, as Costs → AI spend, with the runs' own neurons at the list price under it), minutes read, suggestions per run, the share made into Shorts, failures by reason.
+- **This month's allowances**: suggestion hours (press and auto) and Shorts made against the creator's tier limits.
+- **List** by state with counts, channel filter, 50 per page; each row has the state, reason and the last log line of the current attempt. **A run's page** shows model, prompt version, transcript source, captions job, minutes, suggestions, neurons and cost, the current attempt's log (newest first) and **Earlier attempts** in a side panel.
+- **Retry** (a failed run that is still the video's newest: a free new round, `charge = 0`) and **Cancel** (a working run fails as `cancelled`, its counted minutes go back) need `creators:manage` and are audited.
+- **Errors page**: a run that gives up for a reason someone can act on is `short-suggest:<runId>` with Retry (`POST /internal/shorts/runs/retry`); a later success resolves it.
+- **Logs**: `shorts_job_log` (search migration 0159), up to 100 coded lines per job, written by api-videos and the processor.
+
+Docs: `docs/features/shorts-jobs-admin.md` in the monorepo.
+
 ### 3.4 Not in scope
 
 - **Video frames** (faces, slides, scene cuts). The owner asked for subtitles and audio; frames would add a vision model and its cost. Revisit after Phase 2 with acceptance data.

@@ -2,6 +2,20 @@
   "version": 1,
   "features": [
     {
+      "id": "shorts-jobs-admin",
+      "name": {
+        "en": "Shorts jobs in the videos admin",
+        "ar": "مهام المقاطع القصيرة في لوحة إدارة المرئيات"
+      },
+      "status": "building",
+      "apps": [
+        "videos-admin"
+      ],
+      "wiki": "epics/AUN-SHORTS-SUGGEST-ai-shorts-suggestions.md#shorts-jobs-page",
+      "prs": ["AlUmmahNow#2524"],
+      "note": "Videos admin → Operations → Shorts jobs (/operations/shorts-jobs): Short suggestion runs and Shorts exports with numbers, reasons, logs, Retry and Cancel."
+    },
+    {
       "id": "release-notes",
       "name": {
         "en": "Release notes and reload prompts",
