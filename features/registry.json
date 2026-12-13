@@ -2319,16 +2319,20 @@
         "en": "Dub detection on import",
         "ar": "التعرّف على الدبلجات عند الاستيراد"
       },
-      "status": "building",
+      "status": "live",
       "apps": [
         "native",
-        "videos-admin"
+        "videos-admin",
+        "api"
       ],
       "wiki": "epics/AUN-DUB-DETECT-import-dubs.md",
       "prs": [
-        "AlUmmahNowDesktop#185"
+        "AlUmmahNowDesktop#185",
+        "AlUmmahNowTools#170",
+        "AlUmmahNow#2514",
+        "AlUmmahNow#2515"
       ],
-      "note": "Studio detects language-tagged files beside their main video. Full language-tag support and local-stack verification are pending."
+      "note": "Studio and Tools attach language-tagged files (x.en-US.mp4, x.pt_BR.m4a) beside their main video as audio tracks, with the full language tag."
     },
     {
       "id": "studio-desktop-captions",
