@@ -223,6 +223,34 @@ Ref: [QF FAQ: what attribution or copyright information should I show](https://a
 - **Passage API:** `GET /api/v1/quran/passage` adds `credit` (the short credit and its URL) next to `attribution`.
 - **Native apps** (Apple, Android, Desktop): the short credit shows as caption text; a tappable link in their players is AUN-PLAYER-LINKS phase 4.
 
+## Two tracks per language (owner, 2026-12-13)
+
+In review in [AlUmmahNow#2523](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2523), with the import texts in [AlUmmahNowTools#174](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/174). A video can hold, per language, the creator's captions (a file they uploaded, or one Tools imported) and the machine's (a published transcription or translation, edited or not). Both are kept, and each says where it came from.
+
+| Where | What it shows or picks |
+|---|---|
+| Player caption menu | "English" and "English (auto-translated)" or "English (auto-generated)"; «الإنجليزية» and «الإنجليزية (ترجمة آلية)» or «(تفريغ آلي)» |
+| Studio → Subtitles | Both tracks with their origin («مرفوعة», «ترجمة آلية», «تفريغ آلي»). Either can be deleted or made the default |
+| Anything that picks one track | The creator's: the plain track URL, downloads, transcript search, categorising, Short and title suggestions. A video has one default; a creator's track added beside a default machine track takes it over |
+| `?track=creator` or `?track=machine` | Names one, on read, download, default and delete. Deleting without it while both exist answers 409 `subtitle_track_required` |
+
+**Storage.** No file moved. A language's first track is still `<video>/<lang>.vtt`; the second is `<lang>.creator.vtt` or `<lang>.machine.vtt`. A track from before origins were kept counts as the creator's unless it is marked automatic.
+
+**Publishing** a draft writes the machine track and never replaces an upload.
+
+**Imports** (Tools, for a video that is already on the site):
+
+| The site has | The file |
+|---|---|
+| No captions in that language | Is added |
+| Only a machine track | Is added beside it, as the creator's |
+| The same text | Changes nothing |
+| The creator's own captions, and they differ | Waits in Studio. The creator uses it, keeps the current captions, or downloads it to compare. Viewers see no change until then |
+
+One import waits per language, and the newest wins. A text the creator turned down is not offered again.
+
+**Native apps.** iOS, macOS and Desktop players list both tracks with the API's labels. To follow: the Android player lists one track per language (the creator's), and Desktop Studio's delete and default need to say which track they mean.
+
 ## Decisions and constraints
 
 - [O1](decisions.md#o1-cost-conscious-design): Cost-conscious design (decided)
