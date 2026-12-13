@@ -7,7 +7,7 @@
         "en": "Release notes and reload prompts",
         "ar": "ملاحظات الإصدار وتنبيهات إعادة التحميل"
       },
-      "status": "planned",
+      "status": "building",
       "apps": [
         "videos",
         "videos-admin",
@@ -17,7 +17,8 @@
         "www",
         "cms"
       ],
-      "wiki": "epics/AUN-RELEASE-NOTES-release-notes.md"
+      "wiki": "epics/AUN-RELEASE-NOTES-release-notes.md",
+      "prs": ["AlUmmahNow#2513"]
     },
     {
       "id": "duplicate-management",
