@@ -2,6 +2,20 @@
   "version": 1,
   "features": [
     {
+      "id": "jobs-dashboard",
+      "name": {
+        "en": "Live jobs dashboard in the videos admin",
+        "ar": "لوحة المهام المباشرة في لوحة إدارة المرئيات"
+      },
+      "status": "building",
+      "apps": [
+        "videos-admin"
+      ],
+      "wiki": "epics/AUN-JOBS-DASHBOARD-live-jobs-dashboard.md",
+      "prs": ["AlUmmahNow#2525", "AlUmmahNow#2526", "AlUmmahNow#2527"],
+      "note": "Videos admin → Operations → Jobs (/operations/jobs): every background job in one live list, with totals, 16 pipelines, reasons, logs, Retry and Cancel. Behind two switches that are off by default."
+    },
+    {
       "id": "shorts-jobs-admin",
       "name": {
         "en": "Shorts jobs in the videos admin",

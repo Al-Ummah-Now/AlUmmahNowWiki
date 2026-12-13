@@ -1440,3 +1440,12 @@ See the [epic and API contract](AUN-DUPLICATES-find-and-remove-duplicates.md).
 | DUP-D1 | Keep counters and comments with the original. Duplicate removal uses recoverable trash and transfers only the specified playlist and metadata relationships. | 2026-12-12 |
 | DUP-D2 | Cross-channel video matches are staff review flags only. Bulk removal is limited to exact, same-channel evidence. | 2026-12-12 |
 | DUP-D3 | The duplicates switch defaults off. Every creator and signed-in viewer is eligible while it is enabled. | 2026-12-12 |
+
+## AUN-JOBS-DASHBOARD
+
+See the [epic](AUN-JOBS-DASHBOARD-live-jobs-dashboard.md).
+
+| ID | Decision | Date |
+|---|---|---|
+| JOBS-D1 | Keep sanitized job logs and exports for 30 days after the job finishes. Erase them sooner when a deletion request requires it. | 2026-12-13 |
+| JOBS-D2 | **Retry all failed** works on one selected pipeline at a time in the first release. It is disabled until a pipeline is chosen, and the confirmation shows the count and the pipeline. | 2026-12-13 |
