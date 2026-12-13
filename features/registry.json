@@ -2,6 +2,24 @@
   "version": 1,
   "features": [
     {
+      "id": "release-notes",
+      "name": {
+        "en": "Release notes and reload prompts",
+        "ar": "ملاحظات الإصدار وتنبيهات إعادة التحميل"
+      },
+      "status": "planned",
+      "apps": [
+        "videos",
+        "videos-admin",
+        "auth",
+        "auth-admin",
+        "profile",
+        "www",
+        "cms"
+      ],
+      "wiki": "epics/AUN-RELEASE-NOTES-release-notes.md"
+    },
+    {
       "id": "duplicate-management",
       "name": {
         "en": "Find and remove duplicates",
