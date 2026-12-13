@@ -2314,6 +2314,23 @@
       "note": "Optional (D11): Studio encodes the server's ladder locally and uploads it; the server checks every rung against the source and encodes itself when anything is off."
     },
     {
+      "id": "dub-detection-on-import",
+      "name": {
+        "en": "Dub detection on import",
+        "ar": "التعرّف على الدبلجات عند الاستيراد"
+      },
+      "status": "building",
+      "apps": [
+        "native",
+        "videos-admin"
+      ],
+      "wiki": "epics/AUN-DUB-DETECT-import-dubs.md",
+      "prs": [
+        "AlUmmahNowDesktop#185"
+      ],
+      "note": "Studio detects language-tagged files beside their main video. Full language-tag support and local-stack verification are pending."
+    },
+    {
       "id": "studio-desktop-captions",
       "name": {
         "en": "Desktop Studio: on-device captions and caption editor",
