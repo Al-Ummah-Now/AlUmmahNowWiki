@@ -249,7 +249,7 @@ In review in [AlUmmahNow#2523](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2
 
 One import waits per language, and the newest wins. A text the creator turned down is not offered again.
 
-**Native apps.** iOS, macOS and Desktop players list both tracks with the API's labels. To follow: the Android player lists one track per language (the creator's), and Desktop Studio's delete and default need to say which track they mean.
+**Native apps.** iOS, macOS and Desktop players list both tracks with the API's labels. The Android player listed one track per language; [AlUmmahNowAndroid#104](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/104) lists both. To follow: Desktop Studio's delete and default need to say which track they mean.
 
 ## Decisions and constraints
 

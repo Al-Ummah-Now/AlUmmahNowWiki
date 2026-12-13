@@ -738,9 +738,10 @@
       "wiki": "epics/AUN-CAPTIONS-transcription-translation.md",
       "prs": [
         "AlUmmahNow#2523",
-        "AlUmmahNowTools#174"
+        "AlUmmahNowTools#174",
+        "AlUmmahNowAndroid#104"
       ],
-      "note": "In review. A video holds the creator's captions and the automatic ones per language, each labelled by origin in the player and Studio. The creator's track wins wherever one is picked. A Tools import is added beside an automatic track; when it differs from the creator's own captions it waits in Studio for them to choose. Follow-ups: the Android player lists one track per language, and Desktop Studio deletes and sets the default by language only."
+      "note": "In review. A video holds the creator's captions and the automatic ones per language, each labelled by origin in the player and Studio. The creator's track wins wherever one is picked. A Tools import is added beside an automatic track; when it differs from the creator's own captions it waits in Studio for them to choose. The Android player lists both with AlUmmahNowAndroid#104. Follow-up: Desktop Studio deletes and sets the default by language only."
     },
     {
       "id": "transcript-search",
