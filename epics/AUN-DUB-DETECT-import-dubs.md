@@ -5,7 +5,8 @@
 | | |
 |---|---|
 | **ID** | `AUN-DUB-DETECT` |
-| **Story** | [AUN-929](https://linear.app/hamzalabs/issue/AUN-929/aun-dub-detect-recognize-dubbed-files-in-tools-and-desktop-studio) |
+| **Epic** | [AUN-929](https://linear.app/hamzalabs/issue/AUN-929/aun-dub-detect-recognize-dubbed-files-in-tools-and-desktop-studio) |
+| **Tools story** | [AUN-931](https://linear.app/hamzalabs/issue/AUN-931/recognize-dubbed-files-in-the-tools-desktop-importer) |
 | **Status** | Shipped (v2026.12.13) |
 | **Apps** | Studio Desktop, Admin Tools, videos API |
 | **Owning repos** | AlUmmahNowDesktop, AlUmmahNowTools, AlUmmahNow |
