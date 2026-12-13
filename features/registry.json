@@ -36,6 +36,24 @@
       "wiki": "epics/AUN-DUPLICATES-find-and-remove-duplicates.md"
     },
     {
+      "id": "auth-release-notes",
+      "name": {
+        "en": "Auth release notes and update prompts",
+        "ar": "ملاحظات إصدارات تسجيل الدخول وتنبيهات التحديث"
+      },
+      "status": "building",
+      "apps": [
+        "auth",
+        "profile",
+        "auth-admin"
+      ],
+      "wiki": "epics/AUN-RELEASE-NOTES-release-notes.md",
+      "prs": [
+        "AlUmmahNowAuth#615",
+        "openauth#78"
+      ]
+    },
+    {
       "id": "admin-notifications",
       "name": {
         "en": "Admin notifications",

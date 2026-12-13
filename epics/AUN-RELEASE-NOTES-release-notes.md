@@ -28,7 +28,7 @@ Show releases newest first with product tabs, a Devices platform filter, search 
 
 Each web deployment exposes a small no-store version response. Production uses its release tag. QA and stage use the commit. Check every five minutes while visible, on focus and visibility changes, and when a chunk or asset fails to load. If the deployed version differs, show the same accessible bar in each app.
 
-Reload is explicit. Confirm in-app when there are unsaved changes. Later dismisses the current version for thirty minutes or until another version appears. Admins can open What's new from the bar. Verify English and Arabic, phone and desktop, and Fanous dark and light modes.
+Reload is explicit. Confirm in-app when there are unsaved changes. Later dismisses the current version for thirty minutes or until another version appears. Admins can open What's new from the card. Verify English and Arabic, phone and desktop, and Fanous dark and light modes.
 
 ## Stories
 
@@ -43,3 +43,13 @@ All seven web surfaces use the same copy, timing, placement and theme tokens. On
 Use a solid raised surface, a 1 px border, a soft shadow and a 12 px radius. Show an accent refresh icon with the release message. The actions are Reload (accent primary), What's new (secondary outline, admin only) and Later (text), in that order. Let the actions wrap beneath the message. The card enters with a 150 ms fade and slide, disabled when reduced motion is requested. Use `role="status"` and `aria-live="polite"` without moving focus.
 
 The Arabic release statuses are «منشور»، «تم التراجع عنه»، and «حلّ محله إصدار أحدث». Display each version as a separate left-to-right chip. Name job rows by product and version. Show a localized failure reason, attempt count and next retry time when applicable. Keep the raw English error and URL inside Logs. Give English rollback reasons their own left-to-right line labeled «السبب (بالإنجليزية)». Stack callout actions below their text on phone.
+
+## Auth, Profile and OpenAuth
+
+[AUN-927](https://linear.app/hamzalabs/issue/AUN-927/auth-profile-and-openauth-release-notes-and-reload-prompts) covers these three products. The Auth production release record groups sign-in, Accounts Admin and audit delivery under Auth and assigns Profile changes to Profile. Shared changes appear in both. OpenAuth attaches its own notes after verifying the stable package. A production Auth rollback annotates the release associated with each replaced Worker version.
+
+Accounts Admin keeps release history, indexing jobs, editorial changes and per-admin unread state in D1. **Check now** queues indexing immediately. **Needs action** links to the exhausted jobs, where admins can read the failure log and retry. Older release records are backfilled with the original technical notes. Admins can write or revise the summary and highlights in both languages, and the edit history records the responsible admin.
+
+The shared reload card runs in sign-in, Profile and Accounts Admin. It stays hidden during credential and code entry. Accounts Admin links to the release notes from the card.
+
+Implementation: [Auth PR #615](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/pull/615) and [OpenAuth PR #78](https://github.com/Al-Ummah-Now/openauth/pull/78).
