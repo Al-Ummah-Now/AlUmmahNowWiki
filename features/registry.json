@@ -18,7 +18,7 @@
         "cms"
       ],
       "wiki": "epics/AUN-RELEASE-NOTES-release-notes.md",
-      "prs": ["AlUmmahNow#2513"]
+      "prs": ["AlUmmahNow#2513", "AlUmmahNowAuth#615", "openauth#78", "AlUmmahNowCMS#177", "AlUmmahNowUI#180"]
     },
     {
       "id": "duplicate-management",

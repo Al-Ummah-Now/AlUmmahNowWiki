@@ -16,6 +16,7 @@ What staff do here:
 - Manage the www home timeline, which the CMS publishes to Workers KV ([`docs/FEED.md`](https://github.com/Al-Ummah-Now/AlUmmahNowCMS/blob/main/docs/FEED.md)), and list pages: curated lists and filter pages over the CMS video library ([`docs/specs/WWW-PAGES.md`](https://github.com/Al-Ummah-Now/AlUmmahNowCMS/blob/main/docs/specs/WWW-PAGES.md)).
 - Get AI help that only suggests: translation, SEO copy and a pre-publish check. Translations can be flagged by selection and fixed against a glossary ([`docs/TRANSLATION_FLAGS.md`](https://github.com/Al-Ummah-Now/AlUmmahNowCMS/blob/main/docs/TRANSLATION_FLAGS.md)).
 - Delete safely: deletes are soft, restorable from the Recently deleted screen for 30 days, then purged by a scheduled cleanup. An admin can promote an item to permanent deletion sooner ([`docs/SOFT_DELETE.md`](https://github.com/Al-Ummah-Now/AlUmmahNowCMS/blob/main/docs/SOFT_DELETE.md)). Destructive actions ask in an in-app dialog, never a browser prompt.
+- Track Site and CMS releases on `/releases` ([`docs/RELEASE_NOTES.md`](https://github.com/Al-Ummah-Now/AlUmmahNowCMS/blob/main/docs/RELEASE_NOTES.md), [#177](https://github.com/Al-Ummah-Now/AlUmmahNowCMS/pull/177)): queued D1 indexer over public GitHub Atom feeds and `release-notes.json` assets for both `AlUmmahNowCMS` and `AlUmmahNowUI`, unread nav badge, audited EN/AR summary editing, and a non-blocking new-version reload bar.
 
 Post and page addresses are generated from the title. An Arabic title gets a short English address: the linked English title first, then an AI translation, then transliteration as the fallback. Names follow the platform rule: display name, else first and last name, else email.
 
@@ -115,3 +116,4 @@ Open: 11 issues and one draft PR, the shared nav contract for the header and acc
 | [Release pipeline, tagged releases and skew protection](../epics/AUN-RELEASE-release-pipeline-skew.md) | shipped |
 | [Security audit of the public repos](../epics/CHAT-SECURITY-public-repo-security.md) | shipped |
 | [Single sign-on everywhere and sign-out ends SSO](../epics/CHAT-SSO-sso-everywhere.md) | shipped |
+| [Release notes and web reload prompts](../epics/AUN-RELEASE-NOTES-release-notes.md) | in progress |

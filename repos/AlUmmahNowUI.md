@@ -17,6 +17,7 @@ What it shows:
 - **Search:** a live autocomplete box in the header and a search page over published CMS posts, backed by the CMS search API. Videos are not searched here.
 - **Draft preview** for CMS drafts, uncached and `noindex`.
 - **Contact:** `/{en,ar}/contact` sends the visitor to the videos site's Contact us page.
+- **Release notes & reload bar** ([#180](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/180)): production releases attach `release-notes.json` (product `"www"`) indexed by the CMS admin, and `www` serves an edge-cached `/version.json` powering a non-blocking reload bar (Reload and Later only).
 
 ## Tech stack
 
@@ -118,6 +119,7 @@ Open: 10 issues and one draft PR, the shared nav contract for the header and acc
 | [www home timeline (CMS-managed feed)](../epics/CMS-HOME-TIMELINE-www-home-timeline.md) | shipped |
 | [Themes: Lantern, Zujaj, Nahas, Fawanees, and the theme builder](../epics/AUN-THEMES-themes.md) | in progress |
 | [Release pipeline, tagged releases and skew protection](../epics/AUN-RELEASE-release-pipeline-skew.md) | shipped |
+| [Release notes and web reload prompts](../epics/AUN-RELEASE-NOTES-release-notes.md) | in progress |
 | [Auth v1.0 roadmap: Documentation & developer experience](../epics/AUTH-R4-auth-docs-dx.md) | shipped |
 | [Contact us page and admin inbox](../epics/CHAT-CONTACT-contact-us.md) | shipped |
 | [Security audit of the public repos](../epics/CHAT-SECURITY-public-repo-security.md) | shipped |

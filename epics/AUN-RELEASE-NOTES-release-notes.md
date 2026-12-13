@@ -34,7 +34,7 @@ Reload is explicit. Confirm in-app when there are unsaved changes. Later dismiss
 
 1. Videos release publication, Devices history, admin release notes and notifications, and the reload bar in Videos web and admin.
 2. Auth, Profile and OpenAuth release notes and reload bar.
-3. Public Site and CMS release notes and reload bar.
+3. Public Site and CMS release notes and reload bar (`AlUmmahNowCMS#177`, `AlUmmahNowUI#180`).
 
 ## Shared floating reload card
 
@@ -53,3 +53,23 @@ Accounts Admin keeps release history, indexing jobs, editorial changes and per-a
 The shared reload card runs in sign-in, Profile and Accounts Admin. It stays hidden during credential and code entry. Accounts Admin links to the release notes from the card.
 
 Implementation: [Auth PR #615](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/pull/615) and [OpenAuth PR #78](https://github.com/Al-Ummah-Now/openauth/pull/78).
+
+
+## Story 3: CMS and public site (`www`)
+
+`AlUmmahNowUI` (`apps/www`, `al-ummah-now-www`) serves `www.alummahnow.net`, while `AlUmmahNowCMS` (`al-ummah-now-cms`) serves `cms.alummahnow.net` and the public read API, draft preview, home timeline feed, search and image variants that power `www`.
+
+- **Release CI & rollback (`AlUmmahNowCMS#177`, `AlUmmahNowUI#180`)**:
+  - After production succeeds on a `vYYYY.MM.DD[.N]` tag, `AlUmmahNowCMS` runs `scripts/release/publish-release-notes.ts publish`, splitting merged PRs by area into `"cms"` and `"www"` (shared schema/migrations/feed/blocks/search changes appear in both), and `AlUmmahNowUI` runs `apps/www/scripts/release/publish-release-notes.ts publish` for product `"www"`.
+  - Both attach schema-v1 `release-notes.json` and readable markdown to the tag's GitHub release, redact security fixes to plain copy (`Security fix` / «إصلاح أمني»), and enforce the platform's Arabic copy rules. Production rollbacks mark the release and asset `rolled-back` with the rollback run link.
+- **CMS indexer & storage (`migrations/0030_release_notes.sql`, `src/lib/release-notes/*`)**:
+  - Polls public GitHub Atom feeds (`releases.atom`, plus `tags.atom` on backfill) and public `release-notes.json` assets for both `AlUmmahNowCMS` and `AlUmmahNowUI` with no GitHub API token.
+  - Queued in D1 (`release_index_jobs`) on a 5-minute poll schedule inside the minute cron, with exponential backoff, dead-letter state (`dead`), Overview + `/releases` error banners with Retry, per-job structured logs, and automatic resolution on later success.
+  - Backfills older releases without `release-notes.json` as "Summary not written" (`summary_missing = 1`). Admin summary/highlight edits require both English and Arabic and are audited in `release_note_edits`; technical details stay read-only.
+- **Admin screen & unread badge (`/releases`)**:
+  - Linked from the left nav under **Site → Release notes** with bidirectional links to **Site settings** (`/site`).
+  - Tracks unread releases per staff user in `release_notes_seen` and displays a formatted unread count badge on the nav item until `/releases` is opened.
+  - Supports **All / Site / CMS** tabs, search, `#vYYYY.MM.DD` deep links, **Live / Rolled back / Superseded** status badges, local timestamps with UTC on hover, and LTR-isolated Technical details disclosures.
+- **Web reload card (`CMS` and `www`)**:
+  - Both apps embed build-time `APP_VERSION` (`<meta name="app-version">`) and expose `GET /version.json` (CMS: zero-D1 `no-store`; `www`: zero-KV/CMS `Cache-Control: no-cache`, `Cloudflare-CDN-Cache-Control: public, max-age=60`, `ETag` / `304`).
+  - Clients check every 5 minutes while visible, on focus/`visibilitychange`, and immediately on script/CSS asset load failure, showing the unified `role="status"` bar. Reload confirms in-app when unsaved changes exist. `www` omits **What's new** for public visitors.
