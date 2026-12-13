@@ -1,6 +1,6 @@
 # Release notes and web reload prompts
 
-Epic [AUN-925](https://linear.app/al-ummah-now/issue/AUN-925). Status: in development.
+Epic [AUN-925](https://linear.app/hamzalabs/issue/AUN-925/aun-release-notes-release-notes-in-every-admin-new-version-reload). Status: in development.
 
 ## Product coverage
 
@@ -35,3 +35,11 @@ Reload is explicit. Confirm in-app when there are unsaved changes. Later dismiss
 1. Videos release publication, Devices history, admin release notes and notifications, and the reload bar in Videos web and admin.
 2. Auth, Profile and OpenAuth release notes and reload bar.
 3. Public Site and CMS release notes and reload bar.
+
+## Shared floating reload card
+
+All seven web surfaces use the same copy, timing, placement and theme tokens. On desktop, place the card in the bottom-end corner, 16 px from both edges, with a maximum width of 420 px. On phone, leave 12 px on each side and place it above the bottom navigation and safe area. Keep the page's primary action accessible.
+
+Use a solid raised surface, a 1 px border, a soft shadow and a 12 px radius. Show an accent refresh icon with the release message. The actions are Reload (accent primary), What's new (secondary outline, admin only) and Later (text), in that order. Let the actions wrap beneath the message. The card enters with a 150 ms fade and slide, disabled when reduced motion is requested. Use `role="status"` and `aria-live="polite"` without moving focus.
+
+The Arabic release statuses are «منشور»، «تم التراجع عنه»، and «حلّ محله إصدار أحدث». Display each version as a separate left-to-right chip. Name job rows by product and version. Show a localized failure reason, attempt count and next retry time when applicable. Keep the raw English error and URL inside Logs. Give English rollback reasons their own left-to-right line labeled «السبب (بالإنجليزية)». Stack callout actions below their text on phone.
