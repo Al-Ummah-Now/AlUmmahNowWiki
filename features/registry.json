@@ -2326,6 +2326,10 @@
         "api"
       ],
       "wiki": "epics/AUN-DUB-DETECT-import-dubs.md",
+      "release": {
+        "repo": "AlUmmahNow",
+        "tag": "v2026.12.13"
+      },
       "prs": [
         "AlUmmahNowDesktop#185",
         "AlUmmahNowTools#170",
