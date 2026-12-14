@@ -46,27 +46,46 @@ jobs:
 
       - name: Restore lychee cache
         if: steps.files.outputs.inputs != ''
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .lycheecache
-          key: lychee-${{ github.ref_name }}-${{ github.run_id }}
-          restore-keys: lychee-
+          key: lychee-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lychee-${{ github.ref_name }}-
+            lychee-main-
+
+      - name: Configure GitHub API auth for lychee
+        if: steps.files.outputs.inputs != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          umask 077
+          if [ -n "${GITHUB_TOKEN:-}" ]; then
+            cat > "$RUNNER_TEMP/lychee-auth.toml" <<EOF
+          [hosts."api.github.com"]
+          headers = { Authorization = "Bearer ${GITHUB_TOKEN}", Accept = "application/vnd.github+json" }
+          EOF
+          else
+            : > "$RUNNER_TEMP/lychee-auth.toml"
+          fi
 
       - name: Check Markdown links
         if: steps.files.outputs.inputs != ''
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
-            --no-progress
+            --config lychee.toml
+            --config '${{ runner.temp }}/lychee-auth.toml'
             --cache
-            --max-cache-age 1d
-            --max-concurrency 8
-            --max-retries 3
-            --retry-wait-time 5
-            --accept 200,206,429
-            --exclude '^(admin|badge):'
             ${{ steps.files.outputs.inputs }}
           fail: true
           failIfEmpty: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Save lychee cache
+        if: (success() || failure()) && steps.files.outputs.inputs != '' && hashFiles('.lycheecache') != ''
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
