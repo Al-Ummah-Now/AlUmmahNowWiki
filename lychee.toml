@@ -1,0 +1,48 @@
+# Shared lychee configuration for local runs and .github/workflows/links.yml.
+# In CI, links.yml layers a second config with the api.github.com Bearer token
+# from GITHUB_TOKEN so GitHub API requests are authenticated without leaking
+# the token to third-party hosts.
+
+no_progress = true
+host_stats = true
+max_cache_age = "3d"
+cache_exclude_status = "429"
+max_concurrency = 16
+max_retries = 3
+retry_wait_time = 5
+accept = ["200", "206", "429"]
+exclude = ["^(admin|badge):"]
+
+# lychee only uses GITHUB_TOKEN as a fallback for repo-root/private URLs; by
+# default it sends unauthenticated HTML GET requests to github.com. With 2,100+
+# github.com links in the wiki, cold/expired cache runs trigger GitHub's web
+# rate limits (10 req/min on /search, hourly Retry-After: 3600 on heavy bursts)
+# and stall the entire github.com host pool at 1 request per minute per slot.
+#
+# Remap static file views to raw.githubusercontent.com (CDN), structured repo
+# resources (issues, trees, tags, commits, Al-Ummah-Now repo roots) to
+# api.github.com (authenticated in CI, ~450 URLs — comfortably within
+# GITHUB_TOKEN's 1,000 req/hr quota), and repo-scoped /search PR queries to the
+# repo's /pulls?q= view.
+remap = [
+  '^https://github\.com/([^/]+)/([^/]+)/blob/([^#?]+)(?:[?#].*)?$ https://raw.githubusercontent.com/$1/$2/$3',
+  '^https://github\.com/([^/]+)/([^/]+)/issues/(\d+)(?:[?#].*)?$ https://api.github.com/repos/$1/$2/issues/$3',
+  '^https://github\.com/([^/]+)/([^/]+)/tree/([^/#?]+)/([^#?]+?)/?(?:[?#].*)?$ https://api.github.com/repos/$1/$2/contents/$4?ref=$3',
+  '^https://github\.com/([^/]+)/([^/]+)/tree/([^/#?]+)/?(?:[?#].*)?$ https://api.github.com/repos/$1/$2/contents?ref=$3',
+  '^https://github\.com/([^/]+)/([^/]+)/releases/tag/([^/#?]+)(?:[?#].*)?$ https://api.github.com/repos/$1/$2/git/ref/tags/$3',
+  '^https://github\.com/([^/]+)/([^/]+)/commit/([0-9a-fA-F]+)(?:[?#].*)?$ https://api.github.com/repos/$1/$2/commits/$3',
+  '^https://github\.com/(Al-Ummah-Now)/([^/#?]+)/?$ https://api.github.com/repos/$1/$2',
+  '^https://github\.com/search\?q=repo%3A([^+%&]+)%2F([^+%&]+)\+([^&]+)&type=pullrequests$ https://github.com/$1/$2/pulls?q=$3',
+]
+
+[hosts."github.com"]
+concurrency = 8
+request_interval = "50ms"
+
+[hosts."api.github.com"]
+concurrency = 4
+request_interval = "150ms"
+
+[hosts."raw.githubusercontent.com"]
+concurrency = 16
+request_interval = "0"
