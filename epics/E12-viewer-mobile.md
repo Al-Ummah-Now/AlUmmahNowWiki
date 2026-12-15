@@ -7,7 +7,7 @@
 | **ID** | `E12` |
 | **Owning repos** | [AlUmmahNowApple](../repos/AlUmmahNowApple.md), [AlUmmahNowAndroid](../repos/AlUmmahNowAndroid.md) |
 | **Status** | **in progress** |
-| **Last updated** | 2026-11-21 |
+| **Last updated** | 2026-12-15 |
 
 > iOS/iPadOS viewer (Apple step 3) and Android phone/tablet viewer (Android step 3, PR #4) merged; sign-in waits on Epic 9 native clients.
 
@@ -28,12 +28,12 @@ Native viewer apps at parity with the core web experience plus mobile strengths.
 | 12.3 | Watch page (autoplay off by default) | In Progress — both cross-checks agree: Android WatchScreen.kt:103-116 sets playWhenReady=true when a video loads, violating EPICS.md:266-270 autoplay-off acceptance.; WatchScreen.kt PlayVideoEffect sets playWhenReady=true (autoplay ON), and the spec's watch ACs (subscribe, like, playlist, share, comments) are absent — acceptance not met. |
 | 12.4 | Lamahat (short reflections) |  |
 | 12.5 | Subscriptions feed |  |
-| 12.6 | Library |  |
+| 12.6 | Library | In review (Android): history (pause, remove, clear all), liked videos, Watch later, playlists and subscriptions in You, AlUmmahNowAndroid#111. See [Signed-in Android viewer](#signed-in-android-viewer) |
 | 12.7 | Search (Arabic diacritics-insensitive) | In Progress — both audits agree: AlUmmahNowCore#24 (merged): search suggestions, grouping, recent searches and Arabic normalisation; AlUmmahNowApple issue #15 and AlUmmahNowAndroid issue #6 (open): native search UI; AlUmmahNowCore#24; AlUmmahNowApple Packages/AUNCoreKit/Sources/AUNCoreKit/CoreSearchService.swift |
 | 12.8 | Channel page |  |
-| 12.9 | Community posts |  |
-| 12.10 | Comments |  |
-| 12.11 | Profile & accounts (incl. deletion 9.7) | In Progress — split one step: partially built, acceptance not fully met: Kimi: Android AppContainer.kt:13-16 installs GuestOnlyAuthBridge and Apple viewer has no account UI; Core/Desktop auth does not complete the mobile story.; GLM: aun-auth (Core#14) is built and used by mobile Studio, but neither mobile viewer signs in and #433 (deletion orchestration) is open. |
+| 12.9 | Community posts | In review (Android): posts open in the app; like, vote in polls, comment and report, AlUmmahNowAndroid#117 |
+| 12.10 | Comments | In review (Android): read, write and reply; like; edit and delete your own; report; block, with Terms before the first post, AlUmmahNowAndroid#115 |
+| 12.11 | Profile & accounts (incl. deletion 9.7) | In review (Android): native PKCE sign-in with the shared account session, the account sheet (Edit profile, Privacy & data, Sign out, Delete account), AlUmmahNowAndroid#109 and #120. The Apple viewer is still guest-only. Earlier audit: In Progress — split one step: partially built, acceptance not fully met: Kimi: Android AppContainer.kt:13-16 installs GuestOnlyAuthBridge and Apple viewer has no account UI; Core/Desktop auth does not complete the mobile story.; GLM: aun-auth (Core#14) is built and used by mobile Studio, but neither mobile viewer signs in and #433 (deletion orchestration) is open. |
 | 12.12 | Tablet & foldable layouts | Done — both cross-checks agree: Android WatchScreen.kt:157-177 implements expanded-width two-pane watch and Apple#4 supplies the iPadOS viewer.; Android#4: "Two-pane layout on expanded widths (tablets, unfolded foldables)" with a phone+tablet en/ar screenshot matrix; Apple#4 covers iOS+iPadOS. |
 | 12.13 | Widgets & shortcuts |  |
 | 12.14 | Deep links | In Progress — both cross-checks agree: Apple AppLink.swift and ViewerRootIOS.swift route video links, but ViewerBootstrap.swift:15-22 says playlists/posts/channels have no screen and Android routing is absent.; AASA + assetlinks.json verification shipped (#411 closed), but in-app deep-link routing is open (Apple#6). |
@@ -68,6 +68,33 @@ GitHub issues and PRs that name this epic (org-wide sweep, 2026-11-10):
 - **E12 / Profile & accounts (incl. deletion 9.7) (AUN-300): In Progress** — split one step: partially built, acceptance not fully met: Kimi: Android AppContainer.kt:13-16 installs GuestOnlyAuthBridge and Apple viewer has no account UI; Core/Desktop auth does not complete the mobile story.; GLM: aun-auth (Core#14) is built and used by mobile Studio, but neither mobile viewer signs in and #433 (deletion orchestration) is open.
 - **E12 / Tablet & foldable layouts (AUN-301): Done** — both cross-checks agree: Android WatchScreen.kt:157-177 implements expanded-width two-pane watch and Apple#4 supplies the iPadOS viewer.; Android#4: "Two-pane layout on expanded widths (tablets, unfolded foldables)" with a phone+tablet en/ar screenshot matrix; Apple#4 covers iOS+iPadOS.
 - **E12 / Deep links (AUN-303): In Progress** — both cross-checks agree: Apple AppLink.swift and ViewerRootIOS.swift route video links, but ViewerBootstrap.swift:15-22 says playlists/posts/channels have no screen and Android routing is absent.; AASA + assetlinks.json verification shipped (#411 closed), but in-app deep-link routing is open (Apple#6).
+## Signed-in Android viewer
+
+Built 2026-12-15 as a stacked set of PRs in AlUmmahNowAndroid. Merge them in order; none is merged yet. The phone and tablet viewer (`net.alummahnow.app`) now signs in and does what a signed-in viewer does on the website.
+
+| PR | What |
+|---|---|
+| [#109](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/109) | Sign-in: native PKCE in a Custom Tab with the same account session as Studio (shared in `core-bridge`), no web view and no shared secret. The account sheet has the avatar, name, Sign out and Delete account (Studio's deletion flow). Includes an instrumented QA sign-in test |
+| [#111](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/111) | Subscribe and the bell, like, save to Watch later and playlists, watch history, the You library, and notifications |
+| [#115](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/115) | Comments and replies: write, like, edit and delete your own, report, block. The Terms come before the first comment, chat message or post |
+| [#116](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/116) | Live chat sending with the web's rules (slow mode, bans), and moderator actions for channel moderators |
+| [#117](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/117) | Community posts in the app: read, like, vote, comment, report |
+| [#120](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/120) | Edit profile (names and bio in English and Arabic, timezone, profile and cover photos cropped on the device) and Privacy & data (diagnostics switch, download your data, delete your data) |
+
+Rules:
+- **TV stays guest.**
+- The Terms are accepted per account before the first user-generated content, as Play's UGC policy needs.
+- Every web action is listed in the PRs with ✅, or ↗ where it still opens on the website (channel pages, articles, card sets and link posts).
+
+Store answers:
+- The viewer's content rating now answers "Users interact: Yes".
+- Data safety declares Name, Photos (avatar and cover), user-generated content, and the opt-in crash logs and diagnostics.
+- Account creation is "Username and password" plus "Username and other authentication".
+- Delete-account URL: `https://profile.auth.alummahnow.net/delete-account`. Delete-data URL: `https://videos.alummahnow.net/en/settings/privacy`.
+- The same opt-in telemetry is not yet declared for TV, Studio and Admin: [AlUmmahNowAndroid#119](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/119).
+
+The Apple viewer still runs with `GuestAuthSession` (`Apps/ViewerIOS/App.swift`), so it is guest-only.
+
 ## Open questions
 
 - None recorded in the sources.

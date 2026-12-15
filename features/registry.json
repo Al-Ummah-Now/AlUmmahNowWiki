@@ -3416,6 +3416,25 @@
       "apps": ["api"],
       "wiki": "guides/video-delivery.md",
       "note": "Every transcoded video stores each rendition as one byte-range stream.mp4 whatever its length; files above 1 GiB go to R2 as multipart uploads in 512 MiB parts, aborted on failure. Long videos no longer fall back to one object per 6 s segment, which cuts R2 Class A writes for a long video from thousands to a few dozen. Pre-encoded stream.mp4 files may be up to 40 GiB. Existing segment-layout videos are kept as they are."
+    },
+    {
+      "id": "android-viewer-signed-in",
+      "name": {
+        "en": "Signed-in Android viewer: account, library, comments, chat, posts, profile and privacy",
+        "ar": "المشاهد المسجَّل في تطبيق أندرويد: الحساب والمكتبة والتعليقات والمحادثة والمنشورات والملف الشخصي والخصوصية"
+      },
+      "status": "building",
+      "apps": ["native"],
+      "wiki": "epics/E12-viewer-mobile.md#signed-in-android-viewer",
+      "prs": [
+        "AlUmmahNowAndroid#109",
+        "AlUmmahNowAndroid#111",
+        "AlUmmahNowAndroid#115",
+        "AlUmmahNowAndroid#116",
+        "AlUmmahNowAndroid#117",
+        "AlUmmahNowAndroid#120"
+      ],
+      "note": "A stack of six draft PRs, merged in order. Native PKCE sign-in with Studio's session; the website's signed-in actions in the app (subscribe, likes, playlists, history, notifications, comments, live chat, community posts, Edit profile, Privacy & data). TV stays guest; the Apple viewer is still guest-only. TV, Studio and Admin data safety for opt-in telemetry: AlUmmahNowAndroid#119."
     }
   ]
 }
