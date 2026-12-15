@@ -91,7 +91,7 @@ Store answers:
 - Data safety declares Name, Photos (avatar and cover), user-generated content, and the opt-in crash logs and diagnostics.
 - Account creation is "Username and password" plus "Username and other authentication".
 - Delete-account URL: `https://profile.auth.alummahnow.net/delete-account`. Delete-data URL: `https://videos.alummahnow.net/en/settings/privacy`.
-- The same opt-in telemetry is not yet declared for TV, Studio and Admin: [AlUmmahNowAndroid#119](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/119).
+- The same opt-in crash logs and diagnostics are declared for TV, Studio and Admin too, so TV now answers Yes to collecting data (#120, closing [AlUmmahNowAndroid#119](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/119)).
 
 The Apple viewer still runs with `GuestAuthSession` (`Apps/ViewerIOS/App.swift`), so it is guest-only.
 
