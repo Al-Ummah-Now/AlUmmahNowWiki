@@ -3434,7 +3434,7 @@
         "AlUmmahNowAndroid#117",
         "AlUmmahNowAndroid#120"
       ],
-      "note": "A stack of six draft PRs, merged in order. Native PKCE sign-in with Studio's session; the website's signed-in actions in the app (subscribe, likes, playlists, history, notifications, comments, live chat, community posts, Edit profile, Privacy & data). TV stays guest; the Apple viewer is still guest-only. TV, Studio and Admin data safety for opt-in telemetry: AlUmmahNowAndroid#119."
+      "note": "A stack of six draft PRs, merged in order. Native PKCE sign-in with Studio's session; the website's signed-in actions in the app (subscribe, likes, playlists, history, notifications, comments, live chat, community posts, Edit profile, Privacy & data). TV stays guest; the Apple viewer is still guest-only. #120 also declares the opt-in crash logs and diagnostics for TV, Studio and Admin (AlUmmahNowAndroid#119)."
     }
   ]
 }
