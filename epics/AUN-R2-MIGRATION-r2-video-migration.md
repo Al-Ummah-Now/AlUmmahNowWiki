@@ -20,6 +20,7 @@ Infrastructure, transcoding into R2 and migration off Bunny, including the legac
 - Cache-everything rule, Smart Tiered Cache, custom media hostname (see [D2](D2-video-delivery.md)): **done**, applied as code by releases
 - Transcoder on Cloudflare Containers (`apps/media`): **done** ([#893](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/893))
 - Dual write beside Bunny, playback switch with fallback to Bunny, QoE per source, daily cost inputs, Delivery comparison page: **done** ([#894](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/894), [#895](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/895), [#896](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/896), [#897](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/897))
+- One file per rendition at any length: files above 1 GiB go to R2 as multipart uploads (512 MiB parts, aborted on failure, no orphan parts), so long videos no longer fall back to one object per 6 s segment: **in review** ([#2554](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2554))
 - Keep our own originals; transcodes start at upload: **done** ([#972](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/972))
 - API picks the source and returns one URL: **done** ([#1013](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1013))
 - Release gate for R2 delivery: **done** ([#1016](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1016))
