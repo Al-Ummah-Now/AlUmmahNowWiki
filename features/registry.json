@@ -20,6 +20,20 @@
       "note": "Studio → Content → Videos: one Filter menu (All by default, every status with counts, Needs attention, Recently deleted, Visibility, Type, Duration, Uploaded, Category, Language, Has duplicates, Has title suggestion), removable chips, Clear all, a separate sort, a phone Filters (n) sheet. The native Studio apps follow docs/studio/VIDEO-FILTERS.md."
     },
     {
+      "id": "studio-upload-again",
+      "name": {
+        "en": "Upload again for failed videos in every Studio",
+        "ar": "الرفع مرة أخرى للمرئيات التي تعثّر رفعها، في كل استوديو"
+      },
+      "status": "building",
+      "apps": [
+        "native"
+      ],
+      "wiki": "epics/AUN-STUDIO-REUPLOAD-upload-again-failed-videos.md",
+      "prs": ["AlUmmahNowDesktop#200", "AlUmmahNowAndroid#113", "AlUmmahNowApple#159"],
+      "note": "A failed upload's file goes back into the same video through upload/resume. Desktop finds it by name in a folder; Android and Apple say what to look for, check the picked file's name and size and warn (never block); iPad and Mac also search a folder. One Arabic-aware matcher, ported with the same tests."
+    },
+    {
       "id": "jobs-dashboard",
       "name": {
         "en": "Live jobs dashboard in the videos admin",
