@@ -15,7 +15,7 @@ Owner decision, 2026-11-13: short links **redirect** to the real pages, and ever
 
 | Link | Opens |
 |---|---|
-| `alummahnow.link/v/<videoId>` | the watch page. Shorts go to `/shorts/<id>` once that route is live ([#1185](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1185)); the site redirects them there anyway |
+| `alummahnow.link/v/<videoId>` | the watch page; a Short goes straight to `/shorts/<id>` (since [#2561](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2561)) |
 | `alummahnow.link/s/<videoId>` | the Short |
 | `alummahnow.link/@<handle>` | the channel, by handle |
 | `alummahnow.link/c/<channelId>` | the channel: its `@handle` page when it has one, else `/channels/<id>` ([#2561](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2561)) |
