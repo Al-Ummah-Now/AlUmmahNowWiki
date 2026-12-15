@@ -62,6 +62,33 @@ Each PR targets main in the order above and includes focused tests and English/A
 
 Open **Studio → Content → Videos → Edit video timeline**. Trim a clip, split at the playhead, cut a range, join consecutive clips from the same source, move clips, or append a ready video from the channel. Undo and Redo apply to timeline edits and title changes. The source resolver at `GET /api/studio/projects/:videoId/sources/:sourceId` checks channel access. Studio can preview the retained source after a replacement, and Restore original media remains available while working on a newer edit. [AlUmmahNow#2304](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2304)
 
+## Filtering the Videos list (owner 2026-12-15)
+
+**Studio → Content → Videos** has one filter bar, built on YouTube Studio's model. It replaces the
+status row and the row of dropdowns.
+
+- **Filter** opens one menu. Status comes first: **All** (the default, with a count), each status,
+  **Needs attention**, and **Recently deleted**. Then Visibility, Type, Duration, **Uploaded** (last 7,
+  30 or 90 days, or the last year), Category, Language, **Has duplicates** (with a count) and Has title
+  suggestion.
+- Only the filters that are set show, as chips. A chip reopens its choices, and × removes it.
+  **Clear all** appears while anything is set. Picking the chosen value again turns it off. Sort is a
+  separate control. The URL keeps every choice.
+- On a phone, the bar is the search box and one **Filters (n)** button. The sheet holds status,
+  filters and sort.
+- **Needs attention** lists every video with a problem the creator can fix. Each row has one chip per
+  reason, and each chip links to the fix. The reasons are: processing failed, not approved, stuck
+  processing, playback problem, captions failed, needs a title, no thumbnail, check thumbnail, and
+  possible duplicate. Duplicate rows open that group's comparison in Studio → Duplicates.
+- API: `GET /api/channels/:id/content` with `status=all|…|needs_attention`, `duplicates=true` and
+  `uploaded=`. A request without `status` is still Published, for older clients. The summary counts
+  add `all`, `needs_attention` and `duplicates`. Everything is read from the D1 index through
+  indexes and triggers (migration `search/0164_studio_attention.sql`).
+
+The spec the native Studio apps follow (Apple, Android, Desktop) is
+[docs/studio/VIDEO-FILTERS.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/fix/studio-filter-selected-state/docs/studio/VIDEO-FILTERS.md).
+[AlUmmahNow#2560](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2560)
+
 ## Replacing suggested titles in bulk
 
 Use **Has title suggestion** to filter the Videos list, then select individual videos or choose **Select all with suggestions**. **Replace titles with suggestions** shows the current and suggested titles by language before confirmation. Rows with a creator-set title require a separate opt-in, and selections with no stored suggestion count as skipped.
