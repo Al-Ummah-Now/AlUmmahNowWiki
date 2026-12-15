@@ -2,6 +2,24 @@
   "version": 1,
   "features": [
     {
+      "id": "studio-video-filters",
+      "name": {
+        "en": "One filter bar and Needs attention in Studio Videos",
+        "ar": "شريط تصفية واحد وقائمة تحتاج إلى انتباه في مرئيات الاستوديو"
+      },
+      "status": "building",
+      "apps": [
+        "videos",
+        "api",
+        "native"
+      ],
+      "wiki": "epics/AUN-CREATOR-STUDIO-web-creator-studio.md#filtering-the-videos-list-owner-2026-12-15",
+      "prs": [
+        "AlUmmahNow#2560"
+      ],
+      "note": "Studio → Content → Videos: one Filter menu (All by default, every status with counts, Needs attention, Recently deleted, Visibility, Type, Duration, Uploaded, Category, Language, Has duplicates, Has title suggestion), removable chips, Clear all, a separate sort, a phone Filters (n) sheet. The native Studio apps follow docs/studio/VIDEO-FILTERS.md."
+    },
+    {
       "id": "jobs-dashboard",
       "name": {
         "en": "Live jobs dashboard in the videos admin",
