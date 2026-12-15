@@ -30,7 +30,7 @@ A viewer can block a channel, or a person who has no channel, **for themselves**
 
 | Viewer | Storage |
 |---|---|
-| Signed in | On the account: search D1 `viewer_blocks` (migration 0164), so blocks follow the account across devices. The web's root layout reads the list on the server for every page and hands it to the client, and keeps a per-account cache in localStorage for names |
+| Signed in | On the account: search D1 `viewer_blocks` (migration 0165), so blocks follow the account across devices. The web's root layout reads the list on the server for every page and hands it to the client, and keeps a per-account cache in localStorage for names |
 | Signed out | The device: web localStorage `aun:viewer-blocks:v1` (with names), mirrored in the `aun_vb` cookie (ids only, at most 50) that the server renders from. A head script reloads the page once, hidden, before anything paints, only when the device has blocks and the cookie is missing or stale (it differs from the value the site last wrote, kept in localStorage `aun:viewer-blocks:cookie`). A visitor with no blocks never reloads; the script records what it wrote first, so it cannot loop, and stops when cookies are blocked. Each entry keeps its name in English and Arabic, and the signed-out Settings list reads current names (localized) and avatars from `POST /api/blocked-channels/details`, so it reads in the page's language; a letter avatar takes the first letter of the name shown. At sign-in the list is merged into the account and cleared from the device |
 
 `viewer_blocks(user_id, kind 'channel'|'user', target_id, created_at)`, primary key `(user_id, kind, target_id)`, indexed by `(user_id, created_at)` and `(kind, target_id)`.
