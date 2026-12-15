@@ -106,10 +106,21 @@ Each R2 rendition also has one progressive MP4, `pub/<id>/<rev>/video.mp4` (a st
 Since ENCODE_LADDER v3 ([#2401](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2401)), the transcoder writes:
 
 - **Rungs 360p, 720p and 1080p**, never above the source. 480p was dropped.
-- **One file per rung.** Each rung is `<rung>/index.m3u8` plus one byte-range fMP4, `<rung>/stream.mp4` (`EXT-X-BYTERANGE`), instead of an init file and one file per 6 s segment. A rung that would be over 4 GiB (one R2 upload) falls back to init + segments.
+- **One file per rung, whatever the length.** Each rung is `<rung>/index.m3u8` plus one byte-range fMP4, `<rung>/stream.mp4` (`EXT-X-BYTERANGE`), instead of an init file and one file per 6 s segment. Until [#2554](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2554), a rung that could pass 4 GiB (one R2 upload; about 1 h 49 min at 1080p) fell back to init + segments. Now a file above 1 GiB goes to R2 in parts: see [Multipart uploads](#multipart-uploads).
 - **One shared audio rendition.** The rungs are video only. The sound is encoded once, as `audio/index.m3u8` plus `audio/stream.mp4` (AAC stereo, 128 kb/s), and every rung points at it with `#EXT-X-MEDIA TYPE=AUDIO,GROUP-ID="aud"`. Each rung's `BANDWIDTH` in the master includes the audio.
 
 Older renditions (init + segments, sound in every rung, 480p) keep playing unchanged.
+
+### Multipart uploads
+
+The transcoder (`apps/media/container/multipart.mjs`) sends a file above 1 GiB through the media Worker as an R2 multipart upload in 512 MiB parts, the last one shorter ([#2554](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2554)). The steps are create, one PUT per part, then complete. The Worker side is `apps/media/src/multipart.ts`.
+
+- **Retries.** Each step is retried on its own, so a failed part is resent alone, not the whole file.
+- **No leftovers.** When the upload finally fails, the container aborts it. Abort is free in R2. The Transcoder also records every upload it opens and aborts any still open when the attempt ends, so a container that dies mid-upload leaves no parts behind.
+- **Job retries.** A retried job encodes again and starts a new upload. The queue's retry, backoff, DLQ and Errors page rules are unchanged.
+- **Failure details.** A failure carries where the upload stopped: the file, parts sent of all, the part that failed, and whether it was aborted. It shows as "Upload in parts" in the video's Delivery failure details and on the Errors page item.
+- **Existing videos.** Videos already stored with segment files keep them and keep playing. Nothing is rewritten.
+- **Checked past 4 GiB.** A 6 h 20 min, 6.85 GB rendition has 1,417 segments past 4 GiB. Its byte ranges tile the file, its last 40 s decode through the media Worker's range reads, and it uploads as 13 parts, 15 Class A operations.
 
 ### Pre-encoded uploads (D11)
 
@@ -117,7 +128,7 @@ Renditions encoded on the creator's computer (Desktop Studio, Tools) are accepte
 
 - **What the server checks.** It checks the single-file layout as strictly as the segment layout:
   - the playlist's byte ranges start at 0, follow each other with no gap or overlap, and end at the file's last byte (`byte_ranges`);
-  - no file is over 4 GiB (`file_too_large`);
+  - no file is over 40 GiB, the whole upload's own bound (`file_too_large`; 4 GiB before [#2554](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2554));
   - every rung is video only, and the audio rendition is AAC stereo with no video, within its bitrate;
   - the codecs, durations, keyframes, bitrates, colours and the ladder match;
   - the pictures and the sound match the original.

@@ -3372,6 +3372,15 @@
       "prs": ["AlUmmahNow#2545", "AlUmmahNow#2546", "AlUmmahNowCore#97"],
       "apps": ["videos", "api", "native"],
       "wiki": "epics/AUN-PLAYLIST-SUGGEST-suggested-playlists.md"
+    },
+    {
+      "id": "single-file-renditions-any-length",
+      "name": { "en": "One file per video quality at any length", "ar": "ملف واحد لكل جودة مرئي مهما طال" },
+      "status": "building",
+      "prs": ["AlUmmahNow#2554"],
+      "apps": ["api"],
+      "wiki": "guides/video-delivery.md",
+      "note": "Every transcoded video stores each rendition as one byte-range stream.mp4 whatever its length; files above 1 GiB go to R2 as multipart uploads in 512 MiB parts, aborted on failure. Long videos no longer fall back to one object per 6 s segment, which cuts R2 Class A writes for a long video from thousands to a few dozen. Pre-encoded stream.mp4 files may be up to 40 GiB. Existing segment-layout videos are kept as they are."
     }
   ]
 }
