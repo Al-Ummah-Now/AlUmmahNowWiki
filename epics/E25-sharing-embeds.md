@@ -39,6 +39,15 @@ Every video is shareable and embeddable with the Al Ummah Now player.
 - The embed player fills the host's frame and fits the video inside it at its own ratio, on the night colour. The control bar (one row) and the progress bar run across the frame's full width at its bottom, as YouTube does for vertical videos in a landscape player. "Watch on" sits in the frame's corner and shows its icon alone when it would cover the picture or the frame is under 480px wide. Cause and before/after: [AlUmmahNow#1121](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1121) (a Short in X's card had its controls wrapped onto 2–3 rows inside a ~160–250px box).
 - Social cards declare the video's own ratio: a Short is 413x720 in `og:video` and `twitter:player`, and 367x640 in oEmbed. X still draws its player card landscape, so on X a Short is pillarboxed in the card. A re-share may show X's cached card for up to about a week.
 
+## Videos inside X posts: a stable MP4 (2026-12-15)
+
+X plays a video inside a post only from `twitter:player:stream`, a direct MP4 it can fetch. Many public videos had no such file: a Bunny video's MP4 needs a signed URL that expires, and an R2 rendition only has an MP4 once it is remuxed ([AlUmmahNow#2562](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2562)).
+
+- **One stable URL per video.** The player card's stream is `https://videos.alummahnow.net/media/v/<id>.mp4`. The web forwards it to the videos API (`GET /api/v1/videos/:id/x-stream`), which answers 302 to the R2 MP4 or a freshly signed Bunny MP4, or 404 while the file is made. A 404 queues a remux of the existing rendition (no new encode), at most once per video every 6 hours.
+- **Admin action, not a script.** Super admins fill the gaps in **Videos admin → Media pipeline → Progressive MP4s**: "Make missing MP4s (most viewed first)" pages through public videos by views and queues one remux job per video without an MP4 on the media queue (retries with backoff, then the dead-letter queue). Pressing it twice is safe: a running run is reused, and a video already claimed by a run, the X stream or Retry is counted as queued earlier, never queued twice. The tab shows looked at, queued, done, failed and waiting, refreshed every 10 seconds while it runs. Admins without the super admin role don't see the tab.
+- **Failures on the Errors page.** A remux that gives up is a needs-action item (`media-mp4:<id>`); the run's failed list links to it, and **Retry** there makes the MP4 again. When it works the video moves to Done in the run.
+- **Scripts are for QA and stage.** `scripts/release/mp4-backfill.ts` takes `--env qa|stage` only; production runs through the admin action. Runbook: `docs/media-delivery/RUNBOOK.md`.
+
 ## Decisions and constraints
 
 - [E1](decisions.md#e1-embed-host-domain): Embed host domain (deferred)

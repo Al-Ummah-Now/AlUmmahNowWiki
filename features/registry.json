@@ -366,6 +366,23 @@
       ]
     },
     {
+      "id": "x-inline-mp4",
+      "name": {
+        "en": "Videos play inside X posts (stable MP4 link)",
+        "ar": "تشغيل المرئيات داخل منشورات إكس (رابط MP4 ثابت)"
+      },
+      "status": "building",
+      "apps": [
+        "videos",
+        "videos-admin"
+      ],
+      "wiki": "epics/E25-sharing-embeds.md",
+      "prs": [
+        "AlUmmahNow#2562"
+      ],
+      "note": "Every public video gets a stable /media/v/<id>.mp4 for X's player card: it redirects to the R2 MP4 or a freshly signed Bunny MP4, and makes a missing one on demand. Super admins fill the gaps from Videos admin → Media pipeline → Progressive MP4s (\"Make missing MP4s (most viewed first)\"), a queued job with retries, progress and failures on the Errors page with Retry."
+    },
+    {
       "id": "short-links",
       "name": {
         "en": "Short share links (alummahnow.link)",
