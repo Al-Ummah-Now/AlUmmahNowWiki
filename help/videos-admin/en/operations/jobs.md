@@ -64,6 +64,7 @@ Each job has up to 6 attempts: the first and 5 retries, with a growing wait betw
 
 1. Open the job's **Log** and **Technical details**: the last error says which service or store failed.
 2. If the error is something gone ("deleted or moved"), the item may no longer exist: check it before retrying.
+   - If what the job read failed its check ("failed its check"), nothing is gone: the content it read has a problem, such as a [wiki copy of this guide](../runbooks/help-sync.md#causes) missing a help id. Fix the content, then **Retry**.
 3. If a service was down or slow, wait until it is back, then **Retry**.
 4. If many jobs failed for one cause, fix the cause once, then use **Retry all failed**.
 5. If the same job fails again after a retry, look at its item on the [Errors page](../errors.md#group-page), where the failures of one cause are grouped.
