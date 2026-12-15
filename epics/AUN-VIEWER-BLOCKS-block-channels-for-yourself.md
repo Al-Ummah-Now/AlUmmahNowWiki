@@ -20,16 +20,18 @@ A viewer can block a channel, or a person who has no channel, **for themselves**
 - **What is hidden:**
   - videos, Shorts, posts, comments and replies, and chat messages (pinned and replay included);
   - on home rails and the featured hero, feeds, Explore, Live, search, channel tiles, related videos and up next, and Shorts next/previous.
-- **Channel page:** shows "You blocked this channel" with Unblock instead of its tabs. A post permalink of a blocked channel shows the same.
+- **Channel page:** shows "You blocked this channel" with Unblock instead of its tabs, and no Subscribe button or bell (the watch page hides Subscribe too). A post permalink of a blocked channel shows the same.
+- **Subscriptions (decision, 2026-12-15):** blocking a channel unsubscribes every identity of the viewer from it (themselves and the channels they run). The signed-in confirm dialog says so, the toast reads "Channel blocked and unsubscribed" when it did, and Undo subscribes those identities again.
+- **Never painted:** a blocked item is never in the page, not even before hydration: not in the server HTML, not in the data embedded in it, not in the first client render.
 - **Settings → Blocked channels:** lists channels and people with Unblock.
-- **Limit:** 500 blocks per account.
+- **Limit:** 500 blocks per account; 50 on a device while signed out ("Sign in to block more").
 
 ## Where blocks are kept
 
 | Viewer | Storage |
 |---|---|
-| Signed in | On the account: search D1 `viewer_blocks` (migration 0164), so blocks follow the account across devices. The web keeps a per-account cache in localStorage so pages hide content on first paint |
-| Signed out | The device (web localStorage `aun:viewer-blocks:v1`). At sign-in the list is merged into the account and cleared from the device |
+| Signed in | On the account: search D1 `viewer_blocks` (migration 0164), so blocks follow the account across devices. The web's root layout reads the list on the server for every page and hands it to the client, and keeps a per-account cache in localStorage for names |
+| Signed out | The device: web localStorage `aun:viewer-blocks:v1` (with names), mirrored in the `aun_vb` cookie (ids only, at most 50) that the server renders from. A device with blocks only in localStorage writes the cookie and reloads once from a head script before anything paints. At sign-in the list is merged into the account and cleared from the device |
 
 `viewer_blocks(user_id, kind 'channel'|'user', target_id, created_at)`, primary key `(user_id, kind, target_id)`, indexed by `(user_id, created_at)` and `(kind, target_id)`.
 
@@ -42,7 +44,17 @@ A viewer can block a channel, or a person who has no channel, **for themselves**
 | `POST /api/blocked-channels/merge {items}` | Adds a device's list (sign-in); skips invalid, refused and over-limit entries; answers the list with `added` and `skipped` |
 | `DELETE /api/blocked-channels/:kind/:id` | Removes one block |
 
-Answers are `private, no-store`. Public Shorts/play items carry `channelId`, so players can skip blocked channels.
+Answers are `private, no-store`. `POST` answers `unsubscribed` (the identities it unsubscribed); `DELETE …?resubscribe=me,<channelId>` subscribes them again (Undo), only for the viewer and channels they have a role on. Merge unsubscribes too. Public Shorts/play items carry `channelId`, so players can skip blocked channels.
+
+## Applied by the API
+
+api-videos applies blocks itself (`lib/viewer-block-filter.ts`): the public lists a viewer reads leave out what blocked channels published and what blocked people wrote, before the answer leaves the API. That covers home and featured, recommendations, related and up next, Shorts, trending, Explore, search and suggestions, `/api/videos`, sections, video comments and replies, community posts and their comments, live streams and chat, the subscriptions feed, and a channel's videos and Shorts.
+
+- Signed in: from the token.
+- Signed out: from `X-Viewer-Blocks`, the device's list the web's server sends from the `aun_vb` cookie (codec: shared-types `viewer-blocks-codec.ts`).
+- A filtered answer is `private, no-store`; every answer varies on `Authorization, X-Viewer-Blocks`. If the list can't be read, the answer is served unfiltered and the error is logged.
+
+Every client gets the same filtering, native apps included, once they send the token.
 
 ## Privacy
 
@@ -58,7 +70,3 @@ Android already blocks on the device (`ViewerBlockStore`). To sync:
 - Name-only entries cannot sync and stay local.
 
 Apple and Desktop follow the same calls.
-
-## Known limitation
-
-The web filters in the browser. A signed-out viewer, or a signed-in viewer on their first load before the cache exists, can see blocked items for a moment in the server-rendered first paint.
