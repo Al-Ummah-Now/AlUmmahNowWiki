@@ -113,11 +113,11 @@ English and Arabic come from each app's resources. Arabic uses «مرئي» for 
 |---|---|---|---|
 | Find file by name, Arabic-aware ranking, scan folder review | Desktop | [AlUmmahNowDesktop#200](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/200) | Open |
 | Upload again on Android Studio: list, editor, Look for, after-pick check, Core re-upload | Android | [AlUmmahNowAndroid#113](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/113) | Open |
-| Upload again on Apple Studio: list, editor, Look for, after-pick check, folder search on iPad and Mac | Apple | APPLE_PR | Open |
+| Upload again on Apple Studio: list, editor, Look for, after-pick check, folder search on iPad and Mac | Apple | [AlUmmahNowApple#159](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/159) | Open |
 
 ## Review frames
 
 Dark, English and Arabic, phone and tablet, taken from each app's real shell:
 
 - Android: `review-shots/studio-reupload-android/2026-12-15/` in AlUmmahNowAndroid.
-- Apple: `review-shots/studio-reupload-apple/2026-12-15/`.
+- Apple: `review-shots/studio-reupload-apple/2026-12-15/` (iPad first, then iPhone).
