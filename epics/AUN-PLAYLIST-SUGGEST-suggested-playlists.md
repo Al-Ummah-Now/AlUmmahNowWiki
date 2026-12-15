@@ -40,7 +40,7 @@ These are made here so the build doesn't wait on wording questions. The owner ca
 | D9 | Eligible videos: the channel's own videos that are not deleted, not removed or held by moderation, and finished uploading (ready, or legacy records with no status). Private, unlisted, draft and scheduled videos are included and carry their visibility badge, because the creator can see them and the playlist's own visibility rules apply when it is viewed. Shorts are included and badged. | Studio shows the creator everything they own. A private video in a public playlist is already handled by the playlist page (hidden from viewers). |
 | D10 | Dismiss ("Not now") hides a suggestion by its group key (the series pattern, the segment or the tag). It stays hidden across rescans and when new videos join it. **Dismissed** lists them; **Show again** undoes it. Dismissals are per channel, not per person: one team member's dismissal applies to the team. | A creator who said no to a series shouldn't see it back every week. |
 | D11 | Create uses the existing `POST /api/playlists` (same validation, title limits, visibility, background add of up to 1,000 videos). The client then records the suggestion as created with `POST …/{id}/accept`. A created suggestion is hidden like a dismissed one, and from then on D8 also hides it. | No second way to create playlists; quotas and audit stay in one place. If accept fails, D8 still hides the suggestion once the add finishes. |
-| D12 | The title draft is the first video's title with the series number removed (and a dangling "Part" / «الحلقة» kept, since the creator renames anyway), in each language the videos have. A topic group's title is the shared segment or the tag. | Predictable and editable. |
+| D12 | The title draft is the first video's title with the series number removed, in each language the videos have. A numbering word left dangling at either end beside a separator ("Lesson", "Part", «الدرس», «الحلقة», …) is dropped too, as long as a name of two or more letters remains ("Fiqh of Purification — Lesson 12" → "Fiqh of Purification"); a word inside the title stays. A topic group's title is the shared segment or the tag. | Predictable and editable. |
 | D13 | The feature is on by default, behind the `playlistSuggestions` switch ([product rules](../guides/product-rules.md): hidden when off). It needs no tier: every creator who can manage playlists gets it. | Reading and grouping titles is cheap (D17). |
 | D14 | Suggested videos in the picker: up to 12. First the next numbers of each series the playlist holds (number above the playlist's highest), then the gaps inside its range, then related videos (a shared topic segment or tag, most shared first, then newest). Videos already in the playlist or already picked are left out. The create form uses the picked videos as the seed. | "Next lessons" first is what the owner asked for. |
 | D15 | Suggestions are per channel. A team member sees them for channels where they have `playlist.manage`. | Same as the playlist editor. |
@@ -114,49 +114,75 @@ Real Studio shell, dark by default, every theme (Lantern, Zujaj, Nahas, Fawanees
 
 **Studio › Playlists** gets a **Suggested** banner above the list when open suggestions exist: "3 suggested playlists · Review". It links to **Studio › Playlists › Suggested** (`/studio/{channelId}/playlists/suggested`):
 
-- Header: title, "Last checked …" (relative time through the shared formatter), **Find suggestions** (queues a scan; shows progress while a job runs), an **Open / Dismissed** filter.
-- One card per suggestion: kind badge (Series / Same topic), title (each language isolated with `dir="auto"`), count and number range ("Lessons 1–12" / «١–١٢»), a strip of up to four thumbnails, **Review** and **Not now** (or **Show again** under Dismissed).
-- **Review** opens the draft in place: the ordered member list with checkboxes (all ticked), number, thumbnail, duration and badges (Private, Unlisted, Draft, Scheduled, Short, "In «playlist»"); English and Arabic title fields prefilled (D12); visibility (Public, Unlisted, Private; default Public); **Create playlist** with the ticked count. On success: a toast with **Open playlist**, and the card leaves the list.
+- Header: title, "Last checked …" (relative time through the shared formatter), **Find suggestions** (queues a scan; shows progress while a job runs), a **Suggested / Not now** filter.
+- One card per suggestion: kind badge (Series / Same topic), title (the other language in its own line, isolated with `<bdi>`), count and number range ("Lessons 1–12" / «١–١٢»), a strip of up to four thumbnails, **Review** and **Not now** (or **Show again** under Dismissed).
+- **Review** opens the draft in place: the ordered member list with checkboxes (all ticked), number, thumbnail, duration and badges (Private, Unlisted, Draft, Scheduled, Short, "In «playlist»"); English and Arabic title fields prefilled (D12); visibility (Public, Unlisted, Private; default Public); **Create playlist** with the ticked count. On success: an inline notice "Created “{name}”" with **Open playlist**, and the card leaves the list.
 - States: loading skeleton, empty ("No suggestions yet. We look for numbered series and shared topics in your videos."), error with **Try again**, scan running, scan failed (with **Try again**).
 
-**Choose videos** (`VideoPicker`, in the playlist editor and the create form) gets a **Suggested** row above the search when suggestions exist: up to 12 compact cards in a horizontally scrolling list (scroll snaps, RTL-aware), each with thumbnail, title, a reason chip ("Next in series", "Missing", "Related") and the number, and an **Add** toggle that selects the video in the picker exactly like ticking it in the grid. The row is hidden when the switch is off, when it is empty, or when loading fails (a failed row never blocks picking).
+**Choose videos** (`VideoPicker`, in the playlist editor and the create form) gets a **Suggested** list under its help line when suggestions exist: up to 12 rows in the picker's own row style, each a checkbox row with thumbnail, title, number and reason ("Next in series", "Missing from series", "Related"). Ticking a row selects the video exactly like ticking it in the grid, and a ticked row stays where it is until the seed changes. The list is hidden when the switch is off, when it is empty, or when loading fails (a failed list never blocks picking). Built as rows, not a sideways-scrolling card strip: on a phone the strip squeezed titles to 64px; rows give them the full width.
 
 ### Strings
 
 | Key | English | العربية |
 |---|---|---|
-| suggestedPlaylists | Suggested playlists | قوائم تشغيل مقترحة |
-| suggestedBanner | {count} suggested playlists | قوائم تشغيل مقترحة: {count} |
+| title | Suggested playlists | قوائم تشغيل مقترحة |
+| intro | Playlists we put together from numbered series and shared topics in your videos. Review one, untick what doesn’t belong, and create it. | قوائم تشغيل جمعناها من السلاسل المرقّمة والمواضيع المشتركة في مرئياتك. راجِع واحدة، وألغِ تحديد ما لا يناسبها، ثم أنشئها. |
+| banner | {count} suggested playlists | قوائم تشغيل مقترحة: {count} |
+| bannerOne | 1 suggested playlist | قائمة تشغيل مقترحة واحدة |
 | review | Review | راجِع |
+| hide | Hide | إخفاء |
 | notNow | Not now | ليس الآن |
 | showAgain | Show again | أظهرها مجددًا |
-| open / dismissed | Open / Dismissed | المقترحة / المتجاهَلة |
-| findSuggestions | Find suggestions | ابحث عن اقتراحات |
+| open | Suggested | المقترحة |
+| dismissed | Not now | المؤجَّلة |
+| filterLabel | Show | عرض |
+| find | Find suggestions | ابحث عن اقتراحات |
 | searching | Looking through your videos… | نبحث في مرئياتك… |
 | lastChecked | Last checked {time} | آخر بحث {time} |
 | neverChecked | Not checked yet | لم نبحث بعد |
 | kindSeries | Series | سلسلة |
 | kindTopic | Same topic | موضوع واحد |
 | numberRange | Numbers {first}–{last} | الأرقام {first}–{last} |
-| createPlaylist | Create playlist ({count}) | أنشئ قائمة التشغيل ({count}) |
-| created | Playlist created | أُنشئت قائمة التشغيل |
+| create | Create playlist | أنشئ قائمة التشغيل |
+| createCount | Create playlist ({count}) | أنشئ قائمة التشغيل: {count} |
+| creating | Creating… | جارٍ الإنشاء… |
+| created | Created “{name}” | أُنشئت قائمة التشغيل «{name}» |
 | openPlaylist | Open playlist | افتح قائمة التشغيل |
+| titleEn | Name (English) | الاسم بالإنجليزية |
+| titleAr | Name (Arabic) | الاسم بالعربية |
+| nameRequired | Give the playlist a name in at least one language. | اكتب اسمًا لقائمة التشغيل بلغة واحدة على الأقل. |
+| noneTicked | Tick at least one video. | حدّد مرئيًا واحدًا على الأقل. |
+| visibility | Visibility | الظهور |
+| public | Public | عامة |
+| unlisted | Unlisted | غير مدرجة |
+| private | Private | خاصة |
+| videosHeading | Videos, in order | المرئيات بالترتيب |
+| selectAll | Select all | تحديد الكل |
 | inPlaylist | In «{name}» | في «{name}» |
-| moreVideos | and {count} more | و{count} غيرها |
+| more | and {count} more | و{count} غيرها |
+| privateBadge | Private | خاص |
+| unlistedBadge | Unlisted | غير مدرج |
+| draftBadge | Draft | مسودة |
+| scheduledBadge | Scheduled | مجدول |
+| shortBadge | Short | مقطع قصير |
+| number | No. {n} | رقم {n} |
 | emptyTitle | No suggestions yet | لا اقتراحات بعد |
 | emptyBody | We look for numbered series and shared topics in your videos. | نبحث في مرئياتك عن السلاسل المرقّمة والمواضيع المشتركة. |
-| emptyDismissed | Nothing dismissed | لا شيء متجاهَل |
+| emptyDismissed | Nothing set aside | لا شيء مؤجَّل |
 | loadFailed | Suggestions couldn’t load. | تعذّر تحميل الاقتراحات. |
 | scanFailed | The search stopped. Try again. | توقّف البحث، أعد المحاولة. |
+| createFailed | The playlist couldn’t be created. Try again. | تعذّر إنشاء قائمة التشغيل، أعد المحاولة. |
 | tryAgain | Try again | أعد المحاولة |
+| loadMore | Load more | حمّل المزيد |
 | pickerSuggested | Suggested | مقترحة |
+| pickerHelp | Next in the series and related videos from this channel | التالي في السلسلة ومرئيات ذات صلة من هذه القناة |
 | reasonNext | Next in series | التالي في السلسلة |
 | reasonMissing | Missing from series | ناقص من السلسلة |
 | reasonRelated | Related | ذو صلة |
-| add / added | Add / Added | أضِف / أُضيف |
-| selectedCount | {count} selected | المحدّد: {count} |
+| addVideo | Add {title} | أضِف {title} |
+| removeVideo | Remove {title} | أزِل {title} |
 
-Counts use the shared plural helpers in both languages; the strings above show the shape.
+Counts use the shared plural helpers in both languages; the strings above show the shape. The table is the shipped `apps/web/src/components/playlists/suggest/strings.ts`. Copy decided while building: the set-aside filter is "Not now" / «المؤجَّلة» (not "Dismissed" / «المتجاهَلة», which read as rejected); Arabic labels carry no ASCII parentheses («الاسم بالإنجليزية», «أنشئ قائمة التشغيل: {count}»), because Nahas's Amiri subset draws them unmirrored in right-to-left text.
 
 ## Edge cases
 
@@ -188,7 +214,7 @@ Order and PRs (each PR ends with "Release note" and "Release note (ar)"):
    - Hook in `lib/search/sync.ts` beside `queueDuplicateScanForVideo`.
    - Endpoints `endpoints/playlistSuggest/*.ts`, router `/api/playlist-suggestions`, `lib/features` key, runner in `lib/admin/service.ts`.
    - Unit tests: keys (Arabic/English digits, ordinals, multi-number titles, segments, branding), grouping (D2, D6, D7, D8, D12), next videos (D14), the scan job's steps against local D1/R2 fixtures, route permissions and `feature_off`.
-2. **Web Studio (AlUmmahNow, one PR on top of 1).** `lib/api/playlistSuggestions.ts`; `components/playlists/suggest/` (`SuggestionCard`, `SuggestionReview`, `SuggestedPlaylists`, `SuggestedVideosRow`); page `/studio/[channelId]/playlists/suggested`; banner in `PlaylistManager`; `VideoPicker` prop `suggestFor`; en/ar strings; Playwright `apps/web/e2e/release/playlist-suggestions.spec.ts` (seeded series, create, dismiss/show again, picker Add, off state); frames in `review-shots/PLAYLIST-SUGGEST/<date>/head-<sha>/`.
+2. **Web Studio (AlUmmahNow, one PR on top of 1).** `components/playlists/suggest/` (`client.ts` with the job poller, `strings.ts`, `SuggestedPlaylists` with its cards and in-place review, `SuggestedVideosRow`); page `/studio/[channelId]/playlists/suggested`; banner in `PlaylistManager`; `VideoPicker` prop `suggestions`; en/ar strings; Playwright `apps/web/e2e/release/playlist-suggestions.spec.ts` (seeded series, create, dismiss/show again, picker tick, off state); frames in `review-shots/PLAYLIST-SUGGEST/<date>/head-<sha>/`.
 3. **Core** wire models and client for every route (as AUN-DUPLICATES Core).
 4. **Desktop, Android, Apple**: Studio › Playlists › Suggested (list, review, create, dismiss) and the Suggested row in the playlist editor's video picker, through Core, following the web screens.
 
@@ -210,3 +236,4 @@ Land PLS-1 before its consumers; PLS-2 stacks on PLS-1. Apps follow PLS-3.
 ## Status evidence
 
 - 2026-12-15: spec, design and plan written.
+- 2026-12-15: PLS-1 API in [AlUmmahNow#2545](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2545); PLS-2 Web Studio in [AlUmmahNow#2546](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2546) (stacked on #2545), with Playwright `apps/web/e2e/release/playlist-suggestions.spec.ts` (local stack) and frames in `review-shots/PLAYLIST-SUGGEST/2026-12-15/head-1d539081da/`.

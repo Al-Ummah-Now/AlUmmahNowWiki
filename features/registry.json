@@ -3368,7 +3368,8 @@
     {
       "id": "playlist-suggestions",
       "name": { "en": "Suggested playlists and videos in Studio", "ar": "قوائم تشغيل ومرئيات مقترحة في الاستوديو" },
-      "status": "planned",
+      "status": "building",
+      "prs": ["AlUmmahNow#2545", "AlUmmahNow#2546"],
       "apps": ["videos", "api", "native"],
       "wiki": "epics/AUN-PLAYLIST-SUGGEST-suggested-playlists.md"
     }
