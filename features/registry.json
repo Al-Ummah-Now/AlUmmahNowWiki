@@ -3364,6 +3364,13 @@
         "AlUmmahNow#2359"
       ],
       "note": "Merged to main (5429a6f2e): typed bidirectional settings registry (72 settings surfaces), redirect-safe ?focus= anchor highlighting, filtered Costs/Payments links, and RBAC plain-text fallback for inaccessible targets (owner rule 2026-12-06; Linear AUN-905). /captions-settings and /costs wire their side in their own PRs using the shared component."
+    },
+    {
+      "id": "playlist-suggestions",
+      "name": { "en": "Suggested playlists and videos in Studio", "ar": "قوائم تشغيل ومرئيات مقترحة في الاستوديو" },
+      "status": "planned",
+      "apps": ["videos", "api", "native"],
+      "wiki": "epics/AUN-PLAYLIST-SUGGEST-suggested-playlists.md"
     }
   ]
 }
