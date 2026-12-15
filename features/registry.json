@@ -3443,7 +3443,7 @@
       "prs": ["AlUmmahNow#2565"],
       "apps": ["videos", "api"],
       "wiki": "epics/AUN-VIEWER-BLOCKS-block-channels-for-yourself.md",
-      "note": "A viewer blocks a channel or a person for themselves from the watch, card, channel, post, comment and live chat menus; their videos, Shorts, posts, comments and chat messages are hidden from that viewer, and Settings › Blocked channels lists them with Unblock. Signed in, blocks are on the account (api-videos /api/blocked-channels); signed out, on the device, merged at sign-in. Native apps sync later."
+      "note": "A viewer blocks a channel or a person for themselves from the watch, card, channel, post, comment and live chat menus; their videos, Shorts, posts, comments and chat messages are hidden from that viewer, and Settings › Blocked channels lists them with Unblock. Signed in, blocks are on the account (api-videos /api/blocked-channels) and api-videos leaves them out of every list; signed out, on the device (50, mirrored in a cookie the server renders from), merged at sign-in. Nothing blocked ever paints. Blocking a channel unsubscribes from it; Undo subscribes again. Native apps sync later."
     }
   ]
 }
