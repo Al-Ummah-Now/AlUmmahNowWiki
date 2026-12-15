@@ -38,7 +38,8 @@ Every 5 minutes. After a sync fails, **Sync now** on its [Errors page](../errors
 
 ## Why it happens {#causes}
 
-- **A check failed.** A help id the admin uses is missing, a page is missing in one language, or a file has the wrong shape. Retrying cannot fix this, so the sync stops at once and the admin keeps its current copy.
+- **A check failed.** A help id the admin uses is missing, a page is missing in one language, or a file has the wrong shape. Retrying cannot fix this, so the sync stops at once and the admin keeps its current copy. On the Jobs page its reason reads "What the job read failed its check"; the **Last error** names the wiki version and the problems.
+- **The wiki moved on.** Before a sync stops on a failed check, it reads the list of the latest help files again. When the wiki has published a newer version since, the old copy no longer matters: the sync starts again with the newer version and flags nothing. So **Retry** on an old failed sync, or **Sync now**, always checks what the wiki has now, never the old version.
 - **The wiki could not be read.** GitHub did not answer, or answered with an error. The sync retries with a growing wait; the 5-minute check also starts a sync after 3 checks in a row could not read the wiki, so the problem is flagged.
 - **GitHub served two versions at once.** Just after a wiki merge, GitHub's cache can return a new list with an old file. The sync waits a minute and starts again, up to 10 times. This is normal and needs nothing from you.
 
@@ -46,7 +47,7 @@ Every 5 minutes. After a sync fails, **Sync now** on its [Errors page](../errors
 
 1. Open the item on the [Errors page](../errors.md#group-page) and read the reason. The job's **Log** on the [Jobs page](../operations/jobs.md#jobs-table) shows the step that failed.
 2. If a check failed, the fix is in the wiki: open a pull request that restores the missing id or language, or fixes the file. The wiki checks the IDs already in use. For a new admin ID, publish the bilingual entry before merging the admin change.
-3. If a step failed, wait a few minutes and press **Sync now**.
+3. If a step failed, or the wiki has since been fixed, press **Sync now** (or **Retry** on the failed job). A failed sync stays in the Jobs list as a record; the newest sync is the one that counts.
 4. Check the job on the [Jobs page](../operations/jobs.md#jobs-table): the last sync should be Done.
 
 ## Run it by hand {#run-by-hand}
