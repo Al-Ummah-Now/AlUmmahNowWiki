@@ -31,7 +31,7 @@ A viewer can block a channel, or a person who has no channel, **for themselves**
 | Viewer | Storage |
 |---|---|
 | Signed in | On the account: search D1 `viewer_blocks` (migration 0164), so blocks follow the account across devices. The web's root layout reads the list on the server for every page and hands it to the client, and keeps a per-account cache in localStorage for names |
-| Signed out | The device: web localStorage `aun:viewer-blocks:v1` (with names), mirrored in the `aun_vb` cookie (ids only, at most 50) that the server renders from. A device with blocks only in localStorage writes the cookie and reloads once from a head script before anything paints. At sign-in the list is merged into the account and cleared from the device |
+| Signed out | The device: web localStorage `aun:viewer-blocks:v1` (with names), mirrored in the `aun_vb` cookie (ids only, at most 50) that the server renders from. A head script reloads the page once, hidden, before anything paints, only when the device has blocks and the cookie is missing or stale (it differs from the value the site last wrote, kept in localStorage `aun:viewer-blocks:cookie`). A visitor with no blocks never reloads; the script records what it wrote first, so it cannot loop, and stops when cookies are blocked. Each entry keeps its name in English and Arabic, and the signed-out Settings list reads current names (localized) and avatars from `POST /api/blocked-channels/details`, so it reads in the page's language; a letter avatar takes the first letter of the name shown. At sign-in the list is merged into the account and cleared from the device |
 
 `viewer_blocks(user_id, kind 'channel'|'user', target_id, created_at)`, primary key `(user_id, kind, target_id)`, indexed by `(user_id, created_at)` and `(kind, target_id)`.
 
@@ -43,6 +43,7 @@ A viewer can block a channel, or a person who has no channel, **for themselves**
 | `POST /api/blocked-channels {kind?, id}` | Adds one block (`kind` defaults to `channel`). 400 `own_channel` for a channel the viewer owns or helps run, 400 `self`, 404 `not_found`, 409 `limit_reached` |
 | `POST /api/blocked-channels/merge {items}` | Adds a device's list (sign-in); skips invalid, refused and over-limit entries; answers the list with `added` and `skipped` |
 | `DELETE /api/blocked-channels/:kind/:id` | Removes one block |
+| `POST /api/blocked-channels/details {items}` | No sign-in: names (localized) and avatars of up to 100 channels and people, for a signed-out device's Settings list. Only what channel pages and public profiles already show |
 
 Answers are `private, no-store`. `POST` answers `unsubscribed` (the identities it unsubscribed); `DELETE …?resubscribe=me,<channelId>` subscribes them again (Undo), only for the viewer and channels they have a role on. Merge unsubscribes too. Public Shorts/play items carry `channelId`, so players can skip blocked channels.
 
