@@ -237,3 +237,4 @@ Land PLS-1 before its consumers; PLS-2 stacks on PLS-1. Apps follow PLS-3.
 
 - 2026-12-15: spec, design and plan written.
 - 2026-12-15: PLS-1 API in [AlUmmahNow#2545](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2545); PLS-2 Web Studio in [AlUmmahNow#2546](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2546) (stacked on #2545), with Playwright `apps/web/e2e/release/playlist-suggestions.spec.ts` (local stack) and frames in `review-shots/PLAYLIST-SUGGEST/2026-12-15/head-1d539081da/`.
+- 2026-12-15: PLS-3 Core in [AlUmmahNowCore#97](https://github.com/Al-Ummah-Now/AlUmmahNowCore/pull/97), which also adds `playlist_create_with_videos`. PLS-4 Desktop, PLS-5 Android and PLS-6 Apple wait for a Core release that contains it, because the apps pin released Core versions.
