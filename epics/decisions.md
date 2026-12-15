@@ -1449,3 +1449,7 @@ See the [epic](AUN-JOBS-DASHBOARD-live-jobs-dashboard.md).
 |---|---|---|
 | JOBS-D1 | Keep sanitized job logs and exports for 30 days after the job finishes. Erase them sooner when a deletion request requires it. | 2026-12-13 |
 | JOBS-D2 | **Retry all failed** works on one selected pipeline at a time in the first release. It is disabled until a pipeline is chosen, and the confirmation shows the count and the pipeline. | 2026-12-13 |
+
+## AUN-PLAYLIST-SUGGEST
+
+See the [epic, decisions D1–D16 and API contract](AUN-PLAYLIST-SUGGEST-suggested-playlists.md#decisions). Series reuse `lib/series.ts`; three or more videos with three different numbers; one suggestion per video; dismissals persist per channel by group key; create goes through the existing playlist API; switch `playlistSuggestions` on by default.
