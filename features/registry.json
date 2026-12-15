@@ -3435,6 +3435,15 @@
         "AlUmmahNowAndroid#120"
       ],
       "note": "A stack of six draft PRs, merged in order. Native PKCE sign-in with Studio's session; the website's signed-in actions in the app (subscribe, likes, playlists, history, notifications, comments, live chat, community posts, Edit profile, Privacy & data). TV stays guest; the Apple viewer is still guest-only. #120 also declares the opt-in crash logs and diagnostics for TV, Studio and Admin (AlUmmahNowAndroid#119)."
+    },
+    {
+      "id": "viewer-blocks",
+      "name": { "en": "Block channels and people for yourself", "ar": "حظر القنوات والأشخاص عنك" },
+      "status": "building",
+      "prs": ["AlUmmahNow#2565"],
+      "apps": ["videos", "api"],
+      "wiki": "epics/AUN-VIEWER-BLOCKS-block-channels-for-yourself.md",
+      "note": "A viewer blocks a channel or a person for themselves from the watch, card, channel, post, comment and live chat menus; their videos, Shorts, posts, comments and chat messages are hidden from that viewer, and Settings › Blocked channels lists them with Unblock. Signed in, blocks are on the account (api-videos /api/blocked-channels); signed out, on the device, merged at sign-in. Native apps sync later."
     }
   ]
 }
