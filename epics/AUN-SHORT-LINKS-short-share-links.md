@@ -18,12 +18,12 @@ Owner decision, 2026-11-13: short links **redirect** to the real pages, and ever
 | `alummahnow.link/v/<videoId>` | the watch page. Shorts go to `/shorts/<id>` once that route is live ([#1185](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1185)); the site redirects them there anyway |
 | `alummahnow.link/s/<videoId>` | the Short |
 | `alummahnow.link/@<handle>` | the channel, by handle |
-| `alummahnow.link/c/<channelId>` | the channel, by id (channels without a handle) |
-| `alummahnow.link/p/<postId>` | the community post on its channel's Community tab (scrolled to, and shown first if it is older than the first page) |
+| `alummahnow.link/c/<channelId>` | the channel: its `@handle` page when it has one, else `/channels/<id>` ([#2561](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2561)) |
+| `alummahnow.link/p/<postId>` | the post's own page, `/post/<id>`, so its link preview is the post. Before [#2561](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2561) it was the channel's Community tab, whose preview was the channel's, three redirects away |
 | `alummahnow.link/l/<playlistId>` | the playlist |
 | `alummahnow.link/` | the www home |
 
-- **Redirects:** 301, cached by browsers for 5 minutes. Open Graph tags, `twitter:` cards and canonical URLs stay on the real pages. Link previewers follow the redirect and read them there.
+- **Redirects:** 301, cached by browsers for 5 minutes. Open Graph tags, `twitter:` cards and canonical URLs stay on the real pages. Link previewers follow the redirect and read them there: one hop with `?lang=`, two without it (the site's language redirect). Every page's card URL carries `?v=`, which changes with its pictures, so previewers fetch the new card after a new avatar or thumbnail. Video pages use X's large image card, not the player card, which X DMs do not show ([#2561](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2561)).
 - **Language:** `?lang=ar` or `?lang=en` opens the page in that language. Without it, the site's own default applies: on the videos site, the viewer's saved choice, else English. The browser's Accept-Language is never read. Share buttons on Arabic pages add `?lang=ar`, so a link shared from the Arabic site opens in Arabic, as the old `/ar/` link did.
 - **Kept parameters:** `t` (start time), `list` and `index` (playlist), and `utm_*`. Everything else is dropped.
 - **Not found:** an unknown, private or deleted id gets a bilingual 404 page. It names nothing about the item. The Worker looks each id up through the public API as a signed-out visitor, so it can't see more than anyone else. Lookups are cached at the edge: 10 minutes when found, 1 minute when not.
