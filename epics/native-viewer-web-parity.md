@@ -9,7 +9,7 @@ Use the same content, visibility rules, and API contracts across Android, Apple,
 | Home | Featured video, ranked rails in server order, signed-in library shortcuts, and the newest-first grid or timeline. Read `/api/discovery/home` for ranked rows. |
 | Subscriptions | Newest-first feed from followed channels for signed-in viewers. |
 | Events | Browse the configured calendar and open an event or its live stream. |
-| Library, History, Watch later, Liked | Account-scoped saved collections and playback history, with direct entry points from browsing navigation. |
+| Library, History, Watch later, Liked | Account-scoped saved collections and playback history, with direct entry points from browsing navigation. Put Remove duplicates for personal playlists and Watch later inside Manage playlists when entitled. |
 | Privacy, About, Guidelines, Contact | Reachable from secondary navigation, with localized content and the appropriate account scope. |
 | Notifications | Signed-in inbox and unread indication from the browsing header. |
 | Upload, Studio, Settings, Channel invites | Display available actions in the web-equivalent header or account locations. Observe configuration and tier permissions. |
