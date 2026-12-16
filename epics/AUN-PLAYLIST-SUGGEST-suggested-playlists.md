@@ -45,6 +45,10 @@ These are made here so the build doesn't wait on wording questions. The owner ca
 | D14 | Suggested videos in the picker: up to 12. First the next numbers of each series the playlist holds (number above the playlist's highest), then the gaps inside its range, then related videos (a shared topic segment or tag, most shared first, then newest). Videos already in the playlist or already picked are left out. The create form uses the picked videos as the seed. | "Next lessons" first is what the owner asked for. |
 | D15 | Suggestions are per channel. A team member sees them for channels where they have `playlist.manage`. | Same as the playlist editor. |
 | D16 | Arabic copy follows the [glossary](../guides/glossary.md) («مرئي / مرئيات», «قائمة تشغيل») and the [number rule](../guides/numbers-and-dates.md): Arabic-Indic digits, no grouping, compact counts from a thousand, the separator «،». | Owner rules. |
+| D17 | **Seasons** (owner, 2026-12-15). A title whose first two named parts are a series and a subtitle («أبجديات الثقافة ｜ السيرة النبوية ｜ الحلقة ٣») gives a season key `t:<series> \| <subtitle>`. A series part shared by two or more seasons (seen in the videos or in the channel's playlist titles) is an umbrella: it never gathers the seasons' videos into one suggestion, only videos with no subtitle of their own. A group an existing playlist already names (its season, or its whole title) belongs to that playlist and is not suggested again; the picker suggests its missing videos for that playlist (D14). A new season is suggested under its full name «series ｜ subtitle». Separators include `｜` (U+FF5C) and `│`, with or without spaces. | The owner's channel has season playlists «أبجديات الثقافة ｜ النبي ﷺ في مكة», «… ｜ السيرة النبوية», «… ｜ الخلفاء الراشدون»; one «أبجديات الثقافة» suggestion swallowing all three is wrong. |
+| D18 | **Numbered parts** (owner, 2026-12-15). A title part with one number gives a series key of the first part plus that part with the number open, skipping the parts between (names): «… للجيل ｜ البخاري ｜ شخصيات وقدوات ٢» and «… للجيل ｜ الزبير بن العوام ｜ شخصيات وقدوات ٥» are one series, «أبجديات الثقافة للجيل ｜ شخصيات وقدوات». Whole-title patterns are grouped first, so a season's own numbering wins; a part pattern that repeats a number is refused (seasons that each start at 1). A part that is only a number («العلوم الإسلامية (١)») belongs to the part before it; `٠١` is 1. Members are in number order and gaps stay gaps (1, 2, 4, 5). | The owner's ten «أبجديات الثقافة للجيل ｜ …» videos were one group under the channel-wide prefix; they are two series and one lone video. |
+| D19 | **Names by script** (owner, 2026-12-15). A drafted name goes to the field of its script: each language's own title stays where it is, a name in the wrong script moves to the empty field of its script, and the main title fills the empty field of its script. An Arabic name never fills the English field. Text is kept as written (ﷺ, `｜`). Shared helper `suggestionTitlesByScript` (shared-types), used by the API's drafts and the create form. | "The suggestion puts the arabic title in the english name and leaves arabic title empty." |
+| D20 | **Older channels** (owner, 2026-12-15). A full scan (backfill of every stored video) records the keys version it wrote (`playlist_suggest_state.full_scan_version`, migration 0167). A regroup after an upload never counts as one. A Studio visit to Playlists or Suggested, or a picker open, queues a full scan when the channel has none, has an older version, or was last scanned over 7 days ago (once a day at most). **Studio › Playlists always shows the way in** for whoever may manage playlists: the count and **Review** when there are suggestions, the search's progress while one runs, else "No suggested playlists yet" with **Find suggestions** and **See suggestions**. | Before, a regroup set the scan time, so a channel touched after launch never got its backfill and its older videos were never grouped; and the entry rendered nothing at zero suggestions, so an older channel had no way in. |
 
 ## How grouping works
 
@@ -52,6 +56,8 @@ These are made here so the build doesn't wait on wording questions. The owner ca
 
 - `s:<pattern>` with the number left open (`lesson # fiqh`) and the number. A title with several numbers ("Part 2 – 2024") produces one key per position; the grouping step keeps the position most videos share, as `findSeriesNext` does.
 - `t:<segment>`, the normalized title segment (D5).
+- `t:<series> | <subtitle>`, a title's season: its first two named parts (D17).
+- `s:<series part> | <part with #>`, a numbered part with the first part, the parts between skipped (D18).
 - `g:<tag>`, the normalized tag (D5).
 
 An ineligible video (D9) has its rows removed.
@@ -62,13 +68,13 @@ An ineligible video (D9) has its rows removed.
 2. **playlists**: reads the channel's playlists (`channelPlaylistIds`, 25 per step) and records which video is in which playlist in `playlist_suggest_memberships`, for D8.
 3. **group**: `SELECT key, COUNT(*) … WHERE channel_id = ? GROUP BY key HAVING COUNT(*) >= 3` over the index (an index range, never a bucket scan), the members of the candidate keys (bounded: 200 keys, 1,000 members each), then D2–D8, and writes the result to `playlist_suggest_groups` with a revision per group (a hash of its ordered members). Groups that vanished are deleted.
 
-When a video write changes a channel's keys, the hook queues one regroup per channel per hour (deterministic job id over channel and hour), which skips the backfill. A Studio visit to the list with no scan in the last 7 days queues a full scan. **Find suggestions** queues one on demand. A weekly reconciliation is not needed: the write hook and the visit trigger cover changes.
+When a video write changes a channel's keys, the hook queues one regroup per channel per ten minutes (deterministic job id over channel and window), which skips the backfill and never counts as a full scan (D20). A Studio visit (the list or the picker) queues a full scan when the channel has never had one with the current keys version, or none in the last 7 days. Season keys are read for grouping even below three videos, so one video of a season is enough to mark its series part as an umbrella (D17). **Find suggestions** queues one on demand. A weekly reconciliation is not needed: the write hook and the visit trigger cover changes.
 
 **Limits.** The list reads `playlist_suggest_groups` only (one indexed seek per page of 25). Groups keep at most 1,000 members (`PLAYLIST_BULK_MAX`); the rest show as "and N more" and can be added from the picker. A channel with 50,000 videos and four keys each is 200,000 index rows; the group query reads only the channel's range of `idx_playlist_suggest_keys_channel`.
 
 ## Data
 
-Search D1 (`SEARCH_DB`), migration `0163_playlist_suggestions.sql`:
+Search D1 (`SEARCH_DB`), migrations `0163_playlist_suggestions.sql` and `0167_playlist_suggest_full_scan.sql`:
 
 | Table | Columns | Purpose |
 |---|---|---|
@@ -77,7 +83,7 @@ Search D1 (`SEARCH_DB`), migration `0163_playlist_suggestions.sql`:
 | `playlist_suggest_memberships` | `channel_id`, `video_id`, `playlist_id`, `title`; PK (`channel_id`, `video_id`, `playlist_id`) | Which playlist each video is in, refreshed each scan |
 | `playlist_suggest_groups` | `id` PK, `channel_id`, `group_key`, `kind` (`series` \| `topic`), `revision`, `title`, `title_en`, `title_ar`, `member_ids` (JSON, ordered), `member_count`, `numbers` (JSON), `updated_at`; unique (`channel_id`, `group_key`); index (`channel_id`, `member_count` DESC, `id`) | The current suggestions |
 | `playlist_suggest_decisions` | `channel_id`, `group_key`, `state` (`dismissed` \| `created`), `playlist_id`, `actor_id`, `decided_at`; PK (`channel_id`, `group_key`) | D10, D11 |
-| `playlist_suggest_state` | `channel_id` PK, `last_scanned_at` | "Last checked" |
+| `playlist_suggest_state` | `channel_id` PK, `last_scanned_at`, `full_scan_version` (0167, default 0) | "Last checked"; whether the channel had its full scan with the current keys (D20) |
 
 Deleting a video removes its keys, memberships and group membership at the next regroup; channel deletion and account erasure remove the channel's rows (the channel purge job deletes by `channel_id`). The tables hold ids and titles the creator already owns; no viewer data.
 
@@ -112,11 +118,11 @@ Features: `GET /api/me/features` returns `playlistSuggestions` (the switch is on
 
 Real Studio shell, dark by default, every theme (Lantern, Zujaj, Nahas, Fawanees with solid cards), English and Arabic (RTL), desktop and phone. Card layouts use container queries (`@container`, `@md:`, `@2xl:`), never viewport breakpoints, so a card in a narrow panel never squeezes its text (#2528).
 
-**Studio › Playlists** gets a **Suggested** banner above the list when open suggestions exist: "3 suggested playlists · Review". It links to **Studio › Playlists › Suggested** (`/studio/{channelId}/playlists/suggested`):
+**Studio › Playlists** always shows a **Suggested** banner above the list (D20): "3 suggested playlists · Review" when there are some; "Looking through your videos…" while a search runs; else "No suggested playlists yet" ("Not checked yet" before the first search) with **Find suggestions** and **See suggestions**. It links to **Studio › Playlists › Suggested** (`/studio/{channelId}/playlists/suggested`):
 
 - Header: title, "Last checked …" (relative time through the shared formatter), **Find suggestions** (queues a scan; shows progress while a job runs), a **Suggested / Not now** filter.
 - One card per suggestion: kind badge (Series / Same topic), title (the other language in its own line, isolated with `<bdi>`), count and number range ("Lessons 1–12" / «١–١٢»), a strip of up to four thumbnails, **Review** and **Not now** (or **Show again** under Dismissed).
-- **Review** opens the draft in place: the ordered member list with checkboxes (all ticked), number, thumbnail, duration and badges (Private, Unlisted, Draft, Scheduled, Short, "In «playlist»"); English and Arabic title fields prefilled (D12); visibility (Public, Unlisted, Private; default Public); **Create playlist** with the ticked count. On success: an inline notice "Created “{name}”" with **Open playlist**, and the card leaves the list.
+- **Review** opens the draft in place: the ordered member list with checkboxes (all ticked), number, thumbnail, duration and badges (Private, Unlisted, Draft, Scheduled, Short, "In «playlist»"); English and Arabic title fields prefilled (D12), each name in the field of its script (D19); visibility (Public, Unlisted, Private; default Public); **Create playlist** with the ticked count. On success: an inline notice "Created “{name}”" with **Open playlist**, and the card leaves the list.
 - States: loading skeleton, empty ("No suggestions yet. We look for numbered series and shared topics in your videos."), error with **Try again**, scan running, scan failed (with **Try again**).
 
 **Choose videos** (`VideoPicker`, in the playlist editor and the create form) gets a **Suggested** list under its help line when suggestions exist: up to 12 rows in the picker's own row style, each a checkbox row with thumbnail, title, number and reason ("Next in series", "Missing from series", "Related"). Ticking a row selects the video exactly like ticking it in the grid, and a ticked row stays where it is until the seed changes. The list is hidden when the switch is off, when it is empty, or when loading fails (a failed list never blocks picking). Built as rows, not a sideways-scrolling card strip: on a phone the strip squeezed titles to 64px; rows give them the full width.
@@ -200,6 +206,11 @@ Counts use the shared plural helpers in both languages; the strings above show t
 | Group over 1,000 videos | First 1,000 by order; "and N more". |
 | Dismissed, then new lessons upload | Stays dismissed (D10); **Show again** brings it back with the new lessons. |
 | Video moved to another channel | Its keys move with the write (channel is part of the input revision). |
+| Seasons «series ｜ subtitle ｜ episode» | One series per season, named «series ｜ subtitle»; never one suggestion for the shared series part (D17). |
+| Season with its playlist, new episodes not added | Not suggested again; the picker suggests the new episodes for that playlist (D17, D14). |
+| «series ｜ name ｜ part ٢» with a different name each time | One series by the numbered part, number order, gaps kept (D18). |
+| Arabic-only titles | Drafted name in the Arabic field, English field empty (D19). |
+| Older channel: videos from before the feature, never searched | Entry shown; the first visit runs the full scan, then suggestions appear (D20). |
 | Switch off | Banner, page and picker row hidden; routes return `feature_off`; jobs park at a step boundary and resume when on. |
 | Editor of a channel without `playlist.manage` | No banner, no row; routes `404 not_found`. |
 
@@ -237,4 +248,5 @@ Land PLS-1 before its consumers; PLS-2 stacks on PLS-1. Apps follow PLS-3.
 
 - 2026-12-15: spec, design and plan written.
 - 2026-12-15: PLS-1 API in [AlUmmahNow#2545](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2545); PLS-2 Web Studio in [AlUmmahNow#2546](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2546) (stacked on #2545), with Playwright `apps/web/e2e/release/playlist-suggestions.spec.ts` (local stack) and frames in `review-shots/PLAYLIST-SUGGEST/2026-12-15/head-1d539081da/`.
+- 2026-12-15: owner reports on older channels, seasons, the ten «أبجديات الثقافة للجيل» videos, Arabic names and the hidden entry → D17–D20 in [AlUmmahNow#2576](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2576) (search migration 0167), with the release E2E's older seasons channel and frames in `review-shots/playlist-suggest-seasons/2026-12-15/`.
 - 2026-12-15: PLS-3 Core in [AlUmmahNowCore#97](https://github.com/Al-Ummah-Now/AlUmmahNowCore/pull/97), which also adds `playlist_create_with_videos`. PLS-4 Desktop, PLS-5 Android and PLS-6 Apple wait for a Core release that contains it, because the apps pin released Core versions.
