@@ -6,7 +6,7 @@
 |---|---|
 | **ID** | `AUN-VIEWER-BLOCKS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (api-videos, videos web). Native apps sync to the same endpoints in follow-up work |
-| **Status** | **in progress**: web and API in [AlUmmahNow#2565](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2565) |
+| **Status** | **rolling out**: web and API merged in [AlUmmahNow#2565](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2565) (on QA, not yet in a production release); native apps later |
 | **Last updated** | 2026-12-15 |
 
 A viewer can block a channel, or a person who has no channel, **for themselves**. This is not moderation: nothing changes for anyone else, and the blocked channel is not told. A channel's own Studio blocks (who may comment on that channel, [AUN-CREATOR-STUDIO](AUN-CREATOR-STUDIO-web-creator-studio.md)) and a live stream's moderator `block_author` are separate features.
