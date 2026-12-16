@@ -3423,7 +3423,7 @@
         "en": "Signed-in Android viewer: account, library, comments, chat, posts, profile and privacy",
         "ar": "المشاهد المسجَّل في تطبيق أندرويد: الحساب والمكتبة والتعليقات والمحادثة والمنشورات والملف الشخصي والخصوصية"
       },
-      "status": "building",
+      "status": "rolling",
       "apps": ["native"],
       "wiki": "epics/E12-viewer-mobile.md#signed-in-android-viewer",
       "prs": [
