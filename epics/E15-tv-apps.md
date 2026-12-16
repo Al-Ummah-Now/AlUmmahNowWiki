@@ -15,6 +15,8 @@
 
 Apple TV (Swift), Android TV / Fire TV (Kotlin), Tizen (C#), webOS (web).
 
+The [native viewer web parity matrix](native-viewer-web-parity.md) tracks the shared browsing surfaces.
+
 ## Scope
 
 - Depends on: 9 (device flow), 10, 11, 13
