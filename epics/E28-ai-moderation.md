@@ -7,7 +7,7 @@
 | **ID** | `E28` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **in progress**: AI flagging runs in production in shadow mode (since v2026.11.08.4); holding is a per-category admin setting. 28.9 CSAM intake shipped in v2026.11.14.3 (AlUmmahNow #1327, #1329, #1330): takedown, encrypted evidence, cases, NCMEC reports, legal hold, one-year minimum preservation |
-| **Last updated** | 2026-11-21 |
+| **Last updated** | 2026-12-15 |
 
 > Phase A in progress (EPIC-28-PLAN, 2026-11-08): schema, processor, producers, admin-api and admin-web PRs; later phases are `queue` issues. Chat (Epic 28 thread): merged and on QA in shadow / flag-only mode.
 
@@ -19,6 +19,7 @@ Workers AI signals on comments, posts and videos in shadow mode first; AI never 
 
 - Phase A: 28.1, 28.3, 28.4, 28.5 + kill switch, daily budget cap, usage logging (shadow mode)
 - Phase B: enable holds for spam/scam/sexual once eval targets are met
+- Automatic reversible hide (AlUmmahNow#2580, in review): see "Automatic hide" below
 - Phase C: media, transcripts, creator controls, appeals
 - Phase D: live chat, triage assistant
 - Cost: daily neuron budget cap per environment
@@ -28,7 +29,7 @@ Workers AI signals on comments, posts and videos in shadow mode first; AI never 
 | Story | What | Status / acceptance notes |
 |---|---|---|
 | 28.1 | Moderation queue, `moderation_signals` schema, decision engine | Done — both audits agree: AlUmmahNow#330 (merged): moderation schema and shared types; AlUmmahNow#343, #366 (merged): decision consumer and content-write scans; AlUmmahNow#381 (merged): review endpoints; AlUmmahNow#330; AlUmmahNow#343; AlUmmahNow#366 |
-| 28.2 | Fast path: normalisation, keyword/link rules, trust score | P0, queued |
+| 28.2 | Fast path: normalisation, keyword/link rules, trust score | P0, queued. A first low-trust rule (new account or no approved content, not a channel member) gates charity scam hides (AlUmmahNow#2580); the fuller trust score is still to come |
 | 28.3 | Text pipeline: language detect → translate → Llama Guard + extension classifier | Done — both audits agree: AlUmmahNow#343 (merged): Workers AI text moderation in shadow mode; AlUmmahNow#1294 (merged): Gemma Arabic moderation replacing m2m100; AlUmmahNow#343; apps/processor/src/__tests__/moderation-consumer.test.ts |
 | 28.4 | Golden evaluation set + CI eval + shadow mode | In Progress — split one step: partially built, acceptance not fully met: Kimi: processor/eval/README.md:9-16 runs mocked AI in CI and live eval only manually; #407 leaves required precision calibration open.; GLM: All three named components shipped: moderation-golden.test.ts in CI, processor/eval, shadow mode in production since v2026.11.08.4; #407 is Phase-B calibration, not this story. |
 | 28.5 | Admin queue UI | Done — both audits agree: AlUmmahNow#384 (merged): bilingual admin AI moderation queue, review and settings; AlUmmahNow#821 (merged): Action needed and History queues; AlUmmahNow#384; apps/admin-web/src/app/(protected)/moderation/ai |
@@ -41,6 +42,17 @@ Workers AI signals on comments, posts and videos in shadow mode first; AI never 
 | 28.12 | Live chat fast path | P2, queued |
 | 28.13 | Admin config, model/prompt versioning | In Progress — both cross-checks agree: #384 ships admin moderation settings, while #402 leaves model/prompt versioning and staged rollout open.; Admin moderation settings shipped (#384) but staged model/prompt rollout is open (#402) — half the story. |
 | 28.14 | Report triage assistant | P2, queued |
+
+## Automatic hide (AlUmmahNow#2580)
+
+Only spam and charity scams can be hidden automatically (decision M2). Other categories always go to a person for review: hate, extremism, harassment, sexual content, health misinformation and every Llama Guard category. The AI never deletes.
+
+- **When:** a category in **Enforce** mode with action **Hide**, and a score at or above its threshold. In shadow mode the signal records `would_hide` and nothing changes.
+- **Charity scams** are hidden only from a **low-trust** author: someone who is not a member of the channel the text was written on, and whose account is under 7 days old or who has no approved comment or live chat message yet. These facts come from the search index. If they cannot be read, the author counts as not low trust, so the scam is flagged for a person instead.
+- **Where:** video comments and live chat messages. A reviewer can hide and restore both of these. An enforced hide on a post, a post comment or a video title becomes a flag, because those have no restore yet (#400).
+- **How:** the scan records the hide as an AI action with its category and score. The processor then applies the hide from the videos queue, which retries and then sends failures to the DLQ, shown on the admin Errors page with Retry. It uses the same reversible hold as a reviewer's Hide. A late retry never hides again something a person has restored or disagreed with.
+- **Undo:** on the signals list, these rows say "Hidden by AI" and have a one-click **Restore**. A filter lists them.
+- **Settings page:** the categories are grouped into Safety (S1–S14), Community, and Spam and scams. Each group folds away behind a summary, such as "14 of 14 on · Shadow · Flag", and has a bulk setter for the whole group. A value that differs from the default is marked and has Reset. The page explains the hide limit in en and ar.
 
 ## Decisions and constraints
 
