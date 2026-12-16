@@ -1452,4 +1452,4 @@ See the [epic](AUN-JOBS-DASHBOARD-live-jobs-dashboard.md).
 
 ## AUN-PLAYLIST-SUGGEST
 
-See the [epic, decisions D1–D16 and API contract](AUN-PLAYLIST-SUGGEST-suggested-playlists.md#decisions). Series reuse `lib/series.ts`; three or more videos with three different numbers; one suggestion per video; dismissals persist per channel by group key; create goes through the existing playlist API; switch `playlistSuggestions` on by default.
+See the [epic, decisions D1–D20 and API contract](AUN-PLAYLIST-SUGGEST-suggested-playlists.md#decisions). Series reuse `lib/series.ts`; three or more videos with three different numbers; one suggestion per video; dismissals persist per channel by group key; create goes through the existing playlist API; switch `playlistSuggestions` on by default. 2026-12-15 (owner): seasons «series ｜ subtitle» are separate suggestions and a playlist-named group is that playlist's (D17); a numbered part groups across varying names (D18); drafted names go to the field of their script (D19); older channels get a full scan on their next visit and the Studio entry always shows (D20).
