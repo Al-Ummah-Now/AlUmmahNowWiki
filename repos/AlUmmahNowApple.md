@@ -108,3 +108,11 @@ Open issues (9), no open PRs. They include the Arabic plural for videos ([#26](h
 | [Epic 24: Creator support & premium](../epics/E24-creator-support-premium.md) | deferred |
 | [Epic 30: Studio media engine (`aun-media`, Rust)](../epics/E30-aun-media.md) | in progress |
 | [Themes: Lantern, Zujaj, Nahas, Fawanees, and the theme builder](../epics/AUN-THEMES-themes.md) | in progress |
+
+### Viewer account identity (in review)
+
+On iPhone, iPad and Mac, the account button opens the identity selector. Choose your name to act personally, or choose a managed channel to act under its name. The viewer stores the selected channel with the signed-in account and checks channel access when restoring the session. The Apple TV viewer has no sign-in.
+
+The profile-photo change reads the personal avatar from the authenticated videos API profile. Channel choices use the avatar in the channel access list. The viewer sends the selected channel in the `channelId` request header.
+
+Implementation and review status: [profile photo](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/168) and [acting identity](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/169).
