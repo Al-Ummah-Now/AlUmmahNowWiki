@@ -15,6 +15,8 @@
 
 Native desktop viewers: macOS (Swift), Windows (WinUI 3), Linux (GTK 4).
 
+The [native viewer web parity matrix](native-viewer-web-parity.md) tracks the shared browsing surfaces.
+
 ## Scope
 
 - Depends on: 10, 11, 13
