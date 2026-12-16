@@ -19,3 +19,12 @@ Use the same content, visibility rules, and API contracts across Android, Apple,
 Use `/api/me/features` and `/public/features` to hide actions that are off, unconfigured, or restricted. Keep phone navigation on a single line and place secondary destinations under More. Use Arabic «مرئي» and «مرئيات», Arabic-Indic digits, and the shared compact-count rules for «ألف» and «مليون». Verify English and Arabic RTL, light and dark, compact and expanded layouts, and TV D-pad focus.
 
 See [Viewer mobile](E12-viewer-mobile.md), [TV apps](E15-tv-apps.md), [Desktop viewer](E16-desktop-viewer.md), [Core web experience](E29-core-web-experience.md), and [Feed ranking](AUN-FEED-RANKING-home-explore-featured.md).
+
+## Android implementation
+
+Search, Explore, Manage playlists, and the feeds are under review. TV uses the public browsing surfaces. Signed-in TV tools depend on the device sign-in flow in Epic 15.
+
+- [Search on phone, tablet, and TV](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/135)
+- [Explore and browsing navigation](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/136)
+- [Viewer cleanup inside Manage playlists](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/137)
+- [Ranked Home and subscription feeds](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/138)
