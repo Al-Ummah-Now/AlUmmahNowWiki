@@ -16,6 +16,31 @@
 
 Pick or create playlists in single and batch upload; add many videos at once; sort by field or manually, ascending or descending.
 
+## Order rules (2026-12-16)
+
+Owner reports from a playlist of «شرح كتاب زاد المستقنع المجلس الأول» … «المجلس العاشر» ([AlUmmahNow#2587](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2587)):
+
+- **Titles sort by the value of their numbers, written as digits or as words.**
+  - What is read as a number:
+    - Arabic ordinals and cardinals, masculine and feminine (الأول/الأولى … العاشر/العاشرة), with or without «ال». Alef and hamza variants and diacritics are ignored.
+    - Compounds: الحادي عشر, الحادي والعشرون, المائة, الحادي عشر بعد المائة (up to 199).
+    - English ordinals and cardinals ("Part Two", "twenty-first").
+    - Arabic-Indic digits.
+  - The words around the number compare as usual.
+  - Arabic titles come before Latin ones in one list.
+  - One helper does this: `naturalTitleKey()` in `packages/shared-types/src/natural-title.ts`. Both the server's playlist order (`sortPlaylistVideoIds`) and the bulk rename / upload order (`naturalCompare`) use it. Clients show the server's order and never sort titles themselves.
+- **Stored automatic orders carry the rules' version** (`orderVersion`, internal). When an order was made with older rules, the next read sorts it again and stores the result.
+- **Automatic → manual keeps the order shown.** The manual order starts from the stored automatic order. It is sorted again only when a read would also have sorted it again. Manual → automatic → manual keeps the latest automatic order.
+- **Studio editor:**
+  - Titles are shown whole, never clamped.
+  - On phones the move and remove controls are 44 px targets on their own line.
+  - A reorder, a sort change or an add changes the list in a single update:
+    - the status line keeps its space;
+    - background reloads don't dim the list;
+    - a reload that is still in flight never brings the old order back.
+  - Focus stays on the moved row, or goes back to Add videos.
+  - Rows slide into place, except with reduced motion.
+
 ## Decisions and constraints
 
 
@@ -38,7 +63,7 @@ Platform-wide constraints that apply to every epic:
 ## Status evidence
 
 - 2026-12-09: [AlUmmahNow#2431](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2431), [AlUmmahNow#2458](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2458) (Rebuild for the playlist index from Errors › Index rebuilds, in review)
-- PRs [AlUmmahNow#668](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/668), [AlUmmahNow#677](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/677)
+- PRs [AlUmmahNow#668](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/668), [AlUmmahNow#677](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/677), [AlUmmahNow#2587](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2587) (order rules, editor)
 
 ## Open questions
 
