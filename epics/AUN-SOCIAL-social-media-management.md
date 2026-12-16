@@ -57,6 +57,12 @@ Platform-wide constraints that apply to every epic:
   - **Fallback:** if no cover can be downloaded as a JPEG or PNG, or Telegram refuses the photo, the post goes out as before with Telegram's link preview. The sent delivery keeps the reason (`cover_not_sent: …`), which the delivery lookup shows and a warning logs. Rate limits and a removed bot still retry through the queue or ask to reconnect.
   - **Bluesky**: the link card's picture (uploaded by us) tries the same covers in order, so live streams now have their channel's card.
   - **X and Mastodon** build link cards from our page's tags, and neither has an API to upload a card picture. The live page now has its own tags: the stream title, its URL and its channel's card. That fixes live previews there and anywhere else a live link is pasted.
+  - **Studio shows it** ([AlUmmahNow#2591](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2591), closes #2590): each network's tab in the Post text preview shows the picture that network puts with the post, in the place it puts it, with a one-line note on how:
+    - **Telegram**: the cover photo with the text as its caption, counted against the 1,024-character caption. A longer text shows as the photo then a reply. Without a cover, Telegram's link preview.
+    - **Bluesky**: the link card with the uploaded cover.
+    - **X and Mastodon**: the card they build from the page's link preview.
+    - A native video post shows no picture of ours, and a post with images shows its first image.
+    - The preview data comes from the sender's own covers and the page's share card (`previewItems` `cover`/`card`, `channelCard` for samples), so it's the same picture the post gets. Admin has no post preview.
 - **Scheduler tools**: RSS 2.0 feeds per channel (everything, videos, Shorts, posts, live; `?lang=ar`) with a thumbnail enclosure and **Copy feed URL**. Link previews and oEmbed for videos and channels. Signed webhooks (HMAC, retries, a test ping, secret rotation).
 - **Share kit** on each video in Studio: post text and link in English and Arabic, a thumbnail download, and for long videos an optional vertical clip from one of the channel's Shorts.
 - **Help**: the *Social accounts and scheduler tools* topic, covering Hootsuite, Buffer, Zapier, Make and IFTTT.
