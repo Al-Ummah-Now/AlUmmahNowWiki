@@ -15,6 +15,8 @@
 
 Studio lists candidates within each channel the signed-in creator can manage. An all-channels view aggregates those results while keeping groups channel-local. Staff see all channels in videos admin, including a separate cross-channel review filter. Cross-channel findings allow comparison and dismissal only. Playlist cleanup works on managed channel playlists and on the signed-in viewer's personal playlists and Watch later. Saved stores community posts under unique database keys, so it has no duplicate video entries or cleanup action. Counts use the stored collection order.
 
+On native viewers, open **Manage playlists** to choose an owned personal playlist or Watch later and use **Remove duplicates** there when the account has the feature. This applies to compact, expanded, desktop, and TV viewers. Studio continues to expose its own Duplicates tool.
+
 | Confidence | Rule | English / Arabic |
 |---|---|---|
 | Exact | Same SHA-256 over the complete original bytes, or identical verified provider and video ID from an import | Exact / مطابق |
@@ -135,9 +137,9 @@ Use signed-in Studio/admin shells and existing solid Fawanees cards, dark by def
 | [AUN-919](https://linear.app/hamzalabs/issue/AUN-919) | AUN-DUPLICATES: Clean up duplicate entries in the web viewer library | Library › personal playlists and Watch later, with a Remove duplicates action, entry comparison and confirmation, queued status and refreshed playlist. |
 | [AUN-920](https://linear.app/hamzalabs/issue/AUN-920) | AUN-DUPLICATES: Review duplicates and job failures in videos admin | Videos › Duplicates with channel and confidence filters, cross-channel review, compare, bulk confirmation and Trash. Features › switch. Errors › job details, logs and Retry. |
 | [AUN-921](https://linear.app/hamzalabs/issue/AUN-921) | AUN-DUPLICATES: Add Core duplicate-management client and upload fingerprint | Add Rust wire models and clients for every API route, feature read, pagination and jobs. Compute and send the existing initiate fingerprint for single/batch uploads per AlUmmahNowCore #93. No app screen. |
-| [AUN-922](https://linear.app/hamzalabs/issue/AUN-922) | AUN-DUPLICATES: Review videos and playlist duplicates in Desktop | Windows and Linux Studio › Content › Duplicates list, compare, bulk confirm and Trash; Studio playlist editor › Find duplicates; Viewer library collections › Remove duplicates. Use Core. |
-| [AUN-923](https://linear.app/hamzalabs/issue/AUN-923) | AUN-DUPLICATES: Review videos and playlist duplicates on Android | Studio › Content › Duplicates list, compare, bulk confirm and Trash; Studio playlist editor › Find duplicates; Viewer library collections › Remove duplicates. Use Core. |
-| [AUN-924](https://linear.app/hamzalabs/issue/AUN-924) | AUN-DUPLICATES: Review videos and playlist duplicates on Apple | Studio › Content › Duplicates list, compare, bulk confirm and Trash; Studio playlist editor › Find duplicates; Viewer library collections › Remove duplicates. Use Core. |
+| [AUN-922](https://linear.app/hamzalabs/issue/AUN-922) | AUN-DUPLICATES: Review videos and playlist duplicates in Desktop | Windows and Linux Studio › Content › Duplicates list, compare, bulk confirm and Trash; Studio playlist editor › Find duplicates; Viewer › Manage playlists › Remove duplicates. Use Core. |
+| [AUN-923](https://linear.app/hamzalabs/issue/AUN-923) | AUN-DUPLICATES: Review videos and playlist duplicates on Android | Studio › Content › Duplicates list, compare, bulk confirm and Trash; Studio playlist editor › Find duplicates; Viewer › Manage playlists › Remove duplicates. Use Core. |
+| [AUN-924](https://linear.app/hamzalabs/issue/AUN-924) | AUN-DUPLICATES: Review videos and playlist duplicates on Apple | Studio › Content › Duplicates list, compare, bulk confirm and Trash; Studio playlist editor › Find duplicates; Viewer › Manage playlists › Remove duplicates. Use Core. |
 
 Native tracking: [Core #95](https://github.com/Al-Ummah-Now/AlUmmahNowCore/issues/95), [Desktop #183](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/issues/183), [Android #102](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/102) and [Apple #146](https://github.com/Al-Ummah-Now/AlUmmahNowApple/issues/146).
 
