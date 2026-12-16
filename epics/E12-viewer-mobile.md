@@ -15,6 +15,8 @@
 
 Native viewer apps at parity with the core web experience plus mobile strengths.
 
+The [native viewer web parity matrix](native-viewer-web-parity.md) tracks the shared browsing surfaces.
+
 ## Scope
 
 - Depends on: 9, 10, 11, 13
