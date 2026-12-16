@@ -1,10 +1,10 @@
 # Al Ummah Now Wiki
 
-Al Ummah Now (الأمة الآن) is an Islamic video and community platform, available in English and Arabic. It includes a public website, a video site, shared sign-in, editorial tools and native app projects. Android and Desktop releases are available from GitHub Releases.
+Al Ummah Now (الأمة الآن) is an Islamic video and community platform, available in English and Arabic. It includes a public website, a video site, shared sign-in, editorial tools and native app projects. Android Studio, macOS Studio, Desktop and Tools releases are available from GitHub Releases.
 
 This wiki explains how the [Al-Ummah-Now](https://github.com/Al-Ummah-Now) repositories fit together. It links to the source instead of copying it. If a page and the code disagree, the code wins, and a fix to the page is welcome.
 
-The repository snapshots were refreshed on 2026-12-10. "Current state" sections are snapshots from the date in their heading. What changed is in the [changelog](guides/changelog.md). Anything that couldn't be confirmed is marked **Unverified**.
+The repository snapshots were refreshed on 2026-12-16. "Current state" sections are snapshots from the date in their heading. What changed is in the [changelog](guides/changelog.md). Anything that couldn't be confirmed is marked **Unverified**.
 
 ## Index
 
@@ -166,7 +166,7 @@ Cloudflare Workers host the web services. Cloudflare Containers run FFmpeg for t
 ## How the pieces work together
 
 - **Identity.** [AlUmmahNowAuth](repos/AlUmmahNowAuth.md) is the only sign-in service. Every app is one of its OAuth clients, and it knows nothing about the apps: apps depend on auth, never the reverse. See [Authentication and SSO](guides/authentication.md).
-- **Videos.** The [monorepo](repos/AlUmmahNow.md) holds the videos product. `api-videos` stores metadata in R2 and D1, talks to Bunny.net for streaming and images, and sends events to Cloudflare Queues. `processor` consumes those queues and `websocket-server` delivers live updates, including to the admin pages. `media` transcodes every upload into R2 on Cloudflare Containers, and the API picks Bunny or R2 for each play ([Video delivery](guides/video-delivery.md)). `admin-web` and `admin-api` are the staff tools; `cost-monitor` collects platform analytics for them.
+- **Videos.** The [monorepo](repos/AlUmmahNow.md) holds the videos product. `api-videos` stores metadata in R2 and D1, talks to Bunny.net for streaming and images, and sends events to Cloudflare Queues. `processor` consumes those queues and `websocket-server` delivers live updates, including to the admin pages. `media` transcodes uploads into R2 on Cloudflare Containers (and verifies pre-encoded ones), and the API picks Bunny or R2 for each play ([Video delivery](guides/video-delivery.md)). `admin-web` and `admin-api` are the staff tools; `cost-monitor` collects platform analytics for them.
 - **Public site.** [AlUmmahNowUI](repos/AlUmmahNowUI.md) serves `www`, with editorial content from [AlUmmahNowCMS](repos/AlUmmahNowCMS.md) and video data from `api-videos`.
 - **Native apps.** [Apple](repos/AlUmmahNowApple.md), [Android](repos/AlUmmahNowAndroid.md) and [Desktop](repos/AlUmmahNowDesktop.md) use native UI and players. Shared logic is moving into [AlUmmahNowCore](repos/AlUmmahNowCore.md).
 - **Content import.** [AlUmmahNowTools](repos/AlUmmahNowTools.md) is a .NET tool set for bulk uploads to Bunny.net and R2.
