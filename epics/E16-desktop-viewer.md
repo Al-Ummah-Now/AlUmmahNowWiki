@@ -40,9 +40,10 @@ The original viewer opens a video feed and has a native watch page, live browsin
 | --- | --- |
 | Search | Header search, on-device recents, suggestions, paginated results, and type filters for videos, Shorts, channels, playlists, and posts. Videos play in the viewer. [Desktop PR 217](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/217) |
 | Explore | Ranked Trending and its popular-this-month fallback, content-language selection, category counts with filtered Search links, seasonal rails, Live now, and new channels. [Desktop PR 218](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/218) |
-| Sidebar and browsing | Native Subscriptions, Events, and channel pages. Events follows the `eventCalendar` feature. Inside Library, Manage playlists contains Remove duplicates for eligible personal playlists and Watch later. Secondary pages and playlist results open on the localized videos site. [Desktop PR 219](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/219) |
+| Sidebar and browsing | Native Subscriptions, Events, and channel pages. Events follows the `eventCalendar` feature. Inside Library, Manage playlists contains Remove duplicates for eligible personal playlists and Watch later. Channel tabs respect configured order and hide empty Shorts and playlist tabs. Search adds date, duration, language, verification, sort and channel scope. Secondary pages and playlist results open on the localized videos site. [Desktop PR 219](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/219) |
+| Home | Featured video, server-ordered Home discovery rails with their actual ranking labels, and latest videos. [Desktop PR 220](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/220) |
 
-The implementation PRs are held for owner review. The shared matrix above includes the remaining work, including ranked Home, native History and Liked, notifications, and dedicated Shorts browsing and playback.
+The implementation PRs are held for owner review. The shared matrix above includes the remaining work, including native History and Liked, the full channel layout and playlist pages, notifications, and dedicated Shorts browsing and playback.
 
 ## Decisions and constraints
 
