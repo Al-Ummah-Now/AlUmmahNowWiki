@@ -32,6 +32,18 @@ The [native viewer web parity matrix](native-viewer-web-parity.md) tracks the sh
 
 Full story text and acceptance criteria are in the source spec. Bilingual (en/ar, RTL) and Epic 1 accessibility are implicit ACs for every UI story.
 
+## Windows and Linux viewer parity
+
+The original viewer opens a video feed and has a native watch page, live browsing and playback, settings, and a signed-in library for personal playlists and Watch later.
+
+| Surface | Windows and Linux implementation |
+| --- | --- |
+| Search | Header search, on-device recents, suggestions, paginated results, and type filters for videos, Shorts, channels, playlists, and posts. Videos play in the viewer. [Desktop PR 217](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/217) |
+| Explore | Ranked Trending and its popular-this-month fallback, content-language selection, category counts with filtered Search links, seasonal rails, Live now, and new channels. [Desktop PR 218](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/218) |
+| Sidebar and browsing | Native Subscriptions, Events, and channel pages. Events follows the `eventCalendar` feature. Inside Library, Manage playlists contains Remove duplicates for eligible personal playlists and Watch later. Secondary pages and playlist results open on the localized videos site. [Desktop PR 219](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/219) |
+
+The implementation PRs are held for owner review. The shared matrix above includes the remaining work, including ranked Home, native History and Liked, notifications, and dedicated Shorts browsing and playback.
+
 ## Decisions and constraints
 
 - [D9](decisions.md#d9-linux-ui-toolkit-for-c): Linux UI toolkit for C# (decided)
