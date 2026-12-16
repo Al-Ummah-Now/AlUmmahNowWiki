@@ -10,18 +10,18 @@ tips:
   mobile-apps.served: { text: "مقدَّم: ينشر الموقع هذا الملف الآن. غير مقدَّم: لا شيء يُدرج فيه بعد." }
   mobile-apps.short-links: { text: "الملفان نفسهما على نطاق الروابط القصيرة، للروابط القصيرة المشتركة وApp Clips أو Instant Apps." }
   mobile-apps.history: { text: "آخر مرات حفظ هذه الإعدادات: ما تغيّر، ومتى، ومن غيّره." }
-  mobile.apple.teamId: { text: "المعرّف ذو ١٠ خانات لحساب Apple Developer الذي يوقّع التطبيقات. تجده في developer.apple.com/account ← Membership details ← Team ID.", caution: "فارغ: لا يُقدَّم ملف آبل. خاطئ: تُفتح الروابط في المتصفح ويرفض App Attest كل تطبيق." }
+  mobile.apple.teamId: { text: "المعرّف ذو ١٠ خانات لحساب Apple Developer الذي يوقّع التطبيقات. تجده في developer.apple.com/account‏ ← Membership details‏ ← Team ID.", caution: "فارغ: لا يُقدَّم ملف آبل. خاطئ: تُفتح الروابط في المتصفح ويرفض App Attest كل تطبيق." }
   mobile.apple.appRole: { text: "أيّ التطبيقات الثلاثة هو معرّف الحزمة هذا: Viewer يفتح روابط المشاهدة والمقاطع القصيرة وقوائم التشغيل والمنشورات والقنوات، وStudio يفتح روابط Studio ويستعمل مفاتيح المرور، وAdmin لمفاتيح المرور فقط." }
-  mobile.apple.bundleId: { text: "معرّف الحزمة الذي بُني به التطبيق، مثل net.alummahnow.viewer. في App Store Connect: Apps ← التطبيق ← App Information ← Bundle ID.", caution: "خطأ في الكتابة يُخرج ذلك التطبيق، فتُفتح روابطه في المتصفح ويُرفض إثباته من App Attest." }
+  mobile.apple.bundleId: { text: "معرّف الحزمة الذي بُني به التطبيق، مثل net.alummahnow.viewer. في App Store Connect: Apps‏ ← التطبيق‏ ← App Information‏ ← Bundle ID.", caution: "خطأ في الكتابة يُخرج ذلك التطبيق، فتُفتح روابطه في المتصفح ويُرفض إثباته من App Attest." }
   mobile.apple.appClipBundleId: { text: "معرّف حزمة App Clip الخاص بـ Viewer، الذي يشغّل رابط مرئي أو بث مباشر مشترك دون تثبيت التطبيق. اتركه فارغًا لإيقاف App Clips." }
   mobile.apple.appAttest: { text: "عند تشغيله تثبت تطبيقات آيفون وآيباد وماك للخادم أنها التطبيق الأصلي الموقَّع قبل أن تنشر. يحتاج معرّف الفريق ومعرّف حزمة واحدًا على الأقل.", caution: "شغّله فقط لنسخ فيها قدرة App Attest، وإلا فشل إثباتها." }
   mobile.apple.appAttestEnvironment: { text: "Production لنسخ TestFlight وApp Store، وDevelopment فقط أثناء اختبار نسخ تُشغَّل من Xcode. ويرفض الخادم إثباتات البيئة الأخرى." }
   mobile.android.appRole: { text: "أيّ التطبيقات الثلاثة هي هذه الحزمة: Viewer يفتح روابط الموقع، وStudio يفتح روابط Studio ويستعمل مفاتيح المرور، وAdmin لمفاتيح المرور فقط." }
   mobile.android.packageName: { text: "معرّف تطبيق أندرويد، مثل net.alummahnow.app. يعرضه Play Console تحت اسم التطبيق في All apps، وهو applicationId في ملف build.gradle للتطبيق.", caution: "خطأ في الكتابة يُخرج التطبيق من assetlinks.json ويجعل Play Integrity يرفضه." }
-  mobile.android.sha256Fingerprints: { text: "Play Console ← التطبيق ← Test and release ← App integrity ← App signing: انسخ SHA-256 من App signing key certificate، ومن Upload key certificate. واحدة في كل سطر.", caution: "بلا بصمة تُترك الحزمة خارج الملف، فتُفتح الروابط في المتصفح ولا تُعرض مفاتيح المرور." }
+  mobile.android.sha256Fingerprints: { text: "Play Console‏ ← التطبيق‏ ← Test and release‏ ← App integrity‏ ← App signing: انسخ SHA-256 من App signing key certificate، ومن Upload key certificate. واحدة في كل سطر.", caution: "بلا بصمة تُترك الحزمة خارج الملف، فتُفتح الروابط في المتصفح ولا تُعرض مفاتيح المرور." }
   mobile.android.playIntegrity: { text: "عند تشغيله تثبت تطبيقات أندرويد المثبَّتة من Google Play أنها التطبيق الأصلي قبل أن تنشر. يحتاج رقم مشروع Cloud وحزمة واحدة على الأقل.", caution: "يحتاج أيضًا مفتاح حساب خدمة Google، يضبطه مطوّر على الخادم، ودونه يفشل كل إثبات." }
-  mobile.android.cloudProjectNumber: { text: "رقم مشروع Google Cloud المربوط في Play Console (أرقام فقط، لا معرّف المشروع). Google Cloud console ← المشروع ← Dashboard ← Project info ← Project number.", caution: "الرقم الخاطئ يُفشل طلبات السلامة في التطبيقات، فلا ترسل إثباتًا." }
-  mobile.attestation.enforceClientIds: { text: "معرّفات عملاء OAuth لتطبيقات أصلية تُرفض تعليقاتها ومنشوراتها وبلاغاتها دون إثبات من App Attest أو Play Integrity. تجدها في إدارة Auth ← OAuth Clients.", caution: "إدراج تطبيق قبل أن يعمل إثباته يمنع كل من يستعمله من التعليق والنشر والإبلاغ." }
+  mobile.android.cloudProjectNumber: { text: "رقم مشروع Google Cloud المربوط في Play Console (أرقام فقط، لا معرّف المشروع). Google Cloud console‏ ← المشروع‏ ← Dashboard‏ ← Project info‏ ← Project number.", caution: "الرقم الخاطئ يُفشل طلبات السلامة في التطبيقات، فلا ترسل إثباتًا." }
+  mobile.attestation.enforceClientIds: { text: "معرّفات عملاء OAuth لتطبيقات أصلية تُرفض تعليقاتها ومنشوراتها وبلاغاتها دون إثبات من App Attest أو Play Integrity. تجدها في إدارة Auth‏ ← OAuth Clients.", caution: "إدراج تطبيق قبل أن يعمل إثباته يمنع كل من يستعمله من التعليق والنشر والإبلاغ." }
 references:
   - { id: apple-team-id, title: "العثور على معرّف الفريق", why: "أين يوجد معرّف الفريق في حساب المطوّر." }
   - { id: apple-associated-domains, title: "دعم النطاقات المرتبطة", why: "كيف يقرأ آيفون وآيباد وماك ملف apple-app-site-association، وكم مرة تجلبه شبكة توزيع آبل." }
@@ -73,18 +73,18 @@ screenshots:
 
 صفّ لكل نسخة من تطبيقات آبل: آيفون وآيباد يشتركان في واحد، ولتطبيق ماك معرّفه. القيم الافتراضية هي المعرّفات التي تُبنى بها التطبيقات، وتنتهي نسخ QA بـ `.qa`.
 
-1. افتح App Store Connect ← **Apps** واختر التطبيق.
+1. افتح App Store Connect‏ ← **Apps** واختر التطبيق.
 2. افتح **App Information** (تحت General).
 3. انسخ **Bundle ID** كما هو، بالأحرف الكبيرة.
 
-والمعرّف نفسه في Xcode (الهدف ← General ← Bundle Identifier)، وفي Certificates, Identifiers & Profiles ← **Identifiers** في حساب المطوّر[^apple-app-id]. خطأ في الكتابة يُخرج ذلك التطبيق من الملف، فتُفتح روابطه في المتصفح ويرفض App Attest إثباته. حتى ٢٠ صفًّا، وكل معرّف مرة واحدة.
+والمعرّف نفسه في Xcode (الهدف‏ ← General‏ ← Bundle Identifier)، وفي Certificates, Identifiers & Profiles‏ ← **Identifiers** في حساب المطوّر[^apple-app-id]. خطأ في الكتابة يُخرج ذلك التطبيق من الملف، فتُفتح روابطه في المتصفح ويرفض App Attest إثباته. حتى ٢٠ صفًّا، وكل معرّف مرة واحدة.
 
 ### معرّف حزمة App Clip {#apple-app-clip}
 
 يشغّل App Clip الخاص بـ Viewer رابط مرئي أو بث مباشر مشتركًا دون تثبيت التطبيق. يُدرج معرّف حزمته باسم `appclips` في ملفَي آبل، ولا يُدرج إلا مع معرّف حزمة لـ Viewer. وتشترط آبل أن يبدأ بمعرّف حزمة Viewer ثم نقطة[^apple-app-clip].
 
-1. افتح App Store Connect ← **Apps** ← تطبيق Viewer.
-2. اعثر على قسم App Clip في الإصدار، أو افتح هدف App Clip في Xcode ← General ← Bundle Identifier.
+1. افتح App Store Connect‏ ← **Apps**‏ ← تطبيق Viewer.
+2. اعثر على قسم App Clip في الإصدار، أو افتح هدف App Clip في Xcode‏ ← General‏ ← Bundle Identifier.
 3. انسخه كما هو.
 
 اتركه فارغًا لإيقاف App Clips. والمعرّف الخاطئ يعني ألا تظهر بطاقة App Clip للروابط المشتركة. ولا يكون مطابقًا لمعرّف حزمة في القائمة.
@@ -115,7 +115,7 @@ screenshots:
 
 معرّف تطبيق أندرويد، مثل `net.alummahnow.app`[^android-app-id]. القيم الافتراضية هي المعرّفات التي تُبنى بها التطبيقات، وتنتهي نسخ QA بـ `.qa`.
 
-1. افتح Play Console ← **All apps**.
+1. افتح Play Console‏ ← **All apps**.
 2. اسم الحزمة هو السطر الرمادي تحت اسم التطبيق، وهو أيضًا في Dashboard التطبيق.
 3. انسخه كما هو.
 
@@ -133,7 +133,7 @@ screenshots:
 أضف الاثنتين، واحدة في كل سطر:
 
 1. افتح Play Console واختر التطبيق.
-2. افتح **Test and release** ← **App integrity**.
+2. افتح **Test and release**‏ ← **App integrity**.
 3. افتح **App signing**.
 4. تحت **App signing key certificate** انسخ **SHA-256 certificate fingerprint**.
 5. تحت **Upload key certificate** انسخ **SHA-256 certificate fingerprint**.
@@ -150,7 +150,7 @@ screenshots:
 
 عند تشغيله تثبت تطبيقات أندرويد المثبَّتة من Google Play أنها التطبيق الأصلي قبل أن تنشر. تطلب التطبيقات من Google Play رمز سلامة، ويفكّه الخادم عبر Google، ولا يقبل إلا نسخة يعرفها Play من حزمة مدرجة. يحتاج رقم مشروع Cloud وحزمة واحدة على الأقل.
 
-1. في Play Console افتح التطبيق ← **Test and release** ← **App integrity** ← **Play Integrity API**، واربط مشروع Google Cloud[^play-integrity-setup].
+1. في Play Console افتح التطبيق‏ ← **Test and release**‏ ← **App integrity**‏ ← **Play Integrity API**، واربط مشروع Google Cloud[^play-integrity-setup].
 2. في مشروع Google Cloud ذاك تأكد أن Play Integrity API مفعّل.
 3. اطلب من مطوّر ضبط سرّ مفتاح حساب الخدمة في واجهة المرئيات. إنه سرّ، فلا يُدخل في هذه الصفحة أبدًا.
 4. أدخل رقم المشروع أدناه، ثم شغّل Play Integrity.
@@ -161,7 +161,7 @@ screenshots:
 
 ترسله التطبيقات مع كل طلب Play Integrity. وهو رقم المشروع (أرقام فقط)، لا معرّف المشروع (اسم فيه شَرطات)[^gcp-project-number].
 
-1. في Play Console افتح التطبيق ← **Test and release** ← **App integrity** ← **Play Integrity API** ولاحظ المشروع المربوط.
+1. في Play Console افتح التطبيق‏ ← **Test and release**‏ ← **App integrity**‏ ← **Play Integrity API** ولاحظ المشروع المربوط.
 2. افتح console.cloud.google.com واختر ذلك المشروع.
 3. في **Dashboard** تعرض بطاقة **Project info** الحقل **Project number**.
 4. انسخ الأرقام.
@@ -177,7 +177,7 @@ screenshots:
 يُرفض التعليق أو المنشور أو البلاغ من عميل مدرج إن خلا من إثبات صالح. أما العملاء غير المدرجين فيجوز أن يرسلوا إثباتًا ولا يُشترط. وإن كانت القائمة فارغة يُقبل الإثبات إن أُرسل، ولا يُشترط أبدًا.
 
 1. شغّل [App Attest](#apple-app-attest) أو [Play Integrity](#android-play-integrity)، وتأكد أن التطبيقات ترسل الإثبات.
-2. افتح إدارة Auth ← **OAuth Clients** وافتح التطبيق الأصلي.
+2. افتح إدارة Auth‏ ← **OAuth Clients** وافتح التطبيق الأصلي.
 3. انسخ **Client ID**.
 4. الصقه هنا، واحدًا في كل سطر.
 
