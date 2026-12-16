@@ -902,9 +902,10 @@
         "AlUmmahNow#381",
         "AlUmmahNow#384",
         "AlUmmahNow#1263",
-        "AlUmmahNow#1294"
+        "AlUmmahNow#1294",
+        "AlUmmahNow#2580"
       ],
-      "note": "In production in shadow mode since v2026.11.08.4; holding (enforce) is a per-category admin setting."
+      "note": "In production in shadow mode since v2026.11.08.4; holding (enforce) is a per-category admin setting. In Enforce, spam and charity scams from low-trust authors are hidden reversibly on video comments and live chat (one-click Restore); every other category goes to a person (AlUmmahNow#2580, in review)."
     },
     {
       "id": "video-review",
