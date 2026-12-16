@@ -22,9 +22,13 @@ See [Viewer mobile](E12-viewer-mobile.md), [TV apps](E15-tv-apps.md), [Desktop v
 
 ## Android implementation
 
-Search, Explore, Manage playlists, and the feeds are under review. TV uses the public browsing surfaces. Signed-in TV tools depend on the device sign-in flow in Epic 15.
+The Android phone, tablet, and TV implementations are under review. On TV, Search and Explore work for guests. Device-code sign-in unlocks the account’s subscriptions and Manage playlists.
 
 - [Search on phone, tablet, and TV](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/135)
 - [Explore and browsing navigation](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/136)
 - [Viewer cleanup inside Manage playlists](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/137)
 - [Ranked Home and subscription feeds](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/138)
+- [Public channels, playlists, and Shorts](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/140)
+- [Adaptive navigation and creator actions](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/142)
+- [TV device sign-in and Manage playlists](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/143)
+- [Search filters and mobile Shorts playback](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/144)
