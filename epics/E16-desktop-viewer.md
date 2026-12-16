@@ -44,6 +44,8 @@ The original viewer opens a video feed and has a native watch page, live browsin
 | Home | Featured video, server-ordered Home discovery rails with their actual ranking labels, and latest videos. [Desktop PR 220](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/220) |
 | Collections and playback | Native History with playback checkpoints and resume, Liked, Watch later, ordered playlist playback, and a dedicated Shorts player. Channel Home uses populated sections in server order, and About shows profile details and links. The sidebar collapses into the header menu on narrow windows. [Desktop PR 222](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/222) |
 
+The viewer uses thumbnail cards for search results, stacked artwork for playlists, and avatar cards for channels. Explore uses grouped thumbnail grids and marks live streams on their cards. Channel pages show the channel banner, avatar, handle, and subscriber information when the API provides them, with horizontal tabs. Shorts play in a portrait frame with compact actions and previous and next navigation. [Desktop presentation updates](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/222)
+
 The implementation PRs are held for owner review. Review frames cover Windows and Linux, English and Arabic, light and dark, and wide and narrow windows. Notifications are tracked in the separate [desktop bell PR](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/221).
 
 ## Decisions and constraints
