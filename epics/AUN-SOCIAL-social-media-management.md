@@ -42,6 +42,14 @@ Platform-wide constraints that apply to every epic:
 - **Rules per account and event** (video, Short, live, community post), posted as the video itself or as a link. Post text templates in English and Arabic, cut to each network's limit. In Studio, placeholder chips ({title}, {channel}, {url}, {text}) insert at the cursor, and a live preview under each template shows, per connected network, the exact post: filled in from the channel's newest item of that kind (a sample when there is none), with the network's count («٢٨٠/٣٠٠» in Arabic) and a note when it is cut. The preview and the sender share one composer (shared-types `composePostText`), so what Studio shows is what goes out (owner 2026-11-18).
 - **Async delivery**: the processor queue with retry/backoff and a DLQ. Studio's Recent posts shows each failure's reason and **Try again**. Failures are flagged on the admin Errors page with Retry.
 - **Admin → Social posting**: kill switch and per-network switches, the X monthly spend cap (default $0, admin-configurable; posts with a link pause from 90% of the cap), the X developer app and Telegram bot setup, 7-day activity and recent failures. Changes are audited.
+- **Cards and photo posts go as images** ([AlUmmahNow#2578](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2578), owner 2026-12-15 "telegram doesn't allow cards?"). A community post's cards or photos go to every connected network as images, in card order, with alt text where the network takes it:
+  - **Telegram**: photo albums of up to 10. More cards are split into balanced albums sent in order (12 → 6 + 6). The caption goes on the first photo; a text longer than 1,024 characters follows the albums as a reply.
+  - **X**: 4 images per post, with alt text up to 1,000 characters. The rest follow as replies, and each reply is billed as a post.
+  - **Bluesky**: 4 images per post, each up to 1 MB, with alt text and aspect ratio. The rest follow as replies.
+  - **Mastodon**: as many images per post as the instance allows (usually 4), with descriptions. The rest follow as replies.
+  - Each part that goes out is recorded. **Try again** carries on from the next part instead of posting again, and Studio says how far a partly sent thread got ("2 of 3 posts went out").
+  - If a Quran card's images are still being made, the job waits and retries. An image too large for a network fails with its own reason.
+  - Studio's account rules explain this per network, and the Post text preview shows how the newest post's images split.
 - **Scheduler tools**: RSS 2.0 feeds per channel (everything, videos, Shorts, posts, live; `?lang=ar`) with a thumbnail enclosure and **Copy feed URL**. Link previews and oEmbed for videos and channels. Signed webhooks (HMAC, retries, a test ping, secret rotation).
 - **Share kit** on each video in Studio: post text and link in English and Arabic, a thumbnail download, and for long videos an optional vertical clip from one of the channel's Shorts.
 - **Help**: the *Social accounts and scheduler tools* topic, covering Hootsuite, Buffer, Zapier, Make and IFTTT.
@@ -63,6 +71,7 @@ Studio on Windows and Linux has the same **Social** page ([AlUmmahNowDesktop#163
 
 - PRs [AlUmmahNow#569](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/569), [AlUmmahNow#581](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/581)
 - SOC-1: [AlUmmahNow#1396](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1396), [AlUmmahNow#1402](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1402)
+- Cards and photo posts as images: [AlUmmahNow#2578](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2578)
 - Windows and Linux Studio: [AlUmmahNowDesktop#163](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/163)
 
 ## Conflicts between sources

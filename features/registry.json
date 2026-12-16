@@ -2600,9 +2600,10 @@
       "prs": [
         "AlUmmahNow#1396",
         "AlUmmahNow#1402",
-        "AlUmmahNowDesktop#163"
+        "AlUmmahNowDesktop#163",
+        "AlUmmahNow#2578"
       ],
-      "note": "Channels connect accounts in Studio → Social and choose what to post (videos, Shorts, live, community posts) in English or Arabic. Delivery is queued with retry, failures show in Studio and on the admin Errors page. Admins set the X spend cap (default $0). No Meta networks (SM-6). Studio previews each post per network, cut as the sender cuts it. Merged 2026-11-18; waiting for the next videos release. Windows and Linux Studio have the same Social page (AlUmmahNowDesktop#163)."
+      "note": "Channels connect accounts in Studio → Social and choose what to post (videos, Shorts, live, community posts) in English or Arabic. Delivery is queued with retry, failures show in Studio and on the admin Errors page. Admins set the X spend cap (default $0). No Meta networks (SM-6). Studio previews each post per network, cut as the sender cuts it. Merged 2026-11-18; waiting for the next videos release. Windows and Linux Studio have the same Social page (AlUmmahNowDesktop#163). Cards and photo posts go as images in card order: Telegram albums of up to 10, threads of 4 per post on X, Bluesky and Mastodon, alt text where the network takes it, and Try again carries on from the next part (AlUmmahNow#2578, in review)."
     },
     {
       "id": "social-scheduler-tools",
