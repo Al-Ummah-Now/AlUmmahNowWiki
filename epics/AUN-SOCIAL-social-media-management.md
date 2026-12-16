@@ -50,6 +50,7 @@ Platform-wide constraints that apply to every epic:
   - Each part that goes out is recorded. **Try again** carries on from the next part instead of posting again, and Studio says how far a partly sent thread got ("2 of 3 posts went out").
   - If a Quran card's images are still being made, the job waits and retries. An image too large for a network fails with its own reason.
   - Studio's account rules explain this per network, and the Post text preview shows how the newest post's images split.
+  - A post published in several languages (copies linked by `translationKey`) sends each copy only to the accounts that post in that language. A post in one language goes to every account. The Studio preview uses each language's newest copy, so the Arabic template shows the Arabic text and images.
 - **Scheduler tools**: RSS 2.0 feeds per channel (everything, videos, Shorts, posts, live; `?lang=ar`) with a thumbnail enclosure and **Copy feed URL**. Link previews and oEmbed for videos and channels. Signed webhooks (HMAC, retries, a test ping, secret rotation).
 - **Share kit** on each video in Studio: post text and link in English and Arabic, a thumbnail download, and for long videos an optional vertical clip from one of the channel's Shorts.
 - **Help**: the *Social accounts and scheduler tools* topic, covering Hootsuite, Buffer, Zapier, Make and IFTTT.
