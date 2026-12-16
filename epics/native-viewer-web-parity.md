@@ -19,3 +19,13 @@ Use the same content, visibility rules, and API contracts across Android, Apple,
 Use `/api/me/features` and `/public/features` to hide actions that are off, unconfigured, or restricted. Keep phone navigation on a single line and place secondary destinations under More. Use Arabic «مرئي» and «مرئيات», Arabic-Indic digits, and the shared compact-count rules for «ألف» and «مليون». Verify English and Arabic RTL, light and dark, compact and expanded layouts, and TV D-pad focus.
 
 See [Viewer mobile](E12-viewer-mobile.md), [TV apps](E15-tv-apps.md), [Desktop viewer](E16-desktop-viewer.md), [Core web experience](E29-core-web-experience.md), and [Feed ranking](AUN-FEED-RANKING-home-explore-featured.md).
+
+## Apple implementation status
+
+| Surface | Apple implementation in review | Remaining verification or coverage |
+| --- | --- | --- |
+| Search | [API bridge](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/174) and [four-platform UI](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/175) with typeahead, local recent queries, content types and paged results | Device keyboard and dictation, full filter controls, native channel and playlist details |
+| Explore | [Explore on Apple](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/176) with content language, seasonal selections, weekly rankings, monthly fallback, live streams, categories and new channels | Review production responses and the bilingual device frames |
+| Browsing navigation | [Adaptive navigation and subscriptions](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/177) with phone tabs, iPad sidebar, Mac and TV More, signed-in subscription feed and calendar entries | Ranked Home, channel sections, dedicated Shorts playback and account destinations. Several secondary destinations currently use web links or TV QR handoff. |
+
+The UI changes await owner review and a light/dark screenshot audit in English and Arabic on iPhone, iPad, Mac and Apple TV.
