@@ -35,7 +35,7 @@ The Android phone, tablet, and TV implementations are under review. On TV, Searc
 
 ## Apple implementation status
 
-**Done.** The viewer changes cover iPhone, iPad, Mac and Apple TV. The UI pull requests are held for owner review.
+**In progress.** Owner review identified gaps in video cards, channel and playlist headers, Shorts controls, navigation styling and Arabic copy on iPhone, iPad, Mac and Apple TV. The UI pull requests are drafts.
 
 | Surface | Implementation | Pull request |
 | --- | --- | --- |
@@ -44,4 +44,4 @@ The Android phone, tablet, and TV implementations are under review. On TV, Searc
 | Navigation and feeds | iPhone tabs, iPad and Mac sidebars, Apple TV top tabs, More, subscriptions and upcoming events. More → Manage playlists offers Remove duplicates for Watch later and personal playlists. | [Navigation and feeds](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/177) |
 | Discovery and accounts | Ranked Home, configured channel sections, native playlist detail, portrait Shorts playback and account actions. Some secondary destinations open on the web or through a QR code on Apple TV. | [Discovery and account actions](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/178) |
 
-The visual audit covered 624 CI frames across the four UI pull requests, including English and Arabic in both appearances on each device. The Apple TV search accessibility tree exposed the system dictation hint in both languages. The final stacked head contains the full set of screens. [iPhone and iPad frames](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509538), [Mac frames](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509561), [Apple TV frames and accessibility trees](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509408).
+The previous capture covered 624 CI frames across the four UI pull requests, including English and Arabic in both appearances on each device. The Apple TV search accessibility tree exposed the system dictation hint in both languages. These artifacts document the earlier implementation. Visual acceptance is pending. [iPhone and iPad frames](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509538), [Mac frames](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509561), [Apple TV frames and accessibility trees](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509408).
