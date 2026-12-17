@@ -14,7 +14,7 @@ It is its own Worker with its own D1 database. Showing the page never calls the 
 
 **Admin only:** the videos API, CMS, videos admin, admin API, accounts admin and email. They are checked and alerted on exactly like the public ones but shown only on the videos admin's **Status** page (owner, 2026-11-13: "You shouldn't show admin status unless this page is only for admins"). The public page, its JSON and feeds never list them or show check details or internal hostnames.
 
-A cron checks each one every 2 minutes in production (every 5 on QA and stage) with anonymous, read-only requests. The uploads check sends a TUS request without a token and expects 401, so no video is ever created. Email and Bunny follow their providers' status pages.
+A cron checks each one every 2 minutes in production (every 5 on QA and stage) with anonymous, read-only requests. The uploads check sends a TUS request without a token and expects 401, so no video is ever created. Email and Bunny follow their providers' status pages. The Email check reads Resend's **Single Email** and **General API** components: a major outage on either is down; a partial outage, degraded performance or maintenance is degraded. Other components, including inbound email, do not affect it. If neither named component is present, the overall indicator is used ([AlUmmahNow#2606](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2606)).
 
 - **States:** Operational, Degraded performance, Partial outage, Major outage, Under maintenance.
 - **No flapping:** a state changes only after two checks in a row agree, both when it breaks and when it recovers.
