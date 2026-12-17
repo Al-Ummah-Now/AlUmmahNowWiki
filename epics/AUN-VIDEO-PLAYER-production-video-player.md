@@ -7,7 +7,7 @@
 | **ID** | `AUN-VIDEO-PLAYER` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **in progress** |
-| **Last updated** | 2026-11-13 |
+| **Last updated** | 2026-12-17 |
 
 > Spec and plan merged 2026-11-10 (#472); player fixes and release tests merged the same day (#536, #538, #556, #561); native theme registry PR #500 open.
 
@@ -51,6 +51,10 @@ How the player behaves on the watch page, after the owner's reports of 2026-11-1
 - **Autoplay switch ([AlUmmahNow#1119](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1119)).** The thumb shows a play glyph when autoplay is on and a pause glyph when it is off.
   - "Autoplay" / «التشغيل التلقائي» sits beside it on players 760px wide or wider.
   - A themed tooltip "Autoplay is on/off" shows on hover and keyboard focus.
+
+## Decode recovery (2026-12-17)
+
+On the watch and Shorts pages, a decode error reloads the same source once from one second past the failure before the normal provider fallback and error reporting apply ([AlUmmahNow#2607](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2607)).
 
 ## Status evidence
 

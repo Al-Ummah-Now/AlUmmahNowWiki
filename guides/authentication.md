@@ -68,6 +68,8 @@ sequenceDiagram
 
 The auth host keeps a browser session that can hold several accounts, with APIs to list and switch them and an account picker for `prompt=select_account`. Code is in [`apps/auth/src/routes`](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/tree/main/apps/auth/src/routes). The `__session` cookie is `Secure`, except on a localhost issuer, where WebKit would drop it ([Auth#336](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/pull/336), [openauth#41](https://github.com/Al-Ummah-Now/openauth/pull/41)).
 
+The videos account menu reloads its session at most once a minute, so an open page catches up after an account switch in another tab ([AlUmmahNow#2607](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2607)).
+
 Each app also keeps its own session. For example, `www` stores a short encrypted cookie and no tokens. Profile and auth admin keep their sessions in D1 and allow one refresh per session at a time, so parallel tabs can't trip refresh-token reuse detection ([Auth#286](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/pull/286), [Auth#287](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/pull/287)).
 
 Signing out walks every app's front-channel logout and revokes the refresh tokens ([AlUmmahNow#718](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/718)). A password change or admin reset also ends the user's browser sign-ins ([Auth#265](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/pull/265)).

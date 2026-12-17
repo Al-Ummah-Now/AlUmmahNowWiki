@@ -7,7 +7,7 @@
 | **ID** | `CHAT-ERRORS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **shipped** |
-| **Last updated** | 2026-12-09 |
+| **Last updated** | 2026-12-17 |
 | **Origin** | Chat only: no repo doc defines this epic |
 
 > Merged 2026-11-10 (#588, #589, #607, #608). 2026-11-18: error context on the detail page and the read-only **Prod errors** workflow (below).
@@ -52,6 +52,12 @@ Optional **paths** (comma-separated, each starting with `/`, e.g. `/passkeys,/ap
 - warn/error log lines from Workers Observability for web, admin-web, api-videos, admin-api, media, processor, websocket, scheduler and Auth (auth, auth admin, profile), repeats collapsed with a count
 
 Read-only: the reports D1 is read through the Cloudflare API with bounded SELECTs on indexed columns (no scans, no LIKE); the Observability query only reads; no app endpoint is called. Emails, tokens and URL query strings are scrubbed; at most user ids are printed. A pull request that changes it runs it against stage. It also prints the cost collector's failed runs (`collector_runs`, `cost_job_runs`). PRs: [AlUmmahNow#1574](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1574), [AlUmmahNow#1580](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1580).
+
+## Expected production noise (2026-12-17)
+
+The Prod errors report counts media and web runtime GET or HEAD lines containing only `Network connection lost.` as **dropped**, separately from errors, in both the sealed report and public summary. Requests with Worker-written logs and other methods still count as errors ([AlUmmahNow#2604](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2604)).
+
+Ingest drops `Failed to fetch` and unexpected Server Action response reports only when their origin is a crawler (`bot`); other crawler errors and the same reports from people remain visible. The admin API's 5xx recorder skips expected 503 responses marked `X-Error-Expected`, including busy imports with `Retry-After`; other 5xx responses remain recorded ([AlUmmahNow#2605](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2605)). A Studio channel-list `account-mismatch` is also an expected answer, not an error report ([AlUmmahNow#2607](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2607)).
 
 ## Request origin (2026-11-19)
 
