@@ -6,10 +6,10 @@ Use the same content, visibility rules, and API contracts across Android, Apple,
 | --- | --- |
 | Search | A toolbar or TV navigation action, query suggestions, private recent searches, and paged video, Shorts, channel, and playlist results. Use `/api/search` and `/api/search/suggestions` with the web filters. Support remote keyboard and voice on TV. |
 | Explore | Ranked Trending, categories with content, Live now, new channels, and active seasonal rows. Read `/api/trending` and `/api/explore`, use the ranking label, and match the web fallback. Category tiles open filtered Search. |
-| Home | Featured video, ranked rails in server order, signed-in library shortcuts, and the newest-first grid or timeline. Read `/api/discovery/home` for ranked rows. |
+| Home | Featured video, ranked rails in server order, shortcuts to saved videos for signed-in viewers, and the newest-first grid or timeline. Read `/api/discovery/home` for ranked rows. |
 | Subscriptions | Newest-first feed from followed channels for signed-in viewers. |
 | Events | Browse the configured calendar and open an event or its live stream. |
-| Library, History, Watch later, Liked | Account-scoped saved collections and playback history, with direct entry points from browsing navigation. Put Remove duplicates for personal playlists and Watch later inside Manage playlists when entitled. |
+| You, History, Watch later, Liked videos | Account-scoped saved collections and playback history, with direct entry points from browsing navigation. Put Remove duplicates for personal playlists and Watch later inside Manage playlists when entitled. |
 | Privacy, About, Guidelines, Contact | Reachable from secondary navigation, with localized content and the appropriate account scope. |
 | Notifications | Signed-in inbox and unread indication from the browsing header. |
 | Upload, Studio, Settings, Channel invites | Display available actions in the web-equivalent header or account locations. Observe configuration and tier permissions. |
@@ -32,3 +32,16 @@ The Android phone, tablet, and TV implementations are under review. On TV, Searc
 - [Adaptive navigation and creator actions](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/142)
 - [TV device sign-in and Manage playlists](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/143)
 - [Search filters and mobile Shorts playback](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/144)
+
+## Apple implementation status
+
+**In progress.** Channel tabs load their own content and support subscriptions. Play all follows the playlist order, Shorts has a portrait player and action rail, and More uses grouped rows. Apple TV uses poster grids for the viewer lists. iPhone, iPad and Mac use the same web header across viewer screens. The UI pull requests are drafts pending CI and visual review.
+
+| Surface | Implementation | Pull request |
+| --- | --- | --- |
+| Search | System keyboard, recent searches, suggestions and paged results for videos, Shorts, channels and playlists. Filters include upload date, duration, language, category, sort order and verified content. | [API](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/174), [Search UI](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/175), [Filters](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/178) |
+| Explore | Content-language selection, seasonal selections, weekly rankings, monthly fallback, live streams, categories and new channels. | [Explore](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/176) |
+| Navigation and feeds | iPhone tabs, iPad and Mac sidebars, Apple TV top tabs, More, subscriptions and upcoming events. More → Manage playlists offers Remove duplicates for Watch later and personal playlists. | [Navigation and feeds](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/177) |
+| Discovery and accounts | Ranked Home, configured channel sections, native playlist detail, portrait Shorts playback and account actions. Some secondary destinations open on the web or through a QR code on Apple TV. | [Discovery and account actions](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/178) |
+
+The previous capture covered 624 CI frames across the four UI pull requests, including English and Arabic in both appearances on each device. The Apple TV search accessibility tree exposed the system dictation hint in both languages. These artifacts document the earlier implementation. Visual acceptance is pending. [iPhone and iPad frames](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509538), [Mac frames](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509561), [Apple TV frames and accessibility trees](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509408).
