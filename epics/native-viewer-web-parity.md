@@ -35,10 +35,13 @@ The Android phone, tablet, and TV implementations are under review. On TV, Searc
 
 ## Apple implementation status
 
-| Surface | Apple implementation in review | Remaining verification or coverage |
-| --- | --- | --- |
-| Search | [API bridge](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/174) and [four-platform UI](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/175) with typeahead, local recent queries, content types and paged results | [Filter controls and native channel and playlist details](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/178) are in review. Device keyboard and dictation verification is pending. |
-| Explore | [Explore on Apple](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/176) with content language, seasonal selections, weekly rankings, monthly fallback, live streams, categories and new channels | Review production responses and the bilingual device frames |
-| Browsing navigation | [Adaptive navigation and subscriptions](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/177) with phone tabs, iPad sidebar, Mac and TV More, signed-in subscription feed and calendar entries | More → Manage playlists contains cleanup for eligible collections. [Ranked Home, channel sections, native playlist detail, Shorts playback and account actions](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/178) are in review. Several secondary destinations use web links or TV QR handoff. |
+**Done.** The viewer changes cover iPhone, iPad, Mac and Apple TV. The UI pull requests are held for owner review.
 
-The UI changes await owner review and a light/dark screenshot audit in English and Arabic on iPhone, iPad, Mac and Apple TV.
+| Surface | Implementation | Pull request |
+| --- | --- | --- |
+| Search | System keyboard, recent searches, suggestions and paged results for videos, Shorts, channels and playlists. Filters include upload date, duration, language, category, sort order and verified content. | [API](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/174), [Search UI](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/175), [Filters](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/178) |
+| Explore | Content-language selection, seasonal selections, weekly rankings, monthly fallback, live streams, categories and new channels. | [Explore](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/176) |
+| Navigation and feeds | iPhone tabs, iPad and Mac sidebars, Apple TV top tabs, More, subscriptions and upcoming events. More → Manage playlists offers Remove duplicates for Watch later and personal playlists. | [Navigation and feeds](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/177) |
+| Discovery and accounts | Ranked Home, configured channel sections, native playlist detail, portrait Shorts playback and account actions. Some secondary destinations open on the web or through a QR code on Apple TV. | [Discovery and account actions](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/178) |
+
+The visual audit covered 624 CI frames across the four UI pull requests, including English and Arabic in both appearances on each device. The Apple TV search accessibility tree exposed the system dictation hint in both languages. The final stacked head contains the full set of screens. [iPhone and iPad frames](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509538), [Mac frames](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509561), [Apple TV frames and accessibility trees](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509408).
