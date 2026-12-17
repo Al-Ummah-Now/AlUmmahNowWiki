@@ -194,8 +194,8 @@ The app's work queue keeps every item's state on disk, so quitting, a crash or a
 
 The queue card offers two ways to stop work:
 
-- **Pause new uploads** (the same as "stop after the current files"): files that have started keep going until they finish every step. Files that have not started stay in the queue as **Waiting: new uploads are paused**. They are not failed or removed. Files added while it is on wait too. The button then reads **Resume uploads**, and the waiting files start in their queue order. The switch is saved with the queue, so quitting and starting again keeps it on and keeps every file. Held files do not count as active work when quitting.
-- **Pause all**: every unfinished file stops at once, including running steps. **Resume all** goes on from each file's step. It does not turn Pause new uploads off: after Resume all, files that had not started still wait for Resume uploads.
+- **Pause new uploads** (the same as "stop after the current files"): files that have started keep going until they finish every step. Files that have not started stay in the queue as **Waiting: new uploads are paused**, counted as "waiting to start". They are not failed or removed. Files added while it is on wait too. The button then reads **Resume new uploads** and is outlined in the accent colour to show it is on, and the waiting files start in their queue order. The switch is saved with the queue, so quitting and starting again keeps it on and keeps every file. Held files do not count as active work when quitting.
+- **Pause all**: every unfinished file stops at once, including running steps. **Resume all** goes on from each file's step. It does not turn Pause new uploads off: after Resume all, files that had not started still wait for Resume new uploads.
 
 [Tools PR #178](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/178)
 
