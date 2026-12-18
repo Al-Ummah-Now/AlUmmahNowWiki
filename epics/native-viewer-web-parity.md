@@ -32,3 +32,185 @@ The Android phone, tablet, and TV implementations are under review. On TV, Searc
 - [Adaptive navigation and creator actions](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/142)
 - [TV device sign-in and Manage playlists](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/143)
 - [Search filters and mobile Shorts playback](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/144)
+
+## Watch page
+
+The owner's rule from 2026-12-18 is that every player app has what the web watch page has. The reference is the web page at `apps/web/src/app/[locale]/video/[id]` in AlUmmahNow. It is drawn by `components/video/WatchShell.tsx` and `WatchPageContent.tsx`, using the player in `components/VideoPlayer`. TV apps get the same content but may adapt how it is reached. Touch, keyboard, mini player and download items do not apply to TV. A details pane or overlay opened with the remote replaces the scrolling page.
+
+### What the web watch page has, top to bottom
+
+1. **Player**
+   - Play and pause, a seek bar, and the time in Arabic-Indic digits in Arabic.
+   - Seek ±10 s with buttons. On phones, double-tap the left or right third to seek; the middle third plays or pauses.
+   - A Next button when there is an up-next.
+   - Volume and mute, remembered between visits.
+   - Speed from 0.25× to 2× in 0.25 steps, with "Normal" for 1×.
+   - Quality: Auto, showing the height that is playing, then one row per height.
+   - Captions:
+     - Off, then the tracks, named in the UI language.
+     - Machine tracks are marked "(auto-translated)" or "(auto-generated)". The creator's track comes before the machine track.
+     - Only the API's default track starts on.
+     - Caption style settings.
+   - Audio track picker.
+   - Download captions, when `viewerCaptionDownload` is on.
+   - Quran Foundation credit link under Quran captions and in the Captions menu, when `playerCredits` is on.
+   - Chapters:
+     - markers on the seek bar
+     - the current chapter shown briefly over the video
+     - a Previous / current / Next bar under the player
+     - a chapter list
+     - the chapter name in the seek tooltip
+   - Picture in picture, fullscreen, and landscape lock on phones.
+   - Keyboard shortcuts with a help dialog (Space/K, ←/→ 5 s, J/L 10 s, ↑/↓, M, F, P, `,`/`.`, C, N, 0–9, Ctrl or Alt+←/→ for chapters).
+   - Phone gestures: swipe up or down for volume, long-press for speed.
+   - Resume where you stopped:
+     - The position is synced through the API when signed in and kept on the device otherwise.
+     - A "Start from beginning" button is offered.
+     - `?t=` takes precedence over the saved position.
+     - Shorts, live and finished videos never resume.
+     - Progress is saved every 10 s and on pause, seek and end.
+   - Autoplay next:
+     - A switch, on by default, synced through `/api/profile/playback`.
+     - The end screen shows the Up next card with a 3 s countdown, Play now, Cancel and Watch again, Replay, and "More videos".
+     - Up next is the next video in a numbered series. Otherwise it is the first unwatched related video of the same format.
+   - A mini player when you scroll away. On portrait phones the player stays pinned at the top instead.
+   - An error screen with "Report a problem".
+2. **Listen mode**, when `listenMode` is on and the viewer is signed in:
+   - Listen, Watch video, and Add to queue.
+   - A mini bar with −15 s and +30 s, speed, a sleep timer, and the queue.
+3. **Title** in the viewer's language. A machine translation of the title and description has a "Translated" label and a Show original / Show translation switch.
+4. **Channel row**
+   - The channel logo, or its first letter when there is none.
+   - The channel name in the viewer's language (`channelNameLocalized`, then `channelName`, then any language).
+   - The verified badge and the compact subscriber count.
+   - The row opens the channel.
+   - Subscribe and Subscribed:
+     - Signed out, it asks you to sign in and returns you to the video.
+     - It is hidden on your own videos and on channels you blocked.
+     - It acts as the identity you chose.
+5. **Action row**, on one line at every width; labels shrink to icons when space runs out.
+   - Like with a compact count, as the acting identity. Signed out, it is disabled with a hint. There is no dislike.
+   - The comment count, which jumps to the comments.
+   - Share:
+     - the short link, with "Start at {time}"
+     - WhatsApp, Telegram, X, Facebook and Email
+     - the system share sheet
+     - embed code
+   - Watch later.
+   - Save to playlist, with search and a new public or private playlist, using the acting identity's lists.
+   - Download, when `offlineDownloads` and the video allow it.
+   - For the owner: Edit video.
+   - For everyone else, a ⋯ menu with Report (reasons in the app) and Block channel.
+6. **Meta and description**
+   - Collapsed: the compact views and the relative time, with «،» between them in Arabic. Imports add "Originally on …", and there are Live now and Scheduled states.
+   - Expanded: the exact views and the exact date and time, then the description.
+   - A Short cut from a longer video shows "From {video} at mm:ss".
+   - A "Sources:" credits line, when `playerCredits` is on.
+7. **Comments**
+   - The count and a Top / Newest sort.
+   - A composer with the acting identity's avatar, a held-for-review notice, and "Comments are turned off" when they are off. Signed out, it asks you to sign in.
+   - Each comment shows the author's photo and name and a relative time. `mm:ss` in the text seeks the player.
+   - Like with a count, Reply, collapsed replies, and Load more.
+   - Edit or delete your own comments. The channel owner can delete comments and approve held ones.
+   - Report and block the author. Blocked authors' comments are hidden.
+8. **Related and playlist**
+   - Related videos: thumbnail with duration, title and channel name in the viewer's language, views and date. The up-next video comes first.
+   - The related list has loading and "failed, try again" states.
+   - With a playlist, a pane shows its title and "i / n", with Previous, Next, Loop, Shuffle and Collapse.
+   - Wide screens use two columns. Phones use one, with related videos under the comments.
+9. **Shorts** use the same details, actions and comments in a portrait frame. Swipe or use the arrow keys for the next and previous Short.
+
+The feature switches come from `/api/me/features`: `offlineDownloads`, `playerCredits`, `viewerCaptionDownload` and `listenMode`. Each switch stays off until the answer arrives.
+
+Arabic rules:
+- «،» between parts.
+- Arabic-Indic digits.
+- Count nouns agree with the number, as in the shared `count-nouns.ts`. A zero count is a phrase: «لا توجد مشاهدات», «لا يوجد مشتركون».
+- The compact words ألف, آلاف and م.
+- «مرئي» and «مرئيات».
+
+Cast and AirPlay are not on the web. Native apps may keep them.
+
+### Status by platform
+
+Audited 2026-12-18 against main and open pull requests. The table reads:
+
+- **Yes:** matches the web.
+- **Partial:** some of it is there. The tracking issue lists what is missing.
+- **No:** not there.
+- **n/a:** does not apply to that platform.
+- **PR #n:** an open pull request adds it.
+
+| Element | Android phone and tablet | Android TV | iPhone, iPad, Mac | Apple TV | Windows and Linux |
+| --- | --- | --- | --- | --- | --- |
+| Play, seek bar, time digits | Yes | Partial (does not start by itself) | Yes | Yes | Partial |
+| ±10 s seek and double-tap | Partial (no middle-third play/pause) | Partial (default remote steps) | Partial | Partial | Partial (arrows seek 10 s, no J/L) |
+| Next button | No | No | No | No | No (PR #222, playlists only) |
+| Volume and mute remembered | Partial (system volume) | n/a | Partial | n/a | No |
+| Speed 0.25×–2× | Partial (no 0.25×) | Partial (no 1.75×) | Partial (no 0.25×) | Partial | Partial (no 0.25× or 1.75×) |
+| Quality, Auto shows height | Partial | No | Partial | Partial | Partial |
+| Caption names, machine marking, default track | Partial | Partial | Partial | Partial | Partial |
+| Caption style | No | No | No | No | No |
+| Audio track picker | No | Partial | No | No | No |
+| Download captions | No | n/a | No | No | No |
+| Quran caption credit and its switch | Partial | No | Partial | Partial | Partial |
+| Chapters (markers, overlay, bar, list) | Partial (list only) | No | Partial (list only) | No | Partial (title only) |
+| Seek tooltip | No | No | No | n/a | No |
+| Picture in picture | Yes | n/a | Yes | n/a | No |
+| Fullscreen | Yes | n/a | Partial | n/a | No |
+| Keyboard shortcuts and help | n/a | n/a | Partial (Mac: Space and arrows) | n/a | Partial (Space and arrows) |
+| Swipe volume, long-press speed | No | n/a | No | n/a | n/a |
+| Resume, synced, Start from beginning, `?t=` | Partial | No | Partial (device only) | Partial | No (PR #222, from History only) |
+| Autoplay next and end screen | No | No | No | No | No (PR #222, playlists only) |
+| Up next choice | No | No | No (uses Home rows) | No | No |
+| Mini player or pinned player | Yes (pinned) | n/a | No | n/a | No |
+| Error screen with Report a problem | No | Partial (Retry only) | Partial | Partial | No (PR #222 adds a message) |
+| Listen mode on the watch page | Partial ([#100](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/100)) | No | Partial | No | No |
+| Title in the viewer's language | Yes | No (no title shown) | Yes | No | Yes |
+| Machine translation switch | No | No | No | No | No |
+| Channel logo | No ([#164](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/164)) | No | PR #186 | No | No |
+| Channel name in the viewer's language | No ([#164](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/164)) | No | PR #186 | No | No |
+| Verified badge | No | No | No | No | No |
+| Opens the channel | No ([#164](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/164)) | No | PR #186 | No | No |
+| Subscriber count | No | No | PR #186 | No | No |
+| Subscribe (own video hidden, acting identity) | Partial (PR #133) | No | PR #158, PR #186 | No | No |
+| Like | Partial (PR #133) | No | PR #158 | No | No |
+| Comment count in the action row | Partial | No | PR #160 (no count) | No | No |
+| Share with start time | Partial (copy link only) | No | Yes | No | Partial (not shown) |
+| Watch later | Yes | No | PR #158 | No | No |
+| Save to playlist | Partial (no search) | No | PR #158 (no search) | No | No |
+| Download | No | n/a | No | n/a | No |
+| Edit video for the owner | No | n/a | No | n/a | n/a |
+| Report in the app, Block channel | Partial (Report opens the web) | No | PR #158 | Partial (QR code) | No |
+| Views, relative time, live and scheduled | Partial (no time) | No | Partial (PR #186: views) | No | No |
+| Exact views and date | No | No | No | No | No |
+| Arabic counts | Partial (zero form) | n/a (no counts) | Partial (zero forms) | n/a | Partial (helpers unused here) |
+| Description, collapsed then expanded | Yes | No | Partial (never collapsed) | No | No |
+| "From {video} at mm:ss" on Shorts | No | No | No | No | No |
+| Sources line | No | No | No | No | No |
+| Comments: count and sort | Partial | No | PR #160 | No | No |
+| Composer, held notice, turned off, sign in | Partial (PR #133) | No | PR #160, PR #169 | No | No |
+| Comment rows with timestamps that seek | Partial | No | PR #160 (no timestamps) | No | No |
+| Comment likes, replies, load more | Yes | No | PR #160 | No | No |
+| Owner delete and approve held | Partial | No | Partial | No | No |
+| Related videos | Partial | No | Partial (Home rows) | No | No |
+| Playlist pane | No ([#14](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/14)) | No | Partial | No | No (PR #222 partly) |
+| Two columns on wide screens | Partial (expanded only) | n/a | Yes | n/a | No |
+| Shorts | Partial | Partial | Partial | Partial | No (PR #222) |
+| Feature switches | Partial | No | Partial | No | No |
+
+PR numbers are in each platform's own repository. Tracking issues:
+- Android phone, tablet and TV: [Android #165](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/165).
+- iPhone, iPad, Mac and Apple TV: [Apple #187](https://github.com/Al-Ummah-Now/AlUmmahNowApple/issues/187).
+- Windows and Linux: [Desktop #228](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/issues/228).
+
+The open PRs in the table are:
+- Android [#133](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/133).
+- Apple [#158](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/158), [#160](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/160), [#169](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/169) and [#186](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/186).
+- Desktop [#222](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/222).
+
+On both TV platforms the watch page is only the full-screen player today. The first step is a details layer opened from the remote, with:
+- the title and the channel in the viewer's language
+- views and date
+- Like, Subscribe, Save and Report
+- then up next and comments
