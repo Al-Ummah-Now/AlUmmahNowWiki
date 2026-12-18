@@ -38,7 +38,7 @@ Open **videos admin → Site → Mobile apps** on production (`admin.alummahnow.
 | Apple bundle ids (Apple) | Filled in; change only if an App Store Connect record uses a different id | The same file |
 | **Android SHA-256 fingerprints**, per package (Android) | Play Console → the app → Test and release → Setup → **App signing**: copy *both* "App signing key certificate" and "Upload key certificate" SHA-256 lines (the upload one also from `keytool -list -v -keystore upload.jks -alias aun-upload`). QA's Studio (`net.alummahnow.studio.qa`) uses the CI pre-release key `5A:1B:3D:2B:57:6E:9A:2D:F0:BF:1B:E3:F1:8C:40:20:13:F9:5C:09:EA:EE:7C:F7:31:10:C4:2F:B5:69:DD:C0` | `https://videos.alummahnow.net/.well-known/assetlinks.json` (verified App Links, passkeys) and the passkey file on `alummahnow.net`. A package with no fingerprint is left out; with none at all the file is not served |
 | App Attest on, environment (Apple) | Turn on once the Team ID is set and an App Store / TestFlight build is out. **Production** for TestFlight and App Store builds, **Development** only for builds run from Xcode | iPhone and iPad apps can prove they are the real app (see [Bot protection](bot-protection.md)) |
-| Play Integrity on, **Cloud project number** (Android) | Play Console → Test and release → App integrity → Play Integrity API → link a Google Cloud project; the number is on that project's dashboard in [console.cloud.google.com](https://console.cloud.google.com) | Android apps can prove they are the real app. Also needs the worker secret in §5 |
+| Play Integrity on, **Cloud project number** (Android) | Play Console → Test and release → App integrity → Play Integrity API → link a Google Cloud project; the number is on that project's dashboard in [console.cloud.google.com](https://console.cloud.google.com) | Android apps can prove they are the real app. Also needs the Google service account key, set by a super admin in the same tab (§5) |
 | Require a proof from these clients (Attestation) | Leave empty until the apps that send a proof are released. Then add the native client ids one at a time | Writes from a listed client without a valid proof are refused (403) and show on the Abuse page as "App write without attestation refused" |
 
 The **Published files** tab shows the exact files a save produces for the videos site and for the short-link domain, each marked Served or Not served, with links to the live ones.
@@ -103,13 +103,11 @@ The staff import app's GitHub releases ([docs/RELEASE.md](https://github.com/Al-
 | `DEVELOPER_ID_P12` (base64 `.p12` of the *Developer ID Application* certificate), `DEVELOPER_ID_P12_PASSWORD`, `APPLE_TEAM_ID` | AlUmmahNowApple | Signing the macOS app and `.dmg` (hardened runtime) |
 | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` | AlUmmahNowApple | Notarizing and stapling the `.dmg` |
 
-## 5. Cloudflare: one worker secret
+## 5. Play Integrity: the Google service account key
 
-| Secret | Worker | Where to get it |
-|---|---|---|
-| `PLAY_INTEGRITY_SERVICE_ACCOUNT` | `api-videos` on each environment (Cloudflare dashboard → Workers → the api-videos worker → Settings → Variables and secrets → Add → type Secret) | A JSON key of a service account in the Cloud project linked in §3 (Google Cloud → IAM → Service accounts → Keys → JSON). Enable the Play Integrity API in that project. Paste the whole JSON |
+A super admin sets it in Videos admin → Mobile apps → Android → **Google service account key**, on each environment. Get it from Google Cloud → the Cloud project linked in §3 → IAM & Admin → Service accounts → Keys → Add key → JSON, with the Play Integrity API on in that project. Paste the whole JSON or choose the file, then **Save key**: it is tested at once and is never shown again. Play Integrity cannot be turned on until it is set.
 
-Without it, Play Integrity checks answer 503 `not_configured` and Android apps keep working as before. App Attest needs no secret.
+The `api-videos` worker secret `PLAY_INTEGRITY_SERVICE_ACCOUNT` still works and is used while no key is saved in admin. Without either, Play Integrity checks answer 503 `not_configured` and Android apps keep working as before. App Attest needs no key.
 
 ## 6. After pasting: how to check
 
