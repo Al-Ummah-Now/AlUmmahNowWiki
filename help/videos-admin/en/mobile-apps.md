@@ -13,6 +13,8 @@ tips:
   mobile-apps.files: { anchor: files, kind: card, text: "The two files the videos site publishes from the Apple and Android values, as they are now." }
   mobile-apps.served: { anchor: served, kind: badge, text: "Served: the site publishes this file now. Not served: there is nothing to list in it yet." }
   mobile-apps.short-links: { anchor: short-links, kind: card, text: "The same two files on the short-link domain, for shared short links and App Clips or Instant Apps." }
+  mobile-apps.play-integrity-key: { anchor: android-play-integrity-key, kind: card, text: "The JSON key the videos API signs in to Google with to check Play Integrity tokens. Only super admins set, test or remove it." }
+  mobile-apps.play-integrity-key-status: { anchor: android-play-integrity-key, kind: badge, text: "Green: a key is in use. Grey: no key. Red: Google refused the key, or it can no longer be read; set it again." }
   mobile-apps.history: { anchor: history, kind: card, text: "The latest saves of these settings: what changed, when and by whom." }
   mobile.apple.teamId: { anchor: apple-team-id, kind: setting, text: "The 10-character id of the Apple Developer account that signs the apps. Find it at developer.apple.com/account → Membership details → Team ID.", caution: "Empty: no Apple file is served. Wrong: links open in the browser and App Attest refuses every app." }
   mobile.apple.appRole: { anchor: apple-app-role, kind: setting, text: "Which of the three apps this bundle id is: Viewer opens watch, Shorts, playlist, post and channel links; Studio opens Studio links and uses passkeys; Admin uses passkeys only." }
@@ -23,7 +25,8 @@ tips:
   mobile.android.appRole: { anchor: android-app-role, kind: setting, text: "Which of the three apps this package is: Viewer opens the site's links; Studio opens Studio links and uses passkeys; Admin uses passkeys only." }
   mobile.android.packageName: { anchor: android-package-name, kind: setting, text: "The Android application id, like net.alummahnow.app. Play Console shows it under the app's name in All apps; it is applicationId in the app's build.gradle.", caution: "A typo leaves the app out of assetlinks.json and makes Play Integrity refuse it." }
   mobile.android.sha256Fingerprints: { anchor: android-fingerprints, kind: setting, text: "Play Console → the app → Test and release → App integrity → App signing: copy the SHA-256 of the App signing key certificate, and of the Upload key certificate. One per line.", caution: "No fingerprint: the package is left out, so links open in the browser and passkeys are not offered." }
-  mobile.android.playIntegrity: { anchor: android-play-integrity, kind: setting, text: "When on, the Android apps installed from Google Play prove they are the genuine app before they post. Needs the Cloud project number and at least one package.", caution: "Also needs the Google service account key, set on the server by a developer; without it every proof fails." }
+  mobile.android.playIntegrity: { anchor: android-play-integrity, kind: setting, text: "When on, the Android apps installed from Google Play prove they are the genuine app before they post. Needs the Cloud project number, at least one package and the Google service account key.", caution: "Also needs the Google service account key, set in its card on this tab; it cannot be turned on without it." }
+  mobile.android.playIntegrityKey: { anchor: android-play-integrity-key, kind: setting, text: "The JSON key of a service account in the Google Cloud project linked in Play Console. The videos API signs in to Google with it to check the Android apps' integrity tokens.", caution: "Write-only: once saved it is never shown again, only the service account's email. Only super admins set, test or remove it." }
   mobile.android.cloudProjectNumber: { anchor: android-cloud-project-number, kind: setting, text: "The number (digits only, not the project ID) of the Google Cloud project linked in Play Console. Google Cloud console → the project → Dashboard → Project info → Project number.", caution: "A wrong number makes the apps' integrity requests fail, so they send no proof." }
   mobile.attestation.enforceClientIds: { anchor: attestation-enforce-client-ids, kind: setting, text: "OAuth client ids of native apps whose comments, posts and reports are refused without an App Attest or Play Integrity proof. Find them in the Auth admin → OAuth Clients.", caution: "Listing an app before its proof works stops everyone using it from commenting, posting or reporting." }
 references:
@@ -37,13 +40,14 @@ references:
   - { id: play-app-signing, provider: google, title: "Use Play App Signing", url: "https://support.google.com/googleplay/android-developer/answer/9842756", why: "The app signing key and the upload key, and where Play Console shows their certificates." }
   - { id: android-app-links, provider: google, title: "Verify Android App Links", url: "https://developer.android.com/training/app-links/verify-android-applinks", why: "How Android checks assetlinks.json and its SHA-256 fingerprints." }
   - { id: play-integrity-setup, provider: google, title: "Play Integrity API: setup", url: "https://developer.android.com/google/play/integrity/setup", why: "Linking a Google Cloud project in Play Console and turning the API on." }
+  - { id: gcp-service-account-keys, provider: google, title: "Create and delete service account keys", url: "https://cloud.google.com/iam/docs/keys-create-delete", why: "Where a service account's JSON key is made." }
   - { id: gcp-project-number, provider: google, title: "Identifying projects", url: "https://cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects", why: "The difference between a project's name, ID and number." }
 screenshots:
   - { id: mobile-apps-android, route: /mobile-apps, anchor: android, focus: mobile-apps.android, caption: "The Android tab of Mobile apps" }
 see_also: [platform.settings]
 ---
 
-Open [Mobile apps](admin:/mobile-apps) to give the native apps' store releases what they need from this site. The Apple and Android values build two public files, apple-app-site-association and assetlinks.json. While those files list an app, the site's links open in that app and the site's passkeys work in Studio and Admin. The same values switch on app attestation (App Attest, Play Integrity). Every value here is public, because it is published in those files. Nothing secret belongs on this page. Empty values publish nothing. Every admin role can read the page. Admins and super admins change it, and each save is in the audit log.
+Open [Mobile apps](admin:/mobile-apps) to give the native apps' store releases what they need from this site. The Apple and Android values build two public files, apple-app-site-association and assetlinks.json. While those files list an app, the site's links open in that app and the site's passkeys work in Studio and Admin. The same values switch on app attestation (App Attest, Play Integrity). Every value here is public, because it is published in those files, except the Google service account key, which has its own write-only card. Empty values publish nothing. Every admin role can read the page. Admins and super admins change it, and each save is in the audit log.
 
 Each field has a **?** beside it with the short version of its section below.
 
@@ -153,14 +157,14 @@ A debug build is signed with a debug key. Add its SHA-256 (from `./gradlew signi
 
 ### Play Integrity {#android-play-integrity}
 
-When it is on, the Android apps installed from Google Play prove they are the genuine app before they post. The apps ask Google Play for an integrity token, and the server decodes it with Google and accepts only a Play-recognised copy of a listed package. It needs the Cloud project number and at least one package.
+When it is on, the Android apps installed from Google Play prove they are the genuine app before they post. The apps ask Google Play for an integrity token, and the server decodes it with Google and accepts only a Play-recognised copy of a listed package. It needs the Cloud project number, at least one package and the Google service account key.
 
 1. In Play Console, open the app → **Test and release** → **App integrity** → **Play Integrity API**, and link a Google Cloud project[^play-integrity-setup].
 2. In that Google Cloud project, make sure the Play Integrity API is on.
-3. Ask a developer to set the service account key secret on the videos API. It is a secret, so it is never entered on this page.
+3. Set the project's service account key in the [Google service account key](#android-play-integrity-key) card, and test it.
 4. Enter the project number below, then turn Play Integrity on.
 
-Without the service account key every proof fails. Copies not installed from Google Play (sideloaded or debug builds) never pass. Turning it off while an Android app is listed under [Require a proof](#enforce) stops that app from commenting, posting and reporting.
+Save refuses to turn it on until the key is set and the project number is filled in. Copies not installed from Google Play (sideloaded or debug builds) never pass. Turning it off while an Android app is listed under [Require a proof](#enforce) stops that app from commenting, posting and reporting.
 
 ### Google Cloud project number {#android-cloud-project-number}
 
@@ -172,6 +176,23 @@ The apps send it with each Play Integrity request. It is the project's number (d
 4. Copy the digits.
 
 A wrong number makes the apps' integrity requests fail, so they send no proof. Play Integrity cannot be on while it is empty.
+
+### Google service account key {#android-play-integrity-key}
+
+The JSON key of a service account in the Google Cloud project linked in Play Console. The videos API signs in to Google with it to check the Android apps' integrity tokens. Only super admins set, test or remove it.
+
+1. Open console.cloud.google.com and select the project linked in Play Console.
+2. **IAM & Admin** → **Service accounts**: pick the account, or create one.
+3. **Keys** → **Add key** → **Create new key** → **JSON**: a file downloads[^gcp-service-account-keys].
+4. In the card, paste the file's contents or choose the file, then **Save key**.
+
+The key is tested as soon as it is saved. **Test key** asks Google for a sign-in token with the Play Integrity scope, which reads and changes nothing. A failed test says why: refused, a damaged file, or Google busy or unreachable.
+
+The key is encrypted when it is saved and is never shown again: the card shows only the service account's email, who set it and when, and the last test. The videos API uses a new key from its next check. Saving it is in the audit log with the service account's email only. Setting, replacing or removing it asks you to confirm it is you.
+
+Until a key is saved here, a key set up with the deployment is used, if there is one; the status then says **Not set here**.
+
+> It cannot be removed while Play Integrity is on and relies on it: turn Play Integrity off and save first. A passing test proves Google accepts the key, not that its project is linked in Play Console: the apps' first check shows that.
 
 ## Require a proof {#enforce}
 
