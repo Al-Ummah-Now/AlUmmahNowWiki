@@ -111,7 +111,7 @@ Open issues (9), no open PRs. They include the Arabic plural for videos ([#26](h
 
 ### Viewer account identity (in review)
 
-On iPhone, iPad and Mac, the account button opens the identity selector. Choose your name to act personally, or choose a managed channel to act under its name. The viewer stores the selected channel with the signed-in account and checks channel access when restoring the session. The Apple TV viewer has no sign-in.
+On iPhone, iPad and Mac, the account button opens the account sheet. Its **Acting as** row shows who you act as: your name with a **Personal** tag, or a managed channel. Open the row to see the **Act as** list (your personal profile and every channel you manage) and choose one. This row is the only place to choose the identity. The comment, reply, live chat and post inputs show the acting identity's avatar beside the field, with an accessible name such as "Acting as Al Ummah Now", and have no picker of their own. The viewer stores the selected channel with the signed-in account and checks channel access when restoring the session. The Apple TV viewer has no sign-in.
 
 The profile-photo change reads the personal avatar from the authenticated videos API profile. Channel choices use the avatar in the channel access list. The viewer sends the selected channel in the `channelId` request header. A comment or reply uses the selected author's name and avatar. Switching back to that author exposes Edit and Delete. To publish a community post, select a channel with post management access, open its Posts tab and choose New post. Existing posts on that channel have Edit and Delete in their menus.
 
