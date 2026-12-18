@@ -168,12 +168,12 @@ Audited 2026-12-18 against main and open pull requests. The table reads:
 | Listen mode on the watch page | Partial ([#100](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/100)) | No | Partial | No | No |
 | Title in the viewer's language | Yes | No (no title shown) | Yes | No | Yes |
 | Machine translation switch | No | No | No | No | No |
-| Channel logo | No ([#164](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/164)) | No | PR #186 | No | No |
-| Channel name in the viewer's language | No ([#164](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/164)) | No | PR #186 | No | No |
-| Verified badge | No | No | No | No | No |
-| Opens the channel | No ([#164](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/164)) | No | PR #186 | No | No |
-| Subscriber count | No | No | PR #186 | No | No |
-| Subscribe (own video hidden, acting identity) | Partial (PR #133) | No | PR #158, PR #186 | No | No |
+| Channel logo | PR #167 | No | PR #186 | No | No |
+| Channel name in the viewer's language | PR #167 | No | PR #186 | No | No |
+| Verified badge | PR #167 | No | No | No | No |
+| Opens the channel | PR #167 | No | PR #186 | No | No |
+| Subscriber count | PR #167 | No | PR #186 | No | No |
+| Subscribe (own video hidden, acting identity) | PR #167 (in the row, hidden on own videos), PR #133 (acting identity) | No | PR #158, PR #186 | No | No |
 | Like | Partial (PR #133) | No | PR #158 | No | No |
 | Comment count in the action row | Partial | No | PR #160 (no count) | No | No |
 | Share with start time | Partial (copy link only) | No | Yes | No | Partial (not shown) |
@@ -182,9 +182,9 @@ Audited 2026-12-18 against main and open pull requests. The table reads:
 | Download | No | n/a | No | n/a | No |
 | Edit video for the owner | No | n/a | No | n/a | n/a |
 | Report in the app, Block channel | Partial (Report opens the web) | No | PR #158 | Partial (QR code) | No |
-| Views, relative time, live and scheduled | Partial (no time) | No | Partial (PR #186: views) | No | No |
-| Exact views and date | No | No | No | No | No |
-| Arabic counts | Partial (zero form) | n/a (no counts) | Partial (zero forms) | n/a | Partial (helpers unused here) |
+| Views, relative time, live and scheduled | Partial (PR #167: views and time; no scheduled) | No | Partial (PR #186: views) | No | No |
+| Exact views and date | PR #167 | No | No | No | No |
+| Arabic counts | PR #167 | n/a (no counts) | Partial (zero forms) | n/a | Partial (helpers unused here) |
 | Description, collapsed then expanded | Yes | No | Partial (never collapsed) | No | No |
 | "From {video} at mm:ss" on Shorts | No | No | No | No | No |
 | Sources line | No | No | No | No | No |
@@ -193,7 +193,7 @@ Audited 2026-12-18 against main and open pull requests. The table reads:
 | Comment rows with timestamps that seek | Partial | No | PR #160 (no timestamps) | No | No |
 | Comment likes, replies, load more | Yes | No | PR #160 | No | No |
 | Owner delete and approve held | Partial | No | Partial | No | No |
-| Related videos | Partial | No | Partial (Home rows) | No | No |
+| Related videos | Partial (PR #167: channel in the viewer's language, views and date) | No | Partial (Home rows) | No | No |
 | Playlist pane | No ([#14](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/14)) | No | Partial | No | No (PR #222 partly) |
 | Two columns on wide screens | Partial (expanded only) | n/a | Yes | n/a | No |
 | Shorts | Partial | Partial | Partial | Partial | No (PR #222) |
@@ -205,7 +205,7 @@ PR numbers are in each platform's own repository. Tracking issues:
 - Windows and Linux: [Desktop #228](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/issues/228).
 
 The open PRs in the table are:
-- Android [#133](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/133).
+- Android [#133](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/133) and [#167](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/167).
 - Apple [#158](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/158), [#160](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/160), [#169](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/169) and [#186](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/186).
 - Desktop [#222](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/222).
 
