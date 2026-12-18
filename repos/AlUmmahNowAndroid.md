@@ -8,6 +8,14 @@
 
 Native viewer and Studio apps for Android phones, tablets and foldables, Android TV and Google TV, Fire TV and Android Auto. The product spec is the [native apps epics](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/native-apps/EPICS.md).
 
+## Viewer account menu
+
+On a phone or tablet, sign in and open the account button. Under **Acting as** (**تتصرّف باسم**), choose yourself (your name and picture, tagged **Personal** / **حساب شخصي**) or a channel you manage (its logo and name, tagged **Channel** / **قناة**). The account button and menu then show that identity’s name and picture.
+
+This menu is the only place to choose an identity. Comments, replies, posts, subscriptions, likes and playlists all go under the identity you act as. The comment box and the post composer show only that identity’s avatar beside the field, with its name as the accessible name; they have no picker of their own. **Edit profile** opens your personal profile even while a channel is selected.
+
+The viewer remembers the channel per signed-in account. If the channel disappears from the account’s accessible channels, the viewer returns to the personal identity. While acting as a channel that can manage posts, **Studio** in the account menu opens the channel’s posts, where you can create a text post and edit or delete your posts; otherwise it opens Studio on the website.
+
 ## Tech stack
 
 Kotlin, Jetpack Compose, Media3, Gradle convention plugins, JDK 21. ktlint, detekt, Robolectric and Roborazzi screenshot tests.
