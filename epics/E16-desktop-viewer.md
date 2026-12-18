@@ -32,6 +32,23 @@ The [native viewer web parity matrix](native-viewer-web-parity.md) tracks the sh
 
 Full story text and acceptance criteria are in the source spec. Bilingual (en/ar, RTL) and Epic 1 accessibility are implicit ACs for every UI story.
 
+## Windows and Linux viewer parity
+
+The original viewer opens a video feed and has a native watch page, live browsing and playback, settings, and a signed-in library for personal playlists and Watch later.
+
+| Surface | Windows and Linux implementation |
+| --- | --- |
+| Search | Header search, on-device recents, suggestions, paginated results, and type filters for videos, Shorts, channels, playlists, and posts. Videos play in the viewer. [Desktop PR 217](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/217) |
+| Explore | Ranked Trending and its popular-this-month fallback, content-language selection, category counts with filtered Search links, seasonal rails, Live now, and new channels. [Desktop PR 218](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/218) |
+| Sidebar and browsing | Native Subscriptions, Events, and channel pages. Events follows the `eventCalendar` feature. Inside Library, Manage playlists contains Remove duplicates for eligible personal playlists and Watch later. Channel tabs respect configured order and hide empty Shorts and playlist tabs. Search adds date, duration, language, verification, sort and channel scope. Secondary informational pages open on the localized videos site. [Desktop PR 219](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/219) |
+| Home | Featured video, server-ordered Home discovery rails with their actual ranking labels, and latest videos. [Desktop PR 220](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/220) |
+| Collections and playback | Native History with playback checkpoints and resume, Liked, Watch later, ordered playlist playback, and a dedicated Shorts player. Channel Home uses populated sections in server order, and About shows profile details and links. The sidebar collapses into the header menu on narrow windows. [Desktop PR 222](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/222) |
+| Act as | The account button shows the acting identity's avatar and opens the only menu where the identity is chosen. The menu lists the person first (name + **Personal**), then the channels they own or help run (name + **Channel**, with their role when they are not the owner). Comments, likes and subscriptions go out as that identity through the `channelId` header, like the website. Action UIs, such as the Shorts comment box, show only the acting avatar, whose accessible name is "Acting as {name}". They have no picker. The choice is kept per account and falls back to the person when the channel is no longer listed. The rows are shared with Studio's identity menu. [Desktop PR 229](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/229) |
+
+The viewer uses thumbnail cards for search results, stacked artwork for playlists, and avatar cards for channels. Explore uses grouped thumbnail grids and marks live streams on their cards. Channel pages show the channel banner, avatar, handle, and subscriber information when the API provides them, with horizontal tabs. Shorts play in a portrait frame with compact actions and previous and next navigation. [Desktop presentation updates](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/222)
+
+The implementation PRs are held for owner review. Review frames cover Windows and Linux, English and Arabic, light and dark, and wide and narrow windows. Notifications are tracked in the separate [desktop bell PR](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/221).
+
 ## Decisions and constraints
 
 - [D9](decisions.md#d9-linux-ui-toolkit-for-c): Linux UI toolkit for C# (decided)
