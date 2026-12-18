@@ -175,29 +175,29 @@ Audited 2026-12-18 against main and open pull requests. The table reads:
 | Subscriber count | PR #167 | No | PR #186 | No | No |
 | Subscribe (own video hidden, acting identity) | PR #167 (in the row, hidden on own videos), PR #133 (acting identity) | No | PR #158, PR #186 | No | No |
 | Like | Partial (PR #133) | No | PR #158 | No | No |
-| Comment count in the action row | Partial | No | PR #160 (no count) | No | No |
-| Share with start time | Partial (copy link only) | No | Yes | No | Partial (not shown) |
+| Comment count in the action row | PR #169 | No | PR #160 (no count) | No | No |
+| Share with start time | PR #169 (web share box: short link, start time, targets, embed; plus the system sheet) | No | Yes | No | Partial (not shown) |
 | Watch later | Yes | No | PR #158 | No | No |
 | Save to playlist | Partial (no search) | No | PR #158 (no search) | No | No |
-| Download | No | n/a | No | n/a | No |
-| Edit video for the owner | No | n/a | No | n/a | n/a |
-| Report in the app, Block channel | Partial (Report opens the web) | No | PR #158 | Partial (QR code) | No |
+| Download | PR #169 (`offlineDownloads`, saved by the system download manager) | n/a | No | n/a | No |
+| Edit video for the owner | PR #169 (opens Studio on the web) | n/a | No | n/a | n/a |
+| Report in the app, Block channel | PR #169 | No | PR #158 | Partial (QR code) | No |
 | Views, relative time, live and scheduled | Partial (PR #167: views and time; no scheduled) | No | Partial (PR #186: views) | No | No |
 | Exact views and date | PR #167 | No | No | No | No |
 | Arabic counts | PR #167 | n/a (no counts) | Partial (zero forms) | n/a | Partial (helpers unused here) |
-| Description, collapsed then expanded | Yes | No | Partial (never collapsed) | No | No |
+| Description, collapsed then expanded | Yes (PR #169: times seek and links open, which the web does not do yet) | No | Partial (never collapsed) | No | No |
 | "From {video} at mm:ss" on Shorts | No | No | No | No | No |
 | Sources line | No | No | No | No | No |
-| Comments: count and sort | Partial | No | PR #160 | No | No |
+| Comments: count and sort | Yes | No | PR #160 | No | No |
 | Composer, held notice, turned off, sign in | Partial (PR #133) | No | PR #160, PR #169 | No | No |
-| Comment rows with timestamps that seek | Partial | No | PR #160 (no timestamps) | No | No |
+| Comment rows with timestamps that seek | PR #169 (relative time, times seek) | No | PR #160 (no timestamps) | No | No |
 | Comment likes, replies, load more | Yes | No | PR #160 | No | No |
-| Owner delete and approve held | Partial | No | Partial | No | No |
-| Related videos | Partial (PR #167: channel in the viewer's language, views and date; PR #168: up next first, from recommendations) | No | Partial (Home rows) | No | No |
-| Playlist pane | No ([#14](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/14)) | No | Partial | No | No (PR #222 partly) |
-| Two columns on wide screens | Partial (expanded only) | n/a | Yes | n/a | No |
+| Owner delete and approve held | PR #169 | No | Partial | No | No |
+| Related videos | Partial (PR #167: channel in the viewer's language, views and date; PR #168: up next first, from recommendations; PR #169: loading and Try again) | No | Partial (Home rows) | No | No |
+| Playlist pane | PR #169 (loop, shuffle, collapse, next and previous) | No | Partial | No | No (PR #222 partly) |
+| Two columns on wide screens | PR #169 (from 840 dp, as the web's 1024 px; side column holds the playlist and related) | n/a | Yes | n/a | No |
 | Shorts | Partial | Partial | Partial | Partial | No (PR #222) |
-| Feature switches | Partial (PR #168: `playerCredits`, `viewerCaptionDownload`) | No | Partial | No | No |
+| Feature switches | PR #168 (`playerCredits`, `viewerCaptionDownload`), PR #169 (`offlineDownloads`) | No | Partial | No | No |
 
 PR numbers are in each platform's own repository. Tracking issues:
 - Android phone, tablet and TV: [Android #165](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/165).
@@ -205,7 +205,7 @@ PR numbers are in each platform's own repository. Tracking issues:
 - Windows and Linux: [Desktop #228](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/issues/228).
 
 The open PRs in the table are:
-- Android [#133](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/133) and [#167](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/167).
+- Android [#133](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/133), [#167](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/167), [#168](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/168) and [#169](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/169).
 - Apple [#158](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/158), [#160](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/160), [#169](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/169) and [#186](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/186).
 - Desktop [#222](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/222).
 
