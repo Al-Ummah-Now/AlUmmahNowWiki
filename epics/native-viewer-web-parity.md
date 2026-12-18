@@ -144,27 +144,27 @@ Audited 2026-12-18 against main and open pull requests. The table reads:
 | Element | Android phone and tablet | Android TV | iPhone, iPad, Mac | Apple TV | Windows and Linux |
 | --- | --- | --- | --- | --- | --- |
 | Play, seek bar, time digits | Yes | Partial (does not start by itself) | Yes | Yes | Partial |
-| ±10 s seek and double-tap | Partial (no middle-third play/pause) | Partial (default remote steps) | Partial | Partial | Partial (arrows seek 10 s, no J/L) |
-| Next button | No | No | No | No | No (PR #222, playlists only) |
+| ±10 s seek and double-tap | PR #168 | Partial (default remote steps) | Partial | Partial | Partial (arrows seek 10 s, no J/L) |
+| Next button | PR #168 | No | No | No | No (PR #222, playlists only) |
 | Volume and mute remembered | Partial (system volume) | n/a | Partial | n/a | No |
-| Speed 0.25×–2× | Partial (no 0.25×) | Partial (no 1.75×) | Partial (no 0.25×) | Partial | Partial (no 0.25× or 1.75×) |
-| Quality, Auto shows height | Partial | No | Partial | Partial | Partial |
-| Caption names, machine marking, default track | Partial | Partial | Partial | Partial | Partial |
-| Caption style | No | No | No | No | No |
-| Audio track picker | No | Partial | No | No | No |
-| Download captions | No | n/a | No | No | No |
-| Quran caption credit and its switch | Partial | No | Partial | Partial | Partial |
-| Chapters (markers, overlay, bar, list) | Partial (list only) | No | Partial (list only) | No | Partial (title only) |
-| Seek tooltip | No | No | No | n/a | No |
+| Speed 0.25×–2× | PR #168 | Partial (no 1.75×) | Partial (no 0.25×) | Partial | Partial (no 0.25× or 1.75×) |
+| Quality, Auto shows height | PR #168 | No | Partial | Partial | Partial |
+| Caption names, machine marking, default track | PR #168 | Partial | Partial | Partial | Partial |
+| Caption style | PR #168 | No | No | No | No |
+| Audio track picker | PR #168 | Partial | No | No | No |
+| Download captions | PR #168 | n/a | No | No | No |
+| Quran caption credit and its switch | PR #168 | No | Partial | Partial | Partial |
+| Chapters (markers, overlay, bar, list) | PR #168 | No | Partial (list only) | No | Partial (title only) |
+| Seek tooltip | PR #168 | No | No | n/a | No |
 | Picture in picture | Yes | n/a | Yes | n/a | No |
 | Fullscreen | Yes | n/a | Partial | n/a | No |
 | Keyboard shortcuts and help | n/a | n/a | Partial (Mac: Space and arrows) | n/a | Partial (Space and arrows) |
-| Swipe volume, long-press speed | No | n/a | No | n/a | n/a |
-| Resume, synced, Start from beginning, `?t=` | Partial | No | Partial (device only) | Partial | No (PR #222, from History only) |
-| Autoplay next and end screen | No | No | No | No | No (PR #222, playlists only) |
-| Up next choice | No | No | No (uses Home rows) | No | No |
+| Swipe volume, long-press speed | PR #168 | n/a | No | n/a | n/a |
+| Resume, synced, Start from beginning, `?t=` | PR #168 | No | Partial (device only) | Partial | No (PR #222, from History only) |
+| Autoplay next and end screen | PR #168 | No | No | No | No (PR #222, playlists only) |
+| Up next choice | PR #168 | No | No (uses Home rows) | No | No |
 | Mini player or pinned player | Yes (pinned) | n/a | No | n/a | No |
-| Error screen with Report a problem | No | Partial (Retry only) | Partial | Partial | No (PR #222 adds a message) |
+| Error screen with Report a problem | PR #168 | Partial (Retry only) | Partial | Partial | No (PR #222 adds a message) |
 | Listen mode on the watch page | Partial ([#100](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/100)) | No | Partial | No | No |
 | Title in the viewer's language | Yes | No (no title shown) | Yes | No | Yes |
 | Machine translation switch | No | No | No | No | No |
@@ -193,11 +193,11 @@ Audited 2026-12-18 against main and open pull requests. The table reads:
 | Comment rows with timestamps that seek | Partial | No | PR #160 (no timestamps) | No | No |
 | Comment likes, replies, load more | Yes | No | PR #160 | No | No |
 | Owner delete and approve held | Partial | No | Partial | No | No |
-| Related videos | Partial (PR #167: channel in the viewer's language, views and date) | No | Partial (Home rows) | No | No |
+| Related videos | Partial (PR #167: channel in the viewer's language, views and date; PR #168: up next first, from recommendations) | No | Partial (Home rows) | No | No |
 | Playlist pane | No ([#14](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/14)) | No | Partial | No | No (PR #222 partly) |
 | Two columns on wide screens | Partial (expanded only) | n/a | Yes | n/a | No |
 | Shorts | Partial | Partial | Partial | Partial | No (PR #222) |
-| Feature switches | Partial | No | Partial | No | No |
+| Feature switches | Partial (PR #168: `playerCredits`, `viewerCaptionDownload`) | No | Partial | No | No |
 
 PR numbers are in each platform's own repository. Tracking issues:
 - Android phone, tablet and TV: [Android #165](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/165).
