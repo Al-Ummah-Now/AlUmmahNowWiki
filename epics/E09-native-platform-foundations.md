@@ -9,7 +9,7 @@
 | **Status** | **in progress** |
 | **Last updated** | 2026-11-21 |
 
-> 9.1, 9.2, 9.3, 9.4 (part), 9.5, 9.9 merged (9.5's admin editor and KV binding in #1410, 2026-11-14); 9.6, 9.7, 9.8 still in open PRs (#434, #433, #432) on 2026-11-12. Native Studio sign-in now works on Apple, Android and Desktop with the registered native clients.
+> 9.1, 9.2, 9.3, 9.4 (part), 9.5, 9.9 merged (9.5's admin editor and KV binding in #1410, 2026-11-14); 9.6, 9.7, 9.8 were in open PRs (#434, #433, #432) on 2026-11-12. 9.7 shipped in the apps instead (2026-12-18, below), and #433 was closed. Native Studio sign-in now works on Apple, Android and Desktop with the registered native clients.
 
 ## Goal
 
@@ -29,7 +29,7 @@ Make the backend safe and complete for public native clients on every platform.
 | 9.4 | Push fan-out to APNs, FCM, WNS, web push; device registration; per-category prefs | 9.4a/9.4b merged (#421, #422). APNs/FCM/WNS senders merged (#1286) and wait for their credentials. Web Push sender and queued retries in [#1371](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1371), browser opt-in in [#1375](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1375), VAPID bindings in [#1376](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1376), which waits for the Secrets Store keys. |
 | 9.5 | Remote config & feature flags (KV) by platform, version, locale | Done — both audits agree: AlUmmahNow#369, #416 (merged): remote config and app config; AlUmmahNow#1410 (merged): bind APP_CONFIG and add the audited editor; AlUmmahNow issues #413 and #415 (closed); AlUmmahNow#416; AlUmmahNow#1410; AlUmmahNow#415 |
 | 9.6 | Playback authorization: signed expiring playback/download URLs, device-bound entitlements | Open PR #434. Was blocked on D2; D2 decided 2026-11-10 (R2 + Cloudflare CDN), so the R2 adapter can now be written. |
-| 9.7 | In-app account deletion & data export (Apple 5.1.1(v), Play policy) | openauth#20, AlUmmahNowAuth#233 merged; monorepo PR #433 open; #437. |
+| 9.7 | In-app account deletion & data export (Apple 5.1.1(v), Play policy) | Shipped, client-run: the apps erase content with the bounded `DELETE /api/privacy/data` passes, then call Auth's `POST /account/deletion-receipt` with a recent sign-in; export reads `GET /api/privacy/export`. Android (AlUmmahNowAndroid#109, #120) and Apple (AlUmmahNowApple#157). openauth#20, AlUmmahNowAuth#233 merged; #437. The server-run `POST /api/v1/account/deletion` (#433) was closed as superseded on 2026-12-18. |
 | 9.8 | Client telemetry ingest (consent-gated, QoE) | Open PRs #432/#433; Core PR #18 merged. |
 | 9.9 | Watch-state sync & Continue watching | In Progress — split one step: partially built, acceptance not fully met: Kimi: AlUmmahNow#406 and Core#19 ship first-generation sync, but Core#13 still requires client stamps, tombstones/change feed and continue-watching support.; GLM: #406 shipped working watch-state + continue-watching endpoints; Core#13 asks for exactness refinements (client stamps, change feed) on top of a working slice. |
 | 9.10 | Features hidden when off: apps hide what a user can't use instead of showing errors ([rule](../guides/product-rules.md#hidden-when-off)) | Web done: GET /api/me/features and feature_off (#1494), then #1498, #1501, #1509, #1510, shared header AlUmmahNowUI#123 and Auth AlUmmahNowAuth#426, all released. Android (AlUmmahNowAndroid#27) and Apple (AlUmmahNowApple#56) merged. Desktop (AlUmmahNowDesktop#54) was closed and needs a new PR. |
@@ -78,7 +78,7 @@ GitHub issues and PRs that name this epic (org-wide sweep, 2026-11-10):
 | AlUmmahNow | [#421](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/421) | PR | feat(api-videos): push device registration (Epic 9.4a) | MERGED | 2026-11-08 |
 | AlUmmahNow | [#422](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/422) | PR | feat(processor): push fan-out behind a PushProvider interface (Epic 9.4b) | MERGED | 2026-11-08 |
 | AlUmmahNow | [#432](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/432) | PR | feat(api-videos): client telemetry ingest to Analytics Engine (Epic 9.8) | OPEN | 2026-11-08 |
-| AlUmmahNow | [#433](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/433) | PR | feat(api-videos): in-app account deletion and export (Epic 9.7) | OPEN | 2026-11-08 |
+| AlUmmahNow | [#433](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/433) | PR | feat(api-videos): in-app account deletion and export (Epic 9.7) | CLOSED (superseded) | 2026-11-08 |
 | AlUmmahNow | [#434](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/434) | PR | feat(api-videos): PlaybackAuthorizer and POST /api/v1/videos/:id/playback (Epic 9.6) | OPEN | 2026-11-08 |
 | AlUmmahNow | [#437](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/437) | issue | Access tokens live 30 days and survive account deletion / sign-out | OPEN | 2026-11-08 |
 | AlUmmahNow | [#443](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/443) | issue | api-videos: legacy /openapi.json doubles path prefixes for fromHono routers | OPEN | 2026-11-08 |
