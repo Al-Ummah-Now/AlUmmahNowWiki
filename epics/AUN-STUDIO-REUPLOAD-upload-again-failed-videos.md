@@ -6,7 +6,7 @@
 |---|---|
 | **ID** | `AUN-STUDIO-REUPLOAD` |
 | **Status** | In progress |
-| **Last updated** | 2026-12-15 |
+| **Last updated** | 2026-12-18 |
 | **Owning repos** | Videos monorepo (API, web), Core, Desktop, Android, Apple |
 | **Switch** | None of its own: it shows wherever the Upload tab shows |
 | **Origin** | Owner request: "for reupload, especially in desktop, you should make it easier for the user when they try to find the video to reupload by filter with the name" ([AlUmmahNowDesktop#200](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/200)); mobile parity requested 2026-12-15 |
@@ -111,9 +111,9 @@ English and Arabic come from each app's resources. Arabic uses «مرئي» for 
 
 | Story | Repo | PR | Status |
 |---|---|---|---|
-| Find file by name, Arabic-aware ranking, scan folder review | Desktop | [AlUmmahNowDesktop#200](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/200) | Open |
-| Upload again on Android Studio: list, editor, Look for, after-pick check, Core re-upload | Android | [AlUmmahNowAndroid#113](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/113) | Open |
-| Upload again on Apple Studio: list, editor, Look for, after-pick check, folder search on iPad and Mac | Apple | [AlUmmahNowApple#159](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/159) | Open |
+| Find file by name, Arabic-aware ranking, scan folder review | Desktop | [AlUmmahNowDesktop#200](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/200) | Merged 2026-12-15 |
+| Upload again on Android Studio: list, editor, Look for, after-pick check, Core re-upload | Android | [AlUmmahNowAndroid#113](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/113) | Merged 2026-12-16 |
+| Upload again on Apple Studio: list, editor, Look for, after-pick check, folder search on iPad and Mac | Apple | [AlUmmahNowApple#159](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/159) | Open: green, held for review frames |
 
 ## Review frames
 
