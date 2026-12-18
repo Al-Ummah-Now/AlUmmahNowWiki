@@ -174,7 +174,8 @@ Audited 2026-12-18 against main and open pull requests. The table reads:
 | Opens the channel | PR #167 | No | PR #186 | No | No |
 | Subscriber count | PR #167 | No | PR #186 | No | No |
 | Subscribe (own video hidden, acting identity) | PR #167 (in the row, hidden on own videos), PR #133 (acting identity) | No | PR #158, PR #186 | No | No |
-| Like | Partial (PR #133) | No | PR #158 | No | No |
+| Like | Partial (PR #133); always in view, the owner's own video included (PR #169) | No | PR #158 | No | No |
+| Action row on one line (labels, then icons, then tight; never scrolled) | PR #169 | Not checked | Not checked | Not checked | Not checked |
 | Comment count in the action row | PR #169 | No | PR #160 (no count) | No | No |
 | Share with start time | PR #169 (web share box: short link, start time, targets, embed; plus the system sheet) | No | Yes | No | Partial (not shown) |
 | Watch later | Yes | No | PR #158 | No | No |
