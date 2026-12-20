@@ -3425,6 +3425,22 @@
       "note": "Ingest and the hourly rebuild are merged (#2280, #2281) and run in shadow from 2026-12-03 (US Eastern) for 14 days. Public view counts stay live; Studio totals (#2283, held for screenshots) switch to the hourly numbers and Popular/Trending read the lake once the rebuild matches the counters (owner decision 2026-12-03)."
     },
     {
+      "id": "tenants",
+      "name": {
+        "en": "More than one brand on one videos platform",
+        "ar": "أكثر من علامة على منصة مرئيات واحدة"
+      },
+      "status": "planned",
+      "apps": [
+        "videos",
+        "videos-admin",
+        "api",
+        "auth"
+      ],
+      "wiki": "epics/AUN-TENANTS-brands.md",
+      "note": "Spec 2026-12-20. Each brand is a tenant with its own name, logo, domains, settings, accounts and data. Nothing changes for Al Ummah Now."
+    },
+    {
       "id": "channel-design",
       "name": {
         "en": "Channel design: a channel's own theme and modes, one accessible theme colour, a Home tab built from blocks and curated fonts (Unlimited tier by default)",
