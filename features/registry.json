@@ -34,6 +34,20 @@
       "note": "A failed upload's file goes back into the same video through upload/resume. Desktop finds it by name in a folder; Android and Apple say what to look for, check the picked file's name and size and warn (never block); iPad and Mac also search a folder. One Arabic-aware matcher, ported with the same tests."
     },
     {
+      "id": "apple-studio-notifications-inbox",
+      "name": {
+        "en": "Notifications inbox in Apple Studio",
+        "ar": "صندوق الإشعارات في الاستوديو على آيفون وآيباد وماك"
+      },
+      "status": "rolling",
+      "apps": [
+        "native"
+      ],
+      "wiki": "epics/E18-studio-mobile.md",
+      "prs": ["AlUmmahNowApple#179", "AlUmmahNowApple#199", "AlUmmahNowApple#201", "AlUmmahNowApple#207"],
+      "note": "Merged to main 2026-12-19 to 12-20, in no Apple release yet. Studio on iPhone, iPad and Mac opens the viewer's notifications bell and inbox from its toolbar: one inbox shared by both apps, with the web's badge count, seen and read handling and quiet-hours controls. Each row marks itself read or unread as on the web, opening an unread one marks it read, Mark all as read shows only while something is unread, and the empty inbox says \"You're all caught up\". The Upcoming events and Short comments sheets show their titles on iPhone and iPad, and Short comments follows the app theme."
+    },
+    {
       "id": "jobs-dashboard",
       "name": {
         "en": "Live jobs dashboard in the videos admin",
