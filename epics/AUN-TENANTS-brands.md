@@ -1,0 +1,105 @@
+[← Epics](README.md) · [Decisions](decisions.md) · [Home](../README.md)
+
+# Tenants: more than one brand on one platform (spec, design and plan)
+
+| | |
+|---|---|
+| **ID** | `AUN-TENANTS` |
+| **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (videos site, Studio, API, admin, workers), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (sign-in) |
+| **Status** | **in progress**: steps 1 to 4 approved by the owner 2026-12-20; step 5 (a second brand on QA) waits for his go |
+| **Last updated** | 2026-12-20 |
+
+> **Request (2026-12-20):** *"if we want to have another site, same everything, just a different name, like a white label, provides its own themes, and behind the scenes it's hosted same place, different logo, domain, design, like VideoHat.com for example"*, *"talking about the videos part"*, *"all settings should be per brand, like a tenant id"*, *"spec, design, plan and do the first 4"*.
+
+This is not [AUN-SCHOLAR-SITES](AUN-SCHOLAR-SITES-scholar-sites.md). A scholar site shows one channel of Al Ummah Now. A tenant is a whole videos platform with its own creators, viewers, admins and settings.
+
+## 1. What a tenant is
+
+- One platform, one codebase, one release. Every brand is a **tenant** with an ID. Al Ummah Now is tenant `default`, the ID sign-in already stores for it, so no existing row changes.
+- In scope: the videos site, Studio, the videos API, admin, the workers behind them, and sign-in. Out of scope: www, the CMS, and the phone, TV and desktop apps (later, after the web works).
+- Until a second tenant exists, nothing a viewer, creator or admin sees changes.
+
+## 2. Rules
+
+1. **The host decides the tenant.** A public host in the registry belongs to exactly one tenant. An unknown public host is refused; it never falls back to Al Ummah Now.
+2. **The tenant travels with the work:** requests between services, queue messages, scheduled runs, Durable Objects, emails, logs and cost records.
+3. **Each tenant has its own databases and storage.** The code picks them by tenant; it does not filter shared tables. A tenant with a missing binding fails with an error. It never reads another tenant's.
+4. **A session belongs to one tenant.** A token from one is refused on another, for admins too.
+5. **Every setting is per tenant** unless section 5 lists it as platform-wide. A setting the tenant hasn't set uses the platform default. Al Ummah Now's own values are never another tenant's default.
+6. **No brand name, domain, logo or sender address in code** outside the registry and the brand settings.
+
+## 3. Design
+
+### 3.1 The registry
+`packages/tenancy` holds one typed entry per tenant: `id`, `status` (`active`, `paused`), the hosts of each app in each environment, and the suffix of its bindings. It is code, because a new tenant needs new bindings and so a release anyway. Everything an admin may edit is a setting in the tenant's own database, not here.
+
+### 3.2 The tenant's environment
+All code reaches databases, storage and queues through the Worker's `env`. `tenantEnv(env, tenantId)` returns a view of it, made **once at each entry point** (`fetch`, `queue`, `scheduled`, Durable Objects, the Next.js server):
+
+| Binding | In the view |
+|---|---|
+| D1, R2, Analytics Engine | The tenant's own binding (`SEARCH_DB` → `SEARCH_DB__VIDEOHAT`). Missing: throws, naming the binding |
+| KV | Same binding, keys prefixed with the tenant |
+| Durable Objects | `idFromName(name)` gets a tenant prefix. The object reads its tenant from its name, and stores it for alarms |
+| Queue producers | The message is wrapped with the tenant ID |
+| Service bindings | The request carries `X-AUN-Tenant` |
+| Vars (site, API and media URLs) and secrets | The tenant's own value |
+| Listed as platform-wide | Passed through unchanged |
+
+For `default` the view is the plain `env`: same bindings, unprefixed keys and names, unwrapped messages. Existing data, caches and messages in flight keep working. **Every binding must be classified**; a test reads the wrangler files and fails for one that isn't.
+
+### 3.3 Entry points
+- **Requests:** by host. `X-AUN-Tenant` is trusted only on the fixed internal hosts that service bindings use. On a public host it is ignored.
+- **Queues:** the consumer unwraps each message and handles it with that tenant's view. A batch can hold several tenants and is split first.
+- **Schedules:** run once per active tenant, each on its own, so one tenant's failure doesn't stop the next.
+- **In memory:** a module-level cache outlives a request and is shared by all tenants. Each of the roughly 125 is keyed by tenant, or marked safe with the reason. A check stops new unmarked ones.
+- **HTTP cache:** keys made from a public URL are already separate by host. Any other key includes the tenant.
+
+### 3.4 Sign-in
+Sign-in already has tenants, and clients, tokens, roles and audit rows carry a tenant ID. Work: pick the tenant by host and client, brand the pages and emails from the tenant, put the tenant in every token, and refuse a token on another tenant. The same email on two brands is two separate accounts. Roles are per tenant; **platform admin** is a separate role that may open every tenant.
+
+### 3.5 What stays shared
+Encoding capacity, releases, the platform's own cost and error records (each row tagged with its tenant), the status checks, and child-safety evidence, which the operator must keep in one place by law.
+
+## 4. Admin design
+
+- **Brand switcher** at the top of the admin. Only platform admins with more than one brand see it. It shows the logo and name, and switching goes to that brand's admin host, so the address always says which brand is open.
+- **Brands** (platform admins): a list with logo, name, domain and status.
+- **Brand settings**, as tabs, with one Save at the end of each: Identity (name in English and Arabic, logo, icon), Domains (read-only), Emails, Legal pages, Features.
+- Every setting shows where its value comes from: "Platform default" or "Set by … on …", with **Use default** to go back.
+- The name and logo of the open brand stay visible on every page, so nobody changes the wrong one.
+
+New screens go to Lawh for the owner's approval, with frames in English and Arabic, light and dark, desktop and phone.
+
+## 5. Settings
+
+Settings tables live in the tenant's databases, so they are per tenant once section 3.2 is in place. Step 2 makes the full list (every table, var and secret, with its scope and default) and links it here.
+
+**Platform-wide:** release and maintenance state, encoding capacity, abuse and child-safety rules at their legal minimum (a tenant may be stricter, never looser), the cost monitor's provider accounts, error reporting.
+
+## 6. Plan
+
+| Step | Work | Done when |
+|---|---|---|
+| **1. Tenant ID** | `packages/tenancy`, the view, every entry point, the binding check | Al Ummah Now runs as `default` with no visible change, and all suites pass |
+| **2. Settings** | Full inventory with scopes; brand settings API; admin switcher, Brands and Brand settings | Every setting has a scope, and a second test tenant changes one without changing the first |
+| **3. Brand** | Name, logo, domains, emails, metadata, legal pages and manifests come from the tenant; a check refuses new hard-coded ones | The local test brand shows no "Al Ummah Now" on any page or email |
+| **4. Separation** | Caches, Durable Objects, queues, schedules, budgets, sign-in; isolation tests | A suite with two tenants proves neither reads, writes or signs in to the other |
+| **5. VideoHat on QA** | Real bindings, domains, content rules | The owner's go. **Not started** |
+
+Steps 1 to 4 use a made-up second tenant in tests and the local stack only. They create no Cloudflare resources and no public brand.
+
+## 7. Risks
+
+| Risk | Answer |
+|---|---|
+| A binding is used without the view | The plain `env` is only allowed in entry files; a check fails elsewhere |
+| A cache leaks between brands | The audit and check in 3.3, and the two-tenant suite |
+| A dropped tenant ID lands on Al Ummah Now | Only `default` may send unwrapped messages; the producer in the view always wraps the rest. After the rollout, unwrapped messages are refused |
+| Schedules cost more per tenant | Paused tenants are skipped; per-tenant cost is recorded |
+| Migrations must run on each tenant's databases | The migrate step loops over the registry |
+
+## 8. Open questions
+
+- **TN1:** VideoHat starts empty, with its own creators and accounts. *Assumed, not confirmed by the owner.*
+- **TN2:** which Islamic features and moderation rules a general brand starts with. Needed for step 5 only.
