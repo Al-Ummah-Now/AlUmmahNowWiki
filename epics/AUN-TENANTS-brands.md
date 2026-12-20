@@ -39,24 +39,42 @@ All code reaches databases, storage and queues through the Worker's `env`. `tena
 | Binding | In the view |
 |---|---|
 | D1, R2, Analytics Engine | The tenant's own binding (`SEARCH_DB` → `SEARCH_DB__VIDEOHAT`). Missing: throws, naming the binding |
-| KV | Same binding, keys prefixed with the tenant |
+| KV | Same binding, keys prefixed with the tenant. Exception: `TOKEN_REVOCATIONS` (below) |
 | Durable Objects | `idFromName(name)` gets a tenant prefix. The object reads its tenant from its name, and stores it for alarms |
+| Rate limiters | Same binding, the tenant in front of each key, so one brand's traffic doesn't use up another's limit |
 | Queue producers | The message is wrapped with the tenant ID |
 | Service bindings | The request carries `X-AUN-Tenant` |
-| Vars (site, API and media URLs) and secrets | The tenant's own value |
+| Vars (site, API and media URLs) and secrets | The tenant's own value. A brand defines every one of them; a missing one throws, as for a database |
 | Listed as platform-wide | Passed through unchanged |
+| Platform-wide keys and rows inside a tenant's store | Every tenant reads the platform's one copy (below) |
+
+**Platform-wide keys and rows.** A few values live in a store that is otherwise the tenant's. Each is listed in `packages/tenancy` with its reason. Until the platform admin role exists (3.4), only Al Ummah Now's admin may change them, and a brand's write is refused.
+
+| Store | Key or row | Why it is one for all |
+|---|---|---|
+| `APP_CONFIG` | `maintenance:write-freeze` | The databases move together, so a freeze stops every brand |
+| `APP_CONFIG` | `releases`, `releases:running`, `releases:health` | One release for all brands |
+| `global_settings` | `ops/media-transcode-limit.json` | Encoding capacity is shared |
+| `global_settings` | `ops/cost-rates.json`, `credentials/` | The platform's own provider rates and accounts |
+| `global_settings` | `ops/retention.json`, the error records' window only | One window for all error records. The other windows are the brand's |
+| `REPORTS_DB` | `csam_settings`, and the Cloudflare troubleshooting token | Child-safety evidence is the operator's; the Cloudflare account is one |
+
+**Revoked sign-ins.** Auth writes `TOKEN_REVOCATIONS` and the other services read it. Auth writes no tenant prefix today, so a prefix on the reading side would hide its revocations. The binding stays shared, which is safe because user and session IDs are unique across tenants. It gets the prefix only after Auth writes it.
 
 For `default` the view is the plain `env`: same bindings, unprefixed keys and names, unwrapped messages. Existing data, caches and messages in flight keep working. **Every binding must be classified**; a test reads the wrangler files and fails for one that isn't.
 
 ### 3.3 Entry points
 - **Requests:** by host. `X-AUN-Tenant` is trusted only on the fixed internal hosts that service bindings use. On a public host it is ignored.
 - **Queues:** the consumer unwraps each message and handles it with that tenant's view. A batch can hold several tenants and is split first.
-- **Schedules:** run once per active tenant, each on its own, so one tenant's failure doesn't stop the next.
-- **In memory:** a module-level cache outlives a request and is shared by all tenants. Each of the roughly 125 is keyed by tenant, or marked safe with the reason. A check stops new unmarked ones.
-- **HTTP cache:** keys made from a public URL are already separate by host. Any other key includes the tenant.
+- **Schedules:** run once per active tenant, each on its own, so one tenant's failure doesn't stop the next. Today they run one after the other in one invocation and **share its limit of 1,000 subrequests**. A second real brand therefore needs a separate run per brand (one queue message each, for example) before step 5.
+- **`process.env`** in the Next.js servers is one per isolate, so it is read inside a function during a request, never while a module loads. `NEXT_PUBLIC_` values are fixed when the app is built; the ones that name a brand move to the tenant in step 3.
+- **A paused brand** gets a 503 on all its public addresses (section 4), and its schedules don't run.
+- **In memory:** a module-level cache outlives a request and is shared by all tenants. Each is keyed by tenant (`perTenant`, `tenantMap`) or marked `tenant-safe` with the reason. `pnpm check:tenancy` stops new unmarked ones.
+- **HTTP cache:** keys made from a public URL are already separate by host. Any other key includes the tenant (`tenantCacheKey`).
+- **Logs:** every line written while a tenant's work runs has a `tenant` field, `default` included.
 
 ### 3.4 Sign-in
-Sign-in already has tenants, and clients, tokens, roles and audit rows carry a tenant ID. Work: pick the tenant by host and client, brand the pages and emails from the tenant, put the tenant in every token, and refuse a token on another tenant. The same email on two brands is two separate accounts. Roles are per tenant; **platform admin** is a separate role that may open every tenant.
+Sign-in already has tenants, and clients, tokens, roles and audit rows carry a tenant ID. Work: pick the tenant by host and client, brand the pages and emails from the tenant, put the tenant in every token, and refuse a token on another tenant. The same email on two brands is two separate accounts. Roles are per tenant; **platform admin** is a separate role that may open every tenant. The admin's cost and status pages cover the whole platform, so their routes **need the platform admin role** before a second brand has admins.
 
 ### 3.5 Apps and tools
 
@@ -71,15 +89,19 @@ Sign-in already has tenants, and clients, tokens, roles and audit rows carry a t
 - A second brand's store records, certificates and signing belong to step 5. Apple may refuse near-identical apps, so each brand's listing must stand on its own.
 
 ### 3.6 What stays shared
-Encoding capacity, releases, the platform's own cost and error records (each row tagged with its tenant), the status checks, and child-safety evidence, which the operator must keep in one place by law.
+Encoding capacity, releases, the platform's own cost records (each row tagged with its tenant), the status checks, and child-safety evidence, which the operator must keep in one place by law.
+
+**Error records stay per brand.** They sit in the brand's own reports database, next to the jobs their Retry button runs again, so a brand's admins see and retry only their own.
 
 ## 4. Admin design
 
 - **Brand switcher** at the top of the admin. Only platform admins with more than one brand see it. It shows the logo and name, and switching goes to that brand's admin host, so the address always says which brand is open.
 - **Brands** (platform admins): a list with logo, name, domain and status.
-- **Brand settings**, as tabs, with one Save at the end of each: Identity (name in English and Arabic, logo, icon), Domains (read-only), Emails, Legal pages, Features.
+- **Brand settings**, as tabs, with one Save at the end of each: Identity (name in English and Arabic, logo, icon), Domains (read-only), Emails and Legal pages. These four are all of them: **features stay on each brand's existing Features page**.
 - Every setting shows where its value comes from: "Platform default" or "Set by … on …", with **Use default** to go back.
 - The name and logo of the open brand stay visible on every page, so nobody changes the wrong one.
+- **Paused brands.** Sign-in lists in the Admin app and Admin Tools show active brands only. The switch menu still shows a paused brand, marked as paused, to platform admins who are signed in.
+- **A paused brand's public site** shows a short "Back soon" page in English and Arabic, with a 503. Its APIs answer a plain 503.
 
 New screens go to Lawh for the owner's approval, with frames in English and Arabic, light and dark, desktop and phone.
 
@@ -87,7 +109,7 @@ New screens go to Lawh for the owner's approval, with frames in English and Arab
 
 Settings tables live in the tenant's databases, so they are per tenant once section 3.2 is in place. Step 2 makes the full list (every table, var and secret, with its scope and default) and links it here.
 
-**Platform-wide:** release and maintenance state, encoding capacity, abuse and child-safety rules at their legal minimum (a tenant may be stricter, never looser), the cost monitor's provider accounts, error reporting.
+**Platform-wide:** release and maintenance state, encoding capacity, abuse and child-safety rules at their legal minimum (a tenant may be stricter, never looser), the cost monitor's provider accounts, and how long error records are kept. The stored keys are listed in 3.2.
 
 ## 6. Plan
 
@@ -109,7 +131,7 @@ Steps 1 to 4 use a made-up second tenant in tests and the local stack only. They
 | A binding is used without the view | The plain `env` is only allowed in entry files; a check fails elsewhere |
 | A cache leaks between brands | The audit and check in 3.3, and the two-tenant suite |
 | A dropped tenant ID lands on Al Ummah Now | Only `default` may send unwrapped messages; the producer in the view always wraps the rest. After the rollout, unwrapped messages are refused |
-| Schedules cost more per tenant | Paused tenants are skipped; per-tenant cost is recorded |
+| Schedules cost more per tenant, and share one run's subrequest limit | Paused tenants are skipped; per-tenant cost is recorded; a separate run per brand before step 5 (3.3) |
 | Migrations must run on each tenant's databases | The migrate step loops over the registry |
 
 ## 8. Open questions

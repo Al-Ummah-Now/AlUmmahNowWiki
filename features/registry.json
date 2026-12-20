@@ -3431,7 +3431,7 @@
         "en": "More than one brand on one videos platform",
         "ar": "أكثر من علامة على منصة مرئيات واحدة"
       },
-      "status": "planned",
+      "status": "building",
       "apps": [
         "videos",
         "videos-admin",
@@ -3439,6 +3439,7 @@
         "auth"
       ],
       "wiki": "epics/AUN-TENANTS-brands.md",
+      "prs": ["AlUmmahNow#2639", "AlUmmahNow#2638", "AlUmmahNow#2642", "AlUmmahNowAuth#634", "AlUmmahNowApple#222", "AlUmmahNowAndroid#175", "AlUmmahNowDesktop#243", "AlUmmahNowDesktop#244", "AlUmmahNowTools#188"],
       "note": "Spec 2026-12-20. Each brand is a tenant with its own name, logo, domains, settings, accounts and data. Nothing changes for Al Ummah Now."
     },
     {
