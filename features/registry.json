@@ -776,8 +776,8 @@
     {
       "id": "bulk-transcription",
       "name": {
-        "en": "Transcribe all videos without captions",
-        "ar": "تفريغ كل المرئيات التي ليس لها ترجمة نصية"
+        "en": "Bulk transcription",
+        "ar": "تفريغ عدة مرئيات دفعة واحدة"
       },
       "status": "building",
       "apps": [
@@ -789,7 +789,7 @@
       "prs": [
         "AlUmmahNow#2624"
       ],
-      "note": "In review. Studio previews the videos without captions, the caption minutes they need and the ones that don't fit, then starts one run over the whole channel with per-video progress and Retry. Super admins can run it for any channel from the videos admin."
+      "note": "In review. The Transcribe action in Studio's video action bar and row menu covers the channel or the selected videos and leaves out those with captions. It previews the caption minutes needed and the videos that don't fit, then starts one run with per-video progress and Retry. Super admins can run it for any channel from the videos admin."
     },
     {
       "id": "subtitle-upload-compatibility",
