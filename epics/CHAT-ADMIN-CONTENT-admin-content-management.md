@@ -131,6 +131,14 @@ Owner, 2026-12-09: "Why are alerts and connections one tab?" The 2026-11-30 spli
 - **Operations › Indices**: the video total is one counter row (`search_videos:visible`), kept by triggers, instead of a `COUNT(*)` over every video.
 - **Filling them once.** Existing data is counted by the `search.rebuild-admin-lists` job, started with **Rebuild** in Errors › **Admin list counts not filled yet**, or at any time by a super admin in Errors › **Index rebuilds** › **Admin list counts** ([CHAT-ERRORS](CHAT-ERRORS-error-reporting.md#index-rebuilds-from-the-errors-page-2026-12-09)). Until it finishes, the Creators list, the Posts list and the video total keep their previous paths. QA ran it on 2026-12-09.
 
+## Table rows per page, and tables that fit (2026-12-20)
+
+Owner, 2026-12-20: "no horizontal scroll". [AlUmmahNow#2634](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2634), open.
+
+- **Rows per page.** Admin tables share one pager (`components/list/TablePager.tsx`): 10, 25, 50 or 100 rows, 10 by default. The size is in the URL (`?pageSize=`) and is remembered per table and per signed-in admin on that device. Changing it keeps the row that was first on screen. The list endpoints accept up to 100 and answer 400 above it. The duplicates board and the live jobs feed keep "Load more".
+- **Fit.** From tablet width up, a table is never wider than its box. Tables with fixed columns give each short column a width (`components/list/columns.ts`), and the title or name takes what is left. A `min-width` does nothing in them. On a phone, rows stack.
+- **Cells.** A cell shows a short value, and hover or focus shows the full one (dates: local time and UTC). Only ids, emails, URLs, keys, versions and error text have a copy button. It sits after the value and never covers it. Use `components/list/Cell.tsx`; don't write a page's own variant.
+
 ## Open questions
 
 - None recorded in the sources.
