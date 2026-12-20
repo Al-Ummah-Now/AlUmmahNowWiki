@@ -774,6 +774,24 @@
       "note": "Caption minutes per tier with audited grants. The Quran index shipped in v2026.11.13.10; Studio's Transcribe button in v2026.11.14.3. QF terms (2026-11-21): captions keep verse keys only and the text is loaded at play time; 429 Retry-After is honoured, the scopes are granular, and a stale copy is flagged at 3 days (#1716). QF attribution appears in every Quran cue and in Studio (#1722, held for screenshots). QF answers (2026-11-22): one-video subtitle downloads with the text filled at download time and the attribution inside, mushafs:4 word cuts, and the index never used for ML (#1734, live in v2026.11.22). Viewer downloads are built but off by owner decision (2026-11-22): an admin switch (viewerCaptionDownload, default off) hides the player's Download row, and while it is off the download API serves only the video's team and admins (#1735, merged 2026-11-22, not released yet). Creators download their own captions in Studio: every published track and draft, .vtt or .srt, for private videos too; owner and caption editors only (#1743, in review, held for screenshots). Captions (list, view, download) follow the video's own visibility: hidden videos give the video page's 404, and only videos open to anyone are cached publicly (#1742, merged 2026-11-22, not released yet)."
     },
     {
+      "id": "bulk-transcription",
+      "name": {
+        "en": "Bulk transcription",
+        "ar": "تفريغ عدة مرئيات دفعة واحدة"
+      },
+      "status": "building",
+      "apps": [
+        "videos",
+        "videos-admin",
+        "api"
+      ],
+      "wiki": "epics/AUN-CAPTIONS-transcription-translation.md",
+      "prs": [
+        "AlUmmahNow#2624"
+      ],
+      "note": "In review. The Transcribe action in Studio's video action bar and row menu covers the channel or the selected videos and leaves out those with captions. It previews the caption minutes needed and the videos that don't fit, then starts one run with per-video progress and Retry. Super admins can run it for any channel from the videos admin."
+    },
+    {
       "id": "subtitle-upload-compatibility",
       "name": {
         "en": "Subtitle file import and preview",
@@ -811,9 +829,10 @@
         "AlUmmahNow#1728",
         "AlUmmahNow#1751",
         "AlUmmahNow#2365",
+        "AlUmmahNow#2627",
         "AlUmmahNow#2631"
       ],
-      "note": "Caption translation, inline English and Arabic translation, translated titles and translation from published caption tracks are merged. Publisher caption translation depends on provider configuration and tier caption minutes. Workers AI is supported, with optional DeepL. Admin › Captions & translation shows every caption setting with its source (default, admin, Features page or environment): monthly budget with a daily limit (1/30 by default, or none), automatic transcription and translation, auto-detected source language, target languages in order (automatic or on request), the per-video language cap, models with prices and DeepL (merged 2026-12-06 in AlUmmahNow#2365). The caption budget goes to the oldest videos first, four jobs at a time, with a fair cap of a quarter of the period per job (AlUmmahNow#2365). Jobs people start go first, automatic and imported ones use at most 80% of the budget, more budget wakes the waiting jobs at once, and users only ever see a neutral \"Waiting to start\" (AlUmmahNow#2631, in review)."
+      "note": "Caption translation, inline English and Arabic translation, translated titles and translation from published caption tracks are merged. Publisher caption translation depends on provider configuration and tier caption minutes. Workers AI is supported, with optional DeepL. Admin › Captions & translation shows every caption setting with its source (default, admin, Features page or environment): monthly budget with a daily limit (1/30 by default, or none), automatic transcription and translation, auto-detected source language, target languages in order (automatic or on request), the per-video language cap, models with prices and DeepL (merged 2026-12-06 in AlUmmahNow#2365). The caption budget goes to the oldest videos first, four jobs at a time, with a fair cap of a quarter of the period per job (AlUmmahNow#2365). Translating the titles and descriptions of many selected videos at once in Studio's bulk edit, with a review before saving, and swapping English and Arabic typed into the wrong field, are merged (AlUmmahNow#2627). Jobs people start go first, automatic and imported ones use at most 80% of the budget, more budget wakes the waiting jobs at once, and users only ever see a neutral \"Waiting to start\" (AlUmmahNow#2631)."
     },
     {
       "id": "caption-origins",
