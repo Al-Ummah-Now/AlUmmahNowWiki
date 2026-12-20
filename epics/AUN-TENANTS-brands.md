@@ -67,8 +67,8 @@ For `default` the view is the plain `env`: same bindings, unprefixed keys and na
 - **Requests:** by host. `X-AUN-Tenant` is trusted only on the fixed internal hosts that service bindings use. On a public host it is ignored.
 - **Queues:** the consumer unwraps each message and handles it with that tenant's view. A batch can hold several tenants and is split first.
 - **Schedules:** run once per active tenant, each on its own, so one tenant's failure doesn't stop the next. Today they run one after the other in one invocation and **share its limit of 1,000 subrequests**. A second real brand therefore needs a separate run per brand (one queue message each, for example) before step 5.
-- **`process.env`** in the Next.js servers is one per isolate, so it is read inside a function during a request, never while a module loads. `NEXT_PUBLIC_` values are fixed when the app is built; the ones that name a brand move to the tenant in step 3.
-- **A paused brand** gets a 503 on all its public addresses (section 4), and its schedules don't run.
+- **`process.env`** in the Next.js servers is one per isolate, so it is read inside a function during a request, never while a module loads. `NEXT_PUBLIC_` values are fixed when the app is built, so one build has one value; the ones that name a brand (the admin's main-site link, for example) move to the tenant in step 3. So do the CLI's and the MCP server's texts that still say "Al Ummah Now".
+- **A paused brand** gets a 503 on all its public addresses, except its admin for platform admins (section 4), and its schedules don't run.
 - **In memory:** a module-level cache outlives a request and is shared by all tenants. Each is keyed by tenant (`perTenant`, `tenantMap`) or marked `tenant-safe` with the reason. `pnpm check:tenancy` stops new unmarked ones.
 - **HTTP cache:** keys made from a public URL are already separate by host. Any other key includes the tenant (`tenantCacheKey`).
 - **Logs:** every line written while a tenant's work runs has a `tenant` field, `default` included.
@@ -100,7 +100,7 @@ Encoding capacity, releases, the platform's own cost records (each row tagged wi
 - **Brand settings**, as tabs, with one Save at the end of each: Identity (name in English and Arabic, logo, icon), Domains (read-only), Emails and Legal pages. These four are all of them: **features stay on each brand's existing Features page**.
 - Every setting shows where its value comes from: "Platform default" or "Set by … on …", with **Use default** to go back.
 - The name and logo of the open brand stay visible on every page, so nobody changes the wrong one.
-- **Paused brands.** Sign-in lists in the Admin app and Admin Tools show active brands only. The switch menu still shows a paused brand, marked as paused, to platform admins who are signed in.
+- **Paused brands.** Sign-in lists in the Admin app and Admin Tools show active brands only. The switch menu still shows a paused brand, marked "Paused", to platform admins who are signed in. A paused brand's admin site and admin API stay open to **platform admins only**; everyone else gets the 503 (the "Back soon" page in a browser).
 - **A paused brand's public site** shows a short "Back soon" page in English and Arabic, with a 503. Its APIs answer a plain 503.
 
 New screens go to Lawh for the owner's approval, with frames in English and Arabic, light and dark, desktop and phone.
