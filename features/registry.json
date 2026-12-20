@@ -3452,7 +3452,7 @@
         "AlUmmahNowAndroid#117",
         "AlUmmahNowAndroid#120"
       ],
-      "note": "A stack of six draft PRs, merged in order. Native PKCE sign-in with Studio's session; the website's signed-in actions in the app (subscribe, likes, playlists, history, notifications, comments, live chat, community posts, Edit profile, Privacy & data). TV stays guest; the Apple viewer's sign-in is in review (AlUmmahNowApple#157). #120 also declares the opt-in crash logs and diagnostics for TV, Studio and Admin (AlUmmahNowAndroid#119)."
+      "note": "A stack of six draft PRs, merged in order. Native PKCE sign-in with Studio's session; the website's signed-in actions in the app (subscribe, likes, playlists, history, notifications, comments, live chat, community posts, Edit profile, Privacy & data). TV stays guest; the Apple viewer signs in too (AlUmmahNowApple#157, merged). #120 also declares the opt-in crash logs and diagnostics for TV, Studio and Admin (AlUmmahNowAndroid#119)."
     },
     {
       "id": "viewer-blocks",
@@ -3466,11 +3466,11 @@
     {
       "id": "viewer-apps-signed-in",
       "name": { "en": "Sign-in and signed-in actions in the Apple viewer apps", "ar": "تسجيل الدخول وإجراءات الحساب في تطبيقات المشاهدة على أجهزة أبل" },
-      "status": "building",
+      "status": "rolling",
       "prs": ["AlUmmahNowApple#157", "AlUmmahNowApple#158", "AlUmmahNowApple#160"],
       "apps": ["native"],
       "wiki": "epics/E12-viewer-mobile.md#apple-viewer-signed-in-2026-12-15",
-      "note": "iPhone, iPad and Mac: sign-in, account and deletion, likes, subscriptions, saving, the library, comments, community posts and live chat. Apple TV stays guest-only."
+      "note": "iPhone, iPad and Mac: sign-in, account and deletion, likes, subscriptions, saving, the library, comments, community posts and live chat. Merged, in the next Apple release. Apple TV stays guest-only."
     }
   ]
 }

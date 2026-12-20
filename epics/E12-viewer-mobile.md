@@ -7,9 +7,9 @@
 | **ID** | `E12` |
 | **Owning repos** | [AlUmmahNowApple](../repos/AlUmmahNowApple.md), [AlUmmahNowAndroid](../repos/AlUmmahNowAndroid.md) |
 | **Status** | **in progress** |
-| **Last updated** | 2026-12-15 |
+| **Last updated** | 2026-12-20 |
 
-> iOS/iPadOS viewer (Apple step 3) and Android phone/tablet viewer (Android step 3, PR #4) merged. The Android phone and tablet viewer signs in (merged 2026-12-15, see [Signed-in Android viewer](#signed-in-android-viewer)). Apple viewer sign-in and every signed-in web action are in review (AlUmmahNowApple#157, #158, #160); see [Apple viewer: signed in](#apple-viewer-signed-in-2026-12-15).
+> iOS/iPadOS viewer (Apple step 3) and Android phone/tablet viewer (Android step 3, PR #4) merged. The Android phone and tablet viewer signs in (merged 2026-12-15, see [Signed-in Android viewer](#signed-in-android-viewer)). Apple viewer sign-in and every signed-in web action are merged (AlUmmahNowApple#157, #158, #160; in the next Apple release); see [Apple viewer: signed in](#apple-viewer-signed-in-2026-12-15).
 
 ## Goal
 
@@ -30,12 +30,12 @@ The [native viewer web parity matrix](native-viewer-web-parity.md) tracks the sh
 | 12.3 | Watch page (autoplay off by default) | In Progress — both cross-checks agree: Android WatchScreen.kt:103-116 sets playWhenReady=true when a video loads, violating EPICS.md:266-270 autoplay-off acceptance.; WatchScreen.kt PlayVideoEffect sets playWhenReady=true (autoplay ON), and the spec's watch ACs (subscribe, like, playlist, share, comments) are absent — acceptance not met. |
 | 12.4 | Lamahat (short reflections) |  |
 | 12.5 | Subscriptions feed |  |
-| 12.6 | Library | Merged (Android, in the next release): history (pause, remove, clear all), liked videos, Watch later, playlists and subscriptions in You, AlUmmahNowAndroid#111. See [Signed-in Android viewer](#signed-in-android-viewer). In Review (Apple) — AlUmmahNowApple#158: history, Watch later, liked videos, playlists, subscriptions |
+| 12.6 | Library | Merged (Android, in the next release): history (pause, remove, clear all), liked videos, Watch later, playlists and subscriptions in You, AlUmmahNowAndroid#111. See [Signed-in Android viewer](#signed-in-android-viewer). Merged (Apple, in the next release) — AlUmmahNowApple#158: history, Watch later, liked videos, playlists, subscriptions |
 | 12.7 | Search (Arabic diacritics-insensitive) | In Progress — both audits agree: AlUmmahNowCore#24 (merged): search suggestions, grouping, recent searches and Arabic normalisation; AlUmmahNowApple issue #15 and AlUmmahNowAndroid issue #6 (open): native search UI; AlUmmahNowCore#24; AlUmmahNowApple Packages/AUNCoreKit/Sources/AUNCoreKit/CoreSearchService.swift |
-| 12.8 | Channel page | In Review (Apple) — AlUmmahNowApple#160: Videos and Posts tabs with Subscribe and bell |
-| 12.9 | Community posts | Merged (Android, in the next release): posts open in the app; like, vote in polls, comment and report, AlUmmahNowAndroid#117. In Review (Apple) — AlUmmahNowApple#160: like, poll vote, comment, report, block |
-| 12.10 | Comments | Merged (Android, in the next release): read, write and reply; like; edit and delete your own; report; block, with Terms before the first post, AlUmmahNowAndroid#115. In Review (Apple) — AlUmmahNowApple#160: write, reply, like, edit and delete own, report, block |
-| 12.11 | Profile & accounts (incl. deletion 9.7) | In Review (Apple) — AlUmmahNowApple#157: viewer sign-in, account sheet, sign-out and deletion. Merged (Android, in the next release): native PKCE sign-in with the shared account session, the account sheet (Edit profile, Privacy & data, Sign out, Delete account), AlUmmahNowAndroid#109 and #120. Earlier audit: In Progress — split one step: partially built, acceptance not fully met: Kimi: Android AppContainer.kt:13-16 installs GuestOnlyAuthBridge and Apple viewer has no account UI; Core/Desktop auth does not complete the mobile story.; GLM: aun-auth (Core#14) is built and used by mobile Studio, but neither mobile viewer signs in and #433 (deletion orchestration) is open. |
+| 12.8 | Channel page | Merged (Apple, in the next release) — AlUmmahNowApple#160: Videos and Posts tabs with Subscribe and bell |
+| 12.9 | Community posts | Merged (Android, in the next release): posts open in the app; like, vote in polls, comment and report, AlUmmahNowAndroid#117. Merged (Apple, in the next release) — AlUmmahNowApple#160: like, poll vote, comment, report, block |
+| 12.10 | Comments | Merged (Android, in the next release): read, write and reply; like; edit and delete your own; report; block, with Terms before the first post, AlUmmahNowAndroid#115. Merged (Apple, in the next release) — AlUmmahNowApple#160: write, reply, like, edit and delete own, report, block |
+| 12.11 | Profile & accounts (incl. deletion 9.7) | Merged (Apple, in the next release) — AlUmmahNowApple#157: viewer sign-in, account sheet, sign-out and deletion. Merged (Android, in the next release): native PKCE sign-in with the shared account session, the account sheet (Edit profile, Privacy & data, Sign out, Delete account), AlUmmahNowAndroid#109 and #120. Earlier audit: In Progress — split one step: partially built, acceptance not fully met: Kimi: Android AppContainer.kt:13-16 installs GuestOnlyAuthBridge and Apple viewer has no account UI; Core/Desktop auth does not complete the mobile story.; GLM: aun-auth (Core#14) is built and used by mobile Studio, but neither mobile viewer signs in and #433 (deletion orchestration) is open. |
 | 12.12 | Tablet & foldable layouts | Done — both cross-checks agree: Android WatchScreen.kt:157-177 implements expanded-width two-pane watch and Apple#4 supplies the iPadOS viewer.; Android#4: "Two-pane layout on expanded widths (tablets, unfolded foldables)" with a phone+tablet en/ar screenshot matrix; Apple#4 covers iOS+iPadOS. |
 | 12.13 | Widgets & shortcuts |  |
 | 12.14 | Deep links | In Progress — both cross-checks agree: Apple AppLink.swift and ViewerRootIOS.swift route video links, but ViewerBootstrap.swift:15-22 says playlists/posts/channels have no screen and Android routing is absent.; AASA + assetlinks.json verification shipped (#411 closed), but in-app deep-link routing is open (Apple#6). |
@@ -95,13 +95,13 @@ Store answers:
 - Delete-account URL: `https://profile.auth.alummahnow.net/delete-account`. Delete-data URL: `https://videos.alummahnow.net/en/settings/privacy`.
 - The same opt-in crash logs and diagnostics are declared for TV, Studio and Admin too, so TV now answers Yes to collecting data (#120, closing [AlUmmahNowAndroid#119](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/119)).
 
-The Apple viewer's sign-in is in review; see [Apple viewer: signed in](#apple-viewer-signed-in-2026-12-15).
+The Apple viewer signs in (merged); see [Apple viewer: signed in](#apple-viewer-signed-in-2026-12-15).
 
 ## Apple viewer: signed in (2026-12-15)
 
 Owner, 2026-12-15: the viewer apps must match the website fully when signed in, sign-in plus every signed-in action, with no write carved out. iPhone, iPad and Mac are covered. Apple TV stays guest-only (device-flow sign-in is Epic 15).
 
-**PRs (stacked):** AlUmmahNowApple#157 sign-in and account · #158 watch-page and library actions · #160 comments, community and live chat.
+**PRs (merged in order, in the next Apple release):** AlUmmahNowApple#157 sign-in and account · #158 watch-page and library actions · #160 comments, community and live chat.
 
 | Area | Signed-in action | PR |
 |---|---|---|
@@ -112,7 +112,7 @@ Owner, 2026-12-15: the viewer apps must match the website fully when signed in, 
 | Library | History (list, remove, clear, pause), Watch later, liked videos, playlists (rename, privacy, delete, reorder), subscriptions | #158 |
 | Comments | Write, reply, like, edit and delete own, report, block the author | #160 |
 | Community | Channel page with Posts: like, poll vote, comment, report, block | #160 |
-| Live | Chat with the web's rules (500 characters, slow mode, subscribers-only, duplicates, links, blocked words), remove own message, moderator pin/unpin/remove/restore/block, reminders | #160 |
+| Live | Chat with the web's rules (500 characters, slow mode, subscribers-only, duplicates, links, blocked words), remove own message, moderator pin/unpin/remove/restore/block, reminders. The chat opens on its newest message; once scrolled from its top, its top edge fades under the pinned message instead of cutting a line | #160 |
 
 **Decisions**
 
