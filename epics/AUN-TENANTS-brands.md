@@ -5,18 +5,18 @@
 | | |
 |---|---|
 | **ID** | `AUN-TENANTS` |
-| **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (videos site, Studio, API, admin, workers), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (sign-in) |
+| **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (videos site, Studio, API, admin, workers), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (sign-in), AlUmmahNowCore, AlUmmahNowApple, AlUmmahNowAndroid, AlUmmahNowDesktop and AlUmmahNowTools (apps and tools) |
 | **Status** | **in progress**: steps 1 to 4 approved by the owner 2026-12-20; step 5 (a second brand on QA) waits for his go |
 | **Last updated** | 2026-12-20 |
 
-> **Request (2026-12-20):** *"if we want to have another site, same everything, just a different name, like a white label, provides its own themes, and behind the scenes it's hosted same place, different logo, domain, design, like VideoHat.com for example"*, *"talking about the videos part"*, *"all settings should be per brand, like a tenant id"*, *"spec, design, plan and do the first 4"*.
+> **Request (2026-12-20):** *"if we want to have another site, same everything, just a different name, like a white label, provides its own themes, and behind the scenes it's hosted same place, different logo, domain, design, like VideoHat.com for example"*, *"talking about the videos part"*, *"all settings should be per brand, like a tenant id"*, *"spec, design, plan and do the first 4"*, *"dont forget to include all apps and tools in the tenant update"*.
 
 This is not [AUN-SCHOLAR-SITES](AUN-SCHOLAR-SITES-scholar-sites.md). A scholar site shows one channel of Al Ummah Now. A tenant is a whole videos platform with its own creators, viewers, admins and settings.
 
 ## 1. What a tenant is
 
 - One platform, one codebase, one release. Every brand is a **tenant** with an ID. Al Ummah Now is tenant `default`, the ID sign-in already stores for it, so no existing row changes.
-- In scope: the videos site, Studio, the videos API, admin, the workers behind them, and sign-in. Out of scope: www, the CMS, and the phone, TV and desktop apps (later, after the web works).
+- In scope: the videos site, Studio, the videos API, admin, the workers behind them, sign-in, **every app** (iPhone, iPad, Apple TV, Watch and Mac; Android phone, tablet and TV; Windows and Linux; Samsung and LG TVs; the Studio and Admin apps) and **every tool** (Admin Tools with the importer, the CLI, the MCP server and the shared Core). Out of scope: www and the CMS.
 - Until a second tenant exists, nothing a viewer, creator or admin sees changes.
 
 ## 2. Rules
@@ -58,7 +58,19 @@ For `default` the view is the plain `env`: same bindings, unprefixed keys and na
 ### 3.4 Sign-in
 Sign-in already has tenants, and clients, tokens, roles and audit rows carry a tenant ID. Work: pick the tenant by host and client, brand the pages and emails from the tenant, put the tenant in every token, and refuse a token on another tenant. The same email on two brands is two separate accounts. Roles are per tenant; **platform admin** is a separate role that may open every tenant.
 
-### 3.5 What stays shared
+### 3.5 Apps and tools
+
+| Kind | Apps | How |
+|---|---|---|
+| **One build per brand** | Viewer and Studio apps on every platform, TVs included | The brand is chosen when the app is built: name, icon, app ID, colours, links, hosts, store listing. A brand's app only knows its own brand |
+| **One app for all brands** | Admin apps and Admin Tools (importer), CLI, MCP server | Staff pick the brand, and the app remembers it. Each brand has its own sign-in, and its own saved queue, cache and settings. The open brand is always visible, and an import or a destructive action names it |
+
+- **One brand file.** `packages/tenancy` exports `brands.json` (public values only: ID, names, hosts, app IDs, link domains, support links). Each app repo keeps a checked copy, as it does with `fanous.lock`, and CI fails when the copy is stale.
+- **Core** takes the hosts and the tenant ID from the app and holds no default brand. Tokens, caches, download folders and the offline store are separated by tenant.
+- **Al Ummah Now's apps keep** their app IDs, signing, storage paths, link domains and store listings. An update must not sign anyone out or lose a download, draft or queued import.
+- A second brand's store records, certificates and signing belong to step 5. Apple may refuse near-identical apps, so each brand's listing must stand on its own.
+
+### 3.6 What stays shared
 Encoding capacity, releases, the platform's own cost and error records (each row tagged with its tenant), the status checks, and child-safety evidence, which the operator must keep in one place by law.
 
 ## 4. Admin design
@@ -84,10 +96,11 @@ Settings tables live in the tenant's databases, so they are per tenant once sect
 | **1. Tenant ID** | `packages/tenancy`, the view, every entry point, the binding check | Al Ummah Now runs as `default` with no visible change, and all suites pass |
 | **2. Settings** | Full inventory with scopes; brand settings API; admin switcher, Brands and Brand settings | Every setting has a scope, and a second test tenant changes one without changing the first |
 | **3. Brand** | Name, logo, domains, emails, metadata, legal pages and manifests come from the tenant; a check refuses new hard-coded ones | The local test brand shows no "Al Ummah Now" on any page or email |
+| **3b. Apps and tools** | The brand file, Core without a default brand, a build per brand for Viewer and Studio apps, brand choice in Admin apps, Admin Tools, CLI and MCP | A test brand builds in CI for every app with no Al Ummah Now name, icon or host, and the Al Ummah Now builds are unchanged |
 | **4. Separation** | Caches, Durable Objects, queues, schedules, budgets, sign-in; isolation tests | A suite with two tenants proves neither reads, writes or signs in to the other |
 | **5. VideoHat on QA** | Real bindings, domains, content rules | The owner's go. **Not started** |
 
-Steps 1 to 4 use a made-up second tenant in tests and the local stack only. They create no Cloudflare resources and no public brand.
+Steps 1 to 4 use a made-up second tenant in tests and the local stack only. They create no Cloudflare resources, store records or public brand.
 
 ## 7. Risks
 
