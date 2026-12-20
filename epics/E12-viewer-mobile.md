@@ -101,7 +101,7 @@ The Apple viewer signs in (merged); see [Apple viewer: signed in](#apple-viewer-
 
 Owner, 2026-12-15: the viewer apps must match the website fully when signed in, sign-in plus every signed-in action, with no write carved out. iPhone, iPad and Mac are covered. Apple TV stays guest-only (device-flow sign-in is Epic 15).
 
-**PRs (merged in order, in the next Apple release):** AlUmmahNowApple#157 sign-in and account · #158 watch-page and library actions · #160 comments, community and live chat.
+**PRs (merged in order, in the next Apple release):** AlUmmahNowApple#157 sign-in and account · #158 watch-page and library actions · #160 comments, community and live chat · #169 acting identity and profile photo.
 
 | Area | Signed-in action | PR |
 |---|---|---|
@@ -113,6 +113,7 @@ Owner, 2026-12-15: the viewer apps must match the website fully when signed in, 
 | Comments | Write, reply, like, edit and delete own, report, block the author | #160 |
 | Community | Channel page with Posts: like, poll vote, comment, report, block | #160 |
 | Live | Chat with the web's rules (500 characters, slow mode, subscribers-only, duplicates, links, blocked words), remove own message, moderator pin/unpin/remove/restore/block, reminders. The chat opens on its newest message; once scrolled from its top, its top edge fades under the pinned message instead of cutting a line | #160 |
+| Identity | Profile photo from the videos profile; the account sheet's **Acting as** row (Personal tag) switches between yourself and the channels you manage. Comments, replies, chat and posts go out as that identity, with its avatar beside each input | #169 |
 
 **Decisions**
 
