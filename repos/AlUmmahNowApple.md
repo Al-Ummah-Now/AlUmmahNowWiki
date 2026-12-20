@@ -109,10 +109,10 @@ Open issues (9), no open PRs. They include the Arabic plural for videos ([#26](h
 | [Epic 30: Studio media engine (`aun-media`, Rust)](../epics/E30-aun-media.md) | in progress |
 | [Themes: Lantern, Zujaj, Nahas, Fawanees, and the theme builder](../epics/AUN-THEMES-themes.md) | in progress |
 
-### Viewer account identity (in review)
+### Viewer account identity (merged, in the next release)
 
 On iPhone, iPad and Mac, the account button opens the account sheet. Its **Acting as** row shows who you act as: your name with a **Personal** tag, or a managed channel. Open the row to see the **Act as** list (your personal profile and every channel you manage) and choose one. This row is the only place to choose the identity. The comment, reply, live chat and post inputs show the acting identity's avatar beside the field, with an accessible name such as "Acting as Al Ummah Now", and have no picker of their own. The viewer stores the selected channel with the signed-in account and checks channel access when restoring the session. The Apple TV viewer has no sign-in.
 
 The profile-photo change reads the personal avatar from the authenticated videos API profile. Channel choices use the avatar in the channel access list. The viewer sends the selected channel in the `channelId` request header. A comment or reply uses the selected author's name and avatar. Switching back to that author exposes Edit and Delete. To publish a community post, select a channel with post management access, open its Posts tab and choose New post. Existing posts on that channel have Edit and Delete in their menus.
 
-Implementation and review status: [profile photo](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/168) and [acting identity](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/169).
+Implementation: [acting identity](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/169) (merged 2026-12-20), which also carries the profile photo. The separate [profile photo PR](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/168) was closed as superseded.
