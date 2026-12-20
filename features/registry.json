@@ -3430,7 +3430,7 @@
         "en": "More than one brand on one videos platform",
         "ar": "أكثر من علامة على منصة مرئيات واحدة"
       },
-      "status": "building",
+      "status": "planned",
       "apps": [
         "videos",
         "videos-admin",
