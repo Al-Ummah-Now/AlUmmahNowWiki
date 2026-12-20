@@ -25,7 +25,7 @@
         "en": "Upload again for failed videos in every Studio",
         "ar": "الرفع مرة أخرى للمرئيات التي تعثّر رفعها، في كل استوديو"
       },
-      "status": "building",
+      "status": "rolling",
       "apps": [
         "native"
       ],
