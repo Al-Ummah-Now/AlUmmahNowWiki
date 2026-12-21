@@ -33,6 +33,21 @@ The Android phone, tablet, and TV implementations are under review. On TV, Searc
 - [TV device sign-in and Manage playlists](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/143)
 - [Search filters and mobile Shorts playback](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/144)
 
+## Apple implementation status
+
+**Merged on iPhone, iPad, and Mac; Apple TV remains guest-only in production.** Pull requests [#174](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/174) through [#178](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/178) and signed-in viewer and library actions ([#157](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/157), [#158](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/158), [#160](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/160), [#169](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/169)) are merged on `AlUmmahNowApple` `main`. Channel tabs load their own content and support subscriptions, Play all follows playlist order, Shorts has a portrait player and action rail, More uses grouped rows, iPhone, iPad, and Mac use the shared web header, and Apple TV uses poster grids. On iPhone, iPad, and Mac, signed-in library shortcuts live in the Mac sidebar and More, and More → Manage playlists includes Remove duplicates for Watch later and personal playlists.
+
+**Apple TV sign-in pending:** Production `ViewerTV` still starts with a guest session and does not install the duplicate-removal bootstrap yet, so device-code sign-in, signed-in Subscriptions, and production Manage playlists (`Remove duplicates`) on Apple TV remain pending (currently exercised only under signed-in UI test fixtures).
+
+| Surface | Implementation | Pull request |
+| --- | --- | --- |
+| Search | System keyboard, recent searches, suggestions, and paged results for videos, Shorts, channels, and playlists. Filters include upload date, duration, language, category, sort order, and verified content. | [API](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/174), [Search UI](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/175), [Filters](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/178) |
+| Explore | Content-language selection, seasonal selections, weekly rankings, monthly fallback, live streams, categories, and new channels. | [Explore](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/176) |
+| Navigation and feeds | iPhone tabs, iPad and Mac sidebars, Apple TV top tabs, More, subscriptions, and upcoming events. On iPhone, iPad, and Mac, More → Manage playlists offers Remove duplicates for Watch later and personal playlists (Apple TV production sign-in and Manage playlists pending). | [Navigation and feeds](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/177) |
+| Discovery and accounts | Ranked Home, configured channel sections, native playlist detail, portrait Shorts playback, and account actions (signed-in library shortcuts live in Mac sidebar and More). Some secondary destinations open on the web or through a QR code on Apple TV. | [Discovery and account actions](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/178) |
+
+CI frame captures covered 624 frames across the four UI pull requests in English and Arabic across both appearances on each device, and the Apple TV search accessibility tree exposed the system dictation hint in both languages: [iPhone and iPad frames](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509538), [Mac frames](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509561), [Apple TV frames and accessibility trees](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/49933509408).
+
 ## Watch page
 
 The owner's rule from 2026-12-18 is that every player app has what the web watch page has. The reference is the web page at `apps/web/src/app/[locale]/video/[id]` in AlUmmahNow. It is drawn by `components/video/WatchShell.tsx` and `WatchPageContent.tsx`, using the player in `components/VideoPlayer`. TV apps get the same content but may adapt how it is reached. Touch, keyboard, mini player and download items do not apply to TV. A details pane or overlay opened with the remote replaces the scrolling page.
