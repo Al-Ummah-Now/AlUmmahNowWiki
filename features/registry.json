@@ -1214,6 +1214,22 @@
       "note": "Merged 2026-11-30, not yet in a production release. Operations, Costs and Newsletter are split into tabs; Delivery's tabs became Media pipeline and Analytics on 2026-12-01 (admin-areas)."
     },
     {
+      "id": "admin-table-rows",
+      "name": {
+        "en": "Admin tables: choose the rows per page, no sideways scrolling, copy ids and links",
+        "ar": "جداول الإدارة: اختيار عدد الصفوف في الصفحة، بلا تمرير أفقي، مع نسخ المعرّفات والروابط"
+      },
+      "status": "building",
+      "apps": [
+        "videos-admin"
+      ],
+      "wiki": "epics/CHAT-ADMIN-CONTENT-admin-content-management.md",
+      "prs": [
+        "AlUmmahNow#2634"
+      ],
+      "note": "10, 25, 50 or 100 rows, remembered per table. The duplicates board and the live jobs feed keep Load more."
+    },
+    {
       "id": "purge-completeness",
       "name": {
         "en": "Purge erases every copy",
