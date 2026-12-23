@@ -7,7 +7,7 @@
 | **ID** | `AUN-APP-UPDATES` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (shared-types, api-videos, admin-api, admin-web), [AlUmmahNowCore](../repos/AlUmmahNowCore.md), [AlUmmahNowDesktop](../repos/AlUmmahNowDesktop.md), [AlUmmahNowTools](../repos/AlUmmahNowTools.md), [AlUmmahNowApple](../repos/AlUmmahNowApple.md), [AlUmmahNowAndroid](../repos/AlUmmahNowAndroid.md), [AlUmmahNowWiki](https://github.com/Al-Ummah-Now/AlUmmahNowWiki) |
 | **Status** | **building**: server and Core merged behind the `appUpdates` switch (default **off**); a notice that needs no signing keys ([§5.5](#55-before-a-repo-has-its-signing-keys)), the admin page, Tools and Desktop in progress |
-| **Last updated** | 2026-12-02 (public app downloads pages, endpoint, and admin visibility controls behind `appDownloads`) |
+| **Last updated** | 2026-12-23 (Studio for Mac ships through the Mac App Store, so it no longer updates itself: [APPUPD-D17](decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store)) |
 | **Origin** | Owner requirement 2026-11-23, relayed by the orchestrator: "every desktop and native app checks for updates and tells the user when a new version is out. Desktop apps also let the user update from inside the app, either automatically or manually." |
 | **Related** | [Epic 9](E09-native-platform-foundations.md) story 9.3/9.5 (`GET /api/v1/app-config`, built), issue [AlUmmahNow#413](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/413) (App config admin page, built), issue [AlUmmahNow#1434](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/1434) (App config native client: this epic takes its forced-update part), [AUN-FEATURES](AUN-FEATURES-feature-switches.md), [AUN-ADMIN-NATIVE](AUN-ADMIN-NATIVE-native-admin-app.md), [Epic 23](E23-release-engineering.md) |
 
@@ -17,7 +17,7 @@ Every native and desktop app knows, without a store release of its own, when a n
 
 - **All apps** show a small, dismissible notice in English or Arabic when a new version is out, with an **Update** button that does the right thing for where the app came from (App Store, TestFlight, Play, Microsoft Store, a direct download).
 - **Builds below the minimum version** that an admin sets show a full-screen "Please update" screen instead of the app. This is the only forced update, and it is the escape hatch for a broken or unsafe build already in users' hands.
-- **Desktop apps installed from our own downloads** (the Desktop viewer and Studio on Windows, the Tools app on Windows, macOS and Linux, Studio for Mac) download, verify and install the update themselves, automatically or when the user clicks **Update**, then restart.
+- **Desktop apps installed from our own downloads** (the Desktop viewer and Studio on Windows, the Tools app on Windows, macOS and Linux) download, verify and install the update themselves, automatically or when the user clicks **Update**, then restart.
 - **Nothing unverified is ever installed.** Until a repo has a signing key, a new version is only *announced*, with one fixed link to the official download page, and the app downloads nothing ([§5.5](#55-before-a-repo-has-its-signing-keys)). Every self-installed update is checked against an ed25519 signature made in CI, and against the platform code signature once the owner's certificates exist. HTTPS only. Once a repo has its keys, a release whose signature is missing or wrong is never advertised, never installed and never linked; it goes to the admin **Errors** page ([§3.2](#32-the-index-in-api-videos), [§5.3](#53-the-flow)).
 - **One source of truth** for the latest version per app, platform and channel: the release manifest each repo's release workflow publishes (signed once the repo has its keys), indexed by api-videos and served through `GET /api/v1/app-config`. Admins see the current versions and set the minimum version on the existing **App config** page.
 
@@ -44,7 +44,7 @@ Every native and desktop app knows, without a store release of its own, when a n
 | Desktop | .NET: WinUI 3 viewer, Studio and Admin on Windows; GTK viewer and Studio on Linux; Tizen. Releases from `vX.Y.Z[-preview.N]` tags: MSI + zip + MSIX (Store and sideload), `.deb` + Flatpak, TPK; draft GitHub release. **No update check.** | AlUmmahNowDesktop `.github/workflows/release.yml`, `docs/RELEASE.md` |
 | Admin for Windows | WinUI 3, MSIX from a private R2 bucket (`ADMIN_RELEASE_BUCKET`), staff only | AlUmmahNowDesktop `docs/ADMIN_WINDOWS.md`, `release-admin-windows.yml` |
 | Tools | .NET 9 Uno Platform app (Windows, macOS arm64/x64, Linux). `vYYYY.MM.DD[.N]` tags (US Eastern date); MSI, portable zip, `.dmg`s, `.tar.gz`, `.deb`, `SHA256SUMS.txt`; unsigned until the owner's certificates arrive. First release `v2026.11.22`. **No update check.** | AlUmmahNowTools `.github/workflows/release.yml`, `docs/RELEASE.md` |
-| Apple | SwiftUI apps: ViewerIOS, ViewerMac (Mac App Store), ViewerTV, StudioIOS, StudioMac (**Developer ID, GitHub release**), AdminIOS and AdminMac (TestFlight internal). `vX.Y.Z[-N]` tags. **No update check.** | AlUmmahNowApple `Apps/`, `docs/RELEASING.md` |
+| Apple | SwiftUI apps: ViewerIOS, ViewerMac (Mac App Store), ViewerTV, StudioIOS, StudioMac (Mac App Store, [APPUPD-D17](decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store)), AdminIOS and AdminMac (TestFlight internal). `vX.Y.Z[-N]` tags. **No update check.** | AlUmmahNowApple `Apps/`, `docs/RELEASING.md` |
 | Android | Compose apps: viewer-mobile, viewer-tv (Google Play and Fire TV/Amazon flavors), studio-mobile, admin-mobile (Play internal). `vYYYY.MM.DD[.N]` tags; Play internal track; a pre-release-key APK on the GitHub release for testers. **No update check.** | AlUmmahNowAndroid `docs/RELEASE.md` |
 | Release notes | Each store listing already has per-version notes in English and Arabic | Desktop `store/microsoft/<app>/<lang>/release-notes.txt`; Android `*/src/main/play/release-notes/{en-US,ar}/internal.txt`; Apple fastlane `store/apple/<app>/metadata/<lang>/release_notes.txt` |
 
@@ -84,7 +84,7 @@ The client sends where it was installed from, because that decides what **Update
 | `play` | Android `getInstallSourceInfo().installingPackageName == com.android.vending` | Play In-App Updates ([§6](#6-android)) |
 | `amazon` | installer `com.amazon.venezia` | open the Amazon Appstore page |
 | `msstore` | Windows: the app runs with package identity and the Store installed it (`StoreContext` returns an app license) | `StoreContext.RequestDownloadAndInstallStorePackageUpdatesAsync` (the Store's own consent UI) |
-| `direct` | our own installer: Velopack on Windows/macOS, Sparkle on Studio for Mac | download, verify, install, restart ([§5](#5-desktop-self-update)) |
+| `direct` | our own installer: Velopack on Windows and macOS | download, verify, install, restart ([§5](#5-desktop-self-update)) |
 | `managed` | MSI per-machine installs, sideloaded MSIX, `.deb`, Flatpak, `.tar.gz`, Admin MSIX from R2, the Android pre-release APK | open the app's own fixed page ([§4.1.1](#411-the-no-keys-answer-action-notice)) |
 | `samsung` | Tizen | nothing (Samsung updates TV apps); only the minimum-version screen applies |
 
@@ -99,8 +99,7 @@ The client sends where it was installed from, because that decides what **Update
 | `viewer` | windows | msstore, direct, managed |
 | `viewer` | linux | managed |
 | `viewer` | tizen | samsung |
-| `studio` | ios, ipados | appstore, testflight |
-| `studio` | macos | direct (Sparkle) |
+| `studio` | ios, ipados, macos | appstore, testflight |
 | `studio` | android | play, managed |
 | `studio` | windows | msstore, direct, managed |
 | `studio` | linux | managed |
@@ -142,7 +141,7 @@ Every public release workflow (Desktop `release.yml`, Tools, Apple `release.yml`
 - `yanked` lists earlier versions of this repo that must never be offered again (a release found broken or unsafe). An app remembers every `yanked` list it has verified ([§5.3](#53-the-flow)).
 
 - `notes` come from the store release-notes files the repos already keep (§1). CI fails the release if either language is missing or over 1,500 characters.
-- `artifacts` lists every downloadable file with its SHA-256 (the same values as `SHA256SUMS.txt`). `kind` is one of `velopack-full`, `velopack-delta`, `sparkle-zip`, `msi`, `msix`, `zip`, `dmg`, `deb`, `flatpak`, `tar`, `apk`.
+- `artifacts` lists every downloadable file with its SHA-256 (the same values as `SHA256SUMS.txt`). `kind` is one of `velopack-full`, `velopack-delta`, `msi`, `msix`, `zip`, `dmg`, `deb`, `flatpak`, `tar`, `apk`.
 - `stores` lists the store builds the tag uploaded (TestFlight, Play internal, Microsoft Store draft). They are **not** "available" until the store says so ([§3.3](#33-store-availability)).
 - Signing runs in a final CI step with the repo's `UPDATE_SIGNING_KEY` secret (an ed25519 private key, [§9](#9-owner-items-keys-and-certificates)). Without it, the manifest is still published, unsigned, with no `.sig`; it is listed on the admin page and used for the notice's version and notes only ([§5.5](#55-before-a-repo-has-its-signing-keys)).
 - Draft GitHub releases (Desktop) are invisible until a person publishes them, so "published on GitHub" is what "released" means. The feed can list a tag whose release is still a draft: until a file of its release can be downloaded (`app-release.json` or `SHA256SUMS.txt`), the indexer looks at the tag again on every run. A release is published with its manifest and signature already attached, never added later.
@@ -241,7 +240,6 @@ The **key list** `update-keys.json` (+ `update-keys.json.sig` by the root key) i
 - Every build ships the root public key and the key list current at build time. On each update check it fetches the key list (the API also returns it inline, `update.keys`, so one request is enough), verifies the root signature, and accepts it only if `serial` is **higher** than the one it has stored; it then stores it. A key in `revoked` is never trusted again, even if a later list omits it.
 - **Rotation without a bridge release**: add the new release key to the key list (serial +1, signed with the root key), start signing manifests with both keys, then drop the old one from CI. A user who skipped every release in between still has the root key, so their app accepts the new list, then the new key. Tested: a build from before the rotation updates straight to a build signed only with the new key.
 - **Revocation**: the owner signs a list with the stolen key in `revoked` (and any versions it signed in `yanked`), and publishes it. Every app that checks for updates stops trusting that key within one check interval. A stolen release key can't revoke or add keys, because only the root key signs the list. Root-key loss is out of scope (offline, owner-held); losing it means shipping a new build with a new root key through each store or download page.
-- **Sparkle** (Studio for Mac) has one `SUPublicEDKey` per build. Sparkle allows changing it when the update is also signed with the same Apple Developer ID; until K6 exists, the key stays the same. On top of Sparkle's own EdDSA check, our `SPUUpdaterDelegate` (`updater(_:shouldProceedWithUpdate:updateCheck:)`) refuses an item unless its `app-release.json` verifies under the key list, so revocation and `yanked` apply to Sparkle too.
 
 ### 3.6 Staff-only admin releases
 
@@ -375,7 +373,6 @@ For `source=direct` or `managed` while the app's repo has **no root key configur
 |---|---|
 | Tools (Windows, macOS, Linux) | `https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases` |
 | Desktop viewer and Studio (Windows, Linux) | `https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/releases` |
-| Studio for Mac | `https://github.com/Al-Ummah-Now/AlUmmahNowApple/releases` |
 | Android pre-release APK | `https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/releases` |
 | Admin for Windows | the staff Apps page of the environment's videos admin; `notice` only while the server has `ADMIN_APPS_URL` set, otherwise `none` |
 
@@ -409,7 +406,7 @@ The admin page **App config** gains a **Releases** tab (default tab): a table pe
 
 ## 5. Desktop self-update
 
-### 5.1 The updater: Velopack (recommended), Sparkle for Studio for Mac
+### 5.1 The updater: Velopack
 
 | Option | Stacks | Verdict |
 |---|---|---|
@@ -418,13 +415,12 @@ The admin page **App config** gains a **Releases** tab (default tab): a table pe
 | MSIX App Installer (`.appinstaller`) | Windows MSIX | Needs a trusted signing certificate before it works at all, and gives no in-app UI or "install automatically" control; fine for the Store, not for our downloads |
 | WinSparkle | Windows, native | Not .NET; its own UI; second updater to maintain |
 | Tauri updater / electron-updater | Tauri / Electron | Not our stacks |
-| **Sparkle 2** | macOS native apps | **Confirmed** for **Studio for Mac** (SwiftUI, Developer ID, GitHub release): the standard updater for Mac apps outside the store, ed25519 (EdDSA) signatures on every archive, checks the Developer ID Team ID, and a custom user driver lets us show our own notice instead of its window. Never in Mac App Store builds ([§8](#8-store-rules-and-safety)) |
+| Sparkle 2 | macOS native apps outside the store | Was the plan for Studio for Mac until 2026-12-23. Dropped: Studio for Mac ships through the Mac App Store, where an app may not update itself ([APPUPD-D17](decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store)) |
 
 ### 5.2 Packaging changes
 
 - **Tools** (Windows, macOS): CI adds `vpk pack` for `win-x64`, `osx-arm64`, `osx-x64`, producing `Setup.exe` (Windows), the app bundle the `.dmg` holds (macOS) and the full `.nupkg`. These are the primary downloads; the MSI stays for managed installs ([APPUPD-D2](#owner-decisions)). Delta packages come later if update sizes call for them. Uno's `Main` calls `VelopackApp.Build().Run()` first.
 - **Desktop** (Windows, viewer and Studio): the same, next to the MSI, zip and MSIX. Velopack's per-user install and the MSIX are separate installs; the download page recommends one ([APPUPD-D2](#owner-decisions)).
-- **Studio for Mac**: CI runs Sparkle's `sign_update` on the notarized `.zip` and publishes `appcast-studio-mac.xml` as a release asset; `SUFeedURL` is `https://github.com/Al-Ummah-Now/AlUmmahNowApple/releases/latest/download/appcast-studio-mac.xml`; `SUPublicEDKey` is the committed public key.
 - **Linux** (Desktop `.deb`/Flatpak, Tools `.deb`/`.tar.gz`): notice and download link ([APPUPD-D9](#owner-decisions)).
 
 ### 5.3 The flow
@@ -483,17 +479,17 @@ All four repos have their keys since 2026-11-24 ([§9](#9-owner-items-keys-and-c
 
 ## 7. Apple
 
-- **iOS, iPadOS, tvOS, Mac App Store builds and TestFlight** cannot install updates themselves. On launch and on return to the foreground (at most every `checkHours`), call the API; on `recommended`, the bar with **Update**:
+- **iOS, iPadOS, tvOS, Mac App Store builds (the viewer and Studio) and TestFlight** cannot install updates themselves. On launch and on return to the foreground (at most every `checkHours`), call the API; on `recommended`, the bar with **Update**:
   - `appstore`: `SKStoreProductViewController` with the app's App Store id (stays in the app; iOS/iPadOS), `macappstore://apps.apple.com/app/id<id>` on macOS, the App Store app on tvOS;
   - `testflight`: `itms-beta://` (opens TestFlight).
 - On `required`: the forced screen with **Update** (same targets) when the server says the store has the update (`available`); otherwise the bar that can't be closed ([§3.7](#37-the-minimum-version-gate)). Apple allows a "this version is no longer supported" screen; the app downloads no code ([§8](#8-store-rules-and-safety)).
 - The App Store lookup confirms availability server-side (§3.3), so iOS users are never told about a version still in review.
-- **Studio for Mac** (Developer ID): Sparkle 2 with a custom `SPUUserDriver` that drives our bar and Settings → Updates (same flow as §5.3; Sparkle verifies the EdDSA signature and the Developer ID Team ID before installing). Before installing, our `SPUUpdaterDelegate` checks the item's `app-release.json` against the key list ([§3.5](#35-keys-rotation-and-revocation)). It doesn't wait for a Developer ID: Sparkle checks our EdDSA key and accepts an ad hoc signature ([§9](#9-owner-items-keys-and-certificates)); if macOS stops an ad hoc signed app from replacing itself, Studio for Mac shows the notice with the fixed link instead.
+- **Studio for Mac** takes the same `appstore` and `testflight` paths since 2026-12-23 ([APPUPD-D17](decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store)): its notice opens the store, and it never downloads an update.
 - **Admin (iOS, iPadOS, Mac)**: TestFlight internal → the TestFlight path above.
 
 ## 8. Store rules and safety
 
-- **Apple App Review 2.5.2**: apps may not download or install executable code; we only open the store. **Guideline 2.4.5(vii)**: Mac App Store apps are updated only through the Mac App Store, so Sparkle is compiled out of ViewerMac (and any future Mac App Store target) by a build setting checked in CI.
+- **Apple App Review 2.5.2**: apps may not download or install executable code; we only open the store. **Guideline 2.4.5(vii)**: Mac App Store apps are updated only through the Mac App Store, so no updater is built into ViewerMac or StudioMac.
 - **Google Play Device and Network Abuse policy**: a Play app may not update itself by any means other than Google Play. Play builds use only the In-App Updates API; the APK download link exists only in the non-Play flavor/source and the `REQUEST_INSTALL_PACKAGES` permission is never declared.
 - **Microsoft Store 10.2.x**: Store builds are updated by the Store; the Velopack updater is not in the MSIX (the MSIX build defines `AUN_STORE`, and a test fails if the updater is reachable).
 - **Integrity**: ed25519 over the manifest, SHA-256 per file, HTTPS only, host allowlist on every redirect hop, no downgrades, `yanked` versions refused, code-signature check when configured. Release keys live only in GitHub Actions secrets; root keys stay offline with the owner; public keys are in the builds and the API's variables. Rotation and revocation go through the root-signed key list ([§3.5](#35-keys-rotation-and-revocation)).
@@ -518,7 +514,6 @@ All four repos have their keys since 2026-11-24 ([§9](#9-owner-items-keys-and-c
 **macOS without a Developer ID** (read in the updaters' sources, 2026-11-24):
 
 - **Velopack** (Tools for Mac) replaces the app bundle without checking any Apple signature ([`apply_osx_impl.rs`](https://github.com/velopack/velopack/blob/develop/src/bins/src/commands/apply_osx_impl.rs)), and `vpk pack` only warns when no signing identity is given ([`OsxPackCommandRunner.cs`](https://github.com/velopack/velopack/blob/develop/src/vpk/Velopack.Packaging.Unix/Commands/OsxPackCommandRunner.cs)). It adds its own updater to the bundle, so the bundle is ad hoc signed while packing (Apple silicon refuses to run an app with a broken signature). Our manifest check happens before Velopack sees the file.
-- **Sparkle 2** (Studio for Mac) accepts an update whose EdDSA signature is valid under the app's `SUPublicEDKey`; the code signature only has to be present and valid, and its own message says ad hoc is the minimum ([`SUUpdateValidator.m`](https://github.com/sparkle-project/Sparkle/blob/2.x/Sparkle/SUUpdateValidator.m)). Changing the EdDSA key needs a Developer ID, so an ad hoc build keeps its key.
 - **What still needs a Developer ID**: opening the first manual download without macOS's warning (notarization), and Team ID pinning. **Not settled by the sources**: whether macOS's App Management protection asks before an ad hoc signed app replaces itself in `/Applications`. The update test on a Mac decides; if macOS blocks it, that build keeps the notice with the fixed link.
 
 **Operating-system code signing (K5, K6) is separate and optional.** Update integrity rests on our own ed25519 signatures. On Windows, Velopack's per-user install updates without a certificate; SmartScreen warns on the first manual download. Publisher and Team ID pinning ([§5.3](#53-the-flow) step 5) switch on only in builds that carry a certificate. What remains below is asked for by the orchestrator; no agent requests or stores a secret.
@@ -527,10 +522,10 @@ All four repos have their keys since 2026-11-24 ([§9](#9-owner-items-keys-and-c
 |---|---|---|---|---|
 | K1 | ed25519 update signing key for Desktop (generate with `scripts/update-keygen` from [APPUPD-4](#11-stories); it prints the public key to commit and writes the private key to a file) | `UPDATE_SIGNING_KEY` | AlUmmahNowDesktop | signed manifests → self-install |
 | K2 | the same for Tools | `UPDATE_SIGNING_KEY` | AlUmmahNowTools | signed manifests → self-install |
-| K3 | the same for Apple (also Sparkle's EdDSA key) | `UPDATE_SIGNING_KEY` | AlUmmahNowApple | signed manifest, Sparkle appcast |
+| K3 | the same for Apple | `UPDATE_SIGNING_KEY` | AlUmmahNowApple | signed manifest |
 | K4 | the same for Android (manifest only; Play and the APK have their own signing) | `UPDATE_SIGNING_KEY` | AlUmmahNowAndroid | signed manifest |
 | K5 | Windows code-signing certificate (OV or EV exported to PFX, or Azure Trusted Signing) | `WINDOWS_CERT_PFX_BASE64`, `WINDOWS_CERT_PASSWORD` | Desktop, Tools (same names) | signed `Setup.exe`/MSI, publisher pinning, no SmartScreen "unknown publisher" |
-| K6 | Apple Developer ID Application certificate + App Store Connect API key | `DEVELOPER_ID_P12`, `DEVELOPER_ID_P12_PASSWORD`, `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` | Apple, Tools (same names) | notarized Studio for Mac and Tools for Mac (no macOS warning on the first download), Team ID pinning, changing Sparkle's key. Self-update doesn't need it |
+| K6 | Apple Developer ID Application certificate + App Store Connect API key | `DEVELOPER_ID_P12`, `DEVELOPER_ID_P12_PASSWORD`, `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` | Tools | notarized Tools for Mac (no macOS warning on the first download), Team ID pinning. Self-update doesn't need it. The Apple apps use only `APPLE_TEAM_ID` and the App Store Connect API key |
 | K7 | Play upload key + service account (already listed in Android `docs/RELEASE.md`) | `AUN_UPLOAD_*`, `PLAY_SERVICE_ACCOUNT_JSON` | Android | Play builds, so In-App Updates has something to find |
 | K8 | App Store ids of each production app (not secret) | variables `APPSTORE_ID_VIEWER`, `APPSTORE_ID_STUDIO`, `APPSTORE_ID_VIEWER_MAC` | Apple | the in-app App Store sheet; lookup by bundle id works before that |
 | K-R | **Root key** per repo (Desktop, Tools, Apple, Android): generated with `scripts/update-keygen --root` on the owner's own machine, kept **offline** (never a GitHub secret). The owner signs each key list with `scripts/update-keys sign` and gives the orchestrator only the signed `update-keys.json` + `.sig` to publish | none (offline); public key committed | each app repo | key lists: rotation and revocation ([§3.5](#35-keys-rotation-and-revocation)), and self-install; without it a repo stays on the notice with the fixed link |
@@ -560,7 +555,7 @@ One PR each, in this order (server, then admin, then clients). Each is behind `a
 | APPUPD-7 | Tools: Velopack packaging in `release.yml` + signed `app-release.json`; `UpdateService` (signed-manifest update source, key list, redirect-hop host allowlist, downgrade/yank guards, code-signature hook, failure report); bar, forced screen, Settings → Updates; tests; screenshots | AlUmmahNowTools |
 | APPUPD-8 | Desktop: the same for the Windows viewer and Studio; `StoreContext` path for Store builds; `managed` bar for MSI/Linux; forced-update screen (moved here from AUN-FEATURES FEAT-14); Admin for Windows staff link; manifests in both release workflows (the admin one to the private bucket) | AlUmmahNowDesktop |
 | APPUPD-9 | Android: notice bar + forced screen (phone and TV; moved here from FEAT-13); Play In-App Updates; Amazon and signed sideload links; `app-release.json` in `release.yml` | AlUmmahNowAndroid |
-| APPUPD-10 | Apple: notice bar + forced screen (iOS, iPadOS, tvOS, Mac; moved here from FEAT-12); App Store sheet / TestFlight links; Sparkle 2 in StudioMac with appcast and the key-list delegate, compiled out of Mac App Store targets; manifests in `release.yml` and (private) `admin-release.yml` | AlUmmahNowApple |
+| APPUPD-10 | Apple: notice bar + forced screen (iOS, iPadOS, tvOS, Mac; moved here from FEAT-12); App Store sheet / TestFlight links for every app, Studio for Mac included ([APPUPD-D17](decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store)); manifests in (private) `admin-release.yml` | AlUmmahNowApple |
 | APPUPD-12 | api-videos: the no-keys answer ([§4.1.1](#411-the-no-keys-answer-action-notice)): `action: notice` for `direct`/`managed` builds of a repo with no root key; no unsigned notes; the no-keys rule read from the variable and KV together; drafts retried; the minimum counts published releases of such a repo; admin "Not signed: notice only"; tests | AlUmmahNow |
 | APPUPD-11 | Wiki: per-app "How updates work" in each repo's release doc and the product rules; registry status; AUN-FEATURES FEAT-12–14 pointing here | AlUmmahNowWiki + repos |
 
@@ -586,7 +581,7 @@ One PR each, in this order (server, then admin, then clients). Each is behind `a
 - **Version comparison** (shared-types, Core, each app's thin wrapper): 3 vs 4 parts, pre-release precedence, an Apple rebuild (`1.2.3.2` > `1.2.3.0`, same marketing version), `-qa` stripping, invalid strings. One shared table of cases (`spec/app-updates/versions.json` in Core) run by TypeScript, Rust, C#, Kotlin and Swift tests, so every platform agrees.
 - **Minimum-version gate**: server unit tests per source and channel (switch off → `ok`; below minimum → `required`; equal → `ok`/`recommended`; beta channel sees the newer of beta and stable; `available` per source); editor and server refuse a minimum above what any source can get (TestFlight not marked available, App Store lookup older); client tests: `required` without a confirmed update shows the bar, not the forced screen; offline, a last-known `required` shows the bar that can't be closed, a never-seen one shows nothing.
 - **Notes overrides**: an override for 1.4.0 shows on 1.4.0, not after the index moves to 1.4.1; old entries are dropped on save.
-- **Manifest signature** (server, Tools, Desktop, Apple Sparkle setup): valid signature; one flipped byte in the manifest (**tampered file**) → refused; one flipped byte in the downloaded package → SHA-256 mismatch, file deleted, nothing installed; wrong key; wrong repo, tag or channel; a missing `.sig` for a repo with keys → quarantined, no notice and no link; a repo with no root key → `notice` with every URL field null; a root key configured with no accepted key list → `none`; a bad manifest in a repo with no keys → quarantined, never the tag; a draft's tag → not indexed and looked at again; a root key removed again or a malformed variable → `none`, never `notice`; a client with no root key ignores every URL in any answer; a client with a root key shows nothing for `notice`; an older signed release that is still newer than the installed build but below the highest version the app has verified, or yanked → refused; a redirect hop to a non-allowlisted host or to HTTP → refused (`release-assets.githubusercontent.com` allowed). Test keys are generated per test run; no real key in any repo.
+- **Manifest signature** (server, Tools, Desktop): valid signature; one flipped byte in the manifest (**tampered file**) → refused; one flipped byte in the downloaded package → SHA-256 mismatch, file deleted, nothing installed; wrong key; wrong repo, tag or channel; a missing `.sig` for a repo with keys → quarantined, no notice and no link; a repo with no root key → `notice` with every URL field null; a root key configured with no accepted key list → `none`; a bad manifest in a repo with no keys → quarantined, never the tag; a draft's tag → not indexed and looked at again; a root key removed again or a malformed variable → `none`, never `notice`; a client with no root key ignores every URL in any answer; a client with a root key shows nothing for `notice`; an older signed release that is still newer than the installed build but below the highest version the app has verified, or yanked → refused; a redirect hop to a non-allowlisted host or to HTTP → refused (`release-assets.githubusercontent.com` allowed). Test keys are generated per test run; no real key in any repo.
 - **Keys**: a key list with a lower or equal serial is ignored; a list not signed by the root key is ignored; a revoked key's manifest is refused even if a later list omits the revocation; an app built before a rotation updates straight to a release signed only with the new key (skip-safe rotation); after revoking key A, a manifest signed by A is refused and one dual-signed by A and B is accepted only through B.
 - **Indexer**: fixtures for the Atom feed, manifests, signatures and App Store lookup; no network in tests.
 - **Notice UI**: unit tests for the state machine (available → downloading → ready, dismissed per version, busy, failed); Android Compose tests with `FakeAppUpdateManager`; Apple view tests; desktop view-model tests.
@@ -598,15 +593,19 @@ One PR each, in this order (server, then admin, then clients). Each is behind `a
 
 - **Feature switch (`appDownloads`):** registered in `FEATURE_REGISTRY` with `default: false`, `toggle: 'admin'`. Exposed via `/api/me/features` and admin `/public/features` (`n*d*` token on `www`). When off, **or when the visible catalogue is empty**, `GET /api/v1/app-config/downloads` returns `404 feature_off` (`Cache-Control: private, no-store`), `/api/me/features` and `/public/features` report `appDownloads: false`, `/{locale}/apps` returns `404` on both `www` and `videos` (never rendering a hollow page), footer/nav links and Studio dashboard links disappear, and `/apps` URLs are omitted from both sitemaps.
 - **Per-app, per-platform visibility:** stored in `APP_CONFIG` KV under `downloads-visibility` (`<app>/<platform>` booleans, default hidden; `admin` app never exposed publicly; store-only `ios` and `ipados` omitted from installer visibility toggles). Audited `PUT` and read-only `GET /api/app-config/downloads-visibility` in `admin-api` back toggles in Admin **App config → Releases**.
-- **Public endpoint (`GET /api/v1/app-config/downloads` and `/api/app-config/downloads`):** public, read-only, `Cache-Control: public, max-age=300`, returning `{ files, updatedAt }` built from published, indexed, non-quarantined, non-private, non-admin releases enabled in `downloads-visibility` (answering `404 feature_off` when no target is visible). Selects direct installer kinds by platform (`msi`/`zip` Windows, `deb`/`flatpak` Linux, `dmg`/`zip` macOS, `apk` Android) with `{ app, platform, arch, version, date, size, kind, sha256, url, channel, prerelease, osSigned }`.
+- **Public endpoint (`GET /api/v1/app-config/downloads` and `/api/app-config/downloads`):** public, read-only, `Cache-Control: public, max-age=300`, returning `{ files, updatedAt }` built from published, indexed, non-quarantined, non-private, non-admin releases enabled in `downloads-visibility` (answering `404 feature_off` when no target is visible). Selects direct installer kinds by platform (`msi`/`zip` Windows, `deb`/`flatpak` Linux, `dmg`/`zip` macOS (Tools only), `apk` Android) with `{ app, platform, arch, version, date, size, kind, sha256, url, channel, prerelease, osSigned }`.
 - **Web pages (`www` and `videos`) and Studio:** `/{locale}/apps/` (`www`) and `/{locale}/apps` (`videos`) render Fawanees frosted-glass cards in English and Arabic (`٠–٩` digits and `«،»` separators for dates and sizes; version and build strings verbatim `0–9` inside `<bdi dir="ltr">`). On phones, mobile apps lead above desktop installers; on computers, desktop installers lead, and callouts/cards only appear when their matching group has files. Card anchors are unique per section (`id="desktop-studio"`, `id="mobile-studio"`), and Studio's dashboard card links desktop to `#desktop-studio` and mobile to `#mobile-studio` only while visible targets exist for that form factor.
-- **Channel vs signing labels (`APPUPD-D16`):** the release indexer reads the `prerelease` flag from the GitHub release endpoint (`GET /repos/.../releases/tags/<tag>`), falling back to the manifest `channel`/`prerelease` and then the version pre-release suffix. Unsigned installers (`!osSigned`) show plain help text noting OS unknown-publisher warnings only on unsigned files. `AlUmmahNowTools` (`AlUmmahNowTools#141`) emits `osSigned` per artifact using Windows Authenticode and macOS notarization job outputs; Desktop, Apple, and Android do not yet have manifest writers emitting `osSigned`, so Windows and macOS installers default to unsigned (`osSigned: false`) until each repo's writer emits the field.
+- **Channel vs signing labels (`APPUPD-D16`):** the release indexer reads the `prerelease` flag from the GitHub release endpoint (`GET /repos/.../releases/tags/<tag>`), falling back to the manifest `channel`/`prerelease` and then the version pre-release suffix. Unsigned installers (`!osSigned`) show plain help text noting OS unknown-publisher warnings only on unsigned files. `AlUmmahNowTools` (`AlUmmahNowTools#141`) emits `osSigned` per artifact using Windows Authenticode and macOS notarization job outputs; Desktop and Android do not yet have manifest writers emitting `osSigned`, so Windows and macOS installers default to unsigned (`osSigned: false`) until each repo's writer emits the field.
 
 ## Owner decisions
 
 Owner items (not decisions):
 
 - **APPUPD-D11: K5–K8 and K10.** Provide the certificates and store items in [§9](#9-owner-items-keys-and-certificates) when ready; none blocks self-update. K1–K4 and K-R are done (2026-11-24).
+
+Decided 2026-12-23:
+
+- **APPUPD-D17: Studio for Mac through the Mac App Store.** **Decided by the owner (2026-12-23):** Studio for Mac ships through the Mac App Store and TestFlight, like the viewer for Mac. The earlier plan (a Developer ID download that updates itself with Sparkle) is dropped, because an app from the Mac App Store may not update itself (guideline 2.4.5(vii)). Built in [AlUmmahNowApple#244](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/244), first uploaded with `v0.1.25`.
 
 Decided 2026-12-02:
 
@@ -642,11 +641,11 @@ Decided (all settled 2026-11-24):
 | APPUPD-12 no-keys notice on the server: `action: notice`, no way back once a root key exists, drafts retried, the minimum counts published releases | AlUmmahNow#1969, #1975 | merged |
 | APPUPD-13 root keys in api-videos (`UPDATE_ROOT_KEYS`, every environment) and the `update-keys` release of each repo | AlUmmahNow#1971 + app repos | merged; the four key lists (serial 1) are published |
 | APPUPD-5b root-key gate in Core | AlUmmahNowCore#62 | merged, released in Core `v0.4.0-rc.7` |
-| APPUPD-6 admin Releases tab, super-admin editing | AlUmmahNow#1860 | open, being moved onto main (epic agent). **Must merge before `appUpdates` goes on**: until then any `settings:manage` admin could set the minimum |
+| APPUPD-6 admin Releases tab, super-admin editing | AlUmmahNow#1860 | merged, released in `v2026.11.25.2` |
 | APPUPD-7 Tools (notice, forced screen, Settings → Updates, root key, staging rules) | AlUmmahNowTools#76 | merged `6d01bdc` |
 | APPUPD-7b Tools packages, signing job, N to N+1 update test | AlUmmahNowTools#81, #82 | merged; first signed release next |
 | APPUPD-8 Desktop | AlUmmahNowDesktop | in progress (Desktop agent, against §4.1.1) |
-| APPUPD-10 Apple: plan; A1 the check | AlUmmahNowApple#103, #104 | plan merged; A1 waits for CI. A2 the notice, A3 Sparkle, A4 release follow |
+| APPUPD-10 Apple: plan; A1 the check | AlUmmahNowApple#103, #104 | plan and A1 merged (nothing calls the check yet). A2 the notice and A3 the admin manifests follow. The Sparkle step is dropped ([APPUPD-D17](decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store)) |
 | APPUPD-9 Android | — | planned; the same §4.1.1 contract |
 | APPUPD-11 per-app docs | — | planned |
 | APPUPD-14 Public app download pages, `GET /api/v1/app-config/downloads`, `appDownloads` switch, per-platform Releases visibility, and `osSigned` manifest producer | [AlUmmahNow#2247](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2247), [AlUmmahNowUI#169](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/169), [AlUmmahNowTools#141](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/141) | open for review |

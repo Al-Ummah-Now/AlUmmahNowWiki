@@ -53,12 +53,11 @@ Full steps: [docs/OWNER_INPUTS.md](https://github.com/Al-Ummah-Now/AlUmmahNowApp
 |---|---|---|
 | `APPLE_TEAM_ID` | Same Team ID as §3 | Signing |
 | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` | App Store Connect → Users and Access → Integrations → App Store Connect API → **Team Keys** → Generate API Key with **Admin** access. Key ID, the Issuer ID above the list, and the whole `.p8` file including its BEGIN and END lines (it downloads once) | Signing in CI, creating the identifiers on the first signed build, TestFlight uploads |
-| `DEVELOPER_ID_P12`, `DEVELOPER_ID_P12_PASSWORD` (optional) | A **Developer ID Application** certificate exported from Keychain Access as `.p12`, `base64 -i developer-id.p12`, and its export password. Only needed when the API key cannot use cloud-managed Developer ID signing | Signed and notarized Studio for Mac downloads |
-| Variable `APPLE_LISTINGS` (optional) | `viewer-ios,viewer-tv,viewer-mac,studio-ios` | From the next tag, CI uploads those apps' store texts and screenshots. Submitting for review stays a button in App Store Connect |
+| Variable `APPLE_LISTINGS` (optional) | `viewer-ios,viewer-tv,viewer-mac,studio-ios,studio-mac` | From the next tag, CI uploads those apps' store texts and screenshots. Submitting for review stays a button in App Store Connect |
 
 Identifiers (Xcode creates them through the API key; otherwise developer portal → Identifiers), each with a `.qa` twin with the same capabilities: `net.alummahnow.viewer` and `net.alummahnow.viewer.mac` (Associated Domains), `net.alummahnow.viewer.tv` (none), `net.alummahnow.studio` (Associated Domains and **App Attest**), `net.alummahnow.studio.mac` (Associated Domains).
 
-App Store Connect records (Apps → + → New App, primary language English (U.S.), add Arabic): Al Ummah Now (iOS, `net.alummahnow.viewer`), Al Ummah Now TV (tvOS, `net.alummahnow.viewer.tv`), Al Ummah Now for Mac (macOS, `net.alummahnow.viewer.mac`), Al Ummah Now Studio (iOS, `net.alummahnow.studio`), and the same four with "QA" and the `.qa` ids. Studio for Mac ships by Developer ID and needs no record. Then for each production record: a TestFlight internal group; App Privacy from `store/apple/app-privacy.md` (viewer apps: Data Not Collected; Studio: Email Address, Name, User ID, Photos or Videos, Other User Content, plus Device ID on iPhone and iPad, all App Functionality, no tracking); category Photo & Video, content rights, age rating; a dedicated reviewer account with creator access, never yours.
+App Store Connect records (Apps → + → New App, primary language English (U.S.), add Arabic): Al Ummah Now (iOS, `net.alummahnow.viewer`), Al Ummah Now TV (tvOS, `net.alummahnow.viewer.tv`), Al Ummah Now for Mac (macOS, `net.alummahnow.viewer.mac`), Al Ummah Now Studio (iOS, `net.alummahnow.studio`), Al Ummah Now Studio for Mac (macOS, `net.alummahnow.studio.mac`), and the same five with "QA" and the `.qa` ids. Studio for Mac ships through the Mac App Store and TestFlight since 2026-12-23 ([APPUPD-D17](../epics/decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store)); both of its records exist. Then for each production record: a TestFlight internal group; App Privacy from `store/apple/app-privacy.md` (viewer apps: Data Not Collected; Studio: Email Address, Name, User ID, Photos or Videos, Other User Content, plus Device ID on iPhone and iPad, all App Functionality, no tracking); category Photo & Video, content rights, age rating; a dedicated reviewer account with creator access, never yours.
 
 Enforcing proofs later (§3 "Require a proof"): Studio iOS client ids `6f8073c6-754b-4d63-bf80-0546214e0d62` (production) and `45364a42-21f4-4359-a76c-0a1e6615fd7b` (QA).
 
@@ -95,12 +94,12 @@ The first Microsoft Store submission of each app is made by hand in Partner Cent
 
 ### AlUmmahNowTools
 
-The staff import app's GitHub releases ([docs/RELEASE.md](https://github.com/Al-Ummah-Now/AlUmmahNowTools/blob/master/docs/RELEASE.md)). Same names and values as Desktop and Apple; set them on AlUmmahNowTools too (or once as organization secrets). Each is optional: without it the files ship unsigned with a warning in the notes.
+The staff import app's GitHub releases ([docs/RELEASE.md](https://github.com/Al-Ummah-Now/AlUmmahNowTools/blob/master/docs/RELEASE.md)). Same names and values as Desktop and Apple, except the Developer ID certificate, which only Tools uses; set them on AlUmmahNowTools too (or once as organization secrets). Each is optional: without it the files ship unsigned with a warning in the notes.
 
 | Secret | Same value as | Used for |
 |---|---|---|
 | `WINDOWS_CERT_PFX_BASE64`, `WINDOWS_CERT_PASSWORD` | AlUmmahNowDesktop | Authenticode on the exe and the `.msi` |
-| `DEVELOPER_ID_P12` (base64 `.p12` of the *Developer ID Application* certificate), `DEVELOPER_ID_P12_PASSWORD`, `APPLE_TEAM_ID` | AlUmmahNowApple | Signing the macOS app and `.dmg` (hardened runtime) |
+| `DEVELOPER_ID_P12` (a *Developer ID Application* certificate exported from Keychain Access as `.p12`, `base64 -i developer-id.p12`), `DEVELOPER_ID_P12_PASSWORD` (its export password), `APPLE_TEAM_ID` | Only Tools uses the certificate; the Team ID is the same as AlUmmahNowApple's | Signing the macOS app and `.dmg` (hardened runtime) |
 | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` | AlUmmahNowApple | Notarizing and stapling the `.dmg` |
 
 ## 5. Play Integrity: the Google service account key

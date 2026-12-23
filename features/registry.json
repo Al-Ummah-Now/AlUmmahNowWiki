@@ -45,7 +45,7 @@
       ],
       "wiki": "epics/E18-studio-mobile.md",
       "prs": ["AlUmmahNowApple#179", "AlUmmahNowApple#199", "AlUmmahNowApple#201", "AlUmmahNowApple#207"],
-      "note": "Merged to main 2026-12-19 to 12-20, in no Apple release yet. Studio on iPhone, iPad and Mac opens the viewer's notifications bell and inbox from its toolbar: one inbox shared by both apps, with the web's badge count, seen and read handling and quiet-hours controls. Each row marks itself read or unread as on the web, opening an unread one marks it read, Mark all as read shows only while something is unread, and the empty inbox says \"You're all caught up\". The Upcoming events and Short comments sheets show their titles on iPhone and iPad, and Short comments follows the app theme."
+      "note": "In TestFlight since v0.1.13 and v0.1.14 (2026-12-19 and 2026-12-20), not in the App Store. Studio on iPhone, iPad and Mac opens the viewer's notifications bell and inbox from its toolbar: one inbox shared by both apps, with the web's badge count, seen and read handling and quiet-hours controls. Each row marks itself read or unread as on the web, opening an unread one marks it read, Mark all as read shows only while something is unread, and the empty inbox says \"You're all caught up\". The Upcoming events and Short comments sheets show their titles on iPhone and iPad, and Short comments follows the app theme."
     },
     {
       "id": "jobs-dashboard",
@@ -202,7 +202,7 @@
         "AlUmmahNow#1373",
         "AlUmmahNow#1387"
       ],
-      "note": "In production releases since v2026.11.12.9 but not usable there yet. Bunny Stream Live needs preview access (owner step, AlUmmahNow#874). The production live host is attached by the release from AlUmmahNow#1367, which awaits a tag. Self-hosted ingest is HTTPS HLS push (ffmpeg, or OBS Custom Output); plain RTMP/SRT needs Cloudflare Spectrum (vendor step, AlUmmahNow#875). Works end to end on QA with real video (release E2E AlUmmahNow#1372). Creator tiers decide who may go live and for how long (AlUmmahNow#1373). Viewers see how many people are watching (AlUmmahNow#1387)."
+      "note": "In production releases since v2026.11.12.9; the self-hosted live host is attached since v2026.11.14.6 (AlUmmahNow#1367) and every release proves a real stream on stage. Not yet confirmed: a creator's stream in production. Bunny Stream Live needs preview access (owner step, AlUmmahNow#874). Self-hosted ingest is HTTPS HLS push (ffmpeg, or OBS Custom Output); plain RTMP/SRT needs Cloudflare Spectrum (vendor step, AlUmmahNow#875). Works end to end on QA with real video (release E2E AlUmmahNow#1372). Creator tiers decide who may go live and for how long (AlUmmahNow#1373). Viewers see how many people are watching (AlUmmahNow#1387)."
     },
     {
       "id": "live-in-apps",
@@ -549,8 +549,8 @@
     {
       "id": "creator-tiers",
       "name": {
-        "en": "Creator tiers: uploads by invitation",
-        "ar": "مستويات صنّاع المحتوى: الرفع بدعوة"
+        "en": "Creator tiers",
+        "ar": "مستويات صنّاع المحتوى"
       },
       "status": "live",
       "apps": [
@@ -571,7 +571,7 @@
         "AlUmmahNow#1373",
         "AlUmmahNow#1630"
       ],
-      "note": "A Tiers item in the admin menu (AlUmmahNow#1363) is in review. Live streaming per tier (allowed, hours a month, streams at once, longest stream) is in review in AlUmmahNow#1373."
+      "note": "Every account can create a channel and upload, within its creator tier. Admins assign tiers and set what each one allows, including live streaming (AlUmmahNow#1373, in v2026.11.15)."
     },
     {
       "id": "tier-requests",
@@ -3174,9 +3174,11 @@
         "AlUmmahNow#1837",
         "AlUmmahNow#1838",
         "AlUmmahNow#1839",
-        "AlUmmahNow#1840"
+        "AlUmmahNow#1840",
+        "AlUmmahNow#2641",
+        "AlUmmahNow#2644"
       ],
-      "note": "Owner decisions E21-D1 to E21-D9 final 2026-11-23. Prayer times and the Hijri date come from our anonymous, cached city proxy (AlAdhan first, pluggable); only the city id leaves the device. The scholar label is admin-granted with a reason. Recitation references carry no Quran text. Private notes are time-stamped bookmarks with Markdown export. Learning paths, ayah repeat, A–B loop and content filters are dropped. Every new surface defaults off on the Features page."
+      "note": "Owner decisions E21-D1 to E21-D9 final 2026-11-23. Prayer times, Qibla, the Hijri date and Ramadan are on the website in production releases since v2026.12.21.2, behind admin switches that are off by default and a viewer's own switch that is off too; no native app has them yet. Our own API calculates the times (since 2026-12-20, instead of AlAdhan); only the city id leaves the device. The scholar label is admin-granted with a reason. Recitation references carry no Quran text. Private notes are time-stamped bookmarks with Markdown export. Learning paths, ayah repeat, A–B loop and content filters are dropped. Every new surface defaults off on the Features page."
     },
     {
       "id": "player-links",

@@ -80,13 +80,13 @@ Release notes:
 
 No individual owners are named. Security reports go through private vulnerability reporting.
 
-## Current state (2026-12-02)
+## Current state (2026-12-23)
 
-The default branch contains the public website, scholar site and developer site. GitHub records a successful production deployment for `v2026.11.28.3`. The newest GitHub release entry is a local test bundle. Production configuration of individual optional features is **Unverified**.
+The default branch contains the public website, scholar sites and the developer site. `v2026.12.23.2` was released to production on 2026-12-23. `alummahnow.net/activate` opens the TV sign-in page. Production configuration of individual optional features is **Unverified**.
 
-Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowUI/tree/main) was **success** at the time of this snapshot.
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowUI/tree/main): **success** at the time of this snapshot.
 
-Latest [GitHub release entry](https://github.com/Al-Ummah-Now/AlUmmahNowUI/releases/tag/local-stack-81b18395f70d) is `local-stack-81b18395f70d`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowUI/releases/tag/v2026.12.23.2) is `v2026.12.23.2`.
 
 ## Snapshot from 2026-11-12
 

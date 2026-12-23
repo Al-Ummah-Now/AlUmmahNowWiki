@@ -10,7 +10,7 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 |---|---|---|---|---|
 | [D1](decisions.md#d1-app-stack) | App stack | **decided** | 2026-11-08 | Epics 11–19, 23, 30 |
 | [D2](decisions.md#d2-video-delivery) | Video delivery | **decided** | 2026-11-10 | Was blocking 9.6 (R2 adapter), Epic 14 (downloads), D3 and through it Epics 17, 18.7 and 19.7, D11, and E4 (embed delivery cost). All unblocked now; the migration itself is AlUmmahNow#687. |
-| [D3](decisions.md#d3-live-provider) | Live provider | **pending** | 2026-11-10 | Epic 17, 18.7, 19.7, 29.17 chat, 28.12, live-streaming Phase 2 |
+| [D3](decisions.md#d3-live-provider) | Live provider: both providers, new streams assigned round-robin | **decided** | 2026-11-11 | Epic 17, 18.7, 19.7, 29.17 chat, 28.12, live-streaming Phase 2 |
 | [D4](decisions.md#d4-monetisation) | Monetisation | **decided** | 2026-11-08 | Epic 24, 27.6 provider management, 27.7, P1 |
 | [D5](decisions.md#d5-kids-content-policy) | Kids content policy (superseded by [O45](decisions.md#o45-no-in-app-kids-mode-support-the-systems-parental-controls): no kids catalog) | **rejected** | 2026-11-24 | Nothing |
 | [D6](decisions.md#d6-fonts) | Fonts | **open** | 2026-11-08 | 10.2, 30.6 |
@@ -86,7 +86,7 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [O22](decisions.md#o22-cms-keeps-bknd-under-our-own-admin-screens) | CMS keeps bknd under our own admin screens | **decided** | 2026-11-09 | CMS admin UI |
 | [O23](decisions.md#o23-www-is-the-ui-cms-its-admin-both-auth-clients) | www is the UI, CMS its admin; both auth clients | **decided** | 2026-11-08 | CMS/www |
 | [O24](decisions.md#o24-cost-dashboard-per-channel-cost-later-opt-in-alerts) | Cost dashboard; per-channel cost later; opt-in alerts | **decided** | 2026-11-08 | Cost monitoring |
-| [O25](decisions.md#o25-invite-only-uploads-with-admin-assigned-creator-tiers) | Invite-only uploads with admin-assigned creator tiers | **decided** | 2026-11-10 | Creator tiers, Epic 27 |
+| [O25](decisions.md#o25-invite-only-uploads-with-admin-assigned-creator-tiers) | Invite-only uploads with admin-assigned creator tiers. **Replaced on 2026-12-23 by [O47](decisions.md#o47-uploads-are-open-to-every-account)** | superseded | 2026-11-10 | Creator tiers, Epic 27 |
 | [O26](decisions.md#o26-always-async-with-admin-visible-errors) | Always async, with admin-visible errors | **decided** | 2026-11-10 | All work |
 | [O27](decisions.md#o27-one-short-rule) | One Short rule | **decided** | 2026-11-10 | Shorts |
 | [O28](decisions.md#o28-home-timeline-in-weekly-kv-buckets) | Home timeline in weekly KV buckets | **decided** | 2026-11-10 | www home timeline |
@@ -102,7 +102,9 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [O44](decisions.md#o44-one-approval-workflow-system-for-sensitive-admin-changes) | One generic, admin-configurable approval workflow system for sensitive admin changes (propose, approve or reject, effective; rules per action type; diff; append-only log; notices), used instead of one-off approval code; first for creator-support fee changes and payouts | **decided** | 2026-11-23 | [AUN-WORKFLOWS](AUN-WORKFLOWS-approval-workflows.md), [AUN-MEMBERS](AUN-MEMBERS-creator-support.md), [AUN-FEATURES](AUN-FEATURES-feature-switches.md), [AUN-CHANNEL-CLAIM](AUN-CHANNEL-CLAIM-channel-claim-transfer.md) |
 | [O45](decisions.md#o45-no-in-app-kids-mode-support-the-systems-parental-controls) | No in-app Kids Mode (no PIN, time limits, curated catalog or child profiles); support the parental controls of Apple, Android, Windows and browsers instead. Supersedes D5 and KIDS-D1 to KIDS-D17 | **decided** | 2026-11-24 | Epic 20, E14, E17 |
 | [O46](decisions.md#o46-crypto-stablecoin-payments-are-an-optional-provider-off-by-default) | Crypto (stablecoin) payments are an optional provider, `onchain`, off by default and enabled by a super admin like PayGood; our own adapter and immutable contract, no processor; tiers pay the organization's wallet, creator support goes wallet to wallet (non-custodial); additional to PayGood, every earlier decision stands | **decided** | 2026-12-05 | [AUN-CRYPTO](AUN-CRYPTO-onchain-provider.md), [AUN-SUBS](AUN-SUBS-subscriptions-plan.md), [AUN-MEMBERS](AUN-MEMBERS-creator-support.md) |
+| [O47](decisions.md#o47-uploads-are-open-to-every-account) | Uploads are open to every account: new accounts get the Free tier, and Free can create a channel and upload; tiers stay admin-assigned and still set what each account may do. Supersedes O25 | **decided** | 2026-12-23 | [Creator tiers](CHAT-CREATOR-TIERS-creator-tiers.md), [AUN-TIER-REQUESTS](AUN-TIER-REQUESTS-tier-requests.md), every app |
 | [APPUPD-D15](decisions.md#appupd-d15-public-app-download-pages-on-www-videos-and-studio-default-off-per-platform-toggles) | App downloads pages live on www and videos behind the `appDownloads` admin switch (default off) plus per-app, per-platform visibility toggles; Studio mentions Studio; phones mention mobile apps and computers mention desktop apps | **decided** | 2026-12-02 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md), www, videos, admin |
+| [APPUPD-D17](decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store) | Studio for Mac ships through the Mac App Store and TestFlight, not as a direct download; the Sparkle self-update plan is dropped | **decided** | 2026-12-23 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md), [E19](E19-studio-desktop.md) |
 | [APPUPD-D16](decisions.md#appupd-d16-not-signed-does-not-mean-preview) | Release channel (stable, beta, preview) is derived only from pre-release flags/version tags, never from code-signing status; unsigned installers show plain unknown-publisher help text only where `!osSigned` | **decided** | 2026-12-02 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md), www, videos |
 | [RPT-1](decisions.md#rpt-1-a-ban-over-an-item-that-is-gone) | A ban over an item that is gone: a report with no recorded owner says nothing about who made it | **decided** (by the orchestrator) | 2026-11-25 | Content reports (Epic 6) |
 | [RPT-2](decisions.md#rpt-2-the-data-export-has-the-outcome-of-ones-own-reports) | The data export has the outcome of one's own reports and its date | **decided** (by the orchestrator) | 2026-11-25 | Content reports (Epic 6), data export |
@@ -807,7 +809,7 @@ Alerts are register-based for admins who ask, and cover only our Workers.
 
 ### O25: Invite-only uploads with admin-assigned creator tiers
 
-**Status:** decided · **Date:** 2026-11-10
+**Status:** superseded on 2026-12-23 by [O47](#o47-uploads-are-open-to-every-account) · **Date:** 2026-11-10
 
 "No uploads should be allowed from normal users nor channel creation, tiers should be done so i can assign them"; super admins Unlimited.
 
@@ -1081,6 +1083,21 @@ The owner, 2026-12-05: "spec it with crypto as an option that we can turn on as 
 
 **Sources:** owner messages relayed by the orchestrator thread, 2026-12-05
 
+### O47: Uploads are open to every account
+
+**Status:** decided · **Date:** 2026-12-23
+
+The owner, 2026-12-23: "free has access", and on the texts that said uploads need an invitation: "remove by invitation from all places". This supersedes [O25](#o25-invite-only-uploads-with-admin-assigned-creator-tiers).
+
+- A new account gets the **Free** tier ([TIER-O34](#tier-o34-admins-pick-the-default-tier)), and Free can create a channel and upload.
+- Tiers stay admin-assigned. They still set what each account may do and its limits, and the server still checks the tier on every upload and channel creation.
+- Nothing about channel roles or admin invites changes: a person is still invited to a channel's team, and an admin can still invite someone with a tier.
+- **Where this is set:** Free's access is a setting on the videos admin's Tiers page in production, as reported by the owner on 2026-12-23. The shipped default in the code for Free is still uploads off and channels off (`packages/shared-types/src/creator-tiers.ts`), so a new environment needs the same setting.
+
+**Blocks / affects:** [Creator tiers](CHAT-CREATOR-TIERS-creator-tiers.md), [AUN-TIER-REQUESTS](AUN-TIER-REQUESTS-tier-requests.md), [Epic 27](E27-plans-entitlements.md), the texts of every app
+
+**Sources:** owner messages relayed by the orchestrator thread, 2026-12-23; texts: [AlUmmahNow#2731](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2731), [AlUmmahNowAndroid#195](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/195), [AlUmmahNowDesktop#268](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/268), [AlUmmahNowUI#196](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/196)
+
 ### E22-D6: Notification quiet hours and prayer-time quiet windows
 
 **Status:** decided · **Date:** 2026-11-23 · **Page:** [E22-notifications-sharing-events.md](E22-notifications-sharing-events.md#10-owner-decisions)
@@ -1132,6 +1149,18 @@ The owner decided verbatim on 2026-12-02: `"NOT SIGNED DOESNT MEAN PREVIEW"`. Co
 
 **Sources:** owner message (2026-12-02), [AlUmmahNow#2247](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2247), [AlUmmahNowUI#169](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/169)
 
+### APPUPD-D17: Studio for Mac ships through the Mac App Store
+
+**Status:** decided · **Date:** 2026-12-23
+
+Studio for Mac is released like Al Ummah Now for Mac: signed for the App Store, uploaded to App Store Connect, tested in TestFlight, then the Mac App Store. The App Store Connect records exist for `net.alummahnow.studio.mac` and `net.alummahnow.studio.mac.qa`. There is no download outside the store, and AlUmmahNowApple's GitHub releases carry notes only.
+
+This drops the plan to sign it with a Developer ID, notarize a `.dmg` and update it with Sparkle: an app from the Mac App Store may not update itself (App Review guideline 2.4.5(vii)). Its update notice opens the store, like the other Apple apps.
+
+**Blocks / affects:** [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md#7-apple), [E19](E19-studio-desktop.md), [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md)
+
+**Sources:** owner message relayed by the orchestrator thread, 2026-12-23; [AlUmmahNowApple#244](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/244)
+
 ### RPT-1: A ban over an item that is gone
 
 **Status:** decided by the orchestrator, as the safe default · **Date:** 2026-11-25
@@ -1155,7 +1184,7 @@ The export of a person's data (Art. 15) says for each report they filed what bec
 
 **Status:** decided · **Date:** 2026-11-15
 
-Every account has a stored tier: the invite's, otherwise the current default written at sign-up. The default is only what new sign-ups get; changing it never changes existing users. **Free** («مجاني») is the one minimum tier: Member renamed, keeping its id. It is shipped, undeletable and the default out of the box, seeded with today's no-tier rights, with every limit editable. "None" is gone, and accounts without a tier get Free written to them. There is no "Use default tier" option and no assigned-vs-default filter; users show their tier's name only, and "Default" marks the default tier on the Tiers list only. A tier that users, pending invites or the default depend on cannot be deleted (409 with the count; Delete off with the reason). An admin rank orders the Upgrade page and every picker; upgrades are the tiers ranked above the current one.
+Every account has a stored tier: the invite's, otherwise the current default written at sign-up. The default is only what new sign-ups get; changing it never changes existing users. **Free** («مجاني») is the one minimum tier: Member renamed, keeping its id. It is shipped, undeletable and the default out of the box, seeded with today's no-tier rights, with every limit editable. (Since 2026-12-23 Free can create a channel and upload in production: [O47](#o47-uploads-are-open-to-every-account).) "None" is gone, and accounts without a tier get Free written to them. There is no "Use default tier" option and no assigned-vs-default filter; users show their tier's name only, and "Default" marks the default tier on the Tiers list only. A tier that users, pending invites or the default depend on cannot be deleted (409 with the count; Delete off with the reason). An admin rank orders the Upgrade page and every picker; upgrades are the tiers ranked above the current one.
 
 Invites give a tier, not a Creator/Viewer role (2026-11-16): the tier alone decides what an account may do; an invite can add only the Scholar auth role.
 

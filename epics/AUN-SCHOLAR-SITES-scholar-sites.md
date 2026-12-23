@@ -7,7 +7,7 @@
 | **ID** | `AUN-SCHOLAR-SITES` |
 | **Owning repos** | [AlUmmahNowUI](../repos/AlUmmahNowUI.md) (www and the new sites Worker, sharing one render package), [AlUmmahNow](../repos/AlUmmahNow.md) (Studio as the site CMS, site data in the existing R2 buckets, entitlements, community posts, admin), [AlUmmahNowCMS](../repos/AlUmmahNowCMS.md) (scholar pages for scholars without the tier, featuring), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (sign-in on new hosts, branded sign-in) |
 | **Status** | **in progress**: phase 1 **complete** (2026-11-13); phase 2: sites Worker live on production, own domains proven on QA, Studio self-service (SS16) merged; revision 10 |
-| **Last updated** | 2026-12-06 (Windows and Linux Studio, [AlUmmahNowDesktop#164](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/164)); code claims re-checked against `main` 2026-12-03: every PR cited below is merged; issues #1214, #1216 and UI #55 are still open |
+| **Last updated** | 2026-12-06 (Windows and Linux Studio, [AlUmmahNowDesktop#164](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/164)); code claims re-checked against `main` 2026-12-03: every PR cited below is merged; issues #1216 and UI #55 are still open. 2026-12-23: losing the tier is built (§4.4, #1214 closed) |
 
 > **Request (2026-11-13):** *"scholar sites, like mustafa-elbadry.alummahnow.net, which is a tier on its own, where the channel gets a site of its own filled with the channel's videos and community posts; connect the www scholars with channels, and community posts with www posts; and channel community should have the same post types as www."*
 >
@@ -191,7 +191,7 @@ Other rules:
 - Each host serves its own `sitemap.xml` and `robots.txt`. www's and videos' sitemaps leave out URLs whose canonical is a site.
 - Structured data: `Person` or `Organization` with `sameAs` to the channel (and to the www scholar page), `WebSite`, `BreadcrumbList`, and `Article` or `VideoObject` per page.
 - `hreflang` pairs `en` and `ar` through `translation_key`.
-- **Losing the tier:** for 90 days, hosts 302 to the www scholar page (or the channel). Canonicals go back to www and videos within one cache cycle. Custom hostnames are removed after 90 days. Content is kept (§6.4).
+- **Losing the tier:** for 90 days, hosts 302 to the www scholar page (or the channel). Canonicals go back to www and videos within one cache cycle. Custom hostnames are removed after 90 days. Content is kept (§6.4). **Built** in [AlUmmahNow#2683](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2683), in production since [`v2026.12.22`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.22): the site's addresses redirect to the channel for 90 days with settings and pages kept, and a restore brings everything back. Then the site is in the trash for the restore window, with its addresses released and its own domains removed at Cloudflare; a restore claims the subdomain again if no other site has it. After that it is deleted, and a new grant starts a new site. It runs as a step of the hourly purge.
 
 ## 5. The site
 
@@ -387,7 +387,7 @@ interface PostV2 {                   // one format: community JSON and CMS staff
 ### 6.4 Getting the tier, and losing it
 
 - **On:** nothing moves, because the posts already live on the channel. The site starts showing them. The refs' canonical switches to the site, and the www post pages stay, with `rel=canonical` to the site's post URLs (no 301). Bio and avatar stay editable in Studio and sync to the CMS directory entry.
-- **Off:** the site goes offline (§4.4). The www URLs serve again and become canonical. Pages and settings are kept for 90 days, then go to the 30-day trash.
+- **Off:** the site goes offline (§4.4). The www URLs serve again and become canonical. Pages and settings are kept for 90 days, then go to the 30-day trash. **Built** in [AlUmmahNow#2683](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2683) (`v2026.12.22`); the admin's Scholar sites page shows where a revoked site stands and until when it can be restored.
 
 ### 6.5 Comments and likes
 
@@ -610,7 +610,8 @@ Every decision is answered (revision 9).
   - AlUmmahNow [#1204](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1204): `packages/shared-types/src/site.ts`; api-videos site store in the existing R2 buckets (`channel_sections` `site/{channelId}/settings.json` + 10-minute previews, `channel_tabs` `site-hosts/{host}.json` create-only), `/internal/sites`, `GET /api/sites/by-host/:host`, `/api/sites/channel/:id` (Studio); admin-api migration 0022 (two add-on plans; **a grant is one `entitlement_overrides` row per `site.*` key on the channel**, reason `addon:<tier>`, not a subscription, because a channel can hold only one live subscription) and `/api/sites` with audit; admin-web **Scholar sites** page; Studio → **Site** (theme, name, logo, favicon, languages, menu, About, preview).
   - AlUmmahNowAuth [#357](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/pull/357) (merged): one public PKCE client "Al Ummah Now (sites)" per env (migration 0034) whose single exact `https://<host>/auth/callback` is accepted when `<host>` is a live site's primary host in the registry; `/logout` may return to a live site. A site's sign-out passes auth's "Sign out?" confirmation (logout-CSRF rule).
   - Engineering calls: themes offered are the four built-ins until UI#55; the logo/favicon upload reuses the community image upload (owner-only today, #1213).
-  - Not yet: owner DNS step, revoked-site lifecycle (#1214), platform-side canonicals and "Visit site" (#1215), first site mustafa-elbadry (#1216).
+  - Since then: the revoked-site lifecycle (#1214) is built in [AlUmmahNow#2683](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2683), and platform-side canonicals (#1215) are closed.
+  - Not yet at the time: owner DNS step, first site mustafa-elbadry (#1216).
 
 - **Revision 9 work, 2026-11-13:**
   - **SS18 (staff writers keep the CMS):**

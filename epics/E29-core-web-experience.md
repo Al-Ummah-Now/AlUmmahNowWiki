@@ -7,7 +7,7 @@
 | **ID** | `E29` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) |
 | **Status** | **in progress** |
-| **Last updated** | 2026-11-21 |
+| **Last updated** | 2026-12-23 |
 
 > All P0 stories built (Sprint A, merged through #163) and verified on QA 2026-11-08; P1/P2 stories mostly open (#370–#378).
 
@@ -27,7 +27,7 @@ Channels, posting, commenting, profiles, reactions, subscriptions, search and br
 
 | Story | What | Status / acceptance notes |
 |---|---|---|
-| 29.1 | `@handle` URLs, channel About | Done — both cross-checks agree: docs/specs/EPIC-29-PLAN.md:19 marks 29.1 shipped and QA-verified; #276 is separately tracked reserved-handle hardening.; channelHandles.ts on main, Sprint A verified on QA 2026-11-08; #276 is a lookalike-hardening edge case, not the story. |
+| 29.1 | `@handle` URLs, channel About | Done — both cross-checks agree: docs/specs/EPIC-29-PLAN.md:19 marks 29.1 shipped and QA-verified; #276 is separately tracked reserved-handle hardening.; channelHandles.ts on main, Sprint A verified on QA 2026-11-08; #276 (reserved names) was closed on 2026-12-22 by [AlUmmahNow#2688](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2688), in [`v2026.12.22`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.22): handles that look like the platform's name or are only a staff word are reserved, and a super admin can still assign them. |
 | 29.2 | Comments completion | Built; signed-out live delivery fixed (#361); #379. |
 | 29.3 | Creator comment moderation | P1; owned by Epic 6/28. |
 | 29.4 | Community posts completion | Built in AlUmmahNow#1379, held for owner screenshots: a ⋮ menu on every post card (shared MenuButton, #1518 for #1515): Copy link for everyone, Report for signed-in viewers (`post` reports), and Edit/Delete for the post's channel, on cards, the permalink and Studio; Delete has no confirm (undo over confirm): the post goes at once as a 30-day soft delete and an Undo toast brings it back in its place with its comments (`POST /api/community/channels/<id>/posts/<postId>/restore`, `post.manage`; a post an admin removed stays removed, 403 `deleted_by_admin`), post editor at `/settings/channel/<id>/community/<postId>/edit`, a Publish now / Schedule for later picker in the composer (5 minutes to a year ahead; a localized date picker and 15-minute time list in the page's digits, and a time zone shown by its friendly localized name and GMT offset, changeable through a searchable picker, follow-up #1511; `posts.scheduled` entitlement, 402 when a plan says no), Studio Scheduled tab with Publish now and Change time, and a `newPost` notification to subscribers (bell all/highlights, new `posts` category) queued by the processor as a `new_post` fan-out (retry, DLQ, admin Errors). Post detail URL was #1203. |
@@ -55,7 +55,7 @@ Platform-wide constraints that apply to every epic:
 
 - Cost-conscious design: prefer low per-video and per-view unit costs ([O1](decisions.md#o1-cost-conscious-design), [D2](D2-video-delivery.md)).
 - Payments go through pluggable providers; **never Stripe** ([O4](decisions.md#o4-pluggable-payment-providers-never-stripe-admin-managed-plans), [T2](decisions.md#t2-billing-provider)).
-- Every feature is tiered, with plans **custom and admin-managed** ([T1](decisions.md#t1-plans-are-admin-managed)). Uploads and channel creation are invite-only through admin-assigned creator tiers until subscriptions exist ([O25](decisions.md#o25-invite-only-uploads-with-admin-assigned-creator-tiers)).
+- Every feature is tiered, with plans **custom and admin-managed** ([T1](decisions.md#t1-plans-are-admin-managed)). Every account can create a channel and upload, within its creator tier ([O47](decisions.md#o47-uploads-are-open-to-every-account)).
 - UI is bilingual en/ar with RTL. Sign-in and profile pages default to **English unless `?lang=ar`** ([O21](decisions.md#o21-english-default-on-sign-in-and-profile)).
 
 ## Status evidence

@@ -24,18 +24,29 @@ The earlier recommendation was "follows D2", then the self-hosted option. On 202
 - A provider-neutral live layer with a Bunny Live adapter and a self-hosted adapter ([#867](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/867)). Assignment modes: round-robin (default), weighted split, only Bunny, only self-hosted. A per-stream move beats a channel override, which beats the mode. A provider that is disabled, draining, at its concurrency cap, over its monthly budget or not configured hands the stream to the other.
 - An admin **Live streaming** page: provider routing, overrides, sessions and a side-by-side comparison ([#871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/871)).
 - **Studio Live** and **Go live** on the web, the live watch page, and QoE beacons tagged with the provider ([#872](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/872)). Encoders push RTMP or HTTPS HLS, whichever provider was assigned.
-- Bunny Live is in preview with Bunny; see the open issues in the monorepo for its state.
+- Bunny Live is in preview with Bunny ([#874](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/874), open); see the open issues in the monorepo for its state.
 
-## Production status (checked 2026-11-14)
+## Production status (checked 2026-12-23)
 
-**Built, rolling out, not live yet.** The code has been in every production release since v2026.11.12.9.
+**The self-hosted path is in production.** Checked from the release workflow and merged pull requests, not on the site itself.
+
+- **The live host is attached.** Releases since [`v2026.11.14.6`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.11.14.6) attach `live.alummahnow.net` to api-videos ([#1367](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1367)), and the production smoke checks that the live edge answers. It passed in [`v2026.12.23.4`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.23.4).
+- **Every release proves a real stream on stage** before production: ffmpeg pushes video, a viewer watches it live, the stream ends and the recording plays. In `v2026.12.23.4` it passed on its second try.
+- **Creator tiers** ([#1373](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1373)) and the **viewer count** ([#1387](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1387)) are in production since `v2026.11.15`.
+- **Going live from the Studio apps** uses the self-hosted path: a stream Bunny was given moves there when an app asks for HTTPS HLS and nothing has been sent yet ([#2692](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2692), `v2026.12.22`). See [E18](E18-studio-mobile.md) and [E19](E19-studio-desktop.md).
+- **Still open:** Bunny's preview access ([#874](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/874)) and plain RTMP or SRT for the self-hosted provider ([#875](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/875)).
+- **Unverified:** whether a creator's stream has played in production. Until that is known, the feature registry keeps `live-streams` as `rolling`.
+
+## History: production status on 2026-11-14
+
+**Built, rolling out, not live yet** on that date. The code has been in every production release since v2026.11.12.9.
 
 **Why the owner saw nothing in prod Studio.** Live was only the second sub-tab of Studio → **Content** (Content opens on Videos), with no rail item and no dashboard link. It was not a permission (the channel owner holds `live.manage`/`live.moderate`), not a missing translation, and not a tier: no live tier gate existed until [#1373](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1373). Checked on QA as a seeded creator: rail Dashboard, Content, Analytics, Playlists, Customisation, Settings; quick links Upload, New post, Customise; tabs Videos | Live | Posts. [#1373](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1373) adds **Go live** to the rail and to the dashboard quick links.
 
-Production also could not take a stream:
+Production also could not take a stream then:
 
 - **Bunny Stream Live**: the live API returns 403 for the production library (400189) until Bunny grants closed-preview access. This is an **owner/vendor step** ([#874](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/874)). Meanwhile the router sends every stream to self-hosted, which works on its own.
-- **Self-hosted host**: the production worker declared no `live.alummahnow.net` route, and no release step attached one. [#1367](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1367) makes the release attach `live.alummahnow.net` (and `live.stage.alummahnow.net`) to api-videos when it is missing. It also adds a release smoke check that the live edge answers `/time`. This **needs a release tag** to reach production.
+- **Self-hosted host**: the production worker declared no `live.alummahnow.net` route, and no release step attached one. [#1367](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1367) makes the release attach `live.alummahnow.net` (and `live.stage.alummahnow.net`) to api-videos when it is missing. It also adds a release smoke check that the live edge answers `/time`. It reached production in `v2026.11.14.6`.
 - **Ingest protocol**: the self-hosted edge takes **HTTPS HLS push**: ffmpeg directly, or OBS through *Custom Output (FFmpeg) → Output to URL* with `method=PUT`. Studio's help text explains this.
   - Plain RTMP/SRT (OBS's default) cannot be built self-serve on Cloudflare. Inbound TCP to a Worker or Container needs **Spectrum** in front of a Worker's `connect()` (Enterprise or beta), so it is a vendor step like Bunny ([#875](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/875)).
   - Idle cost stays at zero: the edge is the api-videos Worker plus R2, with no always-on server.
@@ -51,7 +62,7 @@ QA run 43655762702: live in about 4 s, VOD with 22 segments. The old `live-go-li
 
 **Creator tiers** ([#1373](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1373), search migration 0054)
 - Each tier has *Live streaming: allowed* plus hours a month, streams at once and longest stream.
-- Defaults: None off; Creator 20 h / 1 / 240 min; Unlimited and super admins without limits.
+- Defaults: Free (then called None) off; Creator 20 h / 1 / 240 min; Unlimited and super admins without limits.
 - api-videos enforces the channel **owner's** tier: create and ingest 403 `live_not_in_tier`; start 402 `live_hours_used` or 403 `live_concurrent_limit`.
 - The 5-minute live sweep ends a session past its limit. It also ends, per owner, streams over the at-once cap and every stream once the month is used, because the self-hosted edge goes live on the first segment even without Go live.
 - Studio shows the month's usage, or why the owner can't go live with **Request access** → `/{lang}/upgrade`.
@@ -63,8 +74,6 @@ QA run 43655762702: live in about 4 s, VOD with 22 segments. The old `live-go-li
 - A viewer counts while beating (75 s time to live, for background tabs) and is counted out at once on `pagehide`.
 - Abuse is bounded by a 60-beats-a-minute edge limit per IP and 50 counted viewers per network.
 - The count shows on `/live/{id}` ("Watching now: N") and on Studio's Go live page.
-
-The feature registry keeps `live-streams` as `rolling` until a production release carries the live host and a stream has played there.
 
 ## Blocks
 

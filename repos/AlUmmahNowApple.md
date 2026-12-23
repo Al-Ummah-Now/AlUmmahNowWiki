@@ -13,14 +13,14 @@ Native viewer and Studio apps for iOS, iPadOS, tvOS and macOS. The product spec 
 Swift and SwiftUI, AppKit on macOS where needed, XcodeGen, SwiftLint, XCTest and XCUITest.
 
 Toolchain: CI and release builds use Xcode 27.1 (27A9275) on GitHub's `xcode-27` runner image, with the iOS/tvOS 27.0
-simulators. `XCODE_VERSION` in each workflow sets the Xcode version. New APIs must exist in that SDK. Deployment
+simulators. Store screenshots and the Apple TV builds use Xcode 27.2. `XCODE_VERSION` in each workflow sets the Xcode version. New APIs must exist in that SDK. Deployment
 targets are iOS/tvOS 17 and macOS 14.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| [`Apps`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Apps) | Thin app targets: ViewerIOS, ViewerMac, ViewerTV, StudioIOS, StudioMac |
+| [`Apps`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Apps) | Thin app targets: ViewerIOS, ViewerClip, ViewerMac, ViewerTV, StudioIOS, StudioMac, AdminIOS, AdminMac |
 | [`Packages/AUNCoreBridge`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Packages/AUNCoreBridge) | Models, protocols, temporary native services |
 | [`Packages/AUNCoreKit`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Packages/AUNCoreKit) | Adapters to the Rust core (sign-in, search); only the Studio apps link it so far |
 | [`Packages/AUNDesign`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Packages/AUNDesign) | Fanous tokens that follow the admin-set site theme, strings, components |
@@ -44,12 +44,9 @@ make build-all
 
 [`ci.yml`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/.github/workflows/ci.yml) runs on PRs and pushes to `main` and builds unsigned.
 
-[`release.yml`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/.github/workflows/release.yml) runs on a `vX.Y.Z` tag on a commit on `main`. It builds Studio for Mac and for iPhone and iPad, each in a production and a QA configuration:
+[`release.yml`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/.github/workflows/release.yml) runs on a `vX.Y.Z` tag on a commit on `main`. It builds the viewer (iPhone and iPad, Apple TV, Mac) and Studio (iPhone and iPad, Mac), each in a production and a QA configuration, and uploads them to App Store Connect for TestFlight. Studio for Mac ships through the Mac App Store like the others (since 2026-12-23). The GitHub release carries what's new and no files. CI never submits an app for review.
 
-- Mac: `.dmg` and `.zip` downloads on the GitHub release, signed and notarized when the Apple signing inputs are set.
-- iPhone and iPad: uploaded to App Store Connect for TestFlight.
-
-Without the Apple inputs it builds unsigned artifacts only, so the pipeline is still proven. A manual run builds the same matrix from any branch and never releases. Only Studio is released so far; the viewers are not. See [RELEASING](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/docs/RELEASING.md) and [OWNER_INPUTS](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/docs/OWNER_INPUTS.md).
+Without the Apple inputs it builds unsigned artifacts only, so the pipeline is still proven. A manual run builds the same matrix from any branch and never releases. See [RELEASING](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/docs/RELEASING.md) and [OWNER_INPUTS](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/docs/OWNER_INPUTS.md).
 
 Debug and QA builds use the QA API. Release builds use production.
 
@@ -61,13 +58,19 @@ Debug and QA builds use the QA API. Release builds use production.
 
 No individual owners are named. Security reports go through private vulnerability reporting.
 
-## Current state (2026-12-02)
+## Current state (2026-12-23)
 
-The workspace contains viewer targets for iPhone, iPad, Mac and Apple TV, plus Studio and staff tools. The GitHub Releases entry contains update verification keys only. A public app build has yet to appear there. TestFlight availability is **Unverified**.
+The workspace has the viewer for iPhone, iPad, Mac and Apple TV, Studio for iPhone, iPad and Mac, an App Clip and the staff Admin app.
 
-Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main) was **failure** at the time of this snapshot.
+- **TestFlight:** the viewer apps and Studio for iPhone and iPad go to TestFlight on every tag. Studio for Mac is uploaded too, first with `v0.1.25` on 2026-12-23. Its earlier direct-download plan is dropped ([APPUPD-D17](../epics/decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store), [#244](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/244)).
+- **App Review:** the Mac and Apple TV viewers were submitted on 2026-12-23. They wait for review and are released by hand after approval. The iPhone viewer is not submitted. Source: the owner; App Store Connect was not read for this page.
+- Whether the Studio apps have been submitted is **Unverified**.
 
-Latest [GitHub release entry](https://github.com/Al-Ummah-Now/AlUmmahNowApple/releases/tag/update-keys) is `update-keys`.
+In the `v0.1.25` release run every build and upload passed; the run is red because the Studio for Mac store screenshots failed.
+
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main): CI passed on the newest commit (`da59d3fa`), but the combined result is **failure**, because the same commit carries that release run.
+
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowApple/releases/tag/v0.1.25) is `v0.1.25`.
 
 ## Snapshot from 2026-11-12
 
@@ -79,7 +82,7 @@ Shipped since 2026-11-09:
 - Studio sign-in through `aun-auth`, several accounts and a channel picker ([#16](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/16)).
 - Single and batch upload, resumable and in the background, with set-for-all values ([#17](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/17)).
 - Manage videos, bulk edit, soft delete and restore, analytics ([#18](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/18)).
-- Release pipeline: notarized Mac downloads and TestFlight on a tag ([#19](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/19)).
+- Release pipeline: notarized Mac downloads (replaced by the Mac App Store on 2026-12-23) and TestFlight on a tag ([#19](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/19)).
 - Parity with web, Android and Desktop: analytics chart value-axis rules, plan refusals, account states, playlist names, pickers ([#25](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/25)).
 - In review: hidden when off. Studio reads `GET /api/me/features`; Upload, Bulk schedule and Analytics disappear when they're off, and the "by invitation" and "ask an admin" texts are gone ([#56](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/56)).
 
@@ -109,7 +112,7 @@ Open issues (9), no open PRs. They include the Arabic plural for videos ([#26](h
 | [Epic 30: Studio media engine (`aun-media`, Rust)](../epics/E30-aun-media.md) | in progress |
 | [Themes: Lantern, Zujaj, Nahas, Fawanees, and the theme builder](../epics/AUN-THEMES-themes.md) | in progress |
 
-### Viewer account identity (merged, in the next release)
+### Viewer account identity
 
 On iPhone, iPad and Mac, the account button opens the account sheet. Its **Acting as** row shows who you act as: your name with a **Personal** tag, or a managed channel. Open the row to see the **Act as** list (your personal profile and every channel you manage) and choose one. This row is the only place to choose the identity. The comment, reply, live chat and post inputs show the acting identity's avatar beside the field, with an accessible name such as "Acting as Al Ummah Now", and have no picker of their own. The viewer stores the selected channel with the signed-in account and checks channel access when restoring the session. The Apple TV viewer has no sign-in.
 

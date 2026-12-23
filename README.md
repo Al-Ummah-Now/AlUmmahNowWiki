@@ -4,7 +4,7 @@ Al Ummah Now (الأمة الآن) is an Islamic video and community platform, a
 
 This wiki explains how the [Al-Ummah-Now](https://github.com/Al-Ummah-Now) repositories fit together. It links to the source instead of copying it. If a page and the code disagree, the code wins, and a fix to the page is welcome.
 
-The repository snapshots were refreshed on 2026-12-16. "Current state" sections are snapshots from the date in their heading. What changed is in the [changelog](guides/changelog.md). Anything that couldn't be confirmed is marked **Unverified**.
+The repository snapshots were refreshed on 2026-12-23. "Current state" sections are snapshots from the date in their heading. What changed is in the [changelog](guides/changelog.md). Anything that couldn't be confirmed is marked **Unverified**.
 
 ## Index
 

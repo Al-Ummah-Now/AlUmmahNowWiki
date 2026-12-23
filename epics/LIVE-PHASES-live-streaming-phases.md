@@ -14,7 +14,7 @@
 > - **Creator-tier limits** ([#1373](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1373)).
 > - **Real-time viewer count**, task 2.11 / #136, AlUmmahNow#30 ([#1387](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1387)).
 >
-> Not live on production until the live host release step ships ([#1367](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1367)); see [D3](D3-live-provider.md#production-status-checked-2026-11-14).
+> The live host is attached in production since `v2026.11.14.6` ([#1367](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1367)); whether a creator's stream has played there is **Unverified**. See [D3](D3-live-provider.md#production-status-checked-2026-12-23).
 
 ## Goal
 
@@ -35,7 +35,7 @@ Platform-wide constraints that apply to every epic:
 
 - Cost-conscious design: prefer low per-video and per-view unit costs ([O1](decisions.md#o1-cost-conscious-design), [D2](D2-video-delivery.md)).
 - Payments go through pluggable providers; **never Stripe** ([O4](decisions.md#o4-pluggable-payment-providers-never-stripe-admin-managed-plans), [T2](decisions.md#t2-billing-provider)).
-- Every feature is tiered, with plans **custom and admin-managed** ([T1](decisions.md#t1-plans-are-admin-managed)). Uploads and channel creation are invite-only through admin-assigned creator tiers until subscriptions exist ([O25](decisions.md#o25-invite-only-uploads-with-admin-assigned-creator-tiers)).
+- Every feature is tiered, with plans **custom and admin-managed** ([T1](decisions.md#t1-plans-are-admin-managed)). Every account can create a channel and upload, within its creator tier ([O47](decisions.md#o47-uploads-are-open-to-every-account)).
 - UI is bilingual en/ar with RTL. Sign-in and profile pages default to **English unless `?lang=ar`** ([O21](decisions.md#o21-english-default-on-sign-in-and-profile)).
 
 ## Status evidence

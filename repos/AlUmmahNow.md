@@ -186,11 +186,15 @@ The header bell's badge counts what is **new since the user last opened the noti
 
 The repo doesn't name individual owners and has no CODEOWNERS file. Security reports go through private vulnerability reporting.
 
-## Current state (2026-12-02)
+## Current state (2026-12-23)
 
-The default branch contains the videos site, Creator Studio, admin, API, processing and release pipeline. Built features and production switch status are recorded in the [feature registry](../features/README.md). GitHub records a successful production deployment for `v2026.12.01.7`.
+The default branch contains the videos site, Creator Studio, admin, API, processing and release pipeline. Built features and production switch status are recorded in the [feature registry](../features/README.md). `v2026.12.23.4` was released to production on 2026-12-23.
 
-Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main) was **success** at the time of this snapshot.
+New accounts get the Free creator tier, and Free can create a channel and upload ([O47](../epics/decisions.md#o47-uploads-are-open-to-every-account)). That is a production admin setting reported by the owner; the code's shipped default for Free is still off. The texts that follow from it ([#2731](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2731)) are merged and not in a release yet. The website's Islamic features are released with their admin switches off by default; whether they are on in production is **Unverified**.
+
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main): the last fully finished commit (`48f6cdde`) passed deploy, Player E2E and the secrets check, and **failed Local E2E**. Newer commits were still running.
+
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.23.4) is `v2026.12.23.4`.
 
 ## Snapshot from 2026-11-12
 
@@ -265,7 +269,7 @@ Open: the admin R2 backfill page and engine (in review, #1395 and #1399), and th
 | [Videos admin: platform content management](../epics/CHAT-ADMIN-CONTENT-admin-content-management.md) | shipped |
 | [Contact us page and admin inbox](../epics/CHAT-CONTACT-contact-us.md) | shipped |
 | [Error reporting and the admin Errors page](../epics/CHAT-ERRORS-error-reporting.md) | shipped |
-| [Creator tiers: invite-only uploads and channel creation](../epics/CHAT-CREATOR-TIERS-creator-tiers.md) | shipped |
+| [Creator tiers: what each account may upload and create](../epics/CHAT-CREATOR-TIERS-creator-tiers.md) | shipped |
 | [Uploads survive deploys; upload rate limits](../epics/CHAT-UPLOADS-upload-resilience.md) | shipped |
 | [Shorts format rule and backfill](../epics/CHAT-SHORTS-shorts-rule.md) | shipped |
 | [Playlists: add during upload, bulk add, ordering](../epics/CHAT-PLAYLISTS-playlist-improvements.md) | shipped |

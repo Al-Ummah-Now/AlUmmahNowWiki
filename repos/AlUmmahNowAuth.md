@@ -69,13 +69,13 @@ Some older docs are out of date. `ARCHITECTURE.md` and `USER_MANAGEMENT.md` desc
 
 No individual owners are named and there is no CODEOWNERS file. Security reports go through private vulnerability reporting.
 
-## Current state (2026-12-02)
+## Current state (2026-12-23)
 
-The default branch contains the sign-in issuer, account profile and staff admin. Releases record successful production promotions. Live availability of individual sign-in options is **Unverified**.
+The default branch contains the sign-in issuer, account profile and staff admin, on OpenAuth 1.5.2. Every merge to `main` releases to production. Sessions and devices lists the devices signed in to an account and signs them out, and a TV shows a short address for typing its code. Live availability of individual sign-in options is **Unverified**.
 
-Default branch CI rollup on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/tree/main) was **success** at the time of this snapshot.
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/tree/main): **success** at the time of this snapshot.
 
-Latest [GitHub release entry](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/releases/tag/v2026.12.02.3) is `v2026.12.02.3`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/releases/tag/v2026.12.23) is `v2026.12.23`.
 
 ## Snapshot from 2026-11-12
 
