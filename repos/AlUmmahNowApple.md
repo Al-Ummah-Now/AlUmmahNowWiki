@@ -63,7 +63,7 @@ No individual owners are named. Security reports go through private vulnerabilit
 The workspace has the viewer for iPhone, iPad, Mac and Apple TV, Studio for iPhone, iPad and Mac, an App Clip and the staff Admin app.
 
 - **TestFlight:** the viewer apps and Studio for iPhone and iPad go to TestFlight on every tag. Studio for Mac is uploaded too, first with `v0.1.25` on 2026-12-23. Its earlier direct-download plan is dropped ([APPUPD-D17](../epics/decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store), [#244](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/244)).
-- **App Review:** the Mac and Apple TV viewers were submitted on 2026-12-23. They wait for review and are released by hand after approval. The iPhone viewer is not submitted. Source: the owner; App Store Connect was not read for this page.
+- **App Review:** the iPhone and iPad, Mac and Apple TV viewers were submitted on 2026-12-23 (version 0.1.25). They wait for review and are released by hand after approval. Source: App Store Connect, 2026-12-23.
 - Whether the Studio apps have been submitted is **Unverified**.
 
 In the `v0.1.25` release run every build and upload passed; the run is red because the Studio for Mac store screenshots failed.
