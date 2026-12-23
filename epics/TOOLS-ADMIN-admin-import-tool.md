@@ -237,7 +237,7 @@ None when idle: no messages in the queues; one hourly cron tick in api-videos fi
 ## Decisions and constraints
 
 - [O1](decisions.md#o1-cost-conscious-design): Cost-conscious design (decided)
-- [O25](decisions.md#o25-invite-only-uploads-with-admin-assigned-creator-tiers): Uploads are invite-only for users; this admin path is for staff and audited
+- [O47](decisions.md#o47-uploads-are-open-to-every-account): every account can upload within its creator tier; this admin path is for staff and audited
 - [O26](decisions.md#o26-always-async-with-admin-visible-errors): Always async, failures on the admin Errors page
 - [SM-6](decisions.md#sm-6-register-a-business-for-meta): No Meta
 - UI is bilingual en/ar with RTL, light and dark.

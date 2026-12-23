@@ -105,7 +105,7 @@ It operates on three existing contracts in `AlUmmahNowTools`:
 ## 6. Feature switches and tier rules
 
 - `TOOLS-PLANS` introduces **no new user-facing features** and therefore requires no new entry on the admin Features page ([AUN-FEATURES](AUN-FEATURES-feature-switches.md)). (If friendly encoder names for `h264_vaapi`, `h264_mf`, and `libopenh264` are added to `BulkImportViewModel` in a follow-up (PR #54 merged 2026-11-24), both English and Arabic `Resources.resw` strings must ship together.)
-- The existing Tools desktop app is staff-only (`imports:manage` permission in `admin-api`), audited on every write, and bypasses creator-tier upload quotas per [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) and [O25](decisions.md#o25-invite-only-uploads-with-admin-assigned-creator-tiers).
+- The existing Tools desktop app is staff-only (`imports:manage` permission in `admin-api`), audited on every write, and bypasses creator-tier upload quotas per [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) and [O47](decisions.md#o47-uploads-are-open-to-every-account).
 - Server-enforced feature switches (`upload`, `createChannel`, `captionsTranslate`) are wired into Tools separately under `AUN-FEATURES` (FEAT-15); none of the tests or research work in `TOOLS-PLANS` bypasses them.
 
 ## 7. Tests
@@ -153,7 +153,7 @@ Platform-wide constraints that apply to every epic:
 
 - Cost-conscious design: prefer low per-video and per-view unit costs ([O1](decisions.md#o1-cost-conscious-design), [D2](D2-video-delivery.md)).
 - Payments go through pluggable providers; **never Stripe** ([O4](decisions.md#o4-pluggable-payment-providers-never-stripe-admin-managed-plans), [T2](decisions.md#t2-billing-provider)).
-- Every feature is tiered, with plans **custom and admin-managed** ([T1](decisions.md#t1-plans-are-admin-managed)). Uploads and channel creation are invite-only through admin-assigned creator tiers until subscriptions exist ([O25](decisions.md#o25-invite-only-uploads-with-admin-assigned-creator-tiers)).
+- Every feature is tiered, with plans **custom and admin-managed** ([T1](decisions.md#t1-plans-are-admin-managed)). Every account can create a channel and upload, within its creator tier ([O47](decisions.md#o47-uploads-are-open-to-every-account)).
 - UI is bilingual en/ar with RTL. Sign-in and profile pages default to **English unless `?lang=ar`** ([O21](decisions.md#o21-english-default-on-sign-in-and-profile)).
 
 ## Status evidence

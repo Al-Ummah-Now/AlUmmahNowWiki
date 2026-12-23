@@ -49,7 +49,7 @@ Platform-wide constraints that apply to every epic:
 
 - Cost-conscious design: prefer low per-video and per-view unit costs ([O1](decisions.md#o1-cost-conscious-design), [D2](D2-video-delivery.md)).
 - Payments go through pluggable providers; **never Stripe** ([O4](decisions.md#o4-pluggable-payment-providers-never-stripe-admin-managed-plans), [T2](decisions.md#t2-billing-provider)).
-- Every feature is tiered, with plans **custom and admin-managed** ([T1](decisions.md#t1-plans-are-admin-managed)). Uploads and channel creation are invite-only through admin-assigned creator tiers until subscriptions exist ([O25](decisions.md#o25-invite-only-uploads-with-admin-assigned-creator-tiers)).
+- Every feature is tiered, with plans **custom and admin-managed** ([T1](decisions.md#t1-plans-are-admin-managed)). Every account can create a channel and upload, within its creator tier ([O47](decisions.md#o47-uploads-are-open-to-every-account)).
 - UI is bilingual en/ar with RTL. Sign-in and profile pages default to **English unless `?lang=ar`** ([O21](decisions.md#o21-english-default-on-sign-in-and-profile)).
 
 ## Status evidence
@@ -82,7 +82,7 @@ GitHub issues and PRs that name this epic (org-wide sweep, 2026-11-10):
 
 ## Conflicts between sources
 
-- Chat 2026-11-10 05:36 UTC: the owner ruled that normal users may not upload or create channels until subscriptions exist, and that tiers are assigned by admins (**None / Creator / Unlimited**, super admins Unlimited). This is built ([AlUmmahNow#630](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/630), [#660](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/660)) beside Epic 27's seed plans **Free / Plus / Pro / Institution**, where Free can upload. The two tier models aren't reconciled in any doc. See [creator tiers](CHAT-CREATOR-TIERS-creator-tiers.md).
+- Chat 2026-11-10 05:36 UTC: the owner ruled that normal users may not upload or create channels until subscriptions exist, and that tiers are assigned by admins (**None / Creator / Unlimited**, super admins Unlimited). The owner opened uploads and channels to every account on 2026-12-23 ([O47](decisions.md#o47-uploads-are-open-to-every-account)). The tiers are built ([AlUmmahNow#630](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/630), [#660](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/660)) beside Epic 27's seed plans **Free / Plus / Pro / Institution**, where Free can upload. The two tier models aren't reconciled in any doc. See [creator tiers](CHAT-CREATOR-TIERS-creator-tiers.md).
 
 ## Sources
 

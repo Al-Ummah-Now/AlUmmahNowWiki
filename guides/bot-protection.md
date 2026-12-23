@@ -32,7 +32,7 @@ Code and details live in the repos: AlUmmahNow `docs/features/bot-protection.md`
 | Comment or reply (videos and community posts) | an account's first one, then remembered for 180 days | 10 a minute |
 | New community post | an account's first one, then remembered | 5 a minute |
 | Likes, votes, subscriptions | no | 60 a minute |
-| Start an upload | no (uploads are by invitation) | 10 a minute, plus the creator tier's limits |
+| Start an upload | no (needs an account whose creator tier allows uploads) | 10 a minute, plus the creator tier's limits |
 | Search, search suggestions (videos and www) | no | 120 a minute |
 
 Our native apps (Studio for iOS and Android) cannot show the widget, so their sign-ins skip

@@ -26,7 +26,7 @@ The [native viewer web parity matrix](native-viewer-web-parity.md) tracks the sh
 | Story | What | Status / acceptance notes |
 |---|---|---|
 | 16.1 | Native desktop shells | Done — both audits agree: AlUmmahNowApple#11 (merged): macOS viewer shell; AlUmmahNowDesktop#6 and #10 (merged): GTK 4 and WinUI 3 viewer shells; AlUmmahNowDesktop#6; AlUmmahNowDesktop#10; AlUmmahNowApple#11 |
-| 16.2 | Distribution (Mac App Store, MSIX/winget, Flathub) | In Progress — both audits agree: AlUmmahNowApple#19, #38 (merged): notarized Mac downloads and store release infrastructure; AlUmmahNowDesktop#6, #27, #44 (merged): Flatpak, MSI/deb and Microsoft Store infrastructure; AlUmmahNowDesktop issue #15 (open): Flathub source build and signing inputs; AlUmmahNowDesktop#27; AlUmmahNowDesktop#44; AlUmmahNowApple#19 |
+| 16.2 | Distribution (Mac App Store, MSIX/winget, Flathub) | In Progress — both audits agree: AlUmmahNowApple#19, #38 (merged): notarized Mac downloads and store release infrastructure; AlUmmahNowDesktop#6, #27, #44 (merged): Flatpak, MSI/deb and Microsoft Store infrastructure; AlUmmahNowDesktop issue #15 (open): Flathub source build and signing inputs; AlUmmahNowDesktop#27; AlUmmahNowDesktop#44; AlUmmahNowApple#19. Since 2026-12-23 every Apple app ships through its store, with no Mac download ([APPUPD-D17](decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store)) |
 | 16.3 | Mini-player, media keys, notifications | In Progress — both audits agree: AlUmmahNowDesktop#6 (merged): Linux MPRIS; AlUmmahNowDesktop#10 (merged): Windows SMTC; AlUmmahNowDesktop#6; AlUmmahNowDesktop#10 |
 | 16.4 | Downloads & Listen mode on desktop |  |
 
@@ -41,7 +41,7 @@ Platform-wide constraints that apply to every epic:
 
 - Cost-conscious design: prefer low per-video and per-view unit costs ([O1](decisions.md#o1-cost-conscious-design), [D2](D2-video-delivery.md)).
 - Payments go through pluggable providers; **never Stripe** ([O4](decisions.md#o4-pluggable-payment-providers-never-stripe-admin-managed-plans), [T2](decisions.md#t2-billing-provider)).
-- Every feature is tiered, with plans **custom and admin-managed** ([T1](decisions.md#t1-plans-are-admin-managed)). Uploads and channel creation are invite-only through admin-assigned creator tiers until subscriptions exist ([O25](decisions.md#o25-invite-only-uploads-with-admin-assigned-creator-tiers)).
+- Every feature is tiered, with plans **custom and admin-managed** ([T1](decisions.md#t1-plans-are-admin-managed)). Every account can create a channel and upload, within its creator tier ([O47](decisions.md#o47-uploads-are-open-to-every-account)).
 - UI is bilingual en/ar with RTL. Sign-in and profile pages default to **English unless `?lang=ar`** ([O21](decisions.md#o21-english-default-on-sign-in-and-profile)).
 
 ## Status evidence

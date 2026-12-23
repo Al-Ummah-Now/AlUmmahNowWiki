@@ -7,7 +7,7 @@
 | **ID** | `AUN-TIER-REQUESTS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (web `/upgrade`, api-videos, admin-api, admin-web, processor) |
 | **Status** | **shipped**: tier requests and admin-managed default tiers (see [Status evidence](#status-evidence)) |
-| **Last updated** | 2026-11-21 |
+| **Last updated** | 2026-12-23 |
 | **Origin** | Owner request 2026-11-14 |
 
 ## Goal
@@ -23,8 +23,8 @@ normal users may create pages.
 
 - [O33](decisions.md#o33-tiers-by-request-during-the-beta): tiers by request during the beta (decided).
 - [O37](decisions.md#o37-with-tier-requests-off-and-no-payment-provider-upgrade-is-an-off-feature): with requests off and no payment provider, /upgrade is an off feature: `404 feature_off`, the site's 404 page, no header pill, account-menu item or Settings link; Settings › Tier keeps the user's tier (`GET /api/me/tier`).
-- Builds on [CHAT-CREATOR-TIERS](CHAT-CREATOR-TIERS-creator-tiers.md) ([O25](decisions.md#o25-invite-only-uploads-with-admin-assigned-creator-tiers)): tiers stay admin-assigned; a request only asks an admin to assign one.
-- Lines up with [AUN-SUBS](AUN-SUBS-subscriptions-plan.md): its out-of-the-box default is **Free** and its recommended launch option is "B: invite / admin grant only". This epic is that option, with a request form in front of it. When payments open, the same page gains a price and checkout per tier. Requests can stay for tiers that are not for sale.
+- Builds on [CHAT-CREATOR-TIERS](CHAT-CREATOR-TIERS-creator-tiers.md) ([O47](decisions.md#o47-uploads-are-open-to-every-account)): every account can create a channel and upload within its tier. Tiers stay admin-assigned; a request only asks an admin to assign a higher one.
+- Lines up with [AUN-SUBS](AUN-SUBS-subscriptions-plan.md): its out-of-the-box default is **Free** and its recommended launch option was "B: invite / admin grant only". This epic was built as that option, with a request form in front of it. Since 2026-12-23 Free can create a channel and upload ([O47](decisions.md#o47-uploads-are-open-to-every-account)), so a request is for a higher tier. When payments open, the same page gains a price and checkout per tier. Requests can stay for tiers that are not for sale.
 - Prices are never shown. A card offers **Request**, not Buy.
 - All background work runs through queues with retries and a dead-letter queue. A delivery that gives up flags the admin on the Errors page, with Retry ([O26](decisions.md#o26-always-async-with-admin-visible-errors)).
 - No new store: the requests live in the search D1, next to the tier assignments.
@@ -58,7 +58,7 @@ normal users may create pages.
 - **The default is only what new sign-ups get.** Admins pick it on Tiers ("Set as default": acts at once, with Undo, audited as `creator-tier:default`). Changing it affects only people who sign up afterwards; existing users keep their stored tier. It is stored in `default_tier_id` in `creator_tier_settings` (search migration `0065`).
 - **Free («مجاني») is the one minimum tier.** Member (#1415) was renamed Free (search migration `0065`), keeping the id `member` so existing assignments carry over.
   - Free is shipped, cannot be deleted, is not requestable (nobody requests the bottom tier) and is the default out of the box.
-  - It is seeded with today's no-tier rights: no uploads, no channels, no pages, 0 caption minutes. Every limit stays editable.
+  - The code seeds it with no uploads, no channels, no pages and 0 caption minutes. Every limit stays editable. In production Free can create a channel and upload since 2026-12-23, a setting on the Tiers page as reported by the owner ([O47](decisions.md#o47-uploads-are-open-to-every-account)).
   - The old "None" is gone (400 `invalid_default`); a stored `none` reads as Free.
 - **No "remove".** The tier picker only lists tiers; there is no "Use default tier" option and no assigned-vs-default filter. A request to remove a tier is refused (400 `tier_required`). A subscription that ends puts the user back on the current default.
 - **Delete is blocked** while a tier is in use. The server answers 409 with the count, and admin-web disables Delete, says why and links to the people or invites:

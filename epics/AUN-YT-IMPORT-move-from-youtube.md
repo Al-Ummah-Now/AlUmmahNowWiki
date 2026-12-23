@@ -83,7 +83,7 @@ When everything is done: a summary (imported, left out, failed), links to the ch
 
 ### Limits and tiers
 
-- Only creators who can upload (a creator tier; uploads stay invitation-only, [O25](decisions.md#o25-invite-only-uploads-with-admin-assigned-creator-tiers)) can import, into channels they can upload to.
+- Only creators who can upload (their creator tier decides, [O47](decisions.md#o47-uploads-are-open-to-every-account)) can import, into channels they can upload to.
 - Each tier has a new admin setting, **"YouTube imports count against upload limits"** (Creators → tier). On (the default): every imported video counts as one upload session against the tier's hourly and daily limits, like an upload. Off: imported videos skip those counters. A tier is still needed, and Unlimited stays unlimited either way.
 
 ### Google's rules we follow
@@ -165,7 +165,7 @@ Windows and Linux Studio have the same five steps as the web wizard ([AlUmmahNow
 - **AUN-YT-IMPORT (AUN-59): Done** — both audits agree: AlUmmahNow#1390 (merged): import API, jobs and settings; AlUmmahNow#1391 (merged): Studio import wizard; AlUmmahNow#1417 (merged): made-for-kids imports disable comments; AlUmmahNow#1390; AlUmmahNow#1391; AlUmmahNow#1381
 ## Decisions and constraints
 
-- [O25](decisions.md#o25-invite-only-uploads-with-admin-assigned-creator-tiers): uploads are invitation-only through creator tiers; imports follow the same gate.
+- [O47](decisions.md#o47-uploads-are-open-to-every-account): every account can upload within its creator tier; imports follow the same check.
 - [O26](decisions.md#o26-always-async-with-admin-visible-errors): every background step is queued with retry and a DLQ, failures reach the Errors page.
 - [O1](decisions.md#o1-cost-conscious-design): no idle cost.
 

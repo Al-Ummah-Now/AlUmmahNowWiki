@@ -6,8 +6,14 @@
 |---|---|
 | **ID** | `E21` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md), [AlUmmahNowApple](../repos/AlUmmahNowApple.md), [AlUmmahNowAndroid](../repos/AlUmmahNowAndroid.md), [AlUmmahNowCore](../repos/AlUmmahNowCore.md), [AlUmmahNowDesktop](../repos/AlUmmahNowDesktop.md) |
-| **Status** | **building**: owner decisions E21-D1 to E21-D9 are final (2026-11-23). Learning paths, ayah repeat, A–B loop, content filters and the verification application flow are out of scope. |
-| **Last updated** | 2026-11-23 |
+| **Status** | **building**: owner decisions E21-D1 to E21-D9 are final (2026-11-23). Learning paths, ayah repeat, A–B loop, content filters and the verification application flow are out of scope. Prayer times, Qibla, the Hijri date and Ramadan are built on the website and in production releases, **off by default**; the native apps are not built. |
+| **Last updated** | 2026-12-23 |
+
+> **Built on the website, 2026-12-20 and 2026-12-21** ([AlUmmahNow#2641](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2641), [AlUmmahNow#2644](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2644); production releases [`v2026.12.21.2`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.21.2) and [`v2026.12.21.4`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.21.4)): the prayer times page with the Qibla card and compass, the next prayer on Home, reminders while the site is open, the last hour before iftar, the Ramadan section, pausing a video at prayer time, and the Hijri date.
+>
+> - **Off by default, twice.** The admin switches `prayerTimes`, `qibla`, `hijriCalendar` and `ramadanMode` ship off, and each viewer also has to turn on the master switch in Settings (owner, 2026-12-20). Whether the admin switches are on in production is **Unverified**.
+> - **Our own API calculates the times** (owner, 2026-12-20). This replaces the AlAdhan proxy of E21-D1 and E21-D2; §3, §5.2, §10 and §11 describe that earlier plan. Hijri dates come from the Umm al-Qura calendar, and the viewer can shift them by up to 2 days.
+> - Every app follows one [contract](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/islamic-features/CONTRACT.md) in AlUmmahNow. The native apps have not built it yet.
 
 ## Goal
 
@@ -312,9 +318,13 @@ Prices are Cloudflare's published prices beyond the included amounts.
 
 ### E21-D1 — Prayer times
 
+> **Changed by the owner on 2026-12-20:** the times are calculated by our own API ([AlUmmahNow#2641](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2641)), not fetched from AlAdhan. The rest of the decision (only the city leaves the device, cached months, never invented times) stands.
+
 **Decided:** an online API through our anonymous, cached city proxy (§3). The device sends only city, month, method and Asr. The Worker calls AlAdhan first with the city's coordinates and caches per city and fixed month window. The provider is pluggable. An outage serves the cache or a clear error, never invented times. Includes the outbound cap, coalescing, backoff, circuit breaker, fixed windows, and the pre-launch written OK from AlAdhan. Resolves wiki [D7](decisions.md#d7-prayer-time-data).
 
 ### E21-D2 — Hijri date
+
+> **Changed on 2026-12-20:** the date comes from our own API's Umm al-Qura calendar, not from AlAdhan ([AlUmmahNow#2641](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2641)).
 
 **Decided:** from the same API and cache. The device only applies the viewer's ±1–2-day shift; no local Hijri computation on any platform. Credit the upstream Hijri source. Format from the numeric parts, with ٠–٩ in Arabic.
 
@@ -361,7 +371,9 @@ Prices are Cloudflare's published prices beyond the included amounts.
 - 2026-11-21: the admin verification endpoint and badge exist from [#367](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/367) and [#382](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/382).
 - 2026-11-23: QF short credit and `/credits` merged in [#1767](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1767) (`c6bb9e66ea6e17668cbc3b8cc87060237bde7f44`).
 - 2026-11-23: owner decisions E21-D1 to E21-D9 made final; scope cut as listed under Goal.
-- 2026-11-23: back-end PRs open: 21.0 [#1807](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1807), 21.4a [#1815](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1815), 21.6a [#1835](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1835), 21.8a [#1836](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1836), 21.1b [#1837](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1837), 21.1a [#1838](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1838), 21.2a [#1839](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1839), 21.6b [#1840](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1840).
+- 2026-11-23: back-end PRs, all merged and in production releases `v2026.11.24` and `v2026.11.24.2`: 21.0 [#1807](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1807), 21.4a [#1815](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1815), 21.6a [#1835](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1835), 21.8a [#1836](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1836), 21.1b [#1837](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1837), 21.1a [#1838](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1838), 21.2a [#1839](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1839), 21.6b [#1840](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1840).
+- 2026-12-20: website prayer times, Qibla, Hijri date and Ramadan [AlUmmahNow#2641](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2641), in `v2026.12.21.2`, switches off by default.
+- 2026-12-21: Qibla compass, reminders and the last hour before iftar [AlUmmahNow#2644](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2644), in `v2026.12.21.4`, same switches.
 
 ## Sources
 

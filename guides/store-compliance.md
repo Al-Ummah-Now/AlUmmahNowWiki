@@ -14,7 +14,7 @@ This page tracks what the App Store and Google Play require of our apps, and whe
 | Viewer for Mac | Mac App Store | `net.alummahnow.viewer.mac` |
 | Viewer TV | App Store (tvOS) | `net.alummahnow.viewer.tv` |
 | Studio (iPhone, iPad) | App Store | `net.alummahnow.studio` |
-| Studio for Mac | Developer ID, outside the store | `net.alummahnow.studio.mac` |
+| Studio for Mac | Mac App Store (since 2026-12-23) | `net.alummahnow.studio.mac` |
 | Admin (iOS, Mac, Android) | Internal testing only | `net.alummahnow.admin`, `.admin.mac` |
 | Viewer (Android) | Google Play | `net.alummahnow.app` |
 | TV (Android TV, Fire TV) | Play, Amazon | `net.alummahnow.tv` |

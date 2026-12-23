@@ -49,13 +49,13 @@ The many other Markdown files at the repo root are point-in-time reports from 20
 
 No individual owners are named.
 
-## Current state (2026-12-02)
+## Current state (2026-12-23)
 
-The default branch contains the .NET import tools, visual importer and associated tests. The GitHub release provides packaged staff tools.
+The default branch contains the staff import app for Windows, macOS and Linux, the folder scanner and their tests. Tools for Windows has twelve desktop widgets with staff numbers. The Windows and macOS packages are unsigned.
 
-Default branch CI rollup on [`master`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master) was **success** at the time of this snapshot.
+Default branch CI on [`master`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master): **success** at the time of this snapshot.
 
-Latest [GitHub release entry](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.11.30.7) is `v2026.11.30.7`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.12.23.2) is `v2026.12.23.2`.
 
 ## Snapshot from 2026-11-12
 
