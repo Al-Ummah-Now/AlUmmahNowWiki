@@ -13,7 +13,8 @@ see_also: [term.colours, term.runNow, errors.page]
 | Keys | What they do |
 |---|---|
 | `⌘K` (Mac) or `Ctrl K` | Opens or closes search: the admin's pages, people, channels, videos and more, and this guide under **Admin guide**. |
-| `Esc` | Closes the search, a help tooltip, the side menu on a phone or the account menu. |
+| `F1`, or `⌘/` (Mac) or `Ctrl /` | Opens or closes **Help for this page**: this guide's article about the page you are on, in a panel beside it. |
+| `Esc` | Closes the search, the help panel, a help tooltip, the side menu on a phone or the account menu. |
 | `u` | Undoes the last change while its **Undo** button still shows. |
 
 ## In search {#search}
