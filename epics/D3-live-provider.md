@@ -34,7 +34,7 @@ The earlier recommendation was "follows D2", then the self-hosted option. On 202
 - **Every release proves a real stream on stage** before production: ffmpeg pushes video, a viewer watches it live, the stream ends and the recording plays. In `v2026.12.23.4` it passed on its second try.
 - **Creator tiers** ([#1373](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1373)) and the **viewer count** ([#1387](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1387)) are in production since `v2026.11.15`.
 - **Going live from the Studio apps** uses the self-hosted path: a stream Bunny was given moves there when an app asks for HTTPS HLS and nothing has been sent yet ([#2692](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2692), `v2026.12.22`). See [E18](E18-studio-mobile.md) and [E19](E19-studio-desktop.md).
-- **Still open:** Bunny's preview access ([#874](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/874)) and plain RTMP or SRT for the self-hosted provider ([#875](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/875)).
+- **Still open:** Bunny's preview access ([#874](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/874)) and the server for [RTMP](#rtmp-for-self-hosted-streams-2026-12-24) ([#875](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/875)).
 - **Unverified:** whether a creator's stream has played in production. Until that is known, the feature registry keeps `live-streams` as `rolling`.
 
 ## History: production status on 2026-11-14
@@ -48,8 +48,8 @@ Production also could not take a stream then:
 - **Bunny Stream Live**: the live API returns 403 for the production library (400189) until Bunny grants closed-preview access. This is an **owner/vendor step** ([#874](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/874)). Meanwhile the router sends every stream to self-hosted, which works on its own.
 - **Self-hosted host**: the production worker declared no `live.alummahnow.net` route, and no release step attached one. [#1367](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1367) makes the release attach `live.alummahnow.net` (and `live.stage.alummahnow.net`) to api-videos when it is missing. It also adds a release smoke check that the live edge answers `/time`. It reached production in `v2026.11.14.6`.
 - **Ingest protocol**: the self-hosted edge takes **HTTPS HLS push**: ffmpeg directly, or OBS through *Custom Output (FFmpeg) → Output to URL* with `method=PUT`. Studio's help text explains this.
-  - Plain RTMP/SRT (OBS's default) cannot be built self-serve on Cloudflare. Inbound TCP to a Worker or Container needs **Spectrum** in front of a Worker's `connect()` (Enterprise or beta), so it is a vendor step like Bunny ([#875](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/875)).
-  - Idle cost stays at zero: the edge is the api-videos Worker plus R2, with no always-on server.
+  - Cloudflare takes no RTMP (OBS's default) without **Spectrum** (Enterprise or beta), so a small relay of our own takes it: see [RTMP](#rtmp-for-self-hosted-streams-2026-12-24).
+  - The edge itself costs nothing when idle: it is the api-videos Worker plus R2. The relay is one small server.
 
 **Proven end to end on QA.** [#1372](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1372) adds `apps/web/e2e/release/live-stream.player.spec.ts`:
 
@@ -74,6 +74,19 @@ QA run 43655762702: live in about 4 s, VOD with 22 segments. The old `live-go-li
 - A viewer counts while beating (75 s time to live, for background tabs) and is counted out at once on `pagehide`.
 - Abuse is bounded by a 60-beats-a-minute edge limit per IP and 50 counted viewers per network.
 - The count shows on `/live/{id}` ("Watching now: N") and on Studio's Go live page.
+
+## RTMP for self-hosted streams (2026-12-24)
+
+**Built, waiting for its server** ([#875](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/875), [AlUmmahNow#2755](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2755)). On 2026-12-24 the owner approved a small Hetzner server for it.
+
+- **What a creator does:** OBS → Settings → Stream → Custom, paste the server and key from Studio's Go live page, Start Streaming.
+- **How it works:** OBS → RTMPS → relay (`services/rtmp-relay`, a small Go program) → 2-second HLS pieces, not re-encoded → HTTPS PUT to the live edge → R2 → viewers through Cloudflare. The relay serves no viewers, stores no video and holds no platform secret; the edge checks every stream key before OBS is accepted.
+- **Only the encrypted address** (`rtmps://`) is offered. Plain RTMP would send the stream key in clear.
+- **Reconnects:** the stream goes on and the recording has every part, also when the picture size changed in between.
+- **On and off:** `LIVE_RTMP_URL` in api-videos. Unset (today, everywhere): Studio shows the HTTPS settings as before and RTMP appears nowhere. Apps ask for `?protocol=https-hls` and are not affected.
+- **Watching it:** a check every minute opens an item on the admin Errors page after three failures.
+- **Set-up, update, rollback and what to do when it fails:** [`services/rtmp-relay/README.md`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/services/rtmp-relay/README.md).
+- SRT is not offered.
 
 ## Blocks
 

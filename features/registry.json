@@ -200,9 +200,10 @@
         "AlUmmahNow#1367",
         "AlUmmahNow#1372",
         "AlUmmahNow#1373",
-        "AlUmmahNow#1387"
+        "AlUmmahNow#1387",
+        "AlUmmahNow#2755"
       ],
-      "note": "In production releases since v2026.11.12.9; the self-hosted live host is attached since v2026.11.14.6 (AlUmmahNow#1367) and every release proves a real stream on stage. Not yet confirmed: a creator's stream in production. Bunny Stream Live needs preview access (owner step, AlUmmahNow#874). Self-hosted ingest is HTTPS HLS push (ffmpeg, or OBS Custom Output); plain RTMP/SRT needs Cloudflare Spectrum (vendor step, AlUmmahNow#875). Works end to end on QA with real video (release E2E AlUmmahNow#1372). Creator tiers decide who may go live and for how long (AlUmmahNow#1373). Viewers see how many people are watching (AlUmmahNow#1387)."
+      "note": "In production releases since v2026.11.12.9; the self-hosted live host is attached since v2026.11.14.6 (AlUmmahNow#1367) and every release proves a real stream on stage. Not yet confirmed: a creator's stream in production. Bunny Stream Live needs preview access (owner step, AlUmmahNow#874). Self-hosted ingest is HTTPS HLS push (ffmpeg, or OBS Custom Output); RTMP from OBS goes through our own relay (AlUmmahNow#2755): built, hidden until its Hetzner server exists and LIVE_RTMP_URL is set (AlUmmahNow#875). Works end to end on QA with real video (release E2E AlUmmahNow#1372). Creator tiers decide who may go live and for how long (AlUmmahNow#1373). Viewers see how many people are watching (AlUmmahNow#1387)."
     },
     {
       "id": "live-in-apps",
