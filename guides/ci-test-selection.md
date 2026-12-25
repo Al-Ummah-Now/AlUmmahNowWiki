@@ -9,7 +9,7 @@ How the videos monorepo decides which E2E suites a pull request needs, and how t
 - A PR's changed files are mapped onto a **dependency graph**. The suites the changes can reach are **selected**.
 - A shared-package change reaches every app that uses the package, so those apps' suites still run.
 - **Pushes to `main`, the nightly run, releases and hand-started runs always run everything.**
-- **Today it runs in shadow mode.** Every suite still runs. The selector only reports what it *would* run and skip, and the gate records every job it would have skipped that failed (a "miss"). Selection becomes real only after the owner has reviewed the shadow data.
+- **Since 2026-12-02 it is enforced on pull requests** (`SELECT_MODE: enforce` in `local-e2e.yml`): suites the change cannot reach are skipped. Before that it ran in shadow mode: every suite ran, and the gate recorded each failed job it would have skipped (a "miss"). If the selector itself fails, every suite runs.
 
 ## How a selection is made
 
@@ -70,16 +70,16 @@ These changes skip E2E entirely: unit tests and type-check run on every PR in `d
 
 **Known limit:** inside `apps/web`, the `web:player` sub-node is the same path list as Player E2E's `paths:` filter (resume storage and `next.config.ts` added in [#1697](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1697)); Player E2E also runs on every push to `main` and in every release, whatever changed. A web file outside that list does not select Player E2E even if the player imports it, which is no change from before.
 
-## Shadow rollout
+## Rollout
 
 | Phase | What changes | Exit |
 |---|---|---|
-| **0 · Shadow** (now) | The `Test selection` job writes "would run / would skip" to the run summary, plus the `test-selection` artifact. The `CI gate` job writes `selection-audit` (job, selected, result, miss). Every suite still runs. | 2 weeks and at least 40 PRs with zero real misses |
-| 1 · Enforce suites | Suites wait for `select` and skip when not selected. Player E2E moves into Local E2E (a `paths:`-filtered workflow stays Pending as a required check). `CI gate` becomes a required check. | 4 weeks without a main or nightly break that a PR run skipped |
+| 0 · Shadow (until 2026-12-02) | The `Test selection` job writes "would run / would skip" to the run summary, plus the `test-selection` artifact. The `CI gate` job writes `selection-audit` (job, selected, result, miss). Every suite still runs. | 2 weeks and at least 40 PRs with zero real misses |
+| **1 · Enforce suites** (now) | Suites wait for `select` and skip when not selected. Player E2E moves into Local E2E (a `paths:`-filtered workflow stays Pending as a required check). `CI gate` becomes a required check. | 4 weeks without a main or nightly break that a PR run skipped |
 | 2 · Spec level | Placement rows get an `apps` field, so the admin and release suites run only the matching spec files | No per-spec misses |
 | 3 · Optional | `turbo run test type-check --affected` once workspace deps are complete | — |
 
-Phases 1 to 3 need the owner's go-ahead after the shadow data.
+Phases 2 and 3 are not built. The table is the plan as written; Player E2E still has its own workflow.
 
 ### Reading the shadow data
 

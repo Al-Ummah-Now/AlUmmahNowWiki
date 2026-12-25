@@ -19,7 +19,6 @@ How end-to-end tests run across the videos monorepo, and the rules every spec fo
 | **Stage E2E** | `release.yml` → [`release-e2e.yml`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/.github/workflows/release-e2e.yml) | Every release; by hand on QA or stage | Stage, deployed specs only | Production |
 | **Legacy E2E suite** | [`e2e-tests.yml`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/.github/workflows/e2e-tests.yml) | Once after each release tag's Release run (`workflow_run`), and by hand | QA, web specs not yet moved to the local stack | Nothing; a run of its own, so it never turns the release red ([#1054](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1054), [#1190](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1190)) |
 | **Flake hunt** | [`release-e2e-nightly.yml`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/.github/workflows/release-e2e-nightly.yml) | By hand only | QA, release suite 3× with no retries | Nothing; keeps one `e2e-flaky-nightly` issue |
-| **Admin E2E (QA)** | [`admin-e2e.yml`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/.github/workflows/admin-e2e.yml) | By hand only | QA | Nothing; the admin suite's gate is now Local E2E |
 | **Player E2E** | [`player-e2e.yml`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/.github/workflows/player-e2e.yml) | Every push to `main`; every release; PRs that touch the player, resume storage, the lockfile, `apps/web/package.json` or `next.config.ts` | Local `next dev` with a harness page and HLS fixtures | Those PRs, and production in every release ([#1697](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1697)) |
 | **Theme visibility** | [`theme-visibility.yml`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/.github/workflows/theme-visibility.yml) | PRs that touch web or themes | Local `next dev`, mocked API, every theme × light/dark × en/ar | Those PRs |
 
@@ -29,7 +28,7 @@ The legacy QA suite runs once after each release tag, only for the web specs sti
 
 The `skip-qa-e2e` label ([#928](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/928)) no longer does anything: no suite runs against QA on a pull request ([#1190](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1190)).
 
-Which of these suites a pull request needs is worked out from the repo's dependency graph: see [CI test selection](ci-test-selection.md). It runs in shadow mode for now, so every suite still runs.
+Which of these suites a pull request needs is worked out from the repo's dependency graph: see [CI test selection](ci-test-selection.md). Since 2026-12-02 a pull request skips the suites its change cannot reach; pushes to `main`, the nightly run and releases still run everything.
 
 ## The local stack
 
