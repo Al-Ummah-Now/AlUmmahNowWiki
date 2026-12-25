@@ -77,14 +77,15 @@ QA run 43655762702: live in about 4 s, VOD with 22 segments. The old `live-go-li
 
 ## RTMP for self-hosted streams (2026-12-24)
 
-**Built, waiting for its server** ([#875](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/875), [AlUmmahNow#2755](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2755)). On 2026-12-24 the owner approved a small Hetzner server for it.
+**Works on QA with OBS and ffmpeg, moving to production** ([#875](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/875), [AlUmmahNow#2755](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2755)). On 2026-12-24 the owner approved a small Hetzner server for it. One server serves one environment, never two.
 
 - **What a creator does:** OBS → Settings → Stream → Custom, paste the server and key from Studio's Go live page, Start Streaming.
 - **How it works:** OBS → RTMPS → relay (`services/rtmp-relay`, a small Go program) → 2-second HLS pieces, not re-encoded → HTTPS PUT to the live edge → R2 → viewers through Cloudflare. The relay serves no viewers, stores no video and holds no platform secret; the edge checks every stream key before OBS is accepted.
 - **Only the encrypted address** (`rtmps://`) is offered. Plain RTMP would send the stream key in clear.
 - **Reconnects:** the stream goes on and the recording has every part, also when the picture size changed in between.
-- **On and off:** `LIVE_RTMP_URL` in api-videos. Unset (today, everywhere): Studio shows the HTTPS settings as before and RTMP appears nowhere. Apps ask for `?protocol=https-hls` and are not affected.
+- **On and off:** `LIVE_RTMP_URL` in api-videos. Unset: Studio shows the HTTPS settings as before and RTMP appears nowhere. Apps ask for `?protocol=https-hls` and are not affected.
 - **Watching it:** a check every minute opens an item on the admin Errors page after three failures.
+- **Updates run from CI** ([AlUmmahNow#2798](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2798)), on the owner's request of 2026-12-24, so that nobody signs in to the server for them. A release that changed the relay puts it on the server; Actions → "RTMP relay: deploy" does it by hand, and also rolls back and moves the server between QA and production. It does not cut off a live stream unless told to, and goes back by itself when the new relay does not work. CI's key can start one fixed deploy program and nothing else; changing that program still needs a sign-in as root.
 - **Set-up, update, rollback and what to do when it fails:** [`services/rtmp-relay/README.md`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/services/rtmp-relay/README.md).
 - SRT is not offered.
 
