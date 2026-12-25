@@ -2440,7 +2440,7 @@
         "AlUmmahNowApple#259",
         "AlUmmahNowAndroid#202"
       ],
-      "note": "No channel in production is known to have a second person on its team yet. Roles, invitations, the team Activity log and team notifications are in the web release. Windows and Linux Studio have the same team page, as Settings → Permissions (AlUmmahNowDesktop#165). The page and channel invitations for iPhone, iPad, Mac and Android Studio are in review (AlUmmahNowApple#259, AlUmmahNowAndroid#202)."
+      "note": "No channel in production is known to have a second person on its team yet. Roles, invitations, the team Activity log and team notifications are in the web release. Windows and Linux Studio have the same team page, as Settings → Permissions (AlUmmahNowDesktop#165). The page and channel invitations for iPhone, iPad, Mac and Android Studio are merged and wait for the next app releases (AlUmmahNowApple#259, AlUmmahNowAndroid#202)."
     },
     {
       "id": "studio-desktop-local-encoding",
