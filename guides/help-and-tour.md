@@ -40,6 +40,10 @@ Every playlist is public (listed and searchable), unlisted (link only: never in 
 
 The Subscriptions feed, the manage page and the side menu are per account: each channel is listed once. **Unsubscribe** on the manage page removes every subscription the account has to that channel. The new-video bell is also per account.
 
+## Going live
+
+**Uploading and Studio → Go live with OBS** gives the same numbered steps as Studio's Go live page: four when the server URL starts with rtmps, three when it starts with https. It appears only for readers who have live streaming. The steps in both languages: [Going live with OBS](../epics/D3-live-provider.md#going-live-with-obs-the-steps).
+
 ## Social network names
 
 Help search and the Social topic use the anonymous list of networks that a creator can connect. The web worker reuses a successful list for the time left in the API’s five-minute freshness window. A settings change can take that long to appear. A failed read leaves the network names out and the next request can retry.
