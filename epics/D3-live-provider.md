@@ -47,7 +47,7 @@ Production also could not take a stream then:
 
 - **Bunny Stream Live**: the live API returns 403 for the production library (400189) until Bunny grants closed-preview access. This is an **owner/vendor step** ([#874](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/874)). Meanwhile the router sends every stream to self-hosted, which works on its own.
 - **Self-hosted host**: the production worker declared no `live.alummahnow.net` route, and no release step attached one. [#1367](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1367) makes the release attach `live.alummahnow.net` (and `live.stage.alummahnow.net`) to api-videos when it is missing. It also adds a release smoke check that the live edge answers `/time`. It reached production in `v2026.11.14.6`.
-- **Ingest protocol**: the self-hosted edge takes **HTTPS HLS push**: ffmpeg directly, or OBS through *Custom Output (FFmpeg) → Output to URL* with `method=PUT`. Studio's help text explains this.
+- **Ingest protocol**: the self-hosted edge takes **HTTPS HLS push**: ffmpeg directly, or OBS through *Custom Output (FFmpeg) → Output to URL* with `method=PUT`. Studio's Go live page and Help give the steps: see [Going live with OBS](#going-live-with-obs-the-steps).
   - Cloudflare takes no RTMP (OBS's default) without **Spectrum** (Enterprise or beta), so a small relay of our own takes it: see [RTMP](#rtmp-for-self-hosted-streams-2026-12-24).
   - The edge itself costs nothing when idle: it is the api-videos Worker plus R2. The relay is one small server.
 
@@ -79,7 +79,7 @@ QA run 43655762702: live in about 4 s, VOD with 22 segments. The old `live-go-li
 
 **Works on QA with OBS and ffmpeg, moving to production** ([#875](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/875), [AlUmmahNow#2755](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2755)). On 2026-12-24 the owner approved a small Hetzner server for it. One server serves one environment, never two.
 
-- **What a creator does:** OBS → Settings → Stream → Custom, paste the server and key from Studio's Go live page, Start Streaming.
+- **What a creator does:** the four RTMP steps in [Going live with OBS](#going-live-with-obs-the-steps).
 - **How it works:** OBS → RTMPS → relay (`services/rtmp-relay`, a small Go program) → 2-second HLS pieces, not re-encoded → HTTPS PUT to the live edge → R2 → viewers through Cloudflare. The relay serves no viewers, stores no video and holds no platform secret; the edge checks every stream key before OBS is accepted.
 - **Only the encrypted address** (`rtmps://`) is offered. Plain RTMP would send the stream key in clear.
 - **Reconnects:** the stream goes on and the recording has every part, also when the picture size changed in between.
@@ -88,6 +88,46 @@ QA run 43655762702: live in about 4 s, VOD with 22 segments. The old `live-go-li
 - **Updates run from CI** ([AlUmmahNow#2798](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2798)), on the owner's request of 2026-12-24, so that nobody signs in to the server for them. A release that changed the relay puts it on the server; Actions → "RTMP relay: deploy" does it by hand, and also rolls back and moves the server between QA and production. It does not cut off a live stream unless told to, and goes back by itself when the new relay does not work. CI's key can start one fixed deploy program and nothing else; changing that program still needs a sign-in as root.
 - **Set-up, update, rollback and what to do when it fails:** [`services/rtmp-relay/README.md`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/services/rtmp-relay/README.md).
 - SRT is not offered.
+
+## Going live with OBS: the steps
+
+Studio's Go live page numbers these steps ([AlUmmahNow#2783](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2783)), and the site's Help repeats them under **Uploading and Studio → Go live with OBS**. The page shows only the steps for the address the stream has. The words are in `packages/shared-types/src/i18n-studio.ts` (`live.goLive.steps`). Change this section, Help and the page together.
+
+### The server URL starts with `rtmps://`
+
+1. In OBS, open Settings, then Stream. Choose the service “Custom”, then paste the server URL and the stream key.
+2. In OBS, open Settings, then Output. Set “Output Mode” to “Advanced” and “Keyframe Interval” to 2 s, so viewers see your stream sooner.
+3. On the stream's page in Studio, press **Go live**.
+4. In OBS, press Start Streaming.
+
+### The server URL starts with `https://`
+
+1. In OBS, open Settings, then Output. Choose the output mode “Advanced” and open the Recording tab. Fill it in with the values under “OBS recording settings” on the stream's page.
+2. On the stream's page in Studio, press **Go live**.
+3. In OBS, press Start Recording. That sends your stream to the site. Don't press Start Streaming.
+
+Keep the stream key private: anyone with it can stream to the channel.
+
+### In Arabic
+
+<div dir="rtl">
+
+**إذا كان عنوان الخادم يبدأ بـ rtmps:**
+
+1. في OBS افتح «الإعدادات» (Settings) ثم «البث» (Stream). اختر الخدمة «مخصّص» (Custom)، ثم الصق عنوان الخادم ومفتاح البث.
+2. في OBS افتح «الإعدادات» (Settings) ثم «المخرجات» (Output). اجعل «وضع المخرجات» (Output Mode) «متقدم» (Advanced)، و«الفاصل بين الإطارات الرئيسية» (Keyframe Interval) ثانيتين، ليصل بثك إلى المشاهدين أسرع.
+3. في صفحة البث في الاستوديو اضغط **ابدأ البث**.
+4. في OBS اضغط «بدء البث» (Start Streaming).
+
+**إذا كان عنوان الخادم يبدأ بـ https:**
+
+1. في OBS افتح «الإعدادات» (Settings) ثم «المخرجات» (Output). اختر وضع المخرجات «متقدم» (Advanced) وافتح تبويب «التسجيل» (Recording)، ثم املأه بالقيم التي تحت «إعدادات التسجيل في OBS» في صفحة البث.
+2. في صفحة البث في الاستوديو اضغط **ابدأ البث**.
+3. في OBS اضغط «بدء التسجيل» (Start Recording)، فهو الذي يرسل بثك إلى الموقع. لا تضغط «بدء البث» (Start Streaming).
+
+احفظ مفتاح البث سرًّا: من يملكه يستطيع البث إلى قناتك.
+
+</div>
 
 ## Blocks
 
