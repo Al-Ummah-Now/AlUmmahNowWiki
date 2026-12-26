@@ -119,7 +119,8 @@ While the check only recorded, it would have held most videos. What changed (bui
 - **Titles** follow the same rules in AI moderation and here, are asked once, and are one flag. Exams, competitions and a child's first name and age are ordinary. Copied work (S8) is never asked about a title.
 - **Child safety** is a question of its own. A yes, or no answer to it, goes to a person. No answer and no limit ever makes the check quieter about it.
 - **No answer** is its own result: held for a person, shown and counted apart, never as passed and never as a flag.
-- **Times** are those of the words themselves, not of the passage.
+- **Comments, posts and chat** get the same questions, with Llama Guard as one more hint. When a child may be meant and no age is stated, or the words are predatory or approve of abuse, the check does not clear it: a person decides.
+- **Times** are those of the words themselves, not of the passage. Measured on one synthetic English voice only; Arabic is not measured.
 - **People answer** right, wrong or missed, for one flag or for several videos at once. The same words or picture are not raised again after "wrong", and answered quotes help the second look. No model is trained.
 - **Limits** go up only when the answers and a fixed test set both allow it, an admin accepts it, and it can be taken back.
 - **The gate.** Before the check may hold videos, the current version must have checked at least 100 videos, with every one it would have held settled by a person and at most 2% of all videos held wrongly; at least 50 passed videos looked at, nothing severe missed and at most 5% missed otherwise; at most 5% without an answer; and the picture check must have been measured on photographs, which is not done yet, so the gate cannot be met today. An admin can go on without that after a confirmation, which is logged. Nothing turns holding on by itself, and a new version starts the count again.
