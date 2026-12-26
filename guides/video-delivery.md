@@ -111,6 +111,8 @@ Since ENCODE_LADDER v3 ([#2401](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/
 
 Older renditions (init + segments, sound in every rung, 480p) keep playing unchanged.
 
+**Size.** Every rung is encoded for constant quality up to its maximum rate, whatever the size of the source. The renditions of a strongly compressed video can together be several times its size. That is the owner's decision: best quality, no cap by source size ([TP-D6](../epics/decisions.md#tp-d6-renditions-are-not-capped-by-the-size-of-the-source)).
+
 ### Multipart uploads
 
 The transcoder (`apps/media/container/multipart.mjs`) sends a file above 1 GiB through the media Worker as an R2 multipart upload in 512 MiB parts, the last one shorter ([#2554](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2554)). The steps are create, one PUT per part, then complete. The Worker side is `apps/media/src/multipart.ts`.

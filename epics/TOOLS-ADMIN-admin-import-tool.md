@@ -241,6 +241,7 @@ None when idle: no messages in the queues; one hourly cron tick in api-videos fi
 - [O1](decisions.md#o1-cost-conscious-design): Cost-conscious design (decided)
 - [O47](decisions.md#o47-uploads-are-open-to-every-account): every account can upload within its creator tier; this admin path is for staff and audited
 - [O26](decisions.md#o26-always-async-with-admin-visible-errors): Always async, failures on the admin Errors page
+- [TP-D6](decisions.md#tp-d6-renditions-are-not-capped-by-the-size-of-the-source): Best quality: renditions are not capped by the size of the source, here or on the server
 - [SM-6](decisions.md#sm-6-register-a-business-for-meta): No Meta
 - UI is bilingual en/ar with RTL, light and dark.
 - Quran Foundation terms (2026-11-21): verse keys only in every store, text rendered live, no Quran Foundation access from the app ([above](#quran-foundation-terms-binding-2026-11-21)).

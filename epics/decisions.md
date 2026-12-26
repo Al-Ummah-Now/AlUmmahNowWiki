@@ -115,6 +115,7 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [TP-D3](decisions.md#tp-d3-keep-1080p-default-with-off-by-default-720p-lecture-resolution-limit) | Keep 1080p now; add an admin setting to limit lectures to 720p, off by default, for use only when R2 rendition storage passes ~10 TB | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-4`), [AUN-COST](AUN-COST-cost-monitoring.md), `apps/media` |
 | [TP-D4](decisions.md#tp-d4-remove-legacy-bunny-client-code-from-tools-now) | Remove the old Bunny client code from `AlUmmahNowTools` now (do not wait for TA-14) in a dedicated PR after auditing callers | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-5`, `TP-6`), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-14) |
 | [TP-D5](decisions.md#tp-d5-cross-platform-folder-watcher-without-localdb) | Cross-platform folder watcher (Windows, macOS, Linux, nothing extra to install); drop SQL Server LocalDB | **decided** | 2026-11-23 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-7`), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-14) |
+| [TP-D6](decisions.md#tp-d6-renditions-are-not-capped-by-the-size-of-the-source) | Best quality stays: no rendition is capped by the size of its source, on the server or in Tools | **decided** | 2026-12-26 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-4`), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-12) |
 | [AH-D1](decisions.md#ah-d1-laws-and-store-rules-in-the-help) | Laws and store rules in the admin help: stated as facts with the official source linked and a "not legal advice" footer | **decided** | 2026-12-03 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
 | [AH-D2](decisions.md#ah-d2-who-edits-the-help-text) | Who edits the admin help text: defaults in code; admins may override any entry from the admin. **Replaced on 2026-12-09 by [AH-D3](decisions.md#ah-d3-no-overrides-the-wiki-is-the-only-source)** | superseded | 2026-12-03 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
 | [AH-D3](decisions.md#ah-d3-no-overrides-the-wiki-is-the-only-source) | Admin help text comes only from the wiki's `help/` folder: no in-admin editing, no emergency override; a fix is a wiki PR | **decided** | 2026-12-09 | [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) |
@@ -1278,6 +1279,22 @@ The folder watcher must be cross-platform, working identically on Windows, macOS
 **Blocks / affects:** [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-7`), [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-14)
 
 **Sources:** Owner decision relayed via orchestrator, 2026-11-23; [Tools folder watcher research](../guides/tools-folder-watcher-research.md)
+
+### TP-D6: Renditions are not capped by the size of the source
+
+**Status:** decided · **Date:** 2026-12-26
+
+Keep the best quality. The encoding settings stay as they are, on the server and in Tools: CRF 23 up to each rung's maximum rate on the server, and the matching settings of each encoder in Tools. A rendition is not limited to a multiple of its source's size. **Do not propose this again.**
+
+The renditions of a video that is already strongly compressed can together be several times its size. This is expected and not a fault. The server's own encode does the same.
+
+**What was asked:** an import of 585 MB gave 3.4 GB of renditions (5.8×). Measured on 10-second test clips of about 834 kbps at 1080p, all three rungs together were 5.4 to 8.6 times the source with the server's settings, and 5.8 to 6.4 times with a Mac's hardware encoder. A cap of about 2× per rung on 720p and 1080p was offered. With one, the 1080p picture lost 0.001 to 0.031 SSIM on those clips. NVIDIA's encoder was not measured.
+
+The off-by-default 720p limit for lectures ([TP-D3](decisions.md#tp-d3-keep-1080p-default-with-off-by-default-720p-lecture-resolution-limit)) is a separate decision and stays.
+
+**Blocks / affects:** [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (TA-12), [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (`TP-4`), [Video delivery](../guides/video-delivery.md#rendition-layout), `apps/media`
+
+**Sources:** Owner decision relayed via orchestrator, 2026-12-26
 
 ---
 
