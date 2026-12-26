@@ -82,7 +82,7 @@ Not planned: Linux admin app, TV. admin-web stays the full tool and can also off
 ### Phase 1: video review
 
 1. **Sign-in and lock.** SSO with a staff passkey, role check, device unlock (Face ID, Touch ID, fingerprint, Windows Hello or device passcode) on open and after 5 minutes in the background.
-2. **Review queue.** Action needed / History, grouped by item, sorted by SLA deadline then risk, as in admin-web. Each row shows the time left, the reasons (NSFW, minor present, extremism, metadata) and the channel's trust level. Live autocomplete search over titles, channels and reasons; filters in a deep link.
+2. **Review queue.** Action needed / History, grouped by item, sorted by SLA deadline then risk, as in admin-web. Each row shows the time left, the reasons (NSFW, minor present, extremism, metadata) and the channel's trust level. Live autocomplete search: suggestions come from the titles, channels and reasons already loaded, results from the server by title and channel name (the newest 500 items of the tab). Filters in a deep link.
 3. **Claim.** Opening an item claims it so two reviewers never review the same video. The claim lasts 3 minutes and renews while the item is open. Others see "Being reviewed by Name".
 4. **Review screen.** Player, frame strip with flagged frames first, AI reasons and scores, transcript snippet, metadata and thumbnail, channel history. Everything NSFW is **blurred by default**.
 5. **Decide.** Approve, Reject with a reason (admin-managed list), Escalate to senior, Request changes. See [Undo](#offline-undo-and-conflicts-ad8-decided-changed).
