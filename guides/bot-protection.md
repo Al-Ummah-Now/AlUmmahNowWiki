@@ -25,7 +25,7 @@ Code and details live in the repos: AlUmmahNow `docs/features/bot-protection.md`
 | Action | Turnstile | Rate limit |
 | --- | --- | --- |
 | Create an account | always | per IP and per email (Auth) |
-| Forgot password / send or resend an email code | always | per IP and per email, 5 codes a minute per IP |
+| Forgot password / send or resend an email code | always | per IP and per email, 5 codes a minute per IP; sign-up codes also have a daily limit per email |
 | Sign in | from the 3rd failed attempt for that email in 15 minutes | per IP, per email, 10 failures per 15 minutes |
 | Contact us | always | per IP and per account (hourly and daily) |
 | Report a video, comment, channel or live stream | always | 10 a minute |
