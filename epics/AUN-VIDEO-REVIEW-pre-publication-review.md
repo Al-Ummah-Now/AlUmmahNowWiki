@@ -111,6 +111,20 @@ Owner: *"We need videos to be checked before they are available, for content iss
 - **Gap handling.** These cases go to a person and are never auto-rejected.
 - **Minors.** "Minor present" together with any sexual score holds the video and escalates it to the senior role. The CSAM hash scan (#397) remains a separate P0.
 
+### Two looks, answers and the gate (December 2026, AlUmmahNow #2806)
+
+While the check only recorded, it would have held most videos. What changed (build contract: `docs/specs/VIDEO-REVIEW.md` §4 and §10):
+
+- **Two looks.** What the first look marks holds nothing until a second one, which sees the picture on its own or the words with what is said around them, agrees. For text it has to quote the words. A picture counts from a last score of 0.2.
+- **Titles** follow the same rules in AI moderation and here, are asked once, and are one flag. Exams, competitions and a child's first name and age are ordinary. Copied work (S8) is never asked about a title.
+- **Child safety** is a question of its own. A yes, or no answer to it, goes to a person. No answer and no limit ever makes the check quieter about it.
+- **No answer** is its own result: held for a person, shown and counted apart, never as passed and never as a flag.
+- **Times** are those of the words themselves, not of the passage.
+- **People answer** right, wrong or missed, for one flag or for several videos at once. The same words or picture are not raised again after "wrong", and answered quotes help the second look. No model is trained.
+- **Limits** go up only when the answers and a fixed test set both allow it, an admin accepts it, and it can be taken back.
+- **The gate.** Before the check may hold videos, the current version must have checked at least 100 videos, with every one it would have held settled by a person and at most 2% of all videos held wrongly; at least 50 passed videos looked at, nothing severe missed and at most 5% missed otherwise; at most 5% without an answer. An admin can go on without that after a confirmation, which is logged. Nothing turns holding on by itself, and a new version starts the count again.
+- **Test sets** are made up and run by hand with the "Review eval" workflow. Two limits: the pictures are drawings, not photographs, and there are no sexual pictures, so they do not show how many of those are caught.
+
 **Routing.** Risk is the maximum of the severity-weighted scores, and each reason records its source and timestamp.
 - **In review:** any NSFW hit, high risk, a failed check, or a channel policy that requires a person.
 - **Approved:** risk below the auto-approve threshold.
@@ -201,7 +215,7 @@ Human review time is the larger cost: at 10% held and 5 minutes each, 500 upload
    - NSFW hits, and misses found by spot-checking auto-approved videos
    - p95 latency
    - cost per video
-3. Switch to `enforce_nsfw`.
+3. Switch to `enforce_nsfw`, once the gate above is met.
 4. Switch to `enforce`.
 
 Each step is an instant admin switch. Turning review off leaves held videos held. An admin "Release all" bulk action, with undo, releases them.
@@ -269,12 +283,14 @@ The native admin app is specified separately. The review API is built for a nati
 
 - **Switch:** admin → Moderation → Videos in review → Settings. Admins only, and every change is audited. The stored settings live in global_settings `video-review/settings.json`; every worker picks a change up within 30 seconds.
   - Modes: `off`, `shadow`, `enforce_nsfw`, `enforce`.
+  - The enforce modes ask for a confirmation while the answers do not yet show that the check is right often enough.
   - Also set there: the creator ETA, the daily budget, media retention and every threshold.
 - **Environments:** QA and stage never run review. `VIDEO_REVIEW_ALLOWED` is `"true"` only in production, and `check:config` pins it.
 - **Queue:**
   - Action needed, Checking (stalled checks), History, and Shadow mode (the rollout report).
   - Escalations (minors, extremism) go to senior reviewers only; an appeal is decided by a different reviewer.
   - Decisions can be undone for 10 minutes.
+  - Each flag can be answered right or wrong, in every tab, and half of the passed videos are marked for a person to look at.
   - NSFW media stays blurred until a reviewer presses Show, and every Show is audited.
 - **Alerts:** each reviewer turns on instant alerts in the queue. Each alert is an in-app and push `reviewNeeded` notice, plus a live admin event.
 - **Who reviews:**
