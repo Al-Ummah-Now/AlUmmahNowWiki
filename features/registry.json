@@ -2196,9 +2196,10 @@
         "sha": "5f192e568217c5d4abd9b1ea7c60e68c694b7685"
       },
       "prs": [
-        "AlUmmahNowAuth#442"
+        "AlUmmahNowAuth#442",
+        "AlUmmahNowAuth#653"
       ],
-      "note": "An invited account with no password or passkey gets Email me a sign-in link or Add a password on the sign-in page instead of a password field. Passkey failures say what went wrong, never count as Not now, and are audited (reason, browser, OS) in auth admin."
+      "note": "An email with no password gets Create an account, Email me a sign-in link or Add a password on the sign-in page instead of a password field. Passkey failures say what went wrong, never count as Not now, and are audited (reason, browser, OS) in auth admin."
     },
     {
       "id": "account-hub",

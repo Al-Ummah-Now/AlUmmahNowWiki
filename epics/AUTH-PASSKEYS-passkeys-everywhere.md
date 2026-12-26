@@ -164,10 +164,12 @@ New **Passkeys** section on `profile.auth.…`: each passkey with its name, "Syn
 
 An invited account whose passkey was skipped or failed has no password and no passkey. It is never asked for a password it doesn't have:
 
-- **Sign-in page.** Once the email is typed, the page asks `POST /sign-in/method` (same origin; PASSWORD_IP_LIMITER per IP, PASSWORD_EMAIL_LIMITER per email hash). For an email with no password, the password field steps aside for **Email me a sign-in link** and **Add a password**.
+- **Sign-in page.** Once the email is typed, the page asks `POST /sign-in/method` (same origin; PASSWORD_IP_LIMITER per IP, PASSWORD_EMAIL_LIMITER per email hash). For an email with no password, the password field steps aside for **Create an account**, **Email me a sign-in link** and **Add a password**. The words are the same for everyone who sees the page: "There’s no password for this email. Check it for typos, or choose what fits you." ([AlUmmahNowAuth#653](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/pull/653))
+  - **Create an account** is the normal register page with the email prefilled (`setup=new`).
   - The link (`POST /sign-in/link`, CSRF cookie, SEND_CODE_LIMITER per IP and per email hash) is the invite's single-use link, sent in its own short email. It signs the account in and shows the passkey card again.
   - **Add a password** is register with `setup=1`: own title, email prefilled, and the emailed code proves the inbox.
   - An unknown email gets the same options and the same "Check your inbox" page. The lookup and send run after the response. Whether an email has a password was already public through register's "email taken".
+- **An incomplete email** (AlUmmahNowAuth#653). Sign in, register and forgot password explain it at the email box in the page's language, not with the browser's bubble; the server answers the same without JavaScript.
 - **Invite passkey card.** After a failure or Skip it says: "No passkey yet. Next time, sign in with the link we email you, or add a password. You can add a passkey any time in Account → Passkeys." (also in Arabic). After two failures the second button reads **Continue without a passkey**.
 - **A failure is not a "no" (PK1).** Only a plain Not now / Skip with no failure starts the 30-day pause.
 - **Audit.** Each failure records `passkey.add_failed` with the reason (failed, cancelled, network, expired) and a coarse browser and OS from the User-Agent. Auth admin → user → Passkeys lists the last 10 under **Failed passkey attempts** (local time with zone, UTC on hover) and links to the audit log.
