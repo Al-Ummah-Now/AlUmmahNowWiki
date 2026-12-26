@@ -183,7 +183,7 @@ Quran Foundation's reply binds every story here (importer and site): captions, t
 
 | Step | Runs on | Server's part |
 |---|---|---|
-| Hash (SHA-256) and dedupe | Computer | Answers "already imported?" for the channel |
+| Hash (SHA-256) and dedupe | Computer | Answers "already imported?" for the channel. A file whose video was deleted counts as not imported, also while that video can still be restored: it becomes a new video, and restoring the old one leaves both |
 | Transcode to our ladder | Computer (ffmpeg, LGPL build; aun-core HLS packaging), settings read from the server | Verifies every rung against the source; encodes only on mismatch or when asked |
 | Transcribe (ar, en) | Computer (whisper.cpp in aun-core, GPU when present); Quran spans become verse keys before saving | Quran layer checks the keys on the uploaded transcript (no caption minutes); text rendered at play time |
 | Translate | Server (caption job) | Workers AI within the caption budget |
