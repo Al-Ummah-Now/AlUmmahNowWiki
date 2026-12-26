@@ -135,7 +135,11 @@ While the check only recorded, it would have held most videos. What changed (bui
 
 ## Human review queue (admin-web)
 
-**Videos in review** follows the same Action needed / History pattern as the other admin queues. Items are sorted by SLA deadline, then by risk. The review screen has:
+**Videos in review** follows the same Action needed / History pattern as the other admin queues. Items are sorted by SLA deadline, then by risk.
+
+**Search.** The queue's API finds items by title and channel name, in English and Arabic, in every tab, with the same folding as the site search. It looks at the newest 500 items of the tab and says so when there are more. Nothing is stored for it, so a renamed or erased item is right at once. The native Admin apps have the search field; the web page has none.
+
+The review screen has:
 - a player at 1–3× speed, with flagged-timestamp markers and a key to jump to the next one
 - a frame strip with flagged frames outlined
 - the transcript, with flagged spans highlighted, click-to-seek, RTL Arabic and Quran reference chips
