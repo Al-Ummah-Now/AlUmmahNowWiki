@@ -32,10 +32,10 @@ The [native viewer web parity matrix](native-viewer-web-parity.md) tracks the sh
 | 12.5 | Subscriptions feed |  |
 | 12.6 | Library | Merged (Android, in the next release): history (pause, remove, clear all), liked videos, Watch later, playlists and subscriptions in You, AlUmmahNowAndroid#111. See [Signed-in Android viewer](#signed-in-android-viewer). Merged (Apple, in the next release) — AlUmmahNowApple#158: history, Watch later, liked videos, playlists, subscriptions |
 | 12.7 | Search (Arabic diacritics-insensitive) | In Progress — both audits agree: AlUmmahNowCore#24 (merged): search suggestions, grouping, recent searches and Arabic normalisation; AlUmmahNowApple issue #15 and AlUmmahNowAndroid issue #6 (open): native search UI; AlUmmahNowCore#24; AlUmmahNowApple Packages/AUNCoreKit/Sources/AUNCoreKit/CoreSearchService.swift |
-| 12.8 | Channel page | Merged (Apple, in the next release) — AlUmmahNowApple#160: Videos and Posts tabs with Subscribe and bell |
+| 12.8 | Channel page | Merged (Apple, in the next release) — AlUmmahNowApple#160: Videos and Posts tabs with Subscribe and bell. In review (AlUmmahNowApple#297, AlUmmahNowAndroid#235): the channel page shows when the channel is live, see [Live on the channel page](#live-on-the-channel-page) |
 | 12.9 | Community posts | Merged (Android, in the next release): posts open in the app; like, vote in polls, comment and report, AlUmmahNowAndroid#117. Merged (Apple, in the next release) — AlUmmahNowApple#160: like, poll vote, comment, report, block |
 | 12.10 | Comments | Merged (Android, in the next release): read, write and reply; like; edit and delete your own; report; block, with Terms before the first post, AlUmmahNowAndroid#115. Merged (Apple, in the next release) — AlUmmahNowApple#160: write, reply, like, edit and delete own, report, block |
-| 12.11 | Profile & accounts (incl. deletion 9.7) | Merged (Apple, in the next release) — AlUmmahNowApple#157: viewer sign-in, account sheet, sign-out and deletion. Merged (Android, in the next release): native PKCE sign-in with the shared account session, the account sheet (Edit profile, Privacy & data, Sign out, Delete account), AlUmmahNowAndroid#109 and #120. Earlier audit: In Progress — split one step: partially built, acceptance not fully met: Kimi: Android AppContainer.kt:13-16 installs GuestOnlyAuthBridge and Apple viewer has no account UI; Core/Desktop auth does not complete the mobile story.; GLM: aun-auth (Core#14) is built and used by mobile Studio, but neither mobile viewer signs in and #433 (deletion orchestration) is open. |
+| 12.11 | Profile & accounts (incl. deletion 9.7) | In review (AlUmmahNowApple#297, AlUmmahNowAndroid#235): **Your channels** in the account sheet, see [Live on the channel page](#live-on-the-channel-page). Merged (Apple, in the next release) — AlUmmahNowApple#157: viewer sign-in, account sheet, sign-out and deletion. Merged (Android, in the next release): native PKCE sign-in with the shared account session, the account sheet (Edit profile, Privacy & data, Sign out, Delete account), AlUmmahNowAndroid#109 and #120. Earlier audit: In Progress — split one step: partially built, acceptance not fully met: Kimi: Android AppContainer.kt:13-16 installs GuestOnlyAuthBridge and Apple viewer has no account UI; Core/Desktop auth does not complete the mobile story.; GLM: aun-auth (Core#14) is built and used by mobile Studio, but neither mobile viewer signs in and #433 (deletion orchestration) is open. |
 | 12.12 | Tablet & foldable layouts | Done — both cross-checks agree: Android WatchScreen.kt:157-177 implements expanded-width two-pane watch and Apple#4 supplies the iPadOS viewer.; Android#4: "Two-pane layout on expanded widths (tablets, unfolded foldables)" with a phone+tablet en/ar screenshot matrix; Apple#4 covers iOS+iPadOS. |
 | 12.13 | Widgets & shortcuts |  |
 | 12.14 | Deep links | In Progress — both cross-checks agree: Apple AppLink.swift and ViewerRootIOS.swift route video links, but ViewerBootstrap.swift:15-22 says playlists/posts/channels have no screen and Android routing is absent.; AASA + assetlinks.json verification shipped (#411 closed), but in-app deep-link routing is open (Apple#6). |
@@ -96,6 +96,18 @@ Store answers:
 - The same opt-in crash logs and diagnostics are declared for TV, Studio and Admin too, so TV now answers Yes to collecting data (#120, closing [AlUmmahNowAndroid#119](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/issues/119)).
 
 The Apple viewer signs in (merged); see [Apple viewer: signed in](#apple-viewer-signed-in-2026-12-15).
+
+## Live on the channel page
+
+In review for iPhone, iPad, Mac and Apple TV (AlUmmahNowApple#297), Android phones, tablets and TV (AlUmmahNowAndroid#235), and [Windows and Linux](E16-desktop-viewer.md) (AlUmmahNowDesktop#307).
+
+- **Live-now card.** While a channel is live, its page shows the live stream above the tabs, signed in or not. The card opens the app's live player. When a section on the channel's Home tab already shows the same live stream, the card is left out.
+- **Live tab.** Live now, then upcoming (soonest first), then past live streams that have a recording. The tab is there only when it has something to show. Cancelled streams, and scheduled ones more than six hours past their time, are left out.
+- **Staying current.** The app reads the live state when the page opens, on pull to refresh or F5, on return to the app, and once a minute while the page is on screen. The one-minute read asks only for streams on air.
+- **When the read fails.** Videos and posts stay as they are. The Live tab shows the usual error with Retry. When live streams are switched off, nothing live is shown.
+- **One source.** Every app reads `GET /api/live-streams?channelId=…&status=live|scheduled|ended`, for both the card and the tab.
+- **Home sections.** Live streams in a section show the picture, title and a live badge or start time, and open the live stream. Community posts in a section open the post.
+- **Your channels.** The account sheet or menu lists **Your channels** (قنواتك) and then **Channels you manage** (القنوات التي تديرها), as on the website. Choosing one opens its page in the app. It does not change **Acting as**. Android TV has the same list; Apple TV has no sign-in. An account with no channels does not see the groups.
 
 ## Apple viewer: signed in (2026-12-15)
 

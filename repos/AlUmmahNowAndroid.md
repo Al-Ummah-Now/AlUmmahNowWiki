@@ -16,6 +16,8 @@ This menu is the only place to choose an identity. Comments, replies, posts, sub
 
 The viewer remembers the channel per signed-in account. If the channel disappears from the account’s accessible channels, the viewer returns to the personal identity. While acting as a channel that can manage posts, **Studio** in the account menu opens the channel’s posts, where you can create a text post and edit or delete your posts; otherwise it opens Studio on the website.
 
+Below **Acting as**, **Your channels** (**قنواتك**) lists the channels you own and **Channels you manage** (**القنوات التي تديرها**) lists the ones you have a role on. Choosing a channel there opens its page in the app and does not change who you act as. On Android TV the same list is on the account screen. The groups are hidden when there is nothing to list.
+
 ## Tech stack
 
 Kotlin, Jetpack Compose, Media3, Gradle convention plugins, JDK 21. ktlint, detekt, Robolectric and Roborazzi screenshot tests.
