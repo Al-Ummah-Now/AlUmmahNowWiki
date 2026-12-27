@@ -52,6 +52,10 @@ How the player behaves on the watch page, after the owner's reports of 2026-11-1
   - "Autoplay" / «التشغيل التلقائي» sits beside it on players 760px wide or wider.
   - A themed tooltip "Autoplay is on/off" shows on hover and keyboard focus.
 
+## Caption font (2026-12-27)
+
+Caption style has a font choice when the video has Arabic captions: the usual font, or "With vowel marks (tashkeel)" / «بالتشكيل» ([AlUmmahNow#2861](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2861)). The watch, embed and Shorts players and Studio's subtitle preview follow it. The rules, above all for Quran text, are in [the captions epic](AUN-CAPTIONS-transcription-translation.md#a-font-that-adds-vowel-marks-2026-12-27).
+
 ## Decode recovery (2026-12-17)
 
 On the watch and Shorts pages, a decode error reloads the same source once from one second past the failure before the normal provider fallback and error reporting apply ([AlUmmahNow#2607](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2607)).

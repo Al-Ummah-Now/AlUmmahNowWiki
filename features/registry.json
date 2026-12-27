@@ -862,6 +862,26 @@
       "note": "In review. A video holds the creator's captions and the automatic ones per language, each labelled by origin in the player and Studio. The creator's track wins wherever one is picked. A Tools import is added beside an automatic track; when it differs from the creator's own captions it waits in Studio for them to choose. The Android player lists both with AlUmmahNowAndroid#104. Follow-up: Desktop Studio deletes and sets the default by language only."
     },
     {
+      "id": "caption-vowel-marks-font",
+      "name": {
+        "en": "A caption font that adds vowel marks to Arabic",
+        "ar": "خط للترجمة العربية يضيف التشكيل"
+      },
+      "status": "building",
+      "apps": [
+        "videos",
+        "native"
+      ],
+      "wiki": "epics/AUN-CAPTIONS-transcription-translation.md",
+      "prs": [
+        "AlUmmahNow#2861",
+        "AlUmmahNowApple#302",
+        "AlUmmahNowAndroid#237",
+        "AlUmmahNowDesktop#310"
+      ],
+      "note": "In review. An option in every player's caption settings, never the default, for Arabic captions only. The font adds the marks as it draws and can make mistakes, which the setting says. Quran text always keeps the usual font and its served marks. The website loads the font only when chosen; the apps carry it."
+    },
+    {
       "id": "transcript-search",
       "name": {
         "en": "Transcript search",

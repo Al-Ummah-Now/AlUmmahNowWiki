@@ -66,6 +66,7 @@ The owner's rule from 2026-12-18 is that every player app has what the web watch
      - Machine tracks are marked "(auto-translated)" or "(auto-generated)". The creator's track comes before the machine track.
      - Only the API's default track starts on.
      - Caption style settings.
+     - A font choice for Arabic captions: the usual font, or one that adds vowel marks, never on Quran text ([rules](AUN-CAPTIONS-transcription-translation.md#a-font-that-adds-vowel-marks-2026-12-27)).
    - Audio track picker.
    - Download captions, when `viewerCaptionDownload` is on.
    - Quran Foundation credit link under Quran captions and in the Captions menu, when `playerCredits` is on.
@@ -166,6 +167,7 @@ Audited 2026-12-18 against main and open pull requests. The table reads:
 | Quality, Auto shows height | PR #168 | No | Partial | Partial | Partial |
 | Caption names, machine marking, default track | PR #168 | Partial | Partial | Partial | Partial |
 | Caption style | PR #168 | No | No | No | No |
+| Font that adds vowel marks to Arabic captions (web PR #2861) | PR #237 | PR #237 | PR #302 | PR #302 | PR #310 |
 | Audio track picker | PR #168 | Partial | No | No | No |
 | Download captions | PR #168 | n/a | No | No | No |
 | Quran caption credit and its switch | PR #168 | No | Partial | Partial | Partial |
