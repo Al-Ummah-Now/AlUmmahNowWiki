@@ -35,7 +35,7 @@ flowchart LR
   - A container told to stop finishes and saves its window, then ends. The next attempt takes what is saved and encodes the rest. If a container is killed without warning, only the window it was in is lost.
   - An attempt that got further than any before it does not use up one of the 3 attempts, so any number of interruptions still ends in a finished video.
   - The joined files are what one pass writes: the same frames, times and keyframes, and the same sound file. Nothing serves the saved windows; they are deleted when the job ends, and after 7 days at the latest.
-  - Shorter sources, and those that cannot be cut exactly, are encoded in one pass.
+  - Shorter sources, and those that cannot be cut exactly, are encoded in one pass. If anything goes wrong in cutting or joining, the same attempt goes on as one pass, and a job's last attempt is always one pass.
 
 ## Which source a play uses
 
