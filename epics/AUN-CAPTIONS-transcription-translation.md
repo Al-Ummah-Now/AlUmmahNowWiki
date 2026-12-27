@@ -256,6 +256,29 @@ One import waits per language, and the newest wins. A text the creator turned do
 
 **Native apps.** iOS, macOS and Desktop players list both tracks with the API's labels. The Android player listed one track per language; [AlUmmahNowAndroid#104](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/104) lists both. To follow: Desktop Studio's delete and default need to say which track they mean.
 
+## A font that adds vowel marks (2026-12-27)
+
+Viewers can choose the font "With vowel marks (tashkeel)" / «بالتشكيل» for Arabic captions. The font, [Tashkeel Kitab](https://github.com/ieasybooks/tashkeel-kitab) 2.2 (SIL OFL 1.1), draws the marks from rules inside the font file. The caption text does not change, and marks already in the text are kept.
+
+- **An option, never the default.** Only Arabic captions change. The choice shows only when the video has Arabic captions, and it is kept with the other caption settings on that device.
+- **It makes mistakes, and the app says so.** By its authors' figures, 92% of modern Arabic words come out fully right. A line under the choice says the marks are added automatically and can have mistakes.
+- **Never on Quran text.** The authors' figure for a three-word fragment of an ayah is 81.6%, so the font must not touch one. The players leave these in the usual font, with exactly the served marks:
+  - the text between ﴿ and ﴾, over several cues if the verse runs on, with the `(…)` or `[…]` reference after it;
+  - a cue credited to the Quran that has no brackets, and a cue with a stray or reversed closing bracket;
+  - text that has a sign only the Quran's spelling uses, such as a small high waqf sign or ٱ.
+- **One rule, one test file.** The website's `caption-vowel-marks` rule and its 20 test tracks are copied to the Apple, Android and Desktop repositories. A change goes to all four.
+- **No new cue data.** The caption pipeline already puts recognized verses between ﴿ ﴾, so the rule reads the caption file itself. A verse that a creator typed without brackets, credit or Quran signs looks like any other sentence, and the font marks it.
+- **The file.** `scripts/fonts/build-tashkeel-captions.py` in AlUmmahNow builds "Tashkeel Captions" from the original: the `ss01` form is always on, because Android, Windows and Linux text views cannot all switch a font feature on. The website serves the WOFF2 (1.9 MB) from its own address once the font is chosen. The apps carry it (the same WOFF2 on Apple; a 10 MB TTF, about 3 MB of the download, on Android, Windows and Linux), so it works offline, and read it only once it is chosen.
+
+| Platform | Where the choice is | Pull request |
+|---|---|---|
+| Website, embed, Shorts, Studio preview | Caption style | [AlUmmahNow#2861](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2861) |
+| iPhone, iPad, Mac, Apple TV | The player's subtitle settings | [AlUmmahNowApple#302](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/302) |
+| Android phone, tablet and TV | Caption style; on TV, the captions button | [AlUmmahNowAndroid#237](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/237) |
+| Windows and Linux | The font button beside the subtitles | [AlUmmahNowDesktop#310](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/310) |
+
+No app burns captions into an exported video or clip, so there is nothing to offer there. A Cast receiver draws captions in its own style.
+
 ## Decisions and constraints
 
 - [O1](decisions.md#o1-cost-conscious-design): Cost-conscious design (decided)
