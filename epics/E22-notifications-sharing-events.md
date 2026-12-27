@@ -169,6 +169,25 @@ Following the [Copy Tone Guide](../guides/copy-tone.md) and [Glossary](../guides
 
 ---
 
+### What a tap on a Studio notification opens
+
+A tap opens what the notification is about, in the channel it is about: the screen that Studio has for it, else its page on the website in the app's language. A channel the account does not have, or a page that the role or a feature hides, opens on the website too. It works when the tap starts the app.
+
+| Notification | iPhone, iPad, Mac | Android | Windows, Linux |
+|---|---|---|---|
+| Upload ready or failed, a video's review | Video editor | Video editor | Video editor |
+| A live stream's review | The stream | The stream, while it is on or planned | The stream |
+| Team changes | Permissions | Permissions | Permissions |
+| Channel invitation | Invitations | Invitations | Website |
+| YouTube import, a post's review, design reset | Website | Website | Studio page |
+| Everything else (videos, comments, tiers, channel moves, …) | Website | Website | Website |
+
+Studio on Windows and Linux shows no system notifications: this is its bell. In the Admin apps an alert opens its review or its page; Admin on Windows has only the review queue, so the other alerts open the admin site.
+
+PRs: [AlUmmahNowApple#300](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/300), [AlUmmahNowAndroid#236](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/236), [AlUmmahNowDesktop#309](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/309).
+
+---
+
 ## 6. Feature switch and tier rules
 
 | Switch key (`FEATURE_KEYS`) | Group | Default | `GET /api/me/features` keys | Tier & readiness rules |

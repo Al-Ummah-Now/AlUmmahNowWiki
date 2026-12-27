@@ -34,6 +34,20 @@
       "note": "A failed upload's file goes back into the same video through upload/resume. Desktop finds it by name in a folder; Android and Apple say what to look for, check the picked file's name and size and warn (never block); iPad and Mac also search a folder. One Arabic-aware matcher, ported with the same tests."
     },
     {
+      "id": "studio-notification-targets",
+      "name": {
+        "en": "A tap on a Studio notification opens what it is about",
+        "ar": "الضغط على إشعار الاستوديو يفتح ما يخصه"
+      },
+      "status": "building",
+      "apps": [
+        "native"
+      ],
+      "wiki": "epics/E22-notifications-sharing-events.md",
+      "prs": ["AlUmmahNowApple#300", "AlUmmahNowAndroid#236", "AlUmmahNowDesktop#309"],
+      "note": "In review. Studio opens the video's editor, the live stream, the team or the page a notification is about, in its own channel, and the website for what it has no screen for, also when the tap starts the app. Android had all but live streams and upload results. Windows and Linux Studio have the bell only. Admin on the Mac brings its window back, and on Windows it opens every alert."
+    },
+    {
       "id": "apple-studio-notifications-inbox",
       "name": {
         "en": "Notifications inbox in Apple Studio",
