@@ -44,7 +44,7 @@
         "native"
       ],
       "wiki": "epics/E18-studio-mobile.md",
-      "prs": ["AlUmmahNowApple#179", "AlUmmahNowApple#199", "AlUmmahNowApple#201", "AlUmmahNowApple#207"],
+      "prs": ["AlUmmahNowApple#179", "AlUmmahNowApple#199", "AlUmmahNowApple#201", "AlUmmahNowApple#207", "AlUmmahNow#2859"],
       "note": "In TestFlight since v0.1.13 and v0.1.14 (2026-12-19 and 2026-12-20), not in the App Store. Studio on iPhone, iPad and Mac opens the viewer's notifications bell and inbox from its toolbar: one inbox shared by both apps, with the web's badge count, seen and read handling and quiet-hours controls. Each row marks itself read or unread as on the web, opening an unread one marks it read, Mark all as read shows only while something is unread, and the empty inbox says \"You're all caught up\". The Upcoming events and Short comments sheets show their titles on iPhone and iPad, and Short comments follows the app theme."
     },
     {
@@ -139,7 +139,8 @@
       ],
       "wiki": "guides/admin-notifications.md",
       "prs": [
-        "AlUmmahNow#2309"
+        "AlUmmahNow#2309",
+        "AlUmmahNow#2858"
       ]
     },
     {

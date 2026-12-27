@@ -10,4 +10,6 @@ In the full inbox, use **Also send an hourly email** to choose categories. When 
 
 The bell refreshes when the live connection signals a change. If the connection drops, a visible tab retries every 30 seconds. The tier request feed picks up new requests on the five-minute admin schedule. Notification entries are kept for about 90 days.
 
+Reviewers also get "Video to review" in the videos site and apps. It opens the held item on the admin site of the same environment, also from a notification received earlier ([AlUmmahNow#2858](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2858)).
+
 [Implementation PR](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2309)
