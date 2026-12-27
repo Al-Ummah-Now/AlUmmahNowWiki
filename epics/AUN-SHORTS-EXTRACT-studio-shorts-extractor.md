@@ -482,7 +482,7 @@ Other points:
 
 ## 8. Feature switch
 
-Registry entry in `feature-registry.ts`, group **create**:
+Registry entry in `feature-registry.ts`, group **shorts**:
 
 | Key | Name (en / ar) | Help: what people lose while it is off (en / ar) | Default | Toggle | Requires |
 |---|---|---|---|---|---|

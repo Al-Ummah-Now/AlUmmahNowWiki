@@ -221,7 +221,7 @@ Optional `recitation.reciter: { name: string, nameLocalized?: { en?, ar? }, riwa
 
 ## 6. Feature switches and tiers
 
-Each key below is in `FEATURE_REGISTRY`, mapped in `FEATURE_ROUTES`, computed in `/api/me/features`, and **off by default** in an **Islamic experience** group on the Features page. Off means no route, nav item, player control, help entry or empty state, and `404 feature_off` from the server.
+Each key below is in `FEATURE_REGISTRY`, mapped in `FEATURE_ROUTES`, computed in `/api/me/features`, and **off by default** in the **Islamic features** group on the Features page (`quietHours` is under Accounts and family, `liveEvents` and `eventCalendar` under Live streaming). Off means no route, nav item, player control, help entry or empty state, and `404 feature_off` from the server.
 
 | Switch | Ready when | Who |
 |---|---|---|
