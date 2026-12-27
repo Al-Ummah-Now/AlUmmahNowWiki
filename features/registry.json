@@ -1163,6 +1163,23 @@
       "note": "Default 4–4; up to Cloudflare's limit (production 3,750 standard-4 = the account's 15,000 vCPU; stage and QA 2, the limit is shared). min is a concurrency floor, not warm instances. Admins change it; moderators see the Delivery figure. Stacked on AlUmmahNow#1414."
     },
     {
+      "id": "long-video-parallel-encode",
+      "name": {
+        "en": "Long videos are encoded on several containers at once, with a switch and a maximum per video in the R2 settings",
+        "ar": "معالجة المرئيات الطويلة على عدة حاويات في وقت واحد، مع مفتاح تشغيل وحد أقصى لكل مرئية في إعدادات R2"
+      },
+      "status": "building",
+      "apps": [
+        "videos-admin",
+        "api"
+      ],
+      "wiki": "epics/D2-video-delivery.md",
+      "prs": [
+        "AlUmmahNow#2857"
+      ],
+      "note": "On by default, at most 8 machines a video. Helpers take only places of the transcode range nobody uses or waits for; the default range (4–4) gives a lone long video three helpers."
+    },
+    {
       "id": "videos-site",
       "name": {
         "en": "Videos site",

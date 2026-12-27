@@ -36,6 +36,13 @@ flowchart LR
   - An attempt that got further than any before it does not use up one of the 3 attempts, so any number of interruptions still ends in a finished video.
   - The joined files are what one pass writes: the same frames, times and keyframes, and the same sound file. Nothing serves the saved windows; they are deleted when the job ends, and after 7 days at the latest.
   - Shorter sources, and those that cannot be cut exactly, are encoded in one pass. If anything goes wrong in cutting or joining, the same attempt goes on as one pass, and a job's last attempt is always one pass.
+- **A long video is encoded on several containers at once** ([#2857](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2857)). The encode sets how long a long video takes, and it keeps all four vCPU of its container busy.
+  - The 5-minute windows are shared out: the job's own container and its helpers each take one after the other. The job's own container joins them once, in order, and does the rest of the job.
+  - Helpers only take places of the transcode range that no job uses or waits for. When a short upload needs a place, the newest helper stops at once. With the default range (4–4) a lone long video gets three helpers, so raising the range's maximum makes long videos faster.
+  - The job's Durable Object keeps the table of who has which window. A container that stops or goes silent loses only the window it was in. If the table fails, the job goes on in one container, and one pass is still the last resort.
+  - An admin switch and a maximum per video (on, 8 machines) are under Media pipeline › Providers › Cloudflare R2 settings, **Long videos on several machines**. The troubleshooting page shows windows done, machines and time left.
+  - Every window is encoded once, so the cost stays about that of one container. Measured on 73 minutes of 1080p film: 35.6 minutes with one container on the old code, 9.1 minutes with four, for about 18% less compute cost (the saving comes from the next point), with the same frames at the same times.
+- **Review frames and speech** are taken from our own rendition, not from a second decode of the original, and the original's hash is read while the encode runs ([#2857](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2857)).
 
 ## Which source a play uses
 
@@ -128,7 +135,7 @@ The transcoder (`apps/media/container/multipart.mjs`) sends a file above 1 GiB t
 - **No leftovers.** When the upload finally fails, the container aborts it. Abort is free in R2. The Transcoder also records every upload it opens and aborts any still open when the attempt ends, so a container that dies mid-upload leaves no parts behind.
 - **Job retries.** A retried job encodes again and starts a new upload. The queue's retry, backoff, DLQ and Errors page rules are unchanged.
 - **Failure details.** A failure carries where the upload stopped: the file, parts sent of all, the part that failed, and whether it was aborted. It shows as "Upload in parts" in the video's Delivery failure details and on the Errors page item.
-- **Long videos never have to fit the disk** ([#2851](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2851)). A container has 20 GB of disk, the most Cloudflare gives. A 1080p video at the ladder's maximum rates takes 4.5 GB an hour there with its MP4, so a long, detailed one did not fit. Now a video that could take more than half of the free disk (from about 1.7 hours of 1080p), or that does not say its length, is uploaded while it is encoded, in 64 MiB parts, and its renditions are never on the disk.
+- **Long videos never have to fit the disk** ([#2851](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2851)). Our container type has 20 GB of disk. A 1080p video at the ladder's maximum rates takes 4.5 GB an hour there with its MP4, so a long, detailed one did not fit. Now a video that could take more than half of the free disk (from about 1.7 hours of 1080p), or that does not say its length, is uploaded while it is encoded, in 64 MiB parts, and its renditions are never on the disk.
   - The file exists in R2 only once its upload is complete. Playlists come after it, then the master, then the ready state.
   - The MP4 is made from the uploaded 360p and sound. It is the largest file ever on the disk: about 10 GB for 24 hours. If it does not fit (from about 35 hours), the video is ready without it.
   - A retried job starts new uploads and fills them from the windows it saved.
