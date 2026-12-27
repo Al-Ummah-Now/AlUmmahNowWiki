@@ -128,6 +128,11 @@ The transcoder (`apps/media/container/multipart.mjs`) sends a file above 1 GiB t
 - **No leftovers.** When the upload finally fails, the container aborts it. Abort is free in R2. The Transcoder also records every upload it opens and aborts any still open when the attempt ends, so a container that dies mid-upload leaves no parts behind.
 - **Job retries.** A retried job encodes again and starts a new upload. The queue's retry, backoff, DLQ and Errors page rules are unchanged.
 - **Failure details.** A failure carries where the upload stopped: the file, parts sent of all, the part that failed, and whether it was aborted. It shows as "Upload in parts" in the video's Delivery failure details and on the Errors page item.
+- **Long videos never have to fit the disk** ([#2851](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2851)). A container has 20 GB of disk, the most Cloudflare gives. A 1080p video at the ladder's maximum rates takes 4.5 GB an hour there with its MP4, so a long, detailed one did not fit. Now a video that could take more than half of the free disk (from about 1.7 hours of 1080p), or that does not say its length, is uploaded while it is encoded, in 64 MiB parts, and its renditions are never on the disk.
+  - The file exists in R2 only once its upload is complete. Playlists come after it, then the master, then the ready state.
+  - The MP4 is made from the uploaded 360p and sound. It is the largest file ever on the disk: about 10 GB for 24 hours. If it does not fit (from about 35 hours), the video is ready without it.
+  - A retried job starts new uploads and fills them from the windows it saved.
+  - A source that cannot fit fails before the encode, and the error says how much disk it needs.
 - **Existing videos.** Videos already stored with segment files keep them and keep playing. Nothing is rewritten.
 - **Checked past 4 GiB.** A 6 h 20 min, 6.85 GB rendition has 1,417 segments past 4 GiB. Its byte ranges tile the file, its last 40 s decode through the media Worker's range reads, and it uploads as 13 parts, 15 Class A operations.
 
