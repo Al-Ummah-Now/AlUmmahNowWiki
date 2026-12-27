@@ -101,7 +101,7 @@ The Apple viewer signs in (merged); see [Apple viewer: signed in](#apple-viewer-
 
 In review for iPhone, iPad, Mac and Apple TV (AlUmmahNowApple#297), Android phones, tablets and TV (AlUmmahNowAndroid#235), and [Windows and Linux](E16-desktop-viewer.md) (AlUmmahNowDesktop#307).
 
-- **Live-now card.** While a channel is live, its page shows the live stream above the tabs, signed in or not. The card opens the app's live player. When a section on the channel's Home tab already shows the same live stream, the card is left out.
+- **Live-now card.** While a channel is live, its page shows the live stream at the top, before the videos, signed in or not. The card opens the app's live player. When a section on the channel's Home tab already shows the same live stream, the card is left out.
 - **Live tab.** Live now, then upcoming (soonest first), then past live streams that have a recording. The tab is there only when it has something to show. Cancelled streams, and scheduled ones more than six hours past their time, are left out.
 - **Staying current.** The app reads the live state when the page opens, on pull to refresh or F5, on return to the app, and once a minute while the page is on screen. The one-minute read asks only for streams on air.
 - **When the read fails.** Videos and posts stay as they are. The Live tab shows the usual error with Retry. When live streams are switched off, nothing live is shown.
