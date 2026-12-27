@@ -236,6 +236,7 @@
         "AlUmmahNow#1959",
         "AlUmmahNow#2850",
         "AlUmmahNow#2854",
+        "AlUmmahNow#2856",
         "AlUmmahNowApple#88",
         "AlUmmahNowApple#89",
         "AlUmmahNowApple#96",
@@ -247,7 +248,7 @@
         "AlUmmahNowDesktop#87",
         "AlUmmahNowDesktop#162"
       ],
-      "note": "Server, web viewer, Studio and the native viewers, behind the liveChat, livePremieres, liveReminders and liveEvents switches, all off. A channel's page shows its streams: a live-now card on Home and a Live tab, with no switch of their own (AlUmmahNow#2850). Home, search and the subscriptions feed list who is on air too (AlUmmahNow#2854). #1842 carries #1841 (chat). Still to build: the calendar file (waits for AlUmmahNow#1819), writing and reporting in the apps (AlUmmahNow#1912), and seek-back (E17-9). Windows and Linux Studio schedule premieres, start times and event types like web Studio (AlUmmahNowDesktop#162)."
+      "note": "Server, web viewer, Studio and the native viewers, behind the liveChat, livePremieres, liveReminders and liveEvents switches, all off. A channel's page shows its streams: a live-now card on Home and a Live tab, with no switch of their own (AlUmmahNow#2850). Home, search and the subscriptions feed list who is on air too (AlUmmahNow#2854). A private stream shows on the channel's page to its team only, and Studio can open or close it after it is made (AlUmmahNow#2856). #1842 carries #1841 (chat). Still to build: the calendar file (waits for AlUmmahNow#1819), writing and reporting in the apps (AlUmmahNow#1912), and seek-back (E17-9). Windows and Linux Studio schedule premieres, start times and event types like web Studio (AlUmmahNowDesktop#162)."
     },
     {
       "id": "posts-playlists-sections",

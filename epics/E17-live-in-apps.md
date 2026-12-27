@@ -245,9 +245,12 @@ Success is `{ success: true, result }`. Errors use `apiError` (`apps/api-videos/
 2. upcoming, soonest first: scheduled with a time, at most 6 hours late;
 3. past, latest end first: went on air and has a recording. An ended premiere is an ordinary video, on the Videos tab.
 
-- Cancelled streams, ones that never started and ones without a recording are not listed. Private, hidden and held streams, and scheduled premieres while `livePremieres` is off, are listed only for the owner and members with `live.manage`.
+- Cancelled streams are not listed; ones that never started and ones without a recording are not for viewers. Private, hidden and held streams, and scheduled premieres while `livePremieres` is off, are listed only for the owner and members with `live.manage`.
 - Each item has a video's fields, for the released apps, and `liveStream` with its state. `id` is the stream's.
+- **For the team** (the owner and members with `live.manage`, [AlUmmahNow#2856](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2856)) two more kinds are listed: ones made and not started, without a time or more than 6 hours past it (`liveStream.notStarted`, after the upcoming ones), and ones that ended without a recording (`liveStream.noRecording`, among the past). The live-now card shows them their private streams too. The cards say Private, "Not started" or "No recording", and that visitors can't see it. The role on the channel decides, whichever channel the member is acting as.
 - While a public stream is on air, the Home tab starts with a live-now card. It is in the server's HTML, and an open page asks again every 30 seconds while it is in view. The same stream is then left out of the page's own live section and events strip.
+- **When the stream record lags behind its encoder.** The job that runs every minute marks a stream live from its live session, and subscribers are told once. The hourly rebuild corrects the index from the records, a missing `has_recording` included, even when `source_version` is the same.
+- **Private and public.** `PATCH /api/live-streams/{id}` takes `isPrivate` at any time, except `true` for a premiere (`premiere_fixed`); Studio has the switch in the stream's settings. Subscribers are never told of a private stream; opened while on air, it is listed at once and they are told then.
 
 **Everywhere else on the web** ([AlUmmahNow#2854](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2854)). An open page shows a public stream within about 30 seconds of its start, and drops it as soon after its end:
 
