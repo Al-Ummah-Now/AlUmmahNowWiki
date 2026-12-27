@@ -308,6 +308,8 @@ A placeholder keeps that sender log-only.
 
 Example `APNS_BUNDLE_IDS`: `{"admin":{"ios":"<Admin iOS id>","ipados":"<Admin iOS id>","macos":"<Admin macOS id>"},"studio":"<Studio id>","viewer":"<Viewer id>"}`.
 
+Viewer and Studio for Mac have bundle ids of their own. Where the secret gives one id for the app and it is the iPhone app's, a Mac is sent its notifications under the brand's Mac app id ([AlUmmahNow#2859](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2859)). A `macos` id in the secret wins.
+
 **Still open**
 - **Hold hook:** wiring the processor's review hold event to `queueReviewAlert` remains a follow-up. [AlUmmahNow#1273](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1273) closed without merging.
 - **Reviewer events:** the admin-api review routes (claim, open, decide) have to POST `/internal/review-alerts/events` on the processor. They are added when those routes land.
