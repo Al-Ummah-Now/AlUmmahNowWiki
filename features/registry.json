@@ -312,7 +312,8 @@
       },
       "prs": [
         "AlUmmahNow#168",
-        "AlUmmahNow#1197"
+        "AlUmmahNow#1197",
+        "AlUmmahNow#2853"
       ]
     },
     {
@@ -428,7 +429,9 @@
       },
       "prs": [
         "AlUmmahNow#1192",
-        "AlUmmahNow#1250"
+        "AlUmmahNow#1250",
+        "AlUmmahNow#2852",
+        "AlUmmahNowDesktop#308"
       ]
     },
     {
@@ -3551,10 +3554,10 @@
       "id": "viewer-apps-signed-in",
       "name": { "en": "Sign-in and signed-in actions in the Apple viewer apps", "ar": "تسجيل الدخول وإجراءات الحساب في تطبيقات المشاهدة على أجهزة أبل" },
       "status": "rolling",
-      "prs": ["AlUmmahNowApple#157", "AlUmmahNowApple#158", "AlUmmahNowApple#160"],
+      "prs": ["AlUmmahNowApple#157", "AlUmmahNowApple#158", "AlUmmahNowApple#160", "AlUmmahNowApple#298"],
       "apps": ["native"],
       "wiki": "epics/E12-viewer-mobile.md#apple-viewer-signed-in-2026-12-15",
-      "note": "iPhone, iPad and Mac: sign-in, account and deletion, likes, subscriptions, saving, the library, comments, community posts and live chat. Merged, in the next Apple release. Apple TV stays guest-only."
+      "note": "iPhone, iPad and Mac: sign-in, account and deletion, likes, subscriptions, saving, the library, comments, community posts and live chat. Merged, in the next Apple release. Apple TV stays guest-only. In review: a notification opens its video, live stream, post or channel, and a community post has its own page (AlUmmahNowApple#298)."
     }
   ]
 }

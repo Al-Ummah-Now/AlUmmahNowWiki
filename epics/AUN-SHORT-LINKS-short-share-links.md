@@ -7,7 +7,7 @@
 | **ID** | `AUN-SHORT-LINKS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (`apps/short-links`, videos web share buttons). Native apps: follow-up issues |
 | **Status** | **shipped**: Worker and web share buttons ([#1192](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1192), #1250) live in production since v2026.11.13.9 |
-| **Last updated** | 2026-11-14 |
+| **Last updated** | 2026-12-27 |
 
 Owner decision, 2026-11-13: short links **redirect** to the real pages, and every share button copies the short link. The owner added the `alummahnow.link` zone to the shared Cloudflare account.
 
@@ -68,7 +68,7 @@ Each host is a **Workers Custom Domain**: `wrangler deploy` creates and keeps it
 | Video card ⋮ → **Copy link** (new; everyone. Watch later stays signed-in only) | short link (#1192) |
 | Playlist page **Share** (new; public playlists) | short link (#1192) |
 | Channel header **Share** (new) | short link (#1192) |
-| Community post share | short link (#1192) |
+| Community post share | short link (#1192) for a public post. A post for subscribers or members shares its own page, `/post/<id>`, because the short link is looked up signed out ([#2852](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2852)); the same in Studio on Windows and Linux ([AlUmmahNowDesktop#308](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/308)) |
 | Studio Content → Copy link | short link (#1192) |
 | Shorts page share | follows the watch share once #1185's page has one |
 | www | no share buttons today |
@@ -78,5 +78,5 @@ Each host is a **Workers Custom Domain**: `wrangler deploy` creates and keeps it
 
 - [`apps/short-links`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/short-links), with its README.
 - `packages/shared-types/src/short-links.ts`: paths, builder, parser, host per tier, click event.
-- `apps/web/src/lib/share/short-link.ts`: `shareLink()`, which every share button uses.
+- `apps/web/src/lib/share/short-link.ts`: `shareLink()`, which every share button uses. `post-link.ts` beside it picks the short link or the page for a post.
 - api-videos `GET /api/community/posts/:postId`: a published post's channel, for `/p/` links.
