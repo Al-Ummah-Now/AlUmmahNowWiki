@@ -249,6 +249,20 @@ Success is `{ success: true, result }`. Errors use `apiError` (`apps/api-videos/
 - Each item has a video's fields, for the released apps, and `liveStream` with its state. `id` is the stream's.
 - While a public stream is on air, the Home tab starts with a live-now card. It is in the server's HTML, and an open page asks again every 30 seconds while it is in view. The same stream is then left out of the page's own live section and events strip.
 
+**Everywhere else on the web** ([AlUmmahNow#2854](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2854)). An open page shows a public stream within about 30 seconds of its start, and drops it as soon after its end:
+
+| Page | What it lists |
+|---|---|
+| Home | a "Live now" row under the category chips, above the library row and the featured video. Read as a visitor, in the server's HTML, so no private stream is on it, not even for its owner. Nothing while no one is live |
+| Explore, `/live` | everyone's streams on air |
+| Search | streams on air whose title, description, tags or channel say every word. Not with a length, date, language, category or verified filter, nor for channels, playlists or posts only |
+| Subscriptions | streams on air of the channels the member follows, above their videos |
+
+- They all read `GET /api/live-streams?status=live`. `q` narrows it to a search and `subscribed=true` to the member's subscriptions; both answer 400 without `status=live`, and `subscribed` 401 when signed out. `GET /api/search` does not list streams: released apps read its results as a fixed set of types.
+- Each stream carries `channelName` and `channelNameLocalized`.
+- The channels a viewer blocked are left out, and a stream nobody watches yet shows no number.
+- `live-everywhere.spec.ts` (Local E2E) checks all of them, from an encoder's start to the recording.
+
 ### 5.2 Live chat
 
 **Who may read.** Anyone who may see the stream (`visibility = 'public'` and its recording not withheld by VR9, or its owner, or a member with `live.manage`, `live.moderate` or `comment.moderate`), when `allow_chat = 1` (scheduled, live) or `chat_replay = 1` (ended) and `made_for_kids = 0`. Signed-out viewers may read public streams. A banned member reads like a visitor. Reading fails closed when the stream row is missing.
