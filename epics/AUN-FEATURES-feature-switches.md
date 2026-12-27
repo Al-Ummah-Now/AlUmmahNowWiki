@@ -54,9 +54,10 @@ One TypeScript list in `packages/shared-types/src/feature-registry.ts`, the sing
 ```ts
 interface FeatureDefinition {
   key: FeatureKey;                    // stable, camelCase, never renamed
-  group: 'create' | 'captions' | 'grow' | 'people' | 'site';
+  group: FeatureGroup;                // the Features page group (§2.4)
   name: { en: string; ar: string };
-  help: { en: string; ar: string };   // what people lose while it is off
+  line: { en: string; ar: string };   // what it does, in one short line (the page's row)
+  help: { en: string; ar: string };   // what people lose while it is off (the row's Details)
   offMessage?: { en: string; ar: string }; // the feature_off message (§5.2); default "{name} isn't available right now."
   default: boolean;                   // the value before anyone changes it
   toggle: 'admin' | 'superAdmin';     // who may change it (§4)
@@ -64,7 +65,8 @@ interface FeatureDefinition {
   requires: FeatureKey[];             // on only while these are on (§2.2)
   userFeatureKeys: UserFeatureKey[];  // /api/me/features keys it switches off
   publicFeatureKeys?: ('newsletter')[]; // /public/features keys it switches off
-  setup?: { href: string; ready: 'configured' | 'always' }; // where it is configured, if anywhere
+  settingsHref?: string;              // its own settings, exact page#section ("Open settings"); none when it has no settings
+  setupHref?: string;                 // where an admin fixes missing setup ("Set it up"); none when only operations can
   legacy?: LegacySwitchSource;        // where the value lived before (§5.3)
   jobs?: JobQueue[];                  // queues that respect it (§5.4)
   offline: 'lastKnownElseHidden';     // client behaviour while the answer can't be read (§6.2)
@@ -73,7 +75,8 @@ interface FeatureDefinition {
 
 CI checks (`feature-registry.test.ts`):
 
-- every key has non-empty en and ar `name` and `help`;
+- every key has a group from `FEATURE_GROUPS` and non-empty en and ar `name`, `line` and `help`;
+- `settingsHref` and `setupHref` name a page and a section (`/page#section`). The videos admin's own tests check that each section exists and that the feature and its settings are related both ways in `settings-relations.ts`;
 - the English uses typographic quotes and apostrophes, and the Arabic follows the number rule (no «٬», Eastern Arabic digits) and the video word «مرئي»;
 - `requires` has no cycles and names only real keys;
 - every `UserFeatureKey` is either listed by an entry's `userFeatureKeys` or named in `AUTOMATIC_FEATURE_KEYS` with a reason. That list holds `quranText` (on while the Quran Foundation copy is fresh) and `billing` (on while a payment provider is on, or the account has records, per O37).
@@ -84,23 +87,23 @@ Defaults equal today's behaviour, so the first deploy changes nothing for anyone
 
 | Key | Group | Name (en / ar) | Help: what people lose while it is off (en / ar) | Default | Who toggles | Confirm | Requires |
 |---|---|---|---|---|---|---|---|
-| `upload` | create | Uploads / الرفع | Nobody can upload new videos: Studio on the web and in the apps, and imports in Tools, pause. Videos already uploaded keep processing and stay published. / لا يستطيع أحد رفع مرئيات جديدة: يتوقف الرفع في الاستوديو على الويب والتطبيقات، وتتوقف عمليات الاستيراد في الأدوات. تكمل المرئيات المرفوعة معالجتها وتبقى منشورة. | on | superAdmin | both | — |
-| `createChannel` | create | Creating channels / إنشاء القنوات | Nobody can create a new channel. Existing channels and their teams keep working. / لا يستطيع أحد إنشاء قناة جديدة. تبقى القنوات الحالية وفرقها تعمل. | on | superAdmin | off | — |
-| `youtubeImport` | create | Move from YouTube / النقل من يوتيوب | Creators can't start moving a channel from YouTube. Moves already running pause and continue when it's back on. / لا يستطيع صنّاع المحتوى بدء نقل قناة من يوتيوب. تتوقف عمليات النقل الجارية مؤقتًا وتكمل عند إعادة التشغيل. | on | admin | off | `upload` |
-| `bulkSchedule` | create | Bulk scheduling / الجدولة الجماعية | Studio loses "Schedule selected". Videos already scheduled still publish on time. / يختفي «جدولة المحدد» من الاستوديو. تُنشر المرئيات المجدولة مسبقًا في موعدها. | on | admin | never | — |
-| `audioTracks` | create | Extra audio tracks / المسارات الصوتية الإضافية | Creators can't add audio tracks. Tracks already added keep playing and can still be removed. / لا يستطيع صنّاع المحتوى إضافة مسارات صوتية. تبقى المسارات المضافة تعمل ويمكن حذفها. | on | admin | never | `upload` |
-| `live` | create | Live streaming / البث المباشر | Nobody can start a new live stream. Streams already on air continue to their end. / لا يستطيع أحد بدء بث مباشر جديد. يستمر البث الجاري حتى نهايته. | on | superAdmin | off | — |
+| `upload` | uploads | Uploads / الرفع | Nobody can upload new videos: Studio on the web and in the apps, and imports in Tools, pause. Videos already uploaded keep processing and stay published. / لا يستطيع أحد رفع مرئيات جديدة: يتوقف الرفع في الاستوديو على الويب والتطبيقات، وتتوقف عمليات الاستيراد في الأدوات. تكمل المرئيات المرفوعة معالجتها وتبقى منشورة. | on | superAdmin | both | — |
+| `createChannel` | channels | Creating channels / إنشاء القنوات | Nobody can create a new channel. Existing channels and their teams keep working. / لا يستطيع أحد إنشاء قناة جديدة. تبقى القنوات الحالية وفرقها تعمل. | on | superAdmin | off | — |
+| `youtubeImport` | uploads | Move from YouTube / النقل من يوتيوب | Creators can't start moving a channel from YouTube. Moves already running pause and continue when it's back on. / لا يستطيع صنّاع المحتوى بدء نقل قناة من يوتيوب. تتوقف عمليات النقل الجارية مؤقتًا وتكمل عند إعادة التشغيل. | on | admin | off | `upload` |
+| `bulkSchedule` | organize | Bulk scheduling / الجدولة الجماعية | Studio loses "Schedule selected". Videos already scheduled still publish on time. / يختفي «جدولة المحدد» من الاستوديو. تُنشر المرئيات المجدولة مسبقًا في موعدها. | on | admin | never | — |
+| `audioTracks` | uploads | Extra audio tracks / المسارات الصوتية الإضافية | Creators can't add audio tracks. Tracks already added keep playing and can still be removed. / لا يستطيع صنّاع المحتوى إضافة مسارات صوتية. تبقى المسارات المضافة تعمل ويمكن حذفها. | on | admin | never | `upload` |
+| `live` | live | Live streaming / البث المباشر | Nobody can start a new live stream. Streams already on air continue to their end. / لا يستطيع أحد بدء بث مباشر جديد. يستمر البث الجاري حتى نهايته. | on | superAdmin | off | — |
 | `captionsTranscribe` | captions | Transcription / التفريغ النصي | Creators can't create captions from a video's speech. Queued transcriptions wait and run when it's back on. Captions already made stay. / لا يستطيع صنّاع المحتوى إنشاء ترجمة نصية من كلام المرئي. تنتظر عمليات التفريغ في الطابور وتعمل عند إعادة التشغيل. تبقى الترجمات الموجودة. | on | admin | off | — |
 | `captionsTranslate` | captions | Caption translation / ترجمة الترجمة النصية | Creators can't translate captions into other languages. Queued translations wait. Translations already made stay. / لا يستطيع صنّاع المحتوى ترجمة الترجمة النصية إلى لغات أخرى. تنتظر الترجمات في الطابور. تبقى الترجمات الموجودة. | on | admin | never | — |
 | `inlineTranslate` | captions | Translate button / زر الترجمة | The Translate button beside titles and descriptions disappears from Studio. / يختفي زر الترجمة بجانب العناوين والأوصاف من الاستوديو. | on | admin | never | — |
 | `viewerTranslatedTitles` | captions | Translated titles for viewers / العناوين المترجمة للمشاهدين | Viewers see titles only in the language they were written in. / يرى المشاهدون العناوين بلغتها الأصلية فقط. | on | admin | never | — |
 | `quranEditions` | captions | Quran translation editions / ترجمات معاني القرآن | Quran passages in captions show without a translation edition. / تظهر الآيات في الترجمة النصية دون ترجمة لمعانيها. | on | admin | never | — |
 | `viewerCaptionDownload` | captions | Caption download for viewers / تنزيل الترجمة للمشاهدين | Viewers can't download a video's caption file from the player. Channel owners and editors still download their own captions in Studio. / لا يستطيع المشاهدون تنزيل ملف الترجمة النصية من المشغّل. يبقى أصحاب القنوات ومحرروها قادرين على تنزيل ترجماتهم من الاستوديو. | **off** | superAdmin | on | — |
-| `socialAutopost` | grow | Social auto-post / النشر التلقائي على مواقع التواصل | New videos aren't posted to channels' social accounts. Posts waiting to go out pause and are sent when it's back on. / لا تُنشر المرئيات الجديدة على حسابات القنوات في مواقع التواصل. تتوقف المنشورات المنتظرة مؤقتًا وتُرسل عند إعادة التشغيل. | on | admin | off | — |
-| `aiCategorySuggest` | grow | AI category suggestions / اقتراحات التصنيف الآلية | The upload and edit forms stop suggesting categories. Creators still pick categories themselves. / تتوقف نماذج الرفع والتعديل عن اقتراح التصنيفات. يختار صنّاع المحتوى التصنيفات بأنفسهم. | on | admin | never | — |
-| `siteDomains` | grow | Own domains / النطاقات الخاصة | Scholar sites can't add their own domain. Domains already added keep working and can still be removed. / لا تستطيع مواقع العلماء إضافة نطاق خاص. تبقى النطاقات المضافة تعمل ويمكن حذفها. | on | admin | never | — |
-| `tierRequests` | people | Tier requests / طلبات الفئات | While no payment provider is on, the Upgrade page and every link to it disappear, and nobody can ask for a tier. Requests already sent stay in the admin queue. / ما دام لا يوجد مزوّد دفع مفعّل، تختفي صفحة الترقية وكل الروابط إليها، ولا يستطيع أحد طلب فئة. تبقى الطلبات المرسلة في قائمة الإدارة. | on | admin | off | — |
-| `newsletter` | site | Newsletter sign-up / الاشتراك في النشرة البريدية | The sign-up form leaves the www footer and the newsletter page answers "not found". People already subscribed can still unsubscribe. Issues waiting to go out pause. / يختفي نموذج الاشتراك من تذييل الموقع، ولا تُعرض صفحة النشرة. يبقى بإمكان المشتركين إلغاء الاشتراك. تتوقف الأعداد المنتظرة مؤقتًا. | on | admin | off | — |
+| `socialAutopost` | sharing | Social auto-post / النشر التلقائي على مواقع التواصل | New videos aren't posted to channels' social accounts. Posts waiting to go out pause and are sent when it's back on. / لا تُنشر المرئيات الجديدة على حسابات القنوات في مواقع التواصل. تتوقف المنشورات المنتظرة مؤقتًا وتُرسل عند إعادة التشغيل. | on | admin | off | — |
+| `aiCategorySuggest` | organize | AI category suggestions / اقتراحات التصنيف الآلية | The upload and edit forms stop suggesting categories. Creators still pick categories themselves. / تتوقف نماذج الرفع والتعديل عن اقتراح التصنيفات. يختار صنّاع المحتوى التصنيفات بأنفسهم. | on | admin | never | — |
+| `siteDomains` | channels | Own domains / النطاقات الخاصة | Scholar sites can't add their own domain. Domains already added keep working and can still be removed. / لا تستطيع مواقع العلماء إضافة نطاق خاص. تبقى النطاقات المضافة تعمل ويمكن حذفها. | on | admin | never | — |
+| `tierRequests` | channels | Tier requests / طلبات الفئات | While no payment provider is on, the Upgrade page and every link to it disappear, and nobody can ask for a tier. Requests already sent stay in the admin queue. / ما دام لا يوجد مزوّد دفع مفعّل، تختفي صفحة الترقية وكل الروابط إليها، ولا يستطيع أحد طلب فئة. تبقى الطلبات المرسلة في قائمة الإدارة. | on | admin | off | — |
+| `newsletter` | sharing | Newsletter sign-up / الاشتراك في النشرة البريدية | The sign-up form leaves the www footer and the newsletter page answers "not found". People already subscribed can still unsubscribe. Issues waiting to go out pause. / يختفي نموذج الاشتراك من تذييل الموقع، ولا تُعرض صفحة النشرة. يبقى بإمكان المشتركين إلغاء الاشتراك. تتوقف الأعداد المنتظرة مؤقتًا. | on | admin | off | — |
 
 Each entry's `userFeatureKeys` is the key with the same name. The only exceptions are `tierRequests`, which feeds the Upgrade mode, and `newsletter`, which feeds `/public/features`. A new key, `viewerCaptionDownload`, is added to `USER_FEATURE_KEYS`; keys are added, never renamed.
 
@@ -114,18 +117,45 @@ Version 1 has two edges, both on `upload`: `youtubeImport` (a move creates uploa
 
 One registry entry, plus enforcement in the API and in the clients that show it. The registry test fails if a new `UserFeatureKey` has no entry, so a gated feature can't skip the page.
 
+### 2.4 Groups
+
+The groups live in one place, `FEATURE_GROUPS` and `FEATURE_GROUP_TEXT` in the registry file (order, name and a short line on what each covers, en and ar). Only the Features page reads a feature's group: no API answer, app, permission or stored value depends on it, so a feature can move to another group freely. Since 2026-12-27 there are eleven smaller groups instead of Creating, Captions and translation, Growth and sharing, People, Public site and Islamic experience:
+
+| Group | Name (en / ar) | Features |
+|---|---|---|
+| `uploads` | Uploads and import / الرفع والاستيراد | `upload`, `youtubeImport`, `audioTracks` |
+| `organize` | Organizing videos / تنظيم المرئيات | `bulkSchedule`, `duplicates`, `playlistSuggestions`, `aiCategorySuggest` |
+| `channels` | Channels and creators / القنوات وصنّاع المحتوى | `createChannel`, `creatorTerms`, `siteDomains`, `tierRequests`, `channelMove`, `agentAccess` |
+| `live` | Live streaming / البث المباشر | `live`, `liveChat`, `livePremieres`, `liveReminders`, `liveEvents`, `eventCalendar` |
+| `shorts` | Shorts / المقاطع القصيرة | `shortsExtract`, `shortsSuggest`, `shortsSuggestAuto` |
+| `captions` | Captions and translation / الترجمة النصية والترجمة | `captionsTranscribe`, `captionsTranslate`, `inlineTranslate`, `viewerTranslatedTitles`, `quranEditions`, `viewerCaptionDownload` |
+| `sharing` | Sharing and money / المشاركة والمال | `socialAutopost`, `creatorSupport`, `charityDonations`, `supportDormantTransfer`, `newsletter` |
+| `watching` | Watching and apps / المشاهدة والتطبيقات | `playerCredits`, `listenMode`, `offlineDownloads`, `appUpdates`, `appDownloads` |
+| `islamic` | Islamic features / الميزات الإسلامية | `prayerTimes`, `qibla`, `hijriCalendar`, `ramadanMode`, `recitationTools`, `intentionalViewing`, `studyNotes` |
+| `accounts` | Accounts and family / الحسابات والأسرة | `quietHours`, `ageRules`, `accountEvents`, `parentsGuide` |
+| `admin` | Admin tools / أدوات الإدارة | `jobsDashboard`, `jobsDashboardActions` |
+
 ## 3. The Features page (videos admin)
 
 Route `/features`, in the sidebar's **Site** group, labelled "Features" / «الميزات». Every admin role can open it. Switches are enabled only for people allowed to change them (§4); everyone else sees the same page read-only.
 
-- **Header:** title, one line of explanation ("Switch features on or off for everyone. Changes reach every app within 2 minutes."), and a search box that filters by name and help text in the current language.
-- **Groups**, in registry order: Creating, Captions and translation, Growth and sharing, People, Public site. Each group is a solid card (Fawanees: opaque surfaces) with one row per feature.
-- **Row:** the name; the help text (always visible, no tooltip); the switch with its state in words ("On" / "Off"); a status line; a "History" link.
-  - The status line reads "Changed by {name}, {local time}". The time is local, with the zone, and the UTC time shows on hover (the shared `<LocalTime>`). A value never changed reads "Default".
-  - Notes appear under the help text when they apply:
-    - "Off while Uploads is off" (§2.2);
-    - "On, but needs setup: no Google client yet", with a link to the setup page;
-    - "Off in this environment" for the `AI_CATEGORIZE_ENABLED` override, with the switch locked.
+The page is a dashboard of groups (2026-12-27; before that it was one long list).
+
+- **Header:** title, one line of explanation ("Switch features on or off for everyone. Changes reach every app within 2 minutes."), and a search box that filters by name, line and help text in the current language.
+- **Filters** beside the search: All, On, Off and Needs attention, each with its count, combined with the search. "On" and "Off" follow the switch itself. "Needs attention" means on but not set up, on but held off by another switch or by the environment, or waiting for approval. After a switch is used under a filter or a search, the rows stay where they are, with the result and Undo, until the person picks a filter or searches again.
+- **Overview:** one card per group (§2.4) with its name, what it covers, "N of M on" and "Needs attention: N" when there is any. Selecting a card scrolls to the group and focuses its heading (no smooth scrolling with reduced motion). The cards show while nothing is filtered or searched.
+- **Group navigation** stays under the header while scrolling. Groups that don't fit go under "More", so nothing is cut or scrolls sideways.
+- **Groups**, in registry order. Each is a solid card (Fawanees: opaque surfaces) with a heading, its counts and one compact row per feature.
+- **Row:** the name; one line on what it does; the switch with its state in words ("On" / "Off" / "Paused"); "Open settings" when the feature has its own settings section and the person may open that page; and "Details".
+  - **Details** holds the full help text ("While it's off"), who changed it last ("Changed by {name}, {local time}", with the zone and the UTC time on hover through the shared `<LocalTime>`; "Default" when never changed), History, and the related settings.
+  - Notes are always visible, without opening anything:
+    - "Off while Uploads is off" (§2.2), with a jump to that switch;
+    - "Needs Prayer times on first", with a jump, before the feature is switched on;
+    - "On, but needs setup: no Google client yet", with "Set it up" when an admin page can fix it;
+    - "Off in this environment" for the `AI_CATEGORIZE_ENABLED` override, with the switch locked;
+    - waiting for approval, super admins only, and conflict or error messages.
+- **Deep links** (`/features#captionsTranscribe`, `/features?focus=captionsTranscribe`) open the row's Details and highlight it, even when a filter or a search would hide it.
+- There is no switch for a whole group.
 - **Acting:** a switch whose `confirm` doesn't cover the direction acts at once, like the existing "Allow tier requests". It shows an Undo toast for 10 seconds, and Undo is audited too. A switch that needs confirmation opens a dialog that names the feature, repeats the help text, lists any dependants that go dark, and shows two buttons: "Switch off" (or "Switch on") and "Cancel". For `viewerCaptionDownload` the dialog also says that the owner decided on 2026-11-22 that viewers don't download captions.
 - **History** opens a side sheet with every change to that feature, newest first, 50 per page: who, when (same time format), old → new, and whether it came from the Features page or from Undo. Changes are also listed on the Audit page under the area "Features".
 - **Two admins at once:** each write sends the version it saw. If someone else changed the feature in the meantime, the switch snaps back and a short note says "{name} changed this a moment ago". The row refreshes.
@@ -389,6 +419,7 @@ The server refuses them in the same way whatever they show (§5.1, tested in §5
 - **Admin page E2E:**
   - toggle, Undo and the confirm dialog;
   - dependants and the conflict note;
+  - group cards and navigation, filters with search, and deep links, in en and ar on desktop and phone (`e2e/47-features-dashboard.spec.ts`);
   - history;
   - read-only for a reviewer, and super-admin-only rows for an admin.
 - **Apple, Android, Desktop, Tools:** off-state runs through their fixture flags (`-AUNFixtureFeaturesOff`, the Desktop demo backend's `_off` set, a new Android fixture, a Tools fake API), the saved answer offline, the generic error view for an unknown code in en and ar, and one run against stage.
@@ -423,3 +454,4 @@ Order: FEAT-1 → FEAT-3 → FEAT-4 → FEAT-2 → FEAT-5, FEAT-6, FEAT-7. Then 
 - 2026-11-23: FEAT-1 merged ([AlUmmahNow#1753](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1753)): the registry in shared-types, with the four creator support switches (AUN-MEMBERS; off, super admin, `creatorSupport` required by the other three). The error language rule was changed to the app's choice only (above).
 - 2026-11-23: FEAT-3's envelope merged ([AlUmmahNow#1754](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1754)) and FEAT-4 merged ([#1755](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1755)); §5.3 "As built" records where the build differs from the plan. FEAT-2 ([#1756](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1756)) and FEAT-3's `apiError()` and `check:error-bodies` ([#1760](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1760)) also merged.
 - 2026-11-24: FEAT-2, FEAT-3 and the FEAT-8 admin Features page ([`6b379820a`](https://github.com/Al-Ummah-Now/AlUmmahNow/commit/6b379820aab217f011f00468050cd55de95fd453)) shipped in `v2026.11.24`.
+- 2026-12-27: the page redesigned as a dashboard of groups (§2.4, §3), on the owner's request: overview cards, eleven smaller groups, filters, compact rows, and corrected settings links. No default, permission or server rule changed.

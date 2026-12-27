@@ -595,7 +595,7 @@ Perks (§10) add one more key, `supportPerks`, also server-checked. Nothing is u
 
 ### 9.7 The Features switch and kill switches
 
-- **`creatorSupport`** on the Features page, group `grow`, default **off**, super admins only, confirm both ways; it can't be turned on until the organization is recorded as formed and a finance-list approver exists. Off means: no Support button anywhere, the API refuses new checkouts, payee onboarding is hidden, and **existing monthly support keeps its schedule unless the admin also chooses "Pause all monthly support"** (a separate confirm in the dialog). **Payouts of money already received keep going** when the switch is off; only "Hold all payouts" stops them, because money received belongs to creators.
+- **`creatorSupport`** on the Features page, group `sharing`, default **off**, super admins only, confirm both ways; it can't be turned on until the organization is recorded as formed and a finance-list approver exists. Off means: no Support button anywhere, the API refuses new checkouts, payee onboarding is hidden, and **existing monthly support keeps its schedule unless the admin also chooses "Pause all monthly support"** (a separate confirm in the dialog). **Payouts of money already received keep going** when the switch is off; only "Hold all payouts" stops them, because money received belongs to creators.
 - **`supportExternalLinks`** (§7.6), default off, requires `creatorSupport`: creators in countries no rail covers can show their own support link.
 - **`charityDonations`** (§3.7), default off, requires `creatorSupport`.
 - **`supportPerks`** (§10), default off, requires `creatorSupport`.

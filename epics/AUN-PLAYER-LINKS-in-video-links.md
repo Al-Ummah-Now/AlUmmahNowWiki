@@ -373,7 +373,7 @@ New per-tier columns, edited on the admin *Tiers* page with en + ar labels and h
 
 ## 9. Feature switches
 
-Registry entries in `feature-registry.ts`, all in the **grow** group:
+Registry entries in `feature-registry.ts`, in the **watching** group ([AUN-FEATURES §2.4](AUN-FEATURES-feature-switches.md#24-groups)):
 
 | Key | Name (en / ar) | Help: what people lose while it is off (en / ar) | Default | Who toggles | Requires |
 |---|---|---|---|---|---|
