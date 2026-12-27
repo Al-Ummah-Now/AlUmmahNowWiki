@@ -239,6 +239,16 @@ Success is `{ success: true, result }`. Errors use `apiError` (`apps/api-videos/
 
 `chat.enabled` is false when the switch is off, the stream is `madeForKids`, `allowChat` is false, or the owner's tier has no chat. `eventType` is null when `liveEvents` is off.
 
+**On the channel page** ([AlUmmahNow#2850](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2850)). `GET /api/channels/{id}/live`, the Live tab's count and the Home section all read `live_stream_metadata` through one rule (`lib/live/channelStreams.ts`), so the tab shows when, and only when, it lists something for that viewer:
+
+1. live now, newest start first;
+2. upcoming, soonest first: scheduled with a time, at most 6 hours late;
+3. past, latest end first: went on air and has a recording. An ended premiere is an ordinary video, on the Videos tab.
+
+- Cancelled streams, ones that never started and ones without a recording are not listed. Private, hidden and held streams, and scheduled premieres while `livePremieres` is off, are listed only for the owner and members with `live.manage`.
+- Each item has a video's fields, for the released apps, and `liveStream` with its state. `id` is the stream's.
+- While a public stream is on air, the Home tab starts with a live-now card. It is in the server's HTML, and an open page asks again every 30 seconds while it is in view. The same stream is then left out of the page's own live section and events strip.
+
 ### 5.2 Live chat
 
 **Who may read.** Anyone who may see the stream (`visibility = 'public'` and its recording not withheld by VR9, or its owner, or a member with `live.manage`, `live.moderate` or `comment.moderate`), when `allow_chat = 1` (scheduled, live) or `chat_replay = 1` (ended) and `made_for_kids = 0`. Signed-out viewers may read public streams. A banned member reads like a visitor. Reading fails closed when the stream row is missing.

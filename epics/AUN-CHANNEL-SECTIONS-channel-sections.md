@@ -19,6 +19,10 @@ Channel Home tab as an owner-curated stack of up to 12 sections, with privacy op
 
 The public tabs endpoint counts distinct featured channels and a subscription section with owner consent. It reuses this count in the data centre for up to five minutes. Every read lists the channel’s current R2 section keys and ETags. Adding, editing or removing a section makes the old count ineligible immediately, including a withdrawal of subscription consent. Each API origin and channel has its own entry. The channel visibility check, tab configuration and indexed video, post and playlist counts run on every request.
 
+## Live streams
+
+The Live section and the Live tab follow one rule, described in [E17 §5.1](E17-live-in-apps.md#51-streams). While the channel is live, the page shows a live-now card above the sections, whether or not the owner added a Live section, and the section leaves that stream out.
+
 ## Scope
 
 - Fix the 7 existing types; add Spotlight, Shorts, Live, Created playlists, Featured channels, Community posts
