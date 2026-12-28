@@ -910,10 +910,10 @@
       "note": "In review. Looks, size, font, colours, edge and background for captions in the watch, live, premiere and embed players, with a sample caption that changes with each choice. Choices saved in the earlier form still load."
     },
     {
-      "id": "caption-fonts-by-script",
+      "id": "caption-vowel-marks-switch",
       "name": {
-        "en": "One caption font for Arabic, another for English",
-        "ar": "خط للترجمة العربية وآخر للإنجليزية"
+        "en": "Vowel marks as a separate caption option",
+        "ar": "التشكيل خيار مستقل عن خط الترجمة"
       },
       "status": "building",
       "apps": [
@@ -923,7 +923,7 @@
       "prs": [
         "AlUmmahNow#2865"
       ],
-      "note": "In review. Caption style has two independent font choices, for Arabic captions and for English and all other languages. The font follows the caption track shown, and in a mixed line each word's script. The font saved earlier carries over. Website only: the apps have no font list."
+      "note": "In review. On the website, vowel marks are a switch beside the caption font list instead of one of the fonts, so Arabic captions can have marks while English keeps the chosen font. Off by default. A choice saved earlier carries over. Website only: the apps already have it as its own option."
     },
     {
       "id": "caption-vowel-marks-font",
