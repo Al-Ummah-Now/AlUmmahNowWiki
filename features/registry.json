@@ -22,7 +22,7 @@
         "AlUmmahNowTools#221",
         "AlUmmahNowApple#306"
       ],
-      "note": "Released on the website and in the API (v2026.12.28.4). Merged for Android Studio and for Windows and Linux Studio, not in a release yet. The importer and Studio on iPhone, iPad and Mac are in review. Tags as chips with one set of rules in every form that takes them, suggestions from the video's title, description and captions, from the channel's own tags and the Islamic glossary while typing, and each tag offered in the other language. Every app uses the same API."
+      "note": "Released on the website and in the API (v2026.12.28.4), in Android Studio (v2026.12.28) and in Windows and Linux Studio (v2026.12.53). The importer and Studio on iPhone, iPad and Mac are in review. Tags as chips with one set of rules in every form that takes them, suggestions from the video's title, description and captions, from the channel's own tags and the Islamic glossary while typing, and each tag offered in the other language. Every app uses the same API."
     },
     {
       "id": "studio-video-filters",

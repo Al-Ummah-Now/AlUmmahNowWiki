@@ -40,8 +40,8 @@ Nothing is added without a tap.
 | Where | State on 2026-12-28 |
 |---|---|
 | Website and API | released in `v2026.12.28.4` |
-| Android Studio | merged ([AlUmmahNowAndroid#239](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/239)), not in a release yet |
-| Windows and Linux Studio | merged ([AlUmmahNowDesktop#315](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/315)), not in a release yet |
+| Android Studio | released in `v2026.12.28` ([AlUmmahNowAndroid#239](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/239)) |
+| Windows and Linux Studio | released in `v2026.12.53` ([AlUmmahNowDesktop#315](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/315)) |
 | Importer in Admin Tools | in review ([AlUmmahNowTools#221](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/221)) |
 | iPhone, iPad and Mac Studio | in review ([AlUmmahNowApple#306](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/306)) |
 
