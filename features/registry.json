@@ -39,13 +39,13 @@
         "en": "A tap on a Studio notification opens what it is about",
         "ar": "الضغط على إشعار الاستوديو يفتح ما يخصه"
       },
-      "status": "building",
+      "status": "rolling",
       "apps": [
         "native"
       ],
       "wiki": "epics/E22-notifications-sharing-events.md",
       "prs": ["AlUmmahNowApple#300", "AlUmmahNowAndroid#236", "AlUmmahNowDesktop#309"],
-      "note": "In review. Studio opens the video's editor, the live stream, the team or the page a notification is about, in its own channel, and the website for what it has no screen for, also when the tap starts the app. Android had all but live streams and upload results. Windows and Linux Studio have the bell only. Admin on the Mac brings its window back, and on Windows it opens every alert."
+      "note": "Released for Android (v2026.12.27.5) and for Windows and Linux (v2026.12.48). For iPhone, iPad and Mac it is on TestFlight (v0.1.36), not in the App Store yet. Studio opens the video's editor, the live stream, the team or the page a notification is about, in its own channel, and the website for what it has no screen for, also when the tap starts the app. Android had all but live streams and upload results. Windows and Linux Studio have the bell only. Admin on the Mac brings its window back, and on Windows it opens every alert."
     },
     {
       "id": "apple-studio-notifications-inbox",
@@ -472,7 +472,7 @@
         "AlUmmahNow#605",
         "AlUmmahNowDesktop#168"
       ],
-      "note": "Windows and Linux Studio ask for the category on the upload form, before the video exists (draft key), as web Studio does (AlUmmahNowDesktop#168, in review)."
+      "note": "Windows and Linux Studio ask for the category on the upload form, before the video exists (draft key), as web Studio does (AlUmmahNowDesktop#168)."
     },
     {
       "id": "admin-managed-categories",
@@ -514,7 +514,7 @@
         "AlUmmahNow#1183",
         "AlUmmahNowDesktop#168"
       ],
-      "note": "Windows and Linux Studio upload as Unlisted, and save as a draft (AlUmmahNowDesktop#168, in review; isDraft through Core in AlUmmahNowCore#83)."
+      "note": "Windows and Linux Studio upload as Unlisted, and save as a draft (AlUmmahNowDesktop#168; isDraft through Core in AlUmmahNowCore#83)."
     },
     {
       "id": "help-pages",
@@ -881,19 +881,23 @@
         "en": "A caption font that adds vowel marks to Arabic",
         "ar": "خط للترجمة العربية يضيف التشكيل"
       },
-      "status": "building",
+      "status": "ready",
       "apps": [
         "videos",
         "native"
       ],
       "wiki": "epics/AUN-CAPTIONS-transcription-translation.md",
+      "release": {
+        "repo": "AlUmmahNow",
+        "tag": "v2026.12.27.13"
+      },
       "prs": [
         "AlUmmahNow#2861",
         "AlUmmahNowApple#302",
         "AlUmmahNowAndroid#237",
         "AlUmmahNowDesktop#310"
       ],
-      "note": "In review. An option in every player's caption settings, never the default, for Arabic captions only. The font adds the marks as it draws and can make mistakes, which the setting says. Quran text always keeps the usual font and its served marks. The website loads the font only when chosen; the apps carry it."
+      "note": "Ready to use; no viewer in production is known to have chosen it yet. It moves to live with the first use. Released on the website, for Android (v2026.12.27.6) and for Windows and Linux (v2026.12.50); for Apple devices it is on TestFlight (v0.1.36), not in the App Store yet. An option in every player's caption settings, never the default, for Arabic captions only. The font adds the marks as it draws and can make mistakes, which the setting says. Quran text always keeps the usual font and its served marks. The website loads the font only when chosen; the apps carry it."
     },
     {
       "id": "transcript-search",
@@ -2610,7 +2614,7 @@
         "en": "Desktop Studio: upload form parity",
         "ar": "الاستوديو المكتبي: نموذج الرفع كما في الويب"
       },
-      "status": "building",
+      "status": "rolling",
       "apps": [
         "native"
       ],
@@ -2619,7 +2623,7 @@
         "AlUmmahNowDesktop#168",
         "AlUmmahNowCore#83"
       ],
-      "note": "Per-file English and Arabic titles and descriptions, upload templates with their input variables, the AI's category, Short or video, Unlisted and Save as draft, a frame or an image as the thumbnail, and the comments setting, as on web Studio's upload page."
+      "note": "Released for Windows and Linux since v0.1.8. Per-file English and Arabic titles and descriptions, upload templates with their input variables, the AI's category, Short or video, Unlisted and Save as draft, a frame or an image as the thumbnail, and the comments setting, as on web Studio's upload page."
     },
     {
       "id": "studio-desktop-bulk-upload",
@@ -3608,10 +3612,10 @@
       "id": "viewer-apps-signed-in",
       "name": { "en": "Sign-in and signed-in actions in the Apple viewer apps", "ar": "تسجيل الدخول وإجراءات الحساب في تطبيقات المشاهدة على أجهزة أبل" },
       "status": "rolling",
-      "prs": ["AlUmmahNowApple#157", "AlUmmahNowApple#158", "AlUmmahNowApple#160", "AlUmmahNowApple#298"],
+      "prs": ["AlUmmahNowApple#157", "AlUmmahNowApple#158", "AlUmmahNowApple#160", "AlUmmahNowApple#304"],
       "apps": ["native"],
       "wiki": "epics/E12-viewer-mobile.md#apple-viewer-signed-in-2026-12-15",
-      "note": "iPhone, iPad and Mac: sign-in, account and deletion, likes, subscriptions, saving, the library, comments, community posts and live chat. Merged, in the next Apple release. Apple TV stays guest-only. In review: a notification opens its video, live stream, post or channel, and a community post has its own page (AlUmmahNowApple#298)."
+      "note": "iPhone, iPad and Mac: sign-in, account and deletion, likes, subscriptions, saving, the library, comments, community posts and live chat. A notification opens its video, live stream, post or channel, and a community post has its own page (AlUmmahNowApple#304). On TestFlight (v0.1.36), not in the App Store yet. Apple TV stays guest-only."
     }
   ]
 }
