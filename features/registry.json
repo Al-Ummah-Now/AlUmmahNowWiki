@@ -301,9 +301,10 @@
       ],
       "wiki": "epics/E06-community-moderation.md#all-comments-need-channel-approval",
       "prs": [
-        "AlUmmahNow#2866"
+        "AlUmmahNow#2866",
+        "AlUmmahNow#2873"
       ],
-      "note": "One site-wide switch in the videos admin, off by default. While it is on, every new comment and reply on videos and community posts waits for its channel's approval; channels' own settings are never changed. Community posts gain the held state videos have. Not in a production release yet."
+      "note": "One site-wide switch in the videos admin, off by default. While it is on, every new comment and reply on videos and community posts waits for its channel's approval; channels' own settings are never changed. Community posts gain the held state videos have. A changed comment waits too: the approved text stays public until the new one is approved. Not in a production release yet."
     },
     {
       "id": "comments-subscriptions",
