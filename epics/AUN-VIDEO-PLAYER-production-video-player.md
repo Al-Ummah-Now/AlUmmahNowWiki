@@ -64,23 +64,17 @@ Caption style opens our own window instead of the stock Video.js form ([AlUmmahN
 
 The live player's settings button now opens the settings menu. In fullscreen, captions stay above the controls when the screen is taller than the picture. Details are in section 5 of the [player spec](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/VIDEO-PLAYER.md).
 
-## Caption fonts (2026-12-28)
+## Vowel marks in Caption style (2026-12-28)
 
-Caption style has two font choices, and one never changes the other ([AlUmmahNow#2865](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2865)):
+"With vowel marks (tashkeel)" / «بالتشكيل» is a switch beside the font list, no longer one of the fonts ([AlUmmahNow#2865](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2865)). It is off by default and works by the same rules as in the apps.
 
-| Choice | Fonts | Used for |
-|---|---|---|
-| Arabic captions / «الترجمة العربية» | Usual, "With vowel marks" / «بالتشكيل» | Caption tracks written in Arabic letters |
-| English captions / «الترجمة الإنجليزية» | Usual, Classic, Even spacing, Typewriter, Casual, Handwriting, Small capitals | Every other language |
+- **Two separate choices.** With the switch on, the Arabic letters of an Arabic caption track are drawn in the vowel marks font. Latin letters, the digits 0-9 and tracks in every other language, Persian and Urdu included, keep the font chosen in the list. Neither choice changes the other.
+- **The sample** shows an Arabic line with marks and an English line in the chosen font while the switch is on.
+- **Earlier choices carry over.** The vowel marks font becomes the switch on, with the usual font. Any other saved font stays, with the switch off. Unknown saved values are the usual font.
+- **Storage.** The switch has its own key on the device. Video.js rewrites its own saved object with only the fields it knows, so a page still open on the earlier version would remove the choice from there.
+- **Loading.** The 1.9 MB font is fetched only when the switch is on and there are Arabic letters to draw with it.
 
-- **The caption decides, not the page.** Switching the caption track switches the font at once. In a line that mixes scripts, each word has the font of its script. Size, colours, background and edges are shared.
-- **The sample** shows one line in Arabic and one in English.
-- **The Arabic list is short on purpose.** It has only fonts that change Arabic letters on every device. Most of the others have no Arabic letters, and Times New Roman and Courier New have them on a Mac and on Windows but not on Android.
-- **Persian and Urdu** follow the Arabic choice, but keep the usual font when it is the vowel marks one: that font puts Arabic grammar's marks on their words.
-- **Earlier choices carry over.** Vowel marks become the Arabic choice, with the usual font for English. Any other font stays for English, with the usual font for Arabic. Unknown saved values are the usual font.
-- **Storage.** Video.js keeps the English choice where the one font was. The Arabic choice has its own key on the device, so a page still open on the earlier version neither breaks nor removes it.
-
-Studio's caption preview reads and saves the Arabic choice. The vowel marks font came first, as one choice for all captions ([AlUmmahNow#2861](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2861)). Its rules, above all for Quran text, are in [the captions epic](AUN-CAPTIONS-transcription-translation.md#a-font-that-adds-vowel-marks-2026-12-27). The apps have no font list, only the vowel marks option, which touches Arabic letters alone.
+Studio's caption preview has the same switch for Arabic captions. The font came first as an entry in the list ([AlUmmahNow#2861](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2861)). Its rules, above all for Quran text, are in [the captions epic](AUN-CAPTIONS-transcription-translation.md#a-font-that-adds-vowel-marks-2026-12-27).
 
 ## Decode recovery (2026-12-17)
 
