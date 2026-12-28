@@ -7,7 +7,7 @@
 | **ID** | `CHAT-UPLOADS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **shipped** |
-| **Last updated** | 2026-11-24 |
+| **Last updated** | 2026-12-28 |
 | **Origin** | Chat only: no repo doc defines this epic |
 
 > Merged 2026-11-10 (#578, #583, #592, #606, #612, #613, #634, #680; rate limits #522, #623).
@@ -20,6 +20,11 @@ Uploads resume after deploys and failures, never from 0; stuck uploads are flagg
 
 - [O26](decisions.md#o26-always-async-with-admin-visible-errors): Always async, with admin-visible errors (decided)
 - **A finished file picked again is never a silent duplicate** (owner, 2026-11-13). The single uploader and the batch uploader both show **Already uploaded** with a link to the video. A second video is created only through the explicit **Upload again as a new video** action, which is in-page with no browser prompt. An unfinished file still resumes at its offset ([AlUmmahNow#1126](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1126)).
+
+- **Uploads work over very slow and broken internet** (owner, 2026-12-28). Every byte that arrived is kept when a line breaks, whatever the size of the client's chunk ([AlUmmahNow#2914](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2914)). How it works, what it costs and what was measured: [SLOW-UPLOADS.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/media-delivery/SLOW-UPLOADS.md).
+  - **An unfinished upload stays 14 days after its last byte.** Any byte starts the 14 days again. Waiting is not failing: nobody is told until the notice 2 days before. The server names the last day (`finishBy`) only while automatic deletion is on.
+  - **An upload Bunny loses goes on.** It continues into our own storage and Bunny gets the whole file from there, in a queued job. The creator sees normal processing.
+  - **Admins see every upload** in Media pipeline › Uploads: [help page](../help/videos-admin/en/media/uploads.md).
 
 - **Accepted video files** (issue [#1938](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/1938)). The web upload forms (single, batch, and a file dropped on either drop zone) accept **MP4, M4V, MOV, WebM, MKV and AVI** since [AlUmmahNow#1944](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1944), and **WMV and FLV** since [AlUmmahNow#1970](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1970): the list is MP4, M4V, MOV, WebM, MKV, AVI, WMV and FLV. A file is taken by the type the browser reports (MOV is `video/quicktime`, AVI is `video/x-msvideo` or `video/avi`) or, when the type is empty or generic, by its extension in any case; a type that names another kind of file is refused. The type sent to the server is the format's own, whatever name the browser used. One list feeds the file picker, the help text and the error messages in English and Arabic. The server's multipart upload checks the file's first bytes: an MP4-family file by its brand (HEIC, AVIF and M4A are refused), WebM and MKV by their EBML header, AVI by its RIFF form type, WMV by its ASF header (only with a video stream, so WMA audio is refused) and FLV by its signature.
   - **Real uploads on QA** ("Upload formats on QA" workflow, by hand, run 45531275468): every format of the list, plus WMV and FLV sent through the API, was encoded by Bunny and by our transcoder, and the 10 videos were deleted. That is what put WMV and FLV on the list.
@@ -45,4 +50,4 @@ Platform-wide constraints that apply to every epic:
 
 - [AlUmmahNow#578](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/578), [AlUmmahNow#592](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/592), [AlUmmahNow#522](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/522)
 
-An upload initiation with no TUS transfer expires quietly after 24 hours. An upload that actually started and needs a re-upload still appears in the admin Errors page with Retry.
+An upload with nothing stored is removed after 14 days without a notice. An upload that actually started and needs a re-upload still appears in the admin Errors page with Retry.
