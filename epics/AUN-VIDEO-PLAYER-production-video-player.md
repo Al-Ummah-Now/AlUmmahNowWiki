@@ -52,9 +52,21 @@ How the player behaves on the watch page, after the owner's reports of 2026-11-1
   - "Autoplay" / «التشغيل التلقائي» sits beside it on players 760px wide or wider.
   - A themed tooltip "Autoplay is on/off" shows on hover and keyboard focus.
 
+## Caption style window (2026-12-28)
+
+Caption style opens our own window instead of the stock Video.js form ([AlUmmahNow#2864](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2864)). It is used wherever the player has its settings menu: watch, live, premiere and embed.
+
+- A sample caption stays in view, drawn exactly as the video's caption, which changes at the same time.
+- First come the ready-made looks (Usual, High contrast, Soft background, No background), the size in nine steps, and the fonts, each name in its own letters. "More options" has the text colour and strength, text edge, background, and the band across the video.
+- A choice applies at once and stays on the device. "Reset" goes back to the usual look, white on black in every theme. Done, the X, Escape and a press outside close the window.
+- Wide screens have a panel at the side, phones a bottom sheet, phones on their side two columns.
+- Video.js still stores the values under the same key, so older choices still load.
+
+The live player's settings button now opens the settings menu. In fullscreen, captions stay above the controls when the screen is taller than the picture. Details are in section 5 of the [player spec](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/specs/VIDEO-PLAYER.md).
+
 ## Caption font (2026-12-27)
 
-Caption style has a font choice when the video has Arabic captions: the usual font, or "With vowel marks (tashkeel)" / «بالتشكيل» ([AlUmmahNow#2861](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2861)). The watch, embed and Shorts players and Studio's subtitle preview follow it. The rules, above all for Quran text, are in [the captions epic](AUN-CAPTIONS-transcription-translation.md#a-font-that-adds-vowel-marks-2026-12-27).
+Caption style has a font choice when the video has Arabic captions: the usual font, or "With vowel marks" / «بالتشكيل» ([AlUmmahNow#2861](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2861)). The watch, embed and Shorts players and Studio's subtitle preview follow it. The rules, above all for Quran text, are in [the captions epic](AUN-CAPTIONS-transcription-translation.md#a-font-that-adds-vowel-marks-2026-12-27).
 
 ## Decode recovery (2026-12-17)
 
