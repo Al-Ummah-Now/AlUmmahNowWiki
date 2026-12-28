@@ -7,7 +7,7 @@
 | **ID** | `E06` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **in progress** |
-| **Last updated** | 2026-11-25 |
+| **Last updated** | 2026-12-28 |
 
 > 26 ACs: 2 done, 3 partial, 3 not done, 18 owned by Epics 17, 21.3, 26, 28 (Epic 21.3 is admin-granted only).
 
@@ -39,6 +39,18 @@ Since 2026-11-25 ([AlUmmahNow#1947](https://github.com/Al-Ummah-Now/AlUmmahNow/p
 - **Child safety** comes first in the queue, raises an Errors page item, and keeps the item's records. A super admin opens a case from the report. Details: AlUmmahNow `docs/specs/CSAM-RESPONSE.md` §7a.
 - **Decided (2026-11-25).** Guest reports are deleted a year after their decision. Kept child safety records stay at least a year and while a case is open, and are exempt from account erasure ([Data lifecycle](../guides/data-lifecycle.md)). Media is not copied before a case opens. Items under a takedown are shown to super admins only, also after the case closes; a channel (a case about one of its images) only while the case is open. Reports are answered within 24-48 hours, as the dialog says. The bot check is used when it is configured and never required of signed-in people. Guests leave no contact details. Alerts go to the Errors page, where only super admins see them, and by email to each super admin in their language, never to a shared address.
 - **Reporters** find the outcome of their own reports, and its date, in their data export ([RPT-2](decisions.md#rpt-2-the-data-export-has-the-outcome-of-ones-own-reports)). A report with no recorded owner says nothing about whom to ban once its item is gone ([RPT-1](decisions.md#rpt-1-a-ban-over-an-item-that-is-gone)).
+
+## All comments need channel approval
+
+Since 2026-12-28 ([AlUmmahNow#2866](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2866)).
+
+- **One switch**, off by default: videos admin → Comments → Settings. While it is on, every new comment and reply, on videos and community posts, on every channel, waits until that channel approves it. Changing it needs the settings permission and is in the audit log.
+- **Nothing is overwritten.** The switch is applied when a comment is posted. The strictest setting wins: off stays off (made for kids too), held stays held, on becomes held. Turning it off brings every channel's own settings back at once.
+- **Approval** is where it always was: Studio → Comments → Held for review, one by one or in bulk. The channel owner's own comments do not wait, as on a video set to held.
+- **While a comment waits**, only its writer sees it, marked "Held for review". It is not counted, broadcast, indexed or notified; the first approval does all of that once. Community posts gained this state with the switch.
+- **Already public** comments stay public. Comments that wait stay waiting after the switch goes off.
+- **If the switch cannot be read**, the comment is held and the failure is logged. A change reaches every server within 30 seconds.
+- **Live chat** is not included.
 
 ## Decisions and constraints
 

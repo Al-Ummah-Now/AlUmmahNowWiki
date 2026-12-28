@@ -288,6 +288,24 @@
       "note": "Posts and playlists predate tagged releases; channel sections shipped in v2026.11.10.15."
     },
     {
+      "id": "comment-approval-switch",
+      "name": {
+        "en": "All comments need channel approval",
+        "ar": "كل التعليقات تحتاج إلى موافقة القناة"
+      },
+      "status": "rolling",
+      "apps": [
+        "videos",
+        "videos-admin",
+        "api"
+      ],
+      "wiki": "epics/E06-community-moderation.md#all-comments-need-channel-approval",
+      "prs": [
+        "AlUmmahNow#2866"
+      ],
+      "note": "One site-wide switch in the videos admin, off by default. While it is on, every new comment and reply on videos and community posts waits for its channel's approval; channels' own settings are never changed. Community posts gain the held state videos have. Not in a production release yet."
+    },
+    {
       "id": "comments-subscriptions",
       "name": {
         "en": "Comments and subscriptions",
