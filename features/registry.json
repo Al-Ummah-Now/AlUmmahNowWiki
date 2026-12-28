@@ -912,7 +912,25 @@
         "AlUmmahNowTools#174",
         "AlUmmahNowAndroid#104"
       ],
-      "note": "In review. A video holds the creator's captions and the automatic ones per language, each labelled by origin in the player and Studio. The creator's track wins wherever one is picked. A Tools import is added beside an automatic track; when it differs from the creator's own captions it waits in Studio for them to choose. The Android player lists both with AlUmmahNowAndroid#104. Follow-up: Desktop Studio deletes and sets the default by language only."
+      "note": "In review. A video holds the creator's captions and the automatic ones per language, each labelled by origin in the player and Studio. The creator's track wins wherever one is picked. A Tools import is added beside an automatic track; when it differs from the creator's own captions it waits in Studio for them to choose. The Android player lists both with AlUmmahNowAndroid#104. Caption versions replace this: a language then has one published track and any number of versions."
+    },
+    {
+      "id": "caption-versions",
+      "name": {
+        "en": "Caption versions",
+        "ar": "نسخ الترجمة"
+      },
+      "status": "building",
+      "apps": [
+        "videos",
+        "api",
+        "videos-admin"
+      ],
+      "wiki": "epics/AUN-CAPTIONS-transcription-translation.md",
+      "prs": [
+        "AlUmmahNow#2871"
+      ],
+      "note": "In review. Every transcription, translation, upload and import is kept as its own version with a number and an id, and a new run never asks to replace one. The creator publishes one version per language, and viewers see only that one. Videos that already have captions change over by themselves. The Studio apps for Mac, Windows and Linux and the importer are being built on the same API."
     },
     {
       "id": "caption-style-window",
