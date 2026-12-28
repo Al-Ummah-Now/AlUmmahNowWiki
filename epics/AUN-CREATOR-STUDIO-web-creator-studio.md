@@ -55,14 +55,17 @@ The server applies the same rules to every client. An upload never fails because
   [TA-18 and TA-21](TOOLS-ADMIN-admin-import-tool.md)) adds more when it is ready. It never starts a
   transcription. Verses are taken out of the text first and are never a tag; the name of a surah or
   topic can be, per the [Quran Foundation terms](TOOLS-ADMIN-admin-import-tool.md#quran-foundation-terms-binding-2026-11-21).
-- **While typing**: the channel's own tags, then terms from the shared Arabic and English glossary.
+  On a live stream's form the group is "From the title and description".
 - **In the other language**: after a tag is added, its Arabic or English counterpart is offered.
+- **Your channel's tags**: with nothing typed, the most used ones as chips under the box, eight at most.
+- **While typing**: a list of the channel's own tags, then terms from the shared Arabic and English
+  glossary. No list opens before something is typed, and it stays below the box.
 
 Channel owners, admins and editors get suggestions. Admin Tools gets the same answers through
 admin-api with the `imports:manage` permission.
 
 The rules, the API and the shared test cases each client reads are in
-[docs/features/25-tag-suggestions.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/feat/tags-from-video/docs/features/25-tag-suggestions.md).
+[docs/features/25-tag-suggestions.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/features/25-tag-suggestions.md).
 [AlUmmahNow#2867](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2867) (rules, field, typing and other-language suggestions) ·
 [AlUmmahNow#2868](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2868) (from this video)
 
