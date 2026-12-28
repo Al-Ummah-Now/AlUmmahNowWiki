@@ -44,6 +44,8 @@ Since 2026-11-25 ([AlUmmahNow#1947](https://github.com/Al-Ummah-Now/AlUmmahNow/p
 
 Since 2026-12-28 ([AlUmmahNow#2866](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2866)).
 
+**State on 2026-12-28: released, not to be switched on yet.** The website, the videos admin and the API have it: the switch since `v2026.12.28.2`, changed comments and decisions on the text that was read since `v2026.12.28.4`. The Studio apps do not send that text's version with a decision yet; this is in review for Android ([AlUmmahNowAndroid#240](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/240)), Windows and Linux ([AlUmmahNowDesktop#318](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/318)) and iPhone, iPad and Mac ([AlUmmahNowApple#307](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/307)).
+
 - **One switch**, off by default: videos admin → Comments → Settings. While it is on, every new comment and reply, on videos and community posts, on every channel, waits until that channel approves it. Changing it needs the settings permission and is in the audit log.
 - **Nothing is overwritten.** The switch is applied when a comment is posted. The strictest setting wins: off stays off (made for kids too), held stays held, on becomes held. Turning it off brings every channel's own settings back at once.
 - **Approval** is where it always was: Studio → Comments → Held for review, one by one or in bulk. The channel owner's own comments do not wait, as on a video set to held.
