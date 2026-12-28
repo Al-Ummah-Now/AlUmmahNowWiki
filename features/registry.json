@@ -876,6 +876,22 @@
       "note": "In review. A video holds the creator's captions and the automatic ones per language, each labelled by origin in the player and Studio. The creator's track wins wherever one is picked. A Tools import is added beside an automatic track; when it differs from the creator's own captions it waits in Studio for them to choose. The Android player lists both with AlUmmahNowAndroid#104. Follow-up: Desktop Studio deletes and sets the default by language only."
     },
     {
+      "id": "caption-style-window",
+      "name": {
+        "en": "Caption style window with a live sample",
+        "ar": "نافذة نمط الترجمة مع عينة حيّة"
+      },
+      "status": "building",
+      "apps": [
+        "videos"
+      ],
+      "wiki": "epics/AUN-VIDEO-PLAYER-production-video-player.md",
+      "prs": [
+        "AlUmmahNow#2864"
+      ],
+      "note": "In review. Looks, size, font, colours, edge and background for captions in the watch, live, premiere and embed players, with a sample caption that changes with each choice. Choices saved in the earlier form still load."
+    },
+    {
       "id": "caption-vowel-marks-font",
       "name": {
         "en": "A caption font that adds vowel marks to Arabic",
