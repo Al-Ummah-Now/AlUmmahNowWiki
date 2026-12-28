@@ -31,6 +31,41 @@ The editor uses the shared site header and a sticky Save and Back to videos bar 
 
 A saved caption title suggestion appears inside the matching language fields when the editor opens. Accept fills the fields for review before Save. Dismiss persists for that video and removes its ready badge from the Videos list. Suggest appears when captions are available and the video has no stored suggestion or dismissal. The workflow applies to placeholder titles. [Editor follow-up](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2168) · [Title suggestions in Studio and Tools](TOOLS-ADMIN-admin-import-tool.md#suggestions-from-transcripts-owner-2026-11-21)
 
+## Tags (AUN-939, 2026-12-28)
+
+One tag field, with one set of rules, wherever a video or live takes tags: upload, edit, bulk edit,
+templates and live, on the website and in the native Studio apps and the importer. Tags are chips.
+Nothing is added without a tap.
+
+1. A comma (`,` or `،`), a semicolon (`;` or `؛`), a tab or a new line separates tags. A space does not.
+2. A `#` at the start of a word starts a new tag and is removed; inside a hashtag, `_` is a space.
+3. Tags are trimmed, and white space inside one becomes a single space.
+4. Tags that differ only in letter case, tashkeel or tatweel are the same tag. The first spelling is kept.
+5. A tag has at most 50 characters and a video at most 30 tags.
+6. Text is never cut or lost silently: what is too long, or beyond 30, stays in the box with the reason.
+7. Enter, a separator, picking a suggestion, leaving the field and Save each make tags of the text.
+8. Backspace in the empty box removes the last tag.
+
+The server applies the same rules to every client. An upload never fails because of a tag.
+
+**Suggestions**
+
+- **From this video**: tags found in the title, description, transcript and translated captions, each
+  saying where it was found. Word matching answers at once, and a queued AI step (`video.suggest`,
+  [TA-18 and TA-21](TOOLS-ADMIN-admin-import-tool.md)) adds more when it is ready. It never starts a
+  transcription. Verses are taken out of the text first and are never a tag; the name of a surah or
+  topic can be, per the [Quran Foundation terms](TOOLS-ADMIN-admin-import-tool.md#quran-foundation-terms-binding-2026-11-21).
+- **While typing**: the channel's own tags, then terms from the shared Arabic and English glossary.
+- **In the other language**: after a tag is added, its Arabic or English counterpart is offered.
+
+Channel owners, admins and editors get suggestions. Admin Tools gets the same answers through
+admin-api with the `imports:manage` permission.
+
+The rules, the API and the shared test cases each client reads are in
+[docs/features/25-tag-suggestions.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/feat/tags-from-video/docs/features/25-tag-suggestions.md).
+[AlUmmahNow#2867](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2867) (rules, field, typing and other-language suggestions) ·
+[AlUmmahNow#2868](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2868) (from this video)
+
 ## Desktop Studio parity on web
 
 The owner approved **editor, titles and brand kit on web** on 2026-12-04 (Lawh page `al-ummah-now/waiting-prs-2026-12-04`, decision `studio-web-parity`). Use the existing web Studio Fawanees / Lantern Glass components, with English and Arabic, RTL controls and a left-to-right time axis in both languages. On-device captions and pre-encoding stay desktop-only under [D10](decisions.md#d10-transcription-location) and [D11](decisions.md#d11-who-encodes-renditions).

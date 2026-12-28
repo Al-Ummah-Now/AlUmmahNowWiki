@@ -2,6 +2,25 @@
   "version": 1,
   "features": [
     {
+      "id": "studio-tags",
+      "name": {
+        "en": "One tag field with suggestions",
+        "ar": "حقل واحد للوسوم مع اقتراحات"
+      },
+      "status": "building",
+      "apps": [
+        "videos",
+        "api",
+        "native"
+      ],
+      "wiki": "epics/AUN-CREATOR-STUDIO-web-creator-studio.md#tags-aun-939-2026-12-28",
+      "prs": [
+        "AlUmmahNow#2867",
+        "AlUmmahNow#2868"
+      ],
+      "note": "Tags as chips with one set of rules in every form that takes them, suggestions from the video's title, description and captions, from the channel's own tags and the Islamic glossary while typing, and each tag offered in the other language. The native Studio apps and the importer use the same API."
+    },
+    {
       "id": "studio-video-filters",
       "name": {
         "en": "One filter bar and Needs attention in Studio Videos",
