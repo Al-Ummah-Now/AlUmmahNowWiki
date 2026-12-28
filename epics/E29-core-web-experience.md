@@ -7,7 +7,7 @@
 | **ID** | `E29` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) |
 | **Status** | **in progress** |
-| **Last updated** | 2026-12-23 |
+| **Last updated** | 2026-12-28 |
 
 > All P0 stories built (Sprint A, merged through #163) and verified on QA 2026-11-08; P1/P2 stories mostly open (#370–#378).
 
@@ -41,11 +41,40 @@ Channels, posting, commenting, profiles, reactions, subscriptions, search and br
 | 29.12 | Watch page completion | Owned by Epic 8. |
 | 29.13 | Playlists queue, shuffle, visibility | Done — both audits agree: AlUmmahNow#856 (merged): playlist queue API, autoplay and playback pane; AlUmmahNow#858 (merged): embed playlist playback from the queue; AlUmmahNow#1183 (merged): personal and Unlisted playlists; AlUmmahNow issue #373 (closed); AlUmmahNow#373; apps/web/src/hooks/usePlaylistPlayback.ts |
 | 29.14 | Lamahat vertical viewer | Not built (#374). |
-| 29.15 | Subscriptions UX | Partial (#375). |
+| 29.15 | Subscriptions UX | In progress: [your channels in a row, and All subscriptions](#your-channels-and-all-subscriptions) as cards or a list, on the website and the Android apps, in review. |
 | 29.16 | Account settings consolidation | Not built (#376). |
 | 29.17 | Live watch page `/live/{id}` | Done — both audits agree: AlUmmahNow#872 (merged): /live watch implementation; AlUmmahNow#1387 (merged): live viewer count; AlUmmahNow issue #377 (closed); AlUmmahNow#377; apps/web/src/app/[locale]/live/[id]/page.tsx; AlUmmahNow#1373 |
 | 29.18 | Channel extras | Partial (#378). |
 | 29.19 | Find a source in community posts | Building. The Studio text and article composer searches Qaf with genre, author, book and Hijri death-year filters. Creators can read context and insert verbatim quotations with a linked print citation. The videos admin super admin sets a write-only key and request limits in Platform settings. Quotations render on the videos site, scholar sites and www. [Videos and API PR](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2113), [scholar sites and www PR](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/163). |
+
+## Your channels and All subscriptions
+
+Owner, 2026-12-28: *"under subscriptions page, no list of channels the user subscribed to ?"* and *"there is also need a page with list and grid view for channels, dont forget the apps"* (AUN-957). The same in every viewer app: the website, iPhone, iPad, Mac, Apple TV, Android phone, tablet and TV, Windows and Linux.
+
+**Your channels**, a row above the videos on Subscriptions:
+
+- Every subscribed channel, picture over name: live now first, then those with new videos, then the newest video. The server gives the order; an app never sorts again.
+- Live has the Live mark, new has a dot, and a screen reader hears both ("Quran Daily, live now").
+- The heading says how many channels there are. The heading and the last item open All subscriptions.
+- The row and the videos load, fail and are tried again on their own. "You are not subscribed to any channel yet" shows only when that is true; someone with subscriptions and no videos reads "No videos from your channels yet".
+- It follows a subscribe, an unsubscribe or a block at once, and the dot goes when the channel is opened.
+
+**All subscriptions**, the page behind it (`/subscriptions/manage` on the website, once called Manage):
+
+- The same channels as cards (**Grid**, the default) or as rows with the handle and the newest video (**List**). Changing the view reads nothing again and keeps the search, filter, sort and place. The device remembers the choice.
+- Search, All / New videos / Live now with their counts, and four sorts, all done by the server, 24 channels at a time.
+- The whole card opens the channel. Unsubscribe is a control of its own: it asks first, removes the account's subscription and those of its channels, and offers Undo, which brings back each of them and the bell.
+- A channel without subscribers or videos leaves that line out. It never shows a zero.
+- On a TV the grid is the default, the remote reaches everything, and going back from a channel returns to its card.
+
+**API**
+
+| Call | For |
+|---|---|
+| `GET /api/profile/subscriptions/menu?page=&pageSize=` | The row, in the server's order. `total` counts every subscription, also of channels that can't be shown, so read on while `hasMore` is true. Without `page` and `pageSize`: the side menu's 8 channels, as before. |
+| `GET /api/profile/subscriptions?sort=&filter=&q=&lang=&page=&pageSize=` | All subscriptions. Always send `sort`: without `sort`, `filter` and `q` the answer has no live, new, date or `counts`. |
+| `DELETE /api/channels/{id}/subscriptions?scope=all` | Unsubscribe. `result.unsubscribed` says who was subscribed (`me`, or a channel of the account) and `result.bell` which bell went with it: what Undo sends back. |
+| `POST /api/profile/subscriptions/visits` | A channel was opened: its new videos are seen. |
 
 ## Decisions and constraints
 
