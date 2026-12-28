@@ -37,6 +37,14 @@ One tag field, with one set of rules, wherever a video or live takes tags: uploa
 templates and live, on the website and in the native Studio apps and the importer. Tags are chips.
 Nothing is added without a tap.
 
+| Where | State on 2026-12-28 |
+|---|---|
+| Website and API | released in `v2026.12.28.4` |
+| Android Studio | merged ([AlUmmahNowAndroid#239](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/239)), not in a release yet |
+| Windows and Linux Studio | merged ([AlUmmahNowDesktop#315](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/315)), not in a release yet |
+| Importer in Admin Tools | in review ([AlUmmahNowTools#221](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/221)) |
+| iPhone, iPad and Mac Studio | in review ([AlUmmahNowApple#306](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/306)) |
+
 1. A comma (`,` or `،`), a semicolon (`;` or `؛`), a tab or a new line separates tags. A space does not.
 2. A `#` at the start of a word starts a new tag and is removed; inside a hashtag, `_` is a space.
 3. Tags are trimmed, and white space inside one becomes a single space.
