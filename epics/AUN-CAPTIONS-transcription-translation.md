@@ -261,6 +261,7 @@ One import waits per language, and the newest wins. A text the creator turned do
 Viewers can choose the font "With vowel marks (tashkeel)" / «بالتشكيل» for Arabic captions. The font, [Tashkeel Kitab](https://github.com/ieasybooks/tashkeel-kitab) 2.2 (SIL OFL 1.1), draws the marks from rules inside the font file. The caption text does not change, and marks already in the text are kept.
 
 - **An option, never the default.** Only Arabic captions change. The choice shows only when the video has Arabic captions, and it is kept with the other caption settings on that device.
+- **Beside the English font, not instead of it.** On the website it is a choice for Arabic captions, and English and other captions have their own ([AlUmmahNow#2865](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2865), [details](AUN-VIDEO-PLAYER-production-video-player.md#caption-fonts-2026-12-28)). Arabic words in another language's captions get the marks too, under the same Quran rule. Persian and Urdu captions never do.
 - **It makes mistakes, and the app says so.** By its authors' figures, 92% of modern Arabic words come out fully right. A line under the choice says the marks are added automatically and can have mistakes.
 - **Never on Quran text.** The authors' figure for a three-word fragment of an ayah is 81.6%, so the font must not touch one. The players leave these in the usual font, with exactly the served marks:
   - the text between ﴿ and ﴾, over several cues if the verse runs on, with the `(…)` or `[…]` reference after it;
