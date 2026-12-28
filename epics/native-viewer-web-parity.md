@@ -62,8 +62,8 @@ The owner's rule from 2026-12-18 is that every player app has what the web watch
    - Speed from 0.25× to 2× in 0.25 steps, with "Normal" for 1×.
    - Quality: Auto, showing the height that is playing, then one row per height.
    - Captions:
-     - Off, then the tracks, named in the UI language.
-     - Machine tracks are marked "(auto-translated)" or "(auto-generated)". The creator's track comes before the machine track.
+     - Off, then the tracks, named in the UI language. A language shows once: its published version ([rules](AUN-CAPTIONS-transcription-translation.md#caption-versions-owner-2026-12-28)). The apps need no change for this: the API lists one track per language.
+     - Machine tracks are marked "(auto-translated)" or "(auto-generated)".
      - Only the API's default track starts on.
      - Caption style settings.
      - A font choice for Arabic captions: the usual font, or one that adds vowel marks, never on Quran text ([rules](AUN-CAPTIONS-transcription-translation.md#a-font-that-adds-vowel-marks-2026-12-27)).

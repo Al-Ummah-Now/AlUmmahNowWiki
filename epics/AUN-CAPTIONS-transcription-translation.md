@@ -228,33 +228,47 @@ Ref: [QF FAQ: what attribution or copyright information should I show](https://a
 - **Passage API:** `GET /api/v1/quran/passage` adds `credit` (the short credit and its URL) next to `attribution`.
 - **Native apps** (Apple, Android, Desktop): the short credit shows as caption text; a tappable link in their players is AUN-PLAYER-LINKS phase 4.
 
-## Two tracks per language (owner, 2026-12-13)
+## Caption versions (owner, 2026-12-28)
 
-In review in [AlUmmahNow#2523](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2523), with the import texts in [AlUmmahNowTools#174](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/174). A video can hold, per language, the creator's captions (a file they uploaded, or one Tools imported) and the machine's (a published transcription or translation, edited or not). Both are kept, and each says where it came from.
+> "allow multiple versions of transcriptions and translations, so when i say transcribe it doesnt tell there is already one, just give each an id"
 
-| Where | What it shows or picks |
+In review in [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871). Every transcription, translation, uploaded file, on-device transcript, import and review transcript is kept as a **version**, with a number per video and language ("Version 3") and an id to copy. This replaces the two tracks per language of 2026-12-13.
+
+| Rule | How it works |
 |---|---|
-| Player caption menu | "English" and "English (auto-translated)" or "English (auto-generated)"; «الإنجليزية» and «الإنجليزية (ترجمة آلية)» or «(تفريغ آلي)» |
-| Studio → Subtitles | Both tracks with their origin («مرفوعة», «ترجمة آلية», «تفريغ آلي»). Either can be deleted or made the default |
-| Anything that picks one track | The creator's: the plain track URL, downloads, transcript search, categorising, Short and title suggestions. A video has one default; a creator's track added beside a default machine track takes it over |
-| `?track=creator` or `?track=machine` | Names one, on read, download, default and delete. Deleting without it while both exist answers 409 `subtitle_track_required` |
+| A run is always a new version | No "already exists" and no Replace question. Only the same press sent twice is one version: each press carries a `requestId` |
+| Nothing overwrites anything | A run never changes, replaces or deletes another version. Editing one changes only that one |
+| Viewers see one per language | Publishing a version takes the place of the one before, which stays and can be published again. The database allows one published version per language; of two presses at the same moment the last wins |
+| Automatic work never takes over | Jobs nobody pressed for, and imports, publish only where viewers have nothing. A person's Publish may take the place of an uploaded file |
+| Translations come from a version | The one picked, else the published one, else the newest. The version says what it was made from ("From Version 2 · Arabic"), also after that one is deleted |
+| Delete is for one version | The published one is unpublished or replaced first. Translations made from it stay. Deleting a video for good deletes them all |
+| What a run takes | Each run uses caption minutes, shown before it starts. The limit on translation languages counts languages, not versions. "Transcribe everything without captions" still skips videos that have captions |
 
-**Storage.** No file moved. A language's first track is still `<video>/<lang>.vtt`; the second is `<lang>.creator.vtt` or `<lang>.machine.vtt`. A track from before origins were kept counts as the creator's unless it is marked automatic.
+**What a video had before** becomes versions by itself, the first time its captions are worked on, and viewers see no change. Where a language had two live tracks, the one viewers got by default stays published and the other becomes an ordinary version.
 
-**Publishing** a draft writes the machine track and never replaces an upload.
+**Quran.** Versions hold verse keys only, as drafts did. A download is made for each request with the official text and its attribution, and is not stored.
+
+**API.** `GET /api/videos/{id}/captions/versions?language=`, then `GET | PUT | DELETE …/{versionId}`, `POST …/publish`, `POST …/unpublish` and `GET …/download?format=vtt|srt`, for the owner and channel roles that may edit videos. Released apps keep working: the endpoints by language use the newest version that is not published. Details are in `docs/specs/TRANSCRIPTION-TRANSLATION.md` §5.6.6 of AlUmmahNow.
+
+| Where a version shows | State |
+|---|---|
+| Website Studio | In review, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871) |
+| Videos admin: Captions jobs and the video page show the version id | In review, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871) |
+| `aun` command line and the MCP app | In review, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871) |
+| Studio on Mac, Windows and Linux, and the importer | Being built on the same API |
 
 **Imports** (Tools, for a video that is already on the site):
 
 | The site has | The file |
 |---|---|
-| No captions in that language | Is added |
-| Only a machine track | Is added beside it, as the creator's |
+| No captions in that language | Is added and published |
+| Only machine captions | Is added as a version. Viewers keep what they see until the creator publishes it |
 | The same text | Changes nothing |
-| The creator's own captions, and they differ | Waits in Studio. The creator uses it, keeps the current captions, or downloads it to compare. Viewers see no change until then |
+| The creator's own captions, and they differ | Waits in Studio. The creator uses it, keeps the current captions, or downloads it to compare |
 
 One import waits per language, and the newest wins. A text the creator turned down is not offered again.
 
-**Native apps.** iOS, macOS and Desktop players list both tracks with the API's labels. The Android player listed one track per language; [AlUmmahNowAndroid#104](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/104) lists both. To follow: Desktop Studio's delete and default need to say which track they mean.
+**In the players**, a language shows once, named after what is published: "English" for the creator's captions, "English (auto-translated)" or "English (auto-generated)" for the machine's; «الإنجليزية», «الإنجليزية (ترجمة آلية)» or «(تفريغ آلي)».
 
 ## A font that adds vowel marks (2026-12-27)
 
