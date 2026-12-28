@@ -6,11 +6,12 @@ route: /platform-settings
 roles: [moderator, admin, super_admin]
 order: 4
 title: "Platform settings"
-summary: "Site-wide settings for notifications, downloads, rate limits, community uploads, alert recipients, YouTube import, Qaf search, platform credentials and data retention."
+summary: "Site-wide settings for notifications, downloads, rate limits, community uploads, collaborators on a video, alert recipients, YouTube import, Qaf search, platform credentials and data retention."
 tips:
   platform.rateLimits.perMinute: { anchor: rate-limits-per-minute, kind: setting, text: "Sets how many times per minute one visitor or account can perform each action, such as commenting or searching. The highest choice is the configured limit for that action." }
   platform.communityUploads.imageMb: { anchor: community-uploads-image, kind: setting, text: "Sets the largest image file a creator can attach to a new community post, in MB. Studio shows the limit when the file is too large." }
   platform.communityUploads.gifMb: { anchor: community-uploads-gif, kind: setting, text: "Sets the largest GIF a creator can attach to a new community post, in MB. The GIF limit is separate from the image limit." }
+  platform.collaborators.max: { anchor: collaborators-max, kind: setting, text: "Sets how many other channels a video can have, open invitations included. A lower number stops new invitations and takes nobody off." }
   platform.alertRecipients.lists: { anchor: alert-recipients, kind: setting, text: "Choose who receives error, outage, cost and contact emails. Enter one address per line in the list for that kind of email." }
   platform.notifications.menuOpen: { anchor: notifications-menu-open, kind: setting, text: "Chooses whether opening the bell menu only clears the badge, or also marks the notifications it shows as read." }
   platform.downloads.perDay: { anchor: downloads-per-day, kind: setting, text: "The most offline downloads one signed-in viewer can start in a UTC day. Requests over the limit are refused until the next day.", caution: "Too low blocks real viewers saving videos for a trip; too high lets one account pull many files." }
@@ -103,6 +104,14 @@ Set the maximum size of one image attached to a community post. If the image exc
 ### Largest GIF (MB) {#community-uploads-gif}
 
 Set the maximum size of one animated GIF attached to a community post. This limit applies to new GIF uploads. It can be changed independently of the image limit.
+
+## Collaborators on a video {#collaborators}
+
+### Most channels on a video {#collaborators-max}
+
+Set how many other channels can be named on one video or live stream recording, from 1 to 20 (default: 10). Invitations still waiting for an answer count too.
+
+**What changes:** New invitations follow it within 30 seconds. A lower number takes nobody off: channels already named and open invitations stay.
 
 ## Alert recipients {#alert-recipients}
 
