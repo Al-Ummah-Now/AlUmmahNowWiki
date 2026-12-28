@@ -7,7 +7,7 @@ Use the same content, visibility rules, and API contracts across Android, Apple,
 | Search | A toolbar or TV navigation action, query suggestions, private recent searches, and paged video, Shorts, channel, and playlist results. Use `/api/search` and `/api/search/suggestions` with the web filters. Support remote keyboard and voice on TV. |
 | Explore | Ranked Trending, categories with content, Live now, new channels, and active seasonal rows. Read `/api/trending` and `/api/explore`, use the ranking label, and match the web fallback. Category tiles open filtered Search. |
 | Home | Featured video, ranked rails in server order, signed-in library shortcuts, and the newest-first grid or timeline. Read `/api/discovery/home` for ranked rows. |
-| Subscriptions | Newest-first feed from followed channels for signed-in viewers. |
+| Subscriptions | For signed-in viewers: [their channels in a row](E29-core-web-experience.md#your-channels-and-all-subscriptions), then the newest videos of those channels. All subscriptions shows the channels as cards or as a list. |
 | Events | Browse the configured calendar and open an event or its live stream. |
 | Library, History, Watch later, Liked | Account-scoped saved collections and playback history, with direct entry points from browsing navigation. Put Remove duplicates for personal playlists and Watch later inside Manage playlists when entitled. |
 | Privacy, About, Guidelines, Contact | Reachable from secondary navigation, with localized content and the appropriate account scope. |
