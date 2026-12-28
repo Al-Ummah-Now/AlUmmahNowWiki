@@ -332,6 +332,7 @@
         "AlUmmahNow#2882",
         "AlUmmahNowApple#307",
         "AlUmmahNowAndroid#240",
+        "AlUmmahNowAndroid#243",
         "AlUmmahNowDesktop#318"
       ],
       "note": "Released on the website, in the videos admin and in the API (the switch in v2026.12.28.2, changed comments and decisions on the text that was read in v2026.12.28.4). Not to be switched on yet: the Studio apps' part is in review, so that a decision made in an app is also for the text that was read. One site-wide switch in the videos admin, off by default. While it is on, every new comment and reply on videos and community posts waits for its channel's approval; channels' own settings are never changed. Community posts gain the held state videos have. A changed comment waits too: the approved text stays public until the new one is approved. A decision is for the text the channel read: one changed since is shown again instead of published."
