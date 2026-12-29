@@ -3078,17 +3078,21 @@
         "en": "Al Ummah Now Tools: folders that fill a channel by themselves",
         "ar": "أدوات الأمة الآن: مجلدات تملأ القنوات تلقائيًا"
       },
-      "status": "building",
+      "status": "live",
       "apps": [
         "native",
         "api"
       ],
       "wiki": "epics/TOOLS-FOLDERS-folder-channel-pairs.md",
+      "release": {
+        "repo": "AlUmmahNowTools",
+        "tag": "v2026.12.29"
+      },
       "prs": [
         "AlUmmahNow#2960",
         "AlUmmahNowTools#230"
       ],
-      "note": "Staff pair a folder with a channel. The first check uploads everything the channel lacks, later checks upload what is new, and a full recheck compares both again. Replaces the older watched folders and approvals pages. The website part (AlUmmahNow#2960) is live since v2026.12.29.9; the app part is not released yet."
+      "note": "Staff pair a folder with a channel. The first check uploads everything the channel lacks, later checks upload what is new, and a full recheck compares both again. Replaces the older watched folders and approvals pages. In the app since Tools v2026.12.29; the website part (AlUmmahNow#2960) is live since v2026.12.29.9."
     },
     {
       "id": "tools-admin-import",
