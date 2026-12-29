@@ -3737,6 +3737,15 @@
       "apps": ["native"],
       "wiki": "epics/E12-viewer-mobile.md#apple-viewer-signed-in-2026-12-15",
       "note": "iPhone, iPad and Mac: sign-in, account and deletion, likes, subscriptions, saving, the library, comments, community posts and live chat. A notification opens its video, live stream, post or channel, and a community post has its own page (AlUmmahNowApple#304). On TestFlight (v0.1.36), not in the App Store yet. Apple TV stays guest-only."
+    },
+    {
+      "id": "channel-collaborations",
+      "name": { "en": "Channel collaborations on a video", "ar": "التعاون بين القنوات على المرئي" },
+      "status": "building",
+      "prs": ["AlUmmahNow#2888", "AlUmmahNow#2893", "AlUmmahNow#2908", "AlUmmahNow#2909", "AlUmmahNow#2916", "AlUmmahNow#2917", "AlUmmahNow#2920", "AlUmmahNow#2922", "AlUmmahNow#2923", "AlUmmahNow#2924", "AlUmmahNow#2927", "AlUmmahNow#2928", "AlUmmahNowUI#201"],
+      "apps": ["videos", "videos-admin", "api", "sites", "native"],
+      "wiki": "epics/AUN-COLLAB-channel-collaborations.md",
+      "note": "A channel invites others onto a video. Once one accepts, its name shows on the video and the video appears on its page and in its subscribers' feeds; only the owner channel edits it. The first parts are merged, the rest is in review, and the switch is off until all of it and the apps are ready."
     }
   ]
 }

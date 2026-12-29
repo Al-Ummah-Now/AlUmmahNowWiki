@@ -1499,3 +1499,24 @@ See the [epic](AUN-JOBS-DASHBOARD-live-jobs-dashboard.md).
 ## AUN-PLAYLIST-SUGGEST
 
 See the [epic, decisions D1–D20 and API contract](AUN-PLAYLIST-SUGGEST-suggested-playlists.md#decisions). Series reuse `lib/series.ts`; three or more videos with three different numbers; one suggestion per video; dismissals persist per channel by group key; create goes through the existing playlist API; switch `playlistSuggestions` on by default. 2026-12-15 (owner): seasons «series ｜ subtitle» are separate suggestions and a playlist-named group is that playlist's (D17); a numbered part groups across varying names (D18); drafted names go to the field of their script (D19); older channels get a full scan on their next visit and the Studio entry always shows (D20).
+
+## Channel collaborations ([AUN-COLLAB](AUN-COLLAB-channel-collaborations.md))
+
+The owner asked for collaborations "like youtube" on 2026-12-28. YouTube's behaviour is the default; these settle what it leaves open. They come from the spec, or from the review of the plan the same day.
+
+| ID | Topic | Decision | Status | Date | Source |
+|---|---|---|---|---|---|
+| **COLLAB-D1** | Who agrees | The invited channel accepts before anything shows. Its owner and admins answer; the video's channel invites through its owner, admins and editors. Either side ends it without approval. | **decided** | 2026-12-28 | spec |
+| **COLLAB-D2** | What stays with the owner channel | Editing, comments moderation, views, reports, strikes and any future income. A collaboration gives nobody a role. | **decided** | 2026-12-28 | spec |
+| **COLLAB-D3** | Videos made for kids | They show the names without links or Subscribe. There are no approved-channel rules to apply ([O45](#o45-no-in-app-kids-mode-support-the-systems-parental-controls)). | **decided** | 2026-12-28 | review of the plan |
+| **COLLAB-D4** | Search by a channel's name | It finds the channel's own and credited videos, after videos whose own text matches. This holds for every channel, with or without collaborations. | **decided** | 2026-12-28 | review of the plan |
+| **COLLAB-D5** | Comment badges | "Creator" and "Collaborator" come together, in every app that shows comments. | **decided** | 2026-12-28 | review of the plan |
+| **COLLAB-D6** | Notices | In the app and as push, no email. Their own group, on by default, which people can turn off. | **decided** | 2026-12-28 | review of the plan |
+| **COLLAB-D7** | Invitation limits | The numbers of team invitations, counted apart, so one never uses up the other. | **decided** | 2026-12-28 | review of the plan |
+| **COLLAB-D8** | Live recordings | They can credit channels and show in the Live tab and the Home section, not in the subscription feed, as before. | **decided** | 2026-12-28 | review of the plan |
+| **COLLAB-D9** | Counts | A channel's counts stay its own videos. A tab that holds only collaborations is shown. | **decided** | 2026-12-28 | review of the plan |
+| **COLLAB-D10** | Viewer blocks | New-video notices of a credited video skip people who blocked any credited channel. History and playlists stay as they were. | **decided** | 2026-12-28 | review of the plan |
+| **COLLAB-D11** | A video that moves to another channel | Its waiting invitations are cancelled. | **decided** | 2026-12-28 | review of the plan |
+| **COLLAB-D12** | Shared analytics | Off by default, chosen per collaborator; for the owner and admins of the collaborating channel. | **decided** | 2026-12-28 | review of the plan |
+| **COLLAB-D13** | Scholar sites | They show credited videos only when the site's owner turns it on. | **decided** | 2026-12-28 | spec |
+| **COLLAB-D14** | When it goes on | The switch goes on last: after the scholar-sites Worker is deployed and the apps have a label for the new Home section. | **decided** | 2026-12-28 | review of the plan |
