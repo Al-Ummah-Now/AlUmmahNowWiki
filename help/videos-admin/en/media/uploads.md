@@ -19,7 +19,7 @@ screenshots:
 see_also: [operations.jobs, errors.page, task.jobs.retry]
 ---
 
-The Uploads tab shows how uploads really go, also over a slow or broken line. Every byte that arrives is kept. After a break the app or the website asks how much is here and goes on from there[^tus].
+The Uploads tab shows how uploads really go, also over a slow or broken line. When the line breaks, only the small piece on its way is lost. After a break the app or the website asks how much is here and goes on from there[^tus].
 
 ## The list {#list}
 
@@ -27,7 +27,7 @@ One row per upload, the one that moved last first. The page refreshes by itself 
 
 - **Arrived**: what is stored, out of the size of the file.
 - **Speed**: how fast data comes now.
-- **Breaks**: how often the line was lost. Many breaks on a slow line are normal and lose almost nothing.
+- **Breaks**: how often the line was lost. Many breaks on a slow line are normal and lose little.
 - **Last data**: when the last data came.
 - **App**: the website or a Studio app, with its version.
 
