@@ -35,7 +35,7 @@ A person ties a folder on their computer to a channel. The app checks everything
 ### After that
 
 11. The app looks for new files when the folder changes, every 15 minutes, when the app starts, when a missing folder comes back, and on **Check now**. The wait between regular checks is never shorter than ten times what the last check took, so a slow share is not read without end.
-12. A file is complete when two looks at least one minute apart find the same size and date for the video and for the files that belong to it, it has no unfinished-download name, and it can be opened. A side file that arrives later in that minute starts the minute again.
+12. A file is complete when two looks at least one minute apart find the same size and date for the video and for the files that belong to it, it has no unfinished-download name, and it can be opened. A side or info file, or the folder's metadata table, that arrives or changes in that minute starts the minute again.
 13. A regular check reads names, sizes and dates only. It never lists the channel; the server's answer when the upload opens settles whether the channel has the file.
 
 ### Full recheck
@@ -71,11 +71,12 @@ A person ties a folder on their computer to a channel. The app checks everything
 25. **Signed out**: every pair waits, with one button to sign in.
 26. **The channel is gone, or this account may not add to it**: the pair stops with the reason and one button (choose another channel, or check again).
 27. **A file fails**: the queue tries again with growing pauses, then shows the reason and Retry. The pair shows how many failed and opens the queue on them.
-28. **The server is older than this feature**: pairs wait and say that the site needs an update. Without the server's answer about deleted videos the promise in 10 cannot be kept.
+28. **An info file or the folder's metadata table is there and cannot be read** (half written, damaged, closed to the app), or its publish date or visibility cannot be understood: a video that is not on the channel yet is not uploaded. Without that file a video meant for a date to come, or a private one, would be public at once. It waits, every check tries again, and the page lists it with the reason. Correcting the file or taking it away lets the video go. Importing a folder by hand follows the same rule: such a video cannot be ticked until the file is corrected and the videos are found again. For a video that is on the channel, its original date is not sent, the page counts it among the dates that could not be sent, and the next full recheck reads it again.
+29. **The server is older than this feature**: pairs wait and say that the site needs an update. Without the server's answer about deleted videos the promise in 10 cannot be kept.
 
 ### While the app is closed
 
-29. Checks run while the app is open; the page says so. On Windows the app can already start with the computer and stay behind its tray icon when desktop widgets are on, and checks go on then. Nothing new is installed and there is no system service. What arrived while the app was closed is found at the next start.
+30. Checks run while the app is open; the page says so. On Windows the app can already start with the computer and stay behind its tray icon when desktop widgets are on, and checks go on then. Nothing new is installed and there is no system service. What arrived while the app was closed is found at the next start.
 
 ## Looking at other tools
 
@@ -91,6 +92,7 @@ A person ties a folder on their computer to a channel. The app checks everything
 | A pair | The channel's name and owner, the folder's path (left to right, also in Arabic), the state in words with an icon, what it is doing now with progress, last and next check, and the figures: uploaded, waiting, failed, for you to decide |
 | Its actions | Check now, Pause or Resume, Show in queue; Full recheck, Edit and Remove in a menu |
 | First check or recheck result | The counts with sizes; each opens its list |
+| Not uploaded yet | Videos whose info file cannot be read, with the reason; gone from the page once it can |
 | To decide | The three lists above with their choices |
 | Add and edit | One dialog: channel, folder, subfolders, the import choices, what will happen, and one button at the end |
 | Folders watched before | Folders set up in the old page, each with **Set up**, which opens the add dialog with the folder filled in, and **Dismiss** |
@@ -158,7 +160,7 @@ No public API and no table changes.
 
 All parts are released: the server part in the website release `v2026.12.29.9`, and the app in Tools `v2026.12.29`, both on 2026-12-29.
 
-Not released yet: one retry that sends every refused part of a video again, and a corrected original date that is read again before it is sent ([AlUmmahNowTools#232](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/232)).
+Not released yet: one retry that sends every refused part of a video again, and a corrected original date that is read again before it is sent ([AlUmmahNowTools#232](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/232)); and point 28 ([AlUmmahNowTools#233](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/233)). In `v2026.12.29` a video whose info file cannot be read is uploaded without what the file says; importing by hand did the same in every release from `v2026.11.22` on.
 
 | ID | Part | Repo | Done when |
 |---|---|---|---|
