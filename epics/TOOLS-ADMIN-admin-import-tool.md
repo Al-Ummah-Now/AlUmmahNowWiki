@@ -29,7 +29,7 @@ Studio batch upload ([Epic 19.2](E19-studio-desktop.md)) is for creators. Admin 
 
 The folder scan looks for custom thumbnails beside each video first. For `lesson.mp4`, it accepts `lesson.jpg`, `lesson.thumbnail.jpg`, `lesson.thumb.jpg`, and `lesson.cover.jpg`, with JPG, JPEG, PNG, or WebP extensions. If there is no matching image beside the video, it looks in that folder's `.thumbs` subfolder using the same case-insensitive names. The scan skips links and unreadable thumbnail folders. Even with subfolder scanning enabled, `.thumbs` is only used for thumbnail lookup.
 
-For metadata, the scan merges the folder's CSV row, yt-dlp's `lesson.info.json` beside the video, then `lesson.json`. Each source overrides the fields it supplies. From yt-dlp it reads the title, description, tags, language, and upload date, which it uses as the publish date at midnight UTC. If there is no `lesson.chapters.txt` or `lesson.chapters.json`, the scan also uses the chapters in `lesson.info.json`. yt-dlp's language-suffixed VTT files and WebP thumbnails follow the usual sidecar rules.
+For metadata, the scan merges the folder's CSV row, yt-dlp's `lesson.info.json` beside the video, then `lesson.json`. Each source overrides the fields it supplies. From yt-dlp it reads the title, description, tags, language, and publish date: the exact time when the file has it (`timestamp`), else its upload date at midnight UTC. A past date is the video's [original publish date](#original-publish-dates-owner-2026-12-29). If there is no `lesson.chapters.txt` or `lesson.chapters.json`, the scan also uses the chapters in `lesson.info.json`. yt-dlp's language-suffixed VTT files and WebP thumbnails follow the usual sidecar rules.
 
 Rules for titles and descriptions, the same in Tools and in Studio for Windows and Linux (owner, 2026-12-26):
 
@@ -133,6 +133,17 @@ The folder scan no longer asks for one language for every caption file named wit
 3. its text, read on the computer: the first 64 KB at most, UTF-8 or UTF-16, without timings, cue numbers, tags or the WebVTT header. **Arabic** when 80 % or more of the letters are Arabic script with no Urdu or Persian letters (پ چ ژ گ ٹ ڈ ڑ ں ہ ۂ ے, or ی ک used in place of ي ك); **English** when 80 % or more are Latin and at least a fifth of the words are common English words. Under 20 letters, mixed scripts, Urdu, Persian, French, Malay, Turkish and other languages stay **unknown**. No AI and no network.
 
 Review shows a detected language as "Arabic (detected)" / «العربية (مكتشفة)». An unknown file keeps its note, and under it the admin chooses **Arabic**, **English** or **Leave it out** (the default) for that file. A language the video already has is not taken twice: the row says the file stays out. [Tools PR #147](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/147)
+
+## Original publish dates (owner, 2026-12-29)
+
+The owner: a channel needs "to order them based on when they were uploaded on youtube".
+
+- **New imports.** A past publish date sent with a video is when it first came out. It becomes the video's `publishedAt` when the video is public, so every list and app shows the channel's videos in their original order, newest first. Nothing is scheduled and subscribers are not notified. A date ahead still schedules the video. A date before 14 February 2005 is left out with a warning.
+- **A date a person set here stays:** the release of a schedule, or a premiere.
+- **Videos already imported.** Imports in the videos admin has "Use original dates", for all imports of a channel or for one batch. **Check** changes nothing and lists what would change, what is already right, dates set by a person, and videos with no known date. The change then runs after a confirmation, and can be undone. Dates set by a person are included only when the admin ticks that box (off by default). It is the queued job `import.original-dates`, with retries and an item on the Errors page when it gives up; apply and undo are audited.
+- **The same folder again.** The app sends the date for files that are already uploaded, as it does their thumbnails and captions, without uploading them again. A video that has another original date, or a date a person set, keeps it. The row and the log say what became of the date.
+
+Rules and fields: `docs/features/original-publish-dates.md` in AlUmmahNow.
 
 ## Suggestions from transcripts (owner, 2026-11-21)
 
