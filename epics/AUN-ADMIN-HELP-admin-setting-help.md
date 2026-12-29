@@ -62,7 +62,7 @@ The videos admin's search (the header box, ⌘K, the bottom bar on a phone) find
 - **Who sees what:** only the settings the admin's role can open. A setting's value is never in the results.
 - **One list:** the settings registry of the related-settings links, extended with the controls of each section. A test fails when a setting has no search entry, when an entry is not on its page, when a text is missing in one language, or when access differs from the page's.
 
-How to add a setting: [`docs/admin/SETTINGS_SEARCH.md`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/admin/SETTINGS_SEARCH.md).
+How to add a setting: `docs/admin/SETTINGS_SEARCH.md` in AlUmmahNow.
 
 ### Discovery coverage and publication
 
