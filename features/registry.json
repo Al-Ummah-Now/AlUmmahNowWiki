@@ -3085,7 +3085,8 @@
       ],
       "wiki": "epics/TOOLS-FOLDERS-folder-channel-pairs.md",
       "prs": [
-        "AlUmmahNow#2960"
+        "AlUmmahNow#2960",
+        "AlUmmahNowTools#230"
       ],
       "note": "Staff pair a folder with a channel. The first check uploads everything the channel lacks, later checks upload what is new, and a full recheck compares both again. Replaces the older watched folders and approvals pages."
     },
