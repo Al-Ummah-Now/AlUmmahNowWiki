@@ -3606,11 +3606,15 @@
         "en": "Find any setting in the admin search",
         "ar": "العثور على أي إعداد من بحث الإدارة"
       },
-      "status": "building",
+      "status": "live",
       "apps": [
         "videos-admin"
       ],
       "wiki": "epics/AUN-ADMIN-HELP-admin-setting-help.md",
+      "release": {
+        "repo": "AlUmmahNow",
+        "tag": "v2026.12.29.6"
+      },
       "prs": [
         "AlUmmahNow#2946"
       ],
