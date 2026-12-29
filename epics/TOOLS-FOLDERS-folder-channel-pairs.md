@@ -108,6 +108,19 @@ The app has an older feature in four pages: Watched folders, Approvals, Statisti
 - files that waited for approval are still in their folders, and the first check finds them;
 - the source of the scanner stays in the repo, because the command-line importer uses it.
 
+What each old page could do, read from the code on 2026-12-29, and where it is now:
+
+| Old page | What it did | Now |
+|---|---|---|
+| Watched folders | Add a folder with a typed channel name, with or without subfolders | Add folder, with a real channel |
+| | Pause, resume, remove a watch | Pause, Resume, Remove |
+| | Add many folders at once from a list, a template or a CSV or JSON file | Not carried over. The rows held channel names as free text, which cannot be matched to a channel safely. Folders already set up this way are offered one by one |
+| | Counts of files found and waiting | The pair's figures |
+| Approvals | List found files, with search, saved filters and a thumbnail | The first check's lists, and the import queue with the pair's filter |
+| | Approve or reject, one or many | Nothing was ever uploaded: an approved file went to `ImportWorker`, whose upload is `SimulateImportProcess`, a wait of a few seconds that ends in "Uploaded". Now a found file is really uploaded, and one can be taken out of the queue |
+| Statistics | Charts and a CSV file of the approvals above | Gone with the approvals it counted. Uploads are counted per pair and in the queue |
+| Folder scanner | Turn the separate program on or off, and list its scans | There is no separate program. Each pair says when it was last checked and what it does now |
+
 ## Design
 
 ### App (`AlUmmahNow.ToolsCore/Import/Folders`)
