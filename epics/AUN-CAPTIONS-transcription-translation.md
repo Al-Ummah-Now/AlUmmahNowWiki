@@ -232,7 +232,7 @@ Ref: [QF FAQ: what attribution or copyright information should I show](https://a
 
 > "allow multiple versions of transcriptions and translations, so when i say transcribe it doesnt tell there is already one, just give each an id"
 
-Released on the website (v2026.12.28.5, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871)), in Studio for Windows and Linux (v2026.12.55) and in the importer (v2026.12.28.4). Studio for Mac, iPhone and iPad is merged and in the next Apple release. Every transcription, translation, uploaded file, on-device transcript, import and review transcript is kept as a **version**, with a number per video and language ("Version 3") and an id to copy. This replaces the two tracks per language of 2026-12-13.
+Released on the website (v2026.12.28.5, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871)), in Studio for Windows and Linux (v2026.12.55), in the importer (v2026.12.28.4) and, on TestFlight, in Studio for Mac, iPhone and iPad (v0.1.37). Every transcription, translation, uploaded file, on-device transcript, import and review transcript is kept as a **version**, with a number per video and language ("Version 3") and an id to copy. This replaces the two tracks per language of 2026-12-13.
 
 | Rule | How it works |
 |---|---|
@@ -256,10 +256,10 @@ Released on the website (v2026.12.28.5, [AlUmmahNow#2871](https://github.com/Al-
 | Videos admin: Captions jobs and the video page show the version id | Released in v2026.12.28.5, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871) |
 | `aun` command line and the MCP app | Released in v2026.12.28.5, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871) |
 | Studio on Windows and Linux | Released in v2026.12.55, [AlUmmahNowDesktop#316](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/316) |
-| Studio on Mac, iPhone and iPad | Merged, in the next Apple release, [AlUmmahNowApple#305](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/305) |
+| Studio on Mac, iPhone and iPad | On TestFlight in v0.1.37, [AlUmmahNowApple#305](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/305) |
 | The importer (Tools) | Released in v2026.12.28.4, [AlUmmahNowTools#222](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/222) |
 
-**In the editor**, text typed while a save is on its way is kept and saved next, and Publish always includes the last edit. Saves and publishes go one at a time, so an editor never conflicts with itself. On the website and in the Apple apps, closing saves first; if that save fails, the editor stays open and says so, and closing again leaves. The Windows and Linux app asks before closing with unsaved changes. Website: v2026.12.28.9, [AlUmmahNow#2915](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2915). Windows and Linux: v2026.12.56, [AlUmmahNowDesktop#324](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/324). Apple: with [AlUmmahNowApple#305](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/305).
+**In the editor**, text typed while a save is on its way is kept and saved next, and Publish always includes the last edit. Saves and publishes go one at a time, so an editor never conflicts with itself. On the website and in the Apple apps, closing saves first; if that save fails, the editor stays open and says so, and closing again leaves. The Windows and Linux app asks before closing with unsaved changes. Website: v2026.12.28.9, [AlUmmahNow#2915](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2915). Windows and Linux: v2026.12.56, [AlUmmahNowDesktop#324](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/324). Apple: v0.1.37 on TestFlight, [AlUmmahNowApple#305](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/305).
 
 **Imports** (Tools, for a video that is already on the site):
 

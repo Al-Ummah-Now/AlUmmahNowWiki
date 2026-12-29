@@ -7,22 +7,27 @@
         "en": "One tag field with suggestions",
         "ar": "حقل واحد للوسوم مع اقتراحات"
       },
-      "status": "rolling",
+      "status": "ready",
       "apps": [
         "videos",
         "api",
         "native"
       ],
       "wiki": "epics/AUN-CREATOR-STUDIO-web-creator-studio.md#tags-aun-939-2026-12-28",
+      "release": {
+        "repo": "AlUmmahNow",
+        "tag": "v2026.12.28.4"
+      },
       "prs": [
         "AlUmmahNow#2867",
         "AlUmmahNow#2868",
         "AlUmmahNowAndroid#239",
         "AlUmmahNowDesktop#315",
         "AlUmmahNowTools#221",
-        "AlUmmahNowApple#306"
+        "AlUmmahNowApple#306",
+        "AlUmmahNowApple#312"
       ],
-      "note": "Released on the website and in the API (v2026.12.28.4), in Android Studio (v2026.12.28), in Windows and Linux Studio (v2026.12.53) and in the importer in Admin Tools (v2026.12.28.3). Studio on iPhone, iPad and Mac is in review. Tags as chips with one set of rules in every form that takes them, suggestions from the video's title, description and captions, from the channel's own tags and the Islamic glossary while typing, and each tag offered in the other language. Every app uses the same API."
+      "note": "Released on the website and in the API (v2026.12.28.4), in Android Studio (v2026.12.28), in Windows and Linux Studio (v2026.12.53) and in the importer in Admin Tools (v2026.12.28.3). Studio on iPhone, iPad and Mac is on TestFlight (v0.1.37), not in the App Store yet; a long text in its tag box can show its first line cut off on iPhone, fixed in the version after (AlUmmahNowApple#312). Tags as chips with one set of rules in every form that takes them, suggestions from the video's title, description and captions, from the channel's own tags and the Islamic glossary while typing, and each tag offered in the other language. Every app uses the same API. Ready until a creator is known to have used it in production."
     },
     {
       "id": "studio-video-filters",
@@ -316,7 +321,7 @@
         "en": "All comments need channel approval",
         "ar": "كل التعليقات تحتاج إلى موافقة القناة"
       },
-      "status": "rolling",
+      "status": "ready",
       "apps": [
         "videos",
         "videos-admin",
@@ -324,6 +329,10 @@
         "native"
       ],
       "wiki": "epics/E06-community-moderation.md#all-comments-need-channel-approval",
+      "release": {
+        "repo": "AlUmmahNow",
+        "tag": "v2026.12.28.2"
+      },
       "prs": [
         "AlUmmahNow#2866",
         "AlUmmahNow#2873",
@@ -335,7 +344,7 @@
         "AlUmmahNowAndroid#243",
         "AlUmmahNowDesktop#318"
       ],
-      "note": "Released on the website, in the videos admin and in the API (the switch in v2026.12.28.2, changed comments and decisions on the text that was read in v2026.12.28.4). Not to be switched on yet: the Studio apps' part is in review, so that a decision made in an app is also for the text that was read. One site-wide switch in the videos admin, off by default. While it is on, every new comment and reply on videos and community posts waits for its channel's approval; channels' own settings are never changed. Community posts gain the held state videos have. A changed comment waits too: the approved text stays public until the new one is approved. A decision is for the text the channel read: one changed since is shown again instead of published."
+      "note": "Released on the website, in the videos admin and in the API (the switch in v2026.12.28.2, changed comments and decisions on the text that was read in v2026.12.28.4). The apps send the text that was read with each decision since v2026.12.28.3 on Android, v2026.12.54 in Windows and Linux Studio, and v0.1.37 on iPhone, iPad and Mac (on TestFlight, not in the App Store yet). Ready until an admin turns the switch on. One site-wide switch in the videos admin, off by default. While it is on, every new comment and reply on videos and community posts waits for its channel's approval; channels' own settings are never changed. Community posts gain the held state videos have. A changed comment waits too: the approved text stays public until the new one is approved. A decision is for the text the channel read: one changed since is shown again instead of published."
     },
     {
       "id": "comments-subscriptions",
@@ -367,19 +376,25 @@
         "en": "Your channels and All subscriptions",
         "ar": "قنواتك وكل الاشتراكات"
       },
-      "status": "building",
+      "status": "ready",
       "apps": [
         "videos",
         "api",
         "native"
       ],
       "wiki": "epics/E29-core-web-experience.md#your-channels-and-all-subscriptions",
+      "release": {
+        "repo": "AlUmmahNow",
+        "tag": "v2026.12.28.6"
+      },
       "prs": [
         "AlUmmahNow#2886",
         "AlUmmahNow#2887",
-        "AlUmmahNowAndroid#241"
+        "AlUmmahNowAndroid#241",
+        "AlUmmahNowDesktop#319",
+        "AlUmmahNowApple#308"
       ],
-      "note": "The channels you subscribe to in a row at the top of Subscriptions, live and new first, and a page of all of them as cards or a list, with search, filters, sort, unsubscribe and Undo. The website and the Android phone, tablet and TV apps are in review."
+      "note": "The channels you subscribe to in a row at the top of Subscriptions, live and new first, and a page of all of them as cards or a list, with search, filters, sort, unsubscribe and Undo. Released on the website (v2026.12.28.6), in the Android phone, tablet and TV apps (v2026.12.28.3) and for Windows and Linux (v2026.12.57). For iPhone, iPad, Mac and Apple TV it is on TestFlight (v0.1.37), not in the App Store yet. Ready until a viewer is known to have used it in production."
     },
     {
       "id": "notifications",
@@ -971,7 +986,7 @@
         "AlUmmahNowTools#222",
         "AlUmmahNowApple#305"
       ],
-      "note": "Every transcription, translation, upload and import is kept as its own version with a number and an id, and a new run never asks to replace one. The creator publishes one version per language, and viewers see only that one. Videos that already have captions change over by themselves. Released on the website, in Studio for Windows and Linux (v2026.12.55) and in the importer (v2026.12.28.4); Studio for Mac, iPhone and iPad is merged and in the next Apple release. Ready until a creator first publishes one of several versions."
+      "note": "Every transcription, translation, upload and import is kept as its own version with a number and an id, and a new run never asks to replace one. The creator publishes one version per language, and viewers see only that one. Videos that already have captions change over by themselves. Released on the website, in Studio for Windows and Linux (v2026.12.55) and in the importer (v2026.12.28.4); Studio for Mac, iPhone and iPad is on TestFlight (v0.1.37), not in the App Store yet. Ready until a creator first publishes one of several versions."
     },
     {
       "id": "caption-style-window",

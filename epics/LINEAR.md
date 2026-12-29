@@ -54,7 +54,7 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [AUN-SOCIAL](AUN-SOCIAL-social-media-management.md) | [AUN-48](https://linear.app/hamzalabs/issue/AUN-48/aun-social-social-media-management-for-channels) | 1 | 0 | 0 | 0 | 0 | 1 |
 | [AUN-STUDIO-REUPLOAD](AUN-STUDIO-REUPLOAD-upload-again-failed-videos.md) | [AUN-941](https://linear.app/hamzalabs/issue/AUN-941/aun-studio-reupload-upload-again-for-failed-videos-in-every-studio) | 3 | 0 | 0 | 0 | 0 | 3 |
 | [AUN-SUBS](AUN-SUBS-subscriptions-plan.md) | [AUN-50](https://linear.app/hamzalabs/issue/AUN-50/aun-subs-site-wide-subscriptions-and-tiers-plan) | 2 | 0 | 0 | 0 | 0 | 2 |
-| AUN-TAGS (no spec in the wiki yet) | [AUN-939](https://linear.app/hamzalabs/issue/AUN-939/aun-tags-better-tag-box-in-every-studio-app-suggestions-from-the-video) | 0 | 0 | 0 | 0 | 0 | 0 |
+| [AUN-TAGS](AUN-CREATOR-STUDIO-web-creator-studio.md#tags-aun-939-2026-12-28) | [AUN-939](https://linear.app/hamzalabs/issue/AUN-939/aun-tags-better-tag-box-in-every-studio-app-suggestions-from-the-video) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-TENANTS](AUN-TENANTS-brands.md) | [AUN-944](https://linear.app/hamzalabs/issue/AUN-944/aun-tenants-more-than-one-brand-on-one-platform) | 0 | 5 | 0 | 1 | 0 | 6 |
 | [AUN-THEMES](AUN-THEMES-themes.md) | [AUN-53](https://linear.app/hamzalabs/issue/AUN-53/aun-themes-themes-lantern-zujaj-nahas-fawanees-and-the-theme-builder) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-TIER-REQUESTS](AUN-TIER-REQUESTS-tier-requests.md) | [AUN-54](https://linear.app/hamzalabs/issue/AUN-54/aun-tier-requests-tier-requests-the-beta-upgrade-page) | 1 | 0 | 0 | 0 | 0 | 1 |
