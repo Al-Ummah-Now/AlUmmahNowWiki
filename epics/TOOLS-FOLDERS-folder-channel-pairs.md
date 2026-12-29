@@ -147,7 +147,7 @@ No public API and no table changes.
 | **TF-D1** | In the app, no extra program, service or database server (follows [TP-D5](decisions.md#tp-d5-cross-platform-folder-watcher-without-localdb)) |
 | **TF-D2** | Adding a pair is the agreement to upload; there is no approval per video. This replaces the approvals page |
 | **TF-D3** | Pairs have the import page's choices and no others, so no visibility control; the dialog says what visibility videos get |
-| **TF-D4** | Changed side files after an upload are sent by the full recheck, not by regular checks. A regular check that also followed every side file would re-read info files on slow shares every time |
+| **TF-D4** | Changed side files after an upload are sent by the full recheck, not by regular checks. A regular check that also followed every side file would re-read info files on slow shares every time. A full recheck asks for them to be sent once: when they were sent, or a person took them out of the queue, only a later change sends them again |
 | **TF-D5** | Title, description and tags are not changed on a video that is there. People edit them on the site, and the app cannot tell an edit there from an old info file. The recheck says how many info files changed |
 | **TF-D6** | The old watching feature leaves the app in the same release |
 | **TF-D7** | Pairs belong to this computer, brand and environment. A second computer sets up its own pair, and the server keeps the two from uploading twice |
@@ -156,7 +156,7 @@ No public API and no table changes.
 
 ## Plan
 
-Everything ships together; the server part is released first.
+Everything ships together; the server part is released first. It is live since the website release `v2026.12.29.9`.
 
 | ID | Part | Repo | Done when |
 |---|---|---|---|
