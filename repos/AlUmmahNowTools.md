@@ -21,7 +21,7 @@ Until TOOLS-ADMIN's app stories land, the code still has the older direct Bunny 
 | [`AlUmmahNow.Data`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.Data) | Shared models and storage |
 | [`AlUmmahNow.Importer`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.Importer) | Core import logic |
 | [`AlUmmahNow.DataImporter`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.DataImporter) | Command-line client |
-| [`AlUmmahNow.FileScanService`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.FileScanService) | Background scanner with a SignalR hub |
+| [`AlUmmahNow.FileScanService`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.FileScanService) | Background scanner with a SignalR hub, for the command-line client only |
 | [`AlUmmahNow.VisualImporterUno`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.VisualImporterUno) | Cross-platform GUI |
 | [`AlUmmahNow.Tests`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.Tests) | Tests |
 
@@ -29,7 +29,7 @@ Until TOOLS-ADMIN's app stories land, the code still has the older direct Bunny 
 
 ```sh
 dotnet build
-cd AlUmmahNow.FileScanService && dotnet run     # required for scanning
+cd AlUmmahNow.FileScanService && dotnet run     # for the command-line client only
 cd AlUmmahNow.DataImporter && dotnet run -- --help
 ```
 
