@@ -44,7 +44,18 @@ Since 2026-11-25 ([AlUmmahNow#1947](https://github.com/Al-Ummah-Now/AlUmmahNow/p
 
 Since 2026-12-28 ([AlUmmahNow#2866](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2866)).
 
-**State on 2026-12-28: released, not to be switched on yet.** The website, the videos admin and the API have it: the switch since `v2026.12.28.2`, changed comments and decisions on the text that was read since `v2026.12.28.4`. The Studio apps do not send that text's version with a decision yet; this is in review for Android ([AlUmmahNowAndroid#240](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/240)), Windows and Linux ([AlUmmahNowDesktop#318](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/318)) and iPhone, iPad and Mac ([AlUmmahNowApple#307](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/307)).
+**State on 2026-12-29: released everywhere, on Apple devices on TestFlight. The switch is off until an admin turns it on.**
+
+| Where | State |
+|---|---|
+| Website, videos admin and API: the switch | released in `v2026.12.28.2` ([AlUmmahNow#2866](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2866)) |
+| Website, videos admin and API: changed comments, and decisions on the text that was read | released in `v2026.12.28.4` ([AlUmmahNow#2873](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2873), [AlUmmahNow#2877](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2877)) |
+| Website and API: polls and quizzes as typed, and restoring a post comment | released in `v2026.12.28.9` ([AlUmmahNow#2881](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2881), [AlUmmahNow#2882](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2882)) |
+| Android | released in `v2026.12.28.3` ([AlUmmahNowAndroid#240](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/240)); reading a waiting comment to its end in `v2026.12.28.4` ([AlUmmahNowAndroid#243](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/243)) |
+| Studio on Windows and Linux | released in `v2026.12.54` ([AlUmmahNowDesktop#318](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/318)) |
+| iPhone, iPad and Mac | on TestFlight in `v0.1.37` ([AlUmmahNowApple#307](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/307)) |
+
+An app older than these versions still decides on the text of that moment. That includes the iPhone, iPad and Mac apps from before `v0.1.37`.
 
 - **One switch**, off by default: videos admin → Comments → Settings. While it is on, every new comment and reply, on videos and community posts, on every channel, waits until that channel approves it. Changing it needs the settings permission and is in the audit log.
 - **Nothing is overwritten.** The switch is applied when a comment is posted. The strictest setting wins: off stays off (made for kids too), held stays held, on becomes held. Turning it off brings every channel's own settings back at once.

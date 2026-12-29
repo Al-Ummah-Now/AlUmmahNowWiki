@@ -41,7 +41,7 @@ Channels, posting, commenting, profiles, reactions, subscriptions, search and br
 | 29.12 | Watch page completion | Owned by Epic 8. |
 | 29.13 | Playlists queue, shuffle, visibility | Done — both audits agree: AlUmmahNow#856 (merged): playlist queue API, autoplay and playback pane; AlUmmahNow#858 (merged): embed playlist playback from the queue; AlUmmahNow#1183 (merged): personal and Unlisted playlists; AlUmmahNow issue #373 (closed); AlUmmahNow#373; apps/web/src/hooks/usePlaylistPlayback.ts |
 | 29.14 | Lamahat vertical viewer | Not built (#374). |
-| 29.15 | Subscriptions UX | In progress: [your channels in a row, and All subscriptions](#your-channels-and-all-subscriptions) as cards or a list, on the website and the Android apps, in review. |
+| 29.15 | Subscriptions UX | Released: [your channels in a row, and All subscriptions](#your-channels-and-all-subscriptions) as cards or a list, on the website and in every viewer app; on Apple devices on TestFlight. |
 | 29.16 | Account settings consolidation | Not built (#376). |
 | 29.17 | Live watch page `/live/{id}` | Done — both audits agree: AlUmmahNow#872 (merged): /live watch implementation; AlUmmahNow#1387 (merged): live viewer count; AlUmmahNow issue #377 (closed); AlUmmahNow#377; apps/web/src/app/[locale]/live/[id]/page.tsx; AlUmmahNow#1373 |
 | 29.18 | Channel extras | Partial (#378). |
@@ -50,6 +50,13 @@ Channels, posting, commenting, profiles, reactions, subscriptions, search and br
 ## Your channels and All subscriptions
 
 Owner, 2026-12-28: *"under subscriptions page, no list of channels the user subscribed to ?"* and *"there is also need a page with list and grid view for channels, dont forget the apps"* (AUN-957). The same in every viewer app: the website, iPhone, iPad, Mac, Apple TV, Android phone, tablet and TV, Windows and Linux.
+
+| Where | State on 2026-12-29 |
+|---|---|
+| Website and API | released in `v2026.12.28.6` ([AlUmmahNow#2886](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2886), [AlUmmahNow#2887](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2887)) |
+| Android phone, tablet and TV | released in `v2026.12.28.3` ([AlUmmahNowAndroid#241](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/241)) |
+| Windows and Linux | released in `v2026.12.57` ([AlUmmahNowDesktop#319](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/319)) |
+| iPhone, iPad, Mac and Apple TV | on TestFlight in `v0.1.37` ([AlUmmahNowApple#308](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/308)) |
 
 **Your channels**, a row above the videos on Subscriptions:
 

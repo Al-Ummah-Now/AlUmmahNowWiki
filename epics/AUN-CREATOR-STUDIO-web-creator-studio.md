@@ -37,13 +37,13 @@ One tag field, with one set of rules, wherever a video or live takes tags: uploa
 templates and live, on the website and in the native Studio apps and the importer. Tags are chips.
 Nothing is added without a tap.
 
-| Where | State on 2026-12-28 |
+| Where | State on 2026-12-29 |
 |---|---|
 | Website and API | released in `v2026.12.28.4` |
 | Android Studio | released in `v2026.12.28` ([AlUmmahNowAndroid#239](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/239)) |
 | Windows and Linux Studio | released in `v2026.12.53` ([AlUmmahNowDesktop#315](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/315)) |
 | Importer in Admin Tools | released in `v2026.12.28.3` ([AlUmmahNowTools#221](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/221)) |
-| iPhone, iPad and Mac Studio | in review ([AlUmmahNowApple#306](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/306)) |
+| iPhone, iPad and Mac Studio | on TestFlight in `v0.1.37` ([AlUmmahNowApple#306](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/306)). A long text in the box can show its first line cut off on iPhone; the fix comes in the version after ([AlUmmahNowApple#312](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/312)) |
 
 1. A comma (`,` or `،`), a semicolon (`;` or `؛`), a tab or a new line separates tags. A space does not.
 2. A `#` at the start of a word starts a new tag and is removed; inside a hashtag, `_` is a space.
