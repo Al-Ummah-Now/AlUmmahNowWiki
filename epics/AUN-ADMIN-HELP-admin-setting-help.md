@@ -53,6 +53,17 @@ The owner approved the full design on 2026-12-09: one guide inside the admin tha
 
 **How the text is written and reaches the admin:** [help/README.md](../help/README.md). Pages are Markdown with frontmatter (help id, kind, area, roles, tips, references, pictures), checked on every wiki pull request by `scripts/help/check.mjs` and built into `help-dist` on every push to main.
 
+### Every setting in the search
+
+The videos admin's search (the header box, ⌘K, the bottom bar on a phone) finds every setting, not only pages and sections: each switch, number, choice and text field (AUN-960, owner request 2026-12-29: "in admin add search so one can search a setting and jump to it").
+
+- **What matches:** the setting's name, its page and section, its help text and related words, in English and Arabic, whichever language the admin uses. The order is name, place, description.
+- **What a result does:** it opens the page and tab, opens the closed part or dialog that holds the setting, scrolls to it, puts the keyboard on its control and highlights it. The address is a link that can be copied.
+- **Who sees what:** only the settings the admin's role can open. A setting's value is never in the results.
+- **One list:** the settings registry of the related-settings links, extended with the controls of each section. A test fails when a setting has no search entry, when an entry is not on its page, when a text is missing in one language, or when access differs from the page's.
+
+How to add a setting: [`docs/admin/SETTINGS_SEARCH.md`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/admin/SETTINGS_SEARCH.md).
+
 ### Discovery coverage and publication
 
 Wiki [#399](https://github.com/Al-Ummah-Now/AlUmmahNowWiki/pull/399) added the 25 bilingual Discovery and Platform settings IDs required by the videos admin. When adding an admin help ID, merge the bilingual wiki entry and let the Admin help workflow publish it before merging the app change. The app release checks compare its generated inventory with the published manifest. The wiki check reads the admin inventory on main to protect IDs already in use.

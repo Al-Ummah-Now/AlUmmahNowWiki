@@ -12,7 +12,7 @@ see_also: [term.colours, term.runNow, errors.page]
 
 | Keys | What they do |
 |---|---|
-| `⌘K` (Mac) or `Ctrl K` | Opens or closes search: the admin's pages, people, channels, videos and more, and this guide under **Admin guide**. |
+| `⌘K` (Mac) or `Ctrl K` | Opens or closes search: the admin's pages, every setting, people, channels, videos and more, and this guide under **Admin guide**. |
 | `F1`, or `⌘/` (Mac) or `Ctrl /` | Opens or closes **Help for this page**: this guide's article about the page you are on, in a panel beside it. |
 | `Esc` | Closes the search, the help panel, a help tooltip, the side menu on a phone or the account menu. |
 | `u` | Undoes the last change while its **Undo** button still shows. |
@@ -26,6 +26,8 @@ In the `⌘K` search:
 | `↑` and `↓` | Move between results. |
 | `Enter` | Opens the selected result. |
 | `Esc` | Closes the search. |
+
+To change a setting, type its name or what it is about, in English or Arabic, for example `upload size` or `حجم الرفع`. Results under **Settings** show where each setting is. Choosing one opens its page at that setting, highlighted and ready to change. You see only the settings your role can open.
 
 ## In lists {#lists}
 
