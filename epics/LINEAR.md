@@ -2,7 +2,7 @@
 
 Linear project: [Al Ummah Now](https://linear.app/hamzalabs/project/al-ummah-now-ad9238f0edf1) in team Al Ummah Now (key AUN).
 
-The project contains 133 epics and 819 stories. Each epic below links to its Linear issue; the remaining columns count that epic's stories by Linear status.
+The project contains 137 epics and 822 stories, and one bug without an epic, [AUN-961](https://linear.app/hamzalabs/issue/AUN-961), which the table leaves out. Each epic below links to its Linear issue; the remaining columns count that epic's stories by Linear status.
 
 Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They moved to team AUN with their history, and Linear redirects the old HLB links to the new AUN ids.
 
@@ -13,12 +13,13 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [AR-1](AR-1-api-roadmap-phase-1.md) | [AUN-8](https://linear.app/hamzalabs/issue/AUN-8/ar-1-api-videos-roadmap-phase-1-enhanced-core-features) | 4 | 0 | 0 | 0 | 0 | 4 |
 | [AR-2](AR-2-api-roadmap-phase-2.md) | [AUN-13](https://linear.app/hamzalabs/issue/AUN-13/ar-2-api-videos-roadmap-phase-2-advanced-platform-features) | 0 | 1 | 0 | 0 | 3 | 4 |
 | [AR-3](AR-3-api-roadmap-phase-3.md) | [AUN-18](https://linear.app/hamzalabs/issue/AUN-18/ar-3-api-videos-roadmap-phase-3-enterprise-and-scale) | 0 | 0 | 0 | 3 | 1 | 4 |
-| [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) | [AUN-852](https://linear.app/hamzalabs/issue/AUN-852/aun-admin-help-admin-setting-help-a-on-every-setting-and-an-admin-help) | 2 | 11 | 0 | 3 | 1 | 17 |
+| [AUN-ADMIN-HELP](AUN-ADMIN-HELP-admin-setting-help.md) | [AUN-852](https://linear.app/hamzalabs/issue/AUN-852/aun-admin-help-admin-setting-help-a-on-every-setting-and-an-admin-help) | 3 | 11 | 0 | 3 | 1 | 18 |
 | [AUN-ADMIN-NATIVE](AUN-ADMIN-NATIVE-native-admin-app.md) | [AUN-23](https://linear.app/hamzalabs/issue/AUN-23/aun-admin-native-native-admin-app-mobile-first-moderation) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md) | [AUN-850](https://linear.app/hamzalabs/issue/AUN-850/aun-agents-agent-access-via-remote-mcp-and-cli) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md) | [AUN-870](https://linear.app/hamzalabs/issue/AUN-870/aun-agents-local-agents-driving-desktop-studio) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-ANALYTICS-LAKE](AUN-ANALYTICS-LAKE-analytics-lake.md) | [AUN-874](https://linear.app/hamzalabs/issue/AUN-874/aun-analytics-lake-analytics-lake-every-view-in-r2-exact-totals) | 2 | 1 | 0 | 1 | 0 | 4 |
 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md) | [AUN-649](https://linear.app/hamzalabs/issue/AUN-649/aun-app-updates-app-updates-every-app-checks-for-a-new-version-tells) | 12 | 3 | 0 | 1 | 0 | 16 |
+| [AUN-CAPTION-FONTS](AUN-VIDEO-PLAYER-production-video-player.md#vowel-marks-in-caption-style-2026-12-28) | [AUN-955](https://linear.app/hamzalabs/issue/AUN-955/aun-caption-fonts-website-vowel-marks-as-its-own-caption-option-like) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-CAPTION-VERSIONS](AUN-CAPTIONS-transcription-translation.md#caption-versions-owner-2026-12-28) | [AUN-940](https://linear.app/hamzalabs/issue/AUN-940/aun-caption-versions-keep-every-transcription-and-translation-as-its) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-CAPTIONS](AUN-CAPTIONS-transcription-translation.md) | [AUN-24](https://linear.app/hamzalabs/issue/AUN-24/aun-captions-transcription-translation-and-inline-translation-quran) | 5 | 0 | 0 | 0 | 0 | 5 |
 | [AUN-CHANNEL-CLAIM](AUN-CHANNEL-CLAIM-channel-claim-transfer.md) | [AUN-27](https://linear.app/hamzalabs/issue/AUN-27/aun-channel-claim-channel-claim-transfer-and-self-service-account-move) | 12 | 2 | 0 | 5 | 0 | 19 |
@@ -26,6 +27,8 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [AUN-CHANNEL-ROLES](AUN-CHANNEL-ROLES-channel-roles.md) | [AUN-28](https://linear.app/hamzalabs/issue/AUN-28/aun-channel-roles-per-channel-roles) | 1 | 0 | 0 | 0 | 0 | 1 |
 | [AUN-CHANNEL-SECTIONS](AUN-CHANNEL-SECTIONS-channel-sections.md) | [AUN-30](https://linear.app/hamzalabs/issue/AUN-30/aun-channel-sections-channel-sections-home-tab) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-CMS-PAGE-BUILDER](AUN-CMS-PAGE-BUILDER-cms-page-builder.md) | [AUN-31](https://linear.app/hamzalabs/issue/AUN-31/aun-cms-page-builder-cms-page-builder-pages-from-typed-blocks) | 0 | 0 | 0 | 0 | 0 | 0 |
+| [AUN-COLLAB](AUN-COLLAB-channel-collaborations.md) | [AUN-958](https://linear.app/hamzalabs/issue/AUN-958/aun-collab-channel-collaborations-on-a-video-invite-accept-shared) | 0 | 0 | 0 | 0 | 0 | 0 |
+| [AUN-COMMENT-APPROVAL](E06-community-moderation.md#all-comments-need-channel-approval) | [AUN-954](https://linear.app/hamzalabs/issue/AUN-954/aun-comment-approval-site-wide-switch-so-every-new-comment-waits-for) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-COST](AUN-COST-cost-monitoring.md) | [AUN-1](https://linear.app/hamzalabs/issue/AUN-1/aun-cost-cost-monitoring-dashboard-and-alerts) | 7 | 1 | 0 | 0 | 0 | 8 |
 | [AUN-CREATOR-STUDIO](AUN-CREATOR-STUDIO-web-creator-studio.md) | [AUN-32](https://linear.app/hamzalabs/issue/AUN-32/aun-creator-studio-web-creator-studio) | 5 | 0 | 0 | 0 | 0 | 5 |
 | [AUN-CRYPTO](AUN-CRYPTO-onchain-provider.md) | [AUN-882](https://linear.app/hamzalabs/issue/AUN-882/aun-crypto-crypto-payments-the-optional-onchain-provider-off-by) | 0 | 0 | 0 | 9 | 0 | 9 |
@@ -54,12 +57,13 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [AUN-SOCIAL](AUN-SOCIAL-social-media-management.md) | [AUN-48](https://linear.app/hamzalabs/issue/AUN-48/aun-social-social-media-management-for-channels) | 1 | 0 | 0 | 0 | 0 | 1 |
 | [AUN-STUDIO-REUPLOAD](AUN-STUDIO-REUPLOAD-upload-again-failed-videos.md) | [AUN-941](https://linear.app/hamzalabs/issue/AUN-941/aun-studio-reupload-upload-again-for-failed-videos-in-every-studio) | 3 | 0 | 0 | 0 | 0 | 3 |
 | [AUN-SUBS](AUN-SUBS-subscriptions-plan.md) | [AUN-50](https://linear.app/hamzalabs/issue/AUN-50/aun-subs-site-wide-subscriptions-and-tiers-plan) | 2 | 0 | 0 | 0 | 0 | 2 |
+| [AUN-SUBSCRIPTIONS](E29-core-web-experience.md#your-channels-and-all-subscriptions) | [AUN-957](https://linear.app/hamzalabs/issue/AUN-957/aun-subscriptions-show-the-subscribed-channels-on-the-subscriptions) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-TAGS](AUN-CREATOR-STUDIO-web-creator-studio.md#tags-aun-939-2026-12-28) | [AUN-939](https://linear.app/hamzalabs/issue/AUN-939/aun-tags-better-tag-box-in-every-studio-app-suggestions-from-the-video) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-TENANTS](AUN-TENANTS-brands.md) | [AUN-944](https://linear.app/hamzalabs/issue/AUN-944/aun-tenants-more-than-one-brand-on-one-platform) | 0 | 5 | 0 | 1 | 0 | 6 |
 | [AUN-THEMES](AUN-THEMES-themes.md) | [AUN-53](https://linear.app/hamzalabs/issue/AUN-53/aun-themes-themes-lantern-zujaj-nahas-fawanees-and-the-theme-builder) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-TIER-REQUESTS](AUN-TIER-REQUESTS-tier-requests.md) | [AUN-54](https://linear.app/hamzalabs/issue/AUN-54/aun-tier-requests-tier-requests-the-beta-upgrade-page) | 1 | 0 | 0 | 0 | 0 | 1 |
 | [AUN-VIDEO-CATEGORIES](AUN-VIDEO-CATEGORIES-admin-managed-categories.md) | [AUN-56](https://linear.app/hamzalabs/issue/AUN-56/aun-video-categories-admin-managed-video-categories) | 0 | 0 | 0 | 0 | 0 | 0 |
-| [AUN-VIDEO-PLAYER](AUN-VIDEO-PLAYER-production-video-player.md) | [AUN-57](https://linear.app/hamzalabs/issue/AUN-57/aun-video-player-production-video-player-themed-token-driven) | 0 | 0 | 0 | 0 | 0 | 0 |
+| [AUN-VIDEO-PLAYER](AUN-VIDEO-PLAYER-production-video-player.md) | [AUN-57](https://linear.app/hamzalabs/issue/AUN-57/aun-video-player-production-video-player-themed-token-driven) | 1 | 0 | 0 | 0 | 0 | 1 |
 | [AUN-VIDEO-REVIEW](AUN-VIDEO-REVIEW-pre-publication-review.md) | [AUN-58](https://linear.app/hamzalabs/issue/AUN-58/aun-video-review-pre-publication-video-review-in-review-nsfw-and) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-VIEWER-BLOCKS](AUN-VIEWER-BLOCKS-block-channels-for-yourself.md) | [AUN-943](https://linear.app/hamzalabs/issue/AUN-943/aun-viewer-blocks-block-channels-and-people-for-yourself) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-WORKFLOWS](AUN-WORKFLOWS-approval-workflows.md) | [AUN-661](https://linear.app/hamzalabs/issue/AUN-661/aun-workflows-approval-workflows-one-system-for-sensitive-admin) | 8 | 2 | 0 | 1 | 0 | 11 |
@@ -88,7 +92,7 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [CHAT-SETTINGS-REDESIGN](CHAT-SETTINGS-REDESIGN-settings-redesign.md) | [AUN-159](https://linear.app/hamzalabs/issue/AUN-159/chat-settings-redesign-settings-pages-redesign-channel-style-header-in) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CHAT-SHORTS](CHAT-SHORTS-shorts-rule.md) | [AUN-160](https://linear.app/hamzalabs/issue/AUN-160/chat-shorts-shorts-format-rule-and-backfill) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CHAT-SSO](CHAT-SSO-sso-everywhere.md) | [AUN-161](https://linear.app/hamzalabs/issue/AUN-161/chat-sso-single-sign-on-everywhere-and-sign-out-ends-sso) | 3 | 0 | 0 | 0 | 0 | 3 |
-| [CHAT-UPLOADS](CHAT-UPLOADS-upload-resilience.md) | [AUN-163](https://linear.app/hamzalabs/issue/AUN-163/chat-uploads-uploads-survive-deploys-upload-rate-limits) | 0 | 0 | 0 | 0 | 0 | 0 |
+| [CHAT-UPLOADS](CHAT-UPLOADS-upload-resilience.md) | [AUN-163](https://linear.app/hamzalabs/issue/AUN-163/chat-uploads-uploads-survive-deploys-upload-rate-limits) | 0 | 1 | 0 | 0 | 0 | 1 |
 | [CHAT-WIKI](CHAT-WIKI-org-wiki.md) | [AUN-164](https://linear.app/hamzalabs/issue/AUN-164/chat-wiki-org-wiki-and-org-profile) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CMS-ADMIN-UI](CMS-ADMIN-UI-cms-admin-ui.md) | [AUN-165](https://linear.app/hamzalabs/issue/AUN-165/cms-admin-ui-cms-our-own-admin-screens-on-top-of-bknd) | 5 | 0 | 0 | 0 | 0 | 5 |
 | [CMS-AI-ASSIST](CMS-AI-ASSIST-cms-ai-writing-assist.md) | [AUN-171](https://linear.app/hamzalabs/issue/AUN-171/cms-ai-assist-cms-ai-writing-assist) | 9 | 0 | 0 | 0 | 1 | 10 |
@@ -139,8 +143,8 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [LR-4.3](LR-4.3-legacy-web-archive.md) | [AUN-536](https://linear.app/hamzalabs/issue/AUN-536/lr-43-legacy-roadmap-43-web-archive) | 0 | 0 | 0 | 5 | 0 | 5 |
 | [OA-ADMIN-APIS](OA-ADMIN-APIS-openauth-admin-apis.md) | [AUN-542](https://linear.app/hamzalabs/issue/AUN-542/oa-admin-apis-openauth-enterprise-admin-apis) | 4 | 2 | 0 | 0 | 0 | 6 |
 | [OA-THEME](OA-THEME-openauth-theme-unification.md) | [AUN-549](https://linear.app/hamzalabs/issue/AUN-549/oa-theme-openauth-theme-unification-for-the-multi-tenant-issuer) | 4 | 1 | 0 | 0 | 0 | 5 |
-| [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) | [AUN-571](https://linear.app/hamzalabs/issue/AUN-571/tools-admin-al-ummah-now-tools-the-admin-import-app) | 17 | 2 | 0 | 3 | 0 | 22 |
+| [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) | [AUN-571](https://linear.app/hamzalabs/issue/AUN-571/tools-admin-al-ummah-now-tools-the-admin-import-app) | 17 | 3 | 0 | 2 | 0 | 22 |
 | [TOOLS-IMPORTER](TOOLS-IMPORTER-tools-visual-importer-roadmap.md) | [AUN-555](https://linear.app/hamzalabs/issue/AUN-555/tools-importer-visual-importer-roadmap-6-sprints-milestones) | 0 | 0 | 0 | 0 | 6 | 6 |
 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) | [AUN-562](https://linear.app/hamzalabs/issue/AUN-562/tools-plans-tools-filescan-consolidation-testing-plan-encoding-and) | 2 | 1 | 0 | 1 | 1 | 5 |
 | [VP-PHASES](VP-PHASES-video-player-enhancement-phases.md) | [AUN-567](https://linear.app/hamzalabs/issue/AUN-567/vp-phases-video-player-enhancement-plan-phases-1-5-phase-nm-issues) | 1 | 0 | 0 | 0 | 2 | 3 |
-| **All** | **133 epics** | **459** | **136** | **0** | **164** | **60** | **819** |
+| **All** | **137 epics** | **461** | **138** | **0** | **163** | **60** | **822** |
