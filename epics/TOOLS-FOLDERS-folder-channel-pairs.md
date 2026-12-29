@@ -114,7 +114,7 @@ What each old page could do, read from the code on 2026-12-29, and where it is n
 |---|---|---|
 | Watched folders | Add a folder with a typed channel name, with or without subfolders | Add folder, with a real channel |
 | | Pause, resume, remove a watch | Pause, Resume, Remove |
-| | Add many folders at once from a list, a template or a CSV or JSON file | Not carried over. The rows held channel names as free text, which cannot be matched to a channel safely. Folders already set up this way are offered one by one |
+| | Add many folders at once from a list, a template or a CSV or JSON file | Not carried over ([TF-D8](#decisions)). The rows held channel names as free text, which cannot be matched to a channel safely. Folders already set up this way are offered one by one |
 | | Counts of files found and waiting | The pair's figures |
 | Approvals | List found files, with search, saved filters and a thumbnail | The first check's lists, and the import queue with the pair's filter |
 | | Approve or reject, one or many | Nothing was ever uploaded: an approved file went to `ImportWorker`, whose upload is `SimulateImportProcess`, a wait of a few seconds that ends in "Uploaded". Now a found file is really uploaded, and one can be taken out of the queue |
@@ -125,7 +125,7 @@ What each old page could do, read from the code on 2026-12-29, and where it is n
 
 ### App (`AlUmmahNow.ToolsCore/Import/Folders`)
 
-- **Store.** One SQLite file per brand and environment, next to the queue's: `pairs`, and `files` (relative path, size, date, SHA-256, state, queue entry, video, side files' signature, reason). A check writes in batches.
+- **Store.** One SQLite file per brand and environment, next to the queue's: the pairs, and one row per file (relative path, size, date, SHA-256, state, queue entry, video, side files' signature, reason). A check writes in batches.
 - **Lister.** Names, sizes and dates only, streamed, stoppable, on its own thread. It reuses the queue's network handling: a call that gets no answer makes the folder "not reachable" and blocks nothing.
 - **Watcher.** `FileSystemWatcher` says only that something changed; a check finds out what. When it fails or drops events, the regular check covers it. Network folders get a check every 5 minutes, as their events cannot be relied on.
 - **Checker.** Compares a listing with the store, settles files, recognises moves, and decides. It reads metadata and captions only for the files it is about to queue.
@@ -151,6 +151,8 @@ No public API and no table changes.
 | **TF-D5** | Title, description and tags are not changed on a video that is there. People edit them on the site, and the app cannot tell an edit there from an old info file. The recheck says how many info files changed |
 | **TF-D6** | The old watching feature leaves the app in the same release |
 | **TF-D7** | Pairs belong to this computer, brand and environment. A second computer sets up its own pair, and the server keeps the two from uploading twice |
+| **TF-D8** | One folder is added at a time. Adding many from a list, a template or a CSV file is left out: those rows name channels as free text, and a wrong match would publish videos on the wrong channel |
+| **TF-D9** | The app's two notification switches keep what a person chose and now say when a folder needs somebody: it stopped, a video failed for good, or a video waits for an answer. A drive or share that is away for a while is not said |
 
 ## Plan
 
