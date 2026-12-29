@@ -6,7 +6,7 @@
 |---|---|
 | **ID** | `TOOLS-FOLDERS` |
 | **Owning repos** | [AlUmmahNowTools](../repos/AlUmmahNowTools.md) (the app), [AlUmmahNow](../repos/AlUmmahNow.md) (two small additions to the admin import API) |
-| **Status** | **building** |
+| **Status** | **shipped** in Tools [`v2026.12.29`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.12.29) ([AlUmmahNowTools#230](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/230)) |
 | **Last updated** | 2026-12-29 |
 | **Origin** | Owner, 2026-12-29: "i want to be able to set channel <-> folder pairs in importer tools and run folder scanner for auto check and upload, with first time checking all items and later new items with a full recheck options" |
 | **Linear** | [AUN-963](https://linear.app/hamzalabs/issue/AUN-963) |
@@ -156,7 +156,9 @@ No public API and no table changes.
 
 ## Plan
 
-Everything ships together; the server part is released first. It is live since the website release `v2026.12.29.9`.
+All parts are released: the server part in the website release `v2026.12.29.9`, and the app in Tools `v2026.12.29`, both on 2026-12-29.
+
+Not released yet: one retry that sends every refused part of a video again, and a corrected original date that is read again before it is sent ([AlUmmahNowTools#232](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/232)).
 
 | ID | Part | Repo | Done when |
 |---|---|---|---|
