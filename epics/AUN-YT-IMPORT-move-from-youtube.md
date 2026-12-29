@@ -58,7 +58,7 @@ When everything is done: a summary (imported, left out, failed), links to the ch
 | Chapters (timestamps in the description) | Chapters, by our own chapter parser on the imported description |
 | Custom or auto thumbnail | Custom thumbnail (same shape check as an upload; a thumbnail of the wrong shape is left out and our own frame is used) |
 | Caption tracks (opt-in) | Subtitle tracks, one per language, as uploaded tracks (not drafts). Auto-generated (ASR) YouTube tracks are left out |
-| Publish date | `publishedAt` = the YouTube publish date, so channel order and dates stay true; the watch page shows "Originally published on YouTube on {date}" |
+| Publish date | `publishedAt` = the YouTube publish date, so channel order and dates stay true. A video imported as private gets it when it becomes public; a schedule or premiere set here comes first. Videos made public before this rule get it with ["Use original dates"](TOOLS-ADMIN-admin-import-tool.md#original-publish-dates-owner-2026-12-29) in the videos admin. The watch page shows "Originally published on YouTube on {date}" |
 | Playlists (title, description, visibility, order) | Channel playlists with the same title, description, visibility and order, holding the imported videos |
 
 **Visibility:** public → public, unlisted → unlisted, private → private. A private video with a future `publishAt` (scheduled on YouTube) becomes a scheduled video here at the same time. "Import everything as private" overrides all of these.
