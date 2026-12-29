@@ -3088,7 +3088,7 @@
         "AlUmmahNow#2960",
         "AlUmmahNowTools#230"
       ],
-      "note": "Staff pair a folder with a channel. The first check uploads everything the channel lacks, later checks upload what is new, and a full recheck compares both again. Replaces the older watched folders and approvals pages."
+      "note": "Staff pair a folder with a channel. The first check uploads everything the channel lacks, later checks upload what is new, and a full recheck compares both again. Replaces the older watched folders and approvals pages. The website part (AlUmmahNow#2960) is live since v2026.12.29.9; the app part is not released yet."
     },
     {
       "id": "tools-admin-import",
