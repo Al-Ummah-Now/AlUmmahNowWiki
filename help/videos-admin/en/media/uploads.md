@@ -19,7 +19,7 @@ screenshots:
 see_also: [operations.jobs, errors.page, task.jobs.retry]
 ---
 
-The Uploads tab shows how uploads really go, also over a slow or broken line. When the line breaks, only the small piece on its way is lost. After a break the app or the website asks how much is here and goes on from there[^tus].
+The Uploads tab shows how uploads really go, also over a slow or broken line. When the line breaks, only the piece on its way is lost. After a break the app or the website asks how much is here and goes on from there[^tus].
 
 ## The list {#list}
 
@@ -29,7 +29,7 @@ One row per upload, the one that moved last first. The page refreshes by itself 
 - **Speed**: how fast data comes now.
 - **Interrupted**: how often the upload was interrupted and its app came back to go on. A lost line, a closed app and a pause the creator chose all count. Many of them on a slow line are normal and lose little.
 - **Last data**: when the last data came.
-- **App**: the website or a Studio app, with its version.
+- **App**: the website, one of our apps with its system and version, or **Tools** for the import tool.
 
 The arrow opens the details: when it started, the average speed, the time of the last break, and the upload ID.
 
