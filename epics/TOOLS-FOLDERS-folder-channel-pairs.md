@@ -160,7 +160,7 @@ No public API and no table changes.
 
 All parts are released: the server part in the website release `v2026.12.29.9`, and the app in Tools `v2026.12.29`, both on 2026-12-29.
 
-Not released yet: one retry that sends every refused part of a video again, and a corrected original date that is read again before it is sent ([AlUmmahNowTools#232](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/232)); and point 28 ([AlUmmahNowTools#233](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/233)). In `v2026.12.29` a video whose info file cannot be read is uploaded without what the file says; importing by hand did the same in every release from `v2026.11.22` on.
+Released the same day in Tools [`v2026.12.29.2`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.12.29.2): one retry that sends every refused part of a video again, and a corrected original date that is read again before it is sent ([AlUmmahNowTools#232](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/232)); and point 28 ([AlUmmahNowTools#233](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/233)). Before it, in `v2026.12.29`, a video whose info file cannot be read was uploaded without what the file says; importing by hand did the same in every release from `v2026.11.22` to `v2026.12.29`.
 
 | ID | Part | Repo | Done when |
 |---|---|---|---|
