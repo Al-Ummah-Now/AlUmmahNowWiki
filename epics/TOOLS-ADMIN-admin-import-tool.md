@@ -142,6 +142,7 @@ The owner: a channel needs "to order them based on when they were uploaded on yo
 - **A date a person set here stays:** the release of a schedule, or a premiere.
 - **Videos already imported.** Imports in the videos admin has "Use original dates", for all imports of a channel or for one batch. **Check** changes nothing and lists what would change, what is already right, dates set by a person, and videos with no known date. The change then runs after a confirmation, and can be undone. Dates set by a person are included only when the admin ticks that box (off by default). It is the queued job `import.original-dates`, with retries and an item on the Errors page when it gives up; apply and undo are audited.
 - **The same folder again.** The app sends the date for files that are already uploaded, as it does their thumbnails and captions, without uploading them again. A video that has another original date, or a date a person set, keeps it. The row and the log say what became of the date.
+- **Channel folders.** The first check and a full recheck also send the date for videos that are on the channel already, including those with only an info file next to them. Regular checks do not. A date is sent once, and again only when the info file has another date. These go straight to the server, a few at a time, and are not in the queue or in the folder's counts. The result says how many were sent and how many could not be; a full recheck tries those again.
 
 Rules and fields: `docs/features/original-publish-dates.md` in AlUmmahNow.
 
