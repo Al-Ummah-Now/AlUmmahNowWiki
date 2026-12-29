@@ -7,7 +7,7 @@
 | **ID** | `CHAT-UPLOADS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **shipped** |
-| **Last updated** | 2026-12-28 |
+| **Last updated** | 2026-12-29 |
 | **Origin** | Chat only: no repo doc defines this epic |
 
 > Merged 2026-11-10 (#578, #583, #592, #606, #612, #613, #634, #680; rate limits #522, #623).
@@ -27,6 +27,7 @@ Uploads resume after deploys and failures, never from 0; stuck uploads are flagg
   - **An upload Bunny loses goes on.** It continues into our own storage and Bunny gets the whole file from there, in a queued job. The creator sees normal processing.
   - **A stopped upload says what to do next.** While its first bytes are in our storage: "Choose the same video file to continue". Only when nothing stored can be used: "Upload it again".
   - **Admins see every upload** in Media pipeline › Uploads: [help page](../help/videos-admin/en/media/uploads.md).
+  - **Stale uploads** reads one page of results from the database, however many there are, and gives each reason in the page's language ([#2941](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2941)). The history of deleted uploads keeps a copy of the video's record only as long as its owner's account exists, or a case needs it ([#2942](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2942)).
 
 - **Accepted video files** (issue [#1938](https://github.com/Al-Ummah-Now/AlUmmahNow/issues/1938)). The web upload forms (single, batch, and a file dropped on either drop zone) accept **MP4, M4V, MOV, WebM, MKV and AVI** since [AlUmmahNow#1944](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1944), and **WMV and FLV** since [AlUmmahNow#1970](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1970): the list is MP4, M4V, MOV, WebM, MKV, AVI, WMV and FLV. A file is taken by the type the browser reports (MOV is `video/quicktime`, AVI is `video/x-msvideo` or `video/avi`) or, when the type is empty or generic, by its extension in any case; a type that names another kind of file is refused. The type sent to the server is the format's own, whatever name the browser used. One list feeds the file picker, the help text and the error messages in English and Arabic. The server's multipart upload checks the file's first bytes: an MP4-family file by its brand (HEIC, AVIF and M4A are refused), WebM and MKV by their EBML header, AVI by its RIFF form type, WMV by its ASF header (only with a video stream, so WMA audio is refused) and FLV by its signature.
   - **Real uploads on QA** ("Upload formats on QA" workflow, by hand, run 45531275468): every format of the list, plus WMV and FLV sent through the API, was encoded by Bunny and by our transcoder, and the 10 videos were deleted. That is what put WMV and FLV on the list.
