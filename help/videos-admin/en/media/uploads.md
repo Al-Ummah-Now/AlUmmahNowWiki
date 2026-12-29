@@ -57,6 +57,6 @@ The send runs in the background and tries again by itself. When it runs out of t
 ## When an upload does not move {#when-stuck}
 
 1. **Waiting for the device**: there is nothing to do here. The upload goes on when the creator opens the app or the website again.
-2. **Stopped**: read **Why it stopped**. Most reasons need another file from the creator.
+2. **Stopped**: read **Why it stopped**. When it says to choose the same video file, part of it is here: the creator picks that file again and the upload goes on from where it stopped. Most other reasons need another file from the creator.
 3. **Our storage did not take the data** stands under the last break of several uploads: look at the [Errors page](../errors.md) for a storage problem.
 4. **Copy to Bunny** failed: check that Bunny works, then press **Retry**.
