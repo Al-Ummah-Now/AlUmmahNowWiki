@@ -3073,6 +3073,20 @@
       "note": "Studio and Admin Tools offer editable Arabic and English titles for videos with placeholder names and captions."
     },
     {
+      "id": "tools-channel-folders",
+      "name": {
+        "en": "Al Ummah Now Tools: folders that fill a channel by themselves",
+        "ar": "أدوات الأمة الآن: مجلدات تملأ القنوات تلقائيًا"
+      },
+      "status": "building",
+      "apps": [
+        "native",
+        "api"
+      ],
+      "wiki": "epics/TOOLS-FOLDERS-folder-channel-pairs.md",
+      "note": "Staff pair a folder with a channel. The first check uploads everything the channel lacks, later checks upload what is new, and a full recheck compares both again. Replaces the older watched folders and approvals pages."
+    },
+    {
       "id": "tools-admin-import",
       "name": {
         "en": "Al Ummah Now Tools: bulk import, social sync and captions for staff",
