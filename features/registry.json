@@ -3614,7 +3614,7 @@
       "prs": [
         "AlUmmahNow#2946"
       ],
-      "note": "The search in the header and ⌘K also finds every single setting (476 results on 47 pages for a super admin), in English and Arabic, by its name, place, help or related words, and opens it: right page and tab, closed section opened, the setting highlighted with the keyboard on it. Only settings the admin may open are listed and values are never shown. Built from the settings registry; a test fails when a control has no search entry."
+      "note": "The search in the header and ⌘K also finds every single setting (477 results on 47 pages for a super admin), in English and Arabic, by its name, place, help or related words, and opens it: right page and tab, closed section opened, the setting highlighted with the keyboard on it. Only settings the admin may open are listed and values are never shown. Built from the settings registry; a test fails when a control has no search entry."
     },
     {
       "id": "agent-access",
