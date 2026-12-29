@@ -6,7 +6,7 @@
 |---|---|
 | **ID** | `AUN-COLLAB` (Linear AUN-958) |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (API, website, Studio, admin, agent tools), [AlUmmahNowUI](../repos/AlUmmahNowUI.md) (scholar sites), [Apple](../repos/AlUmmahNowApple.md), [Android](../repos/AlUmmahNowAndroid.md), [Desktop](../repos/AlUmmahNowDesktop.md) |
-| **Status** | **in progress**: the tables, invitations, preview, names on every answer, channel tabs and search are merged; the rest is in review. The switch `collaborations` is off until [AlUmmahNow#2928](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2928), which merges last |
+| **Status** | **in progress**, rolling out: everything on the website, in the API, Studio, admin, the scholar sites and the agent tools is merged, and the parts below are released with the switch `collaborations` off. [AlUmmahNow#2928](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2928) turns it on by default, after the Android, Windows and Linux, and Apple releases that carry the feature |
 | **Last updated** | 2026-12-28 |
 
 A video belongs to one channel, its **owner channel**. That channel can invite others as **collaborators**. Once a channel accepts, viewers see its name on the video with its own Subscribe button, and the video also appears on that channel's page and in its subscribers' feeds. It stays one video: one page, one address, one view count, one set of comments. Only the owner channel edits it.
@@ -88,22 +88,26 @@ Agents: `aun_list_collaborations`, `aun_manage_collaborators`, `aun_answer_colla
 
 | # | Story | Pull request | State |
 |---|---|---|---|
-| 1 | Tables, triggers, list reads, switch | [#2888](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2888) | merged |
-| 2 | Invite, answer, leave, settings; expiry, transfer, deletion, privacy; notices; preview | [#2893](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2893) | merged |
-| 3, 4 | Names on every answer, comment badges, channel tabs, Home section, suggestions, search by a channel's name | [#2908](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2908), [#2909](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2909) | merged |
-| 5, 6 | Subscription feed, new-video notices, admin | [#2922](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2922), [#2916](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2916) | in review |
-| 7 | Website for viewers | [#2917](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2917) | in review |
-| 8 | Studio on the website | [#2920](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2920) | in review |
-| 9 | Embeds, shared links, search engines | [#2923](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2923) | in review |
-| 10 | Shared analytics, scholar-site option | [#2924](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2924), [AlUmmahNowUI#201](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/201) | in review |
-| 11 | Agent tools and command line | [#2927](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2927) | in review |
-| 12 | Browser test in three engines, switch on | [#2928](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2928) | draft, merges last |
-| 13 | Apple, Android, Windows and Linux: names and list of channels, Studio field and page, settings | Each app's own repository | in progress |
+| 1 | Tables, triggers, list reads, switch | [#2888](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2888) | released in v2026.12.28.6 |
+| 2 | Invite, answer, leave, settings; expiry, transfer, deletion, privacy; notices; preview | [#2893](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2893), [#2934](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2934) | released in v2026.12.28.7; #2934 merged |
+| 3, 4 | Names on every answer, comment badges, channel tabs, Home section, suggestions, search by a channel's name | [#2908](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2908), [#2909](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2909) | released in v2026.12.28.9 |
+| 5, 6 | Subscription feed, new-video notices, admin | [#2924](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2924) | released in v2026.12.28.10 |
+| 7 | Website for viewers | [#2924](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2924) | released in v2026.12.28.10 |
+| 8 | Studio on the website | [#2924](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2924), [#2930](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2930) | released in v2026.12.28.10 and v2026.12.28.11 |
+| 9 | Embeds, shared links, search engines | [#2924](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2924) | released in v2026.12.28.10 |
+| 10 | Shared analytics, scholar-site option | [#2924](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2924), [AlUmmahNowUI#201](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/201) | released in v2026.12.28.10; scholar sites in v2026.12.28.3 of AlUmmahNowUI |
+| 11 | Agent tools and command line | [#2927](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2927) | released in v2026.12.28.11 |
+| 12 | Browser test in three engines, switch on | [#2928](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2928) | merges last |
+| 13 | Android: phone, tablet, TV and Studio | [AlUmmahNowAndroid#245](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/245), [AlUmmahNowAndroid#247](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/247) | merged |
+| 13 | Windows and Linux: viewer, TV and Studio | [AlUmmahNowDesktop#325](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/325), [AlUmmahNowDesktop#327](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/327) | merged; #327 in review |
+| 13 | iPhone, iPad, Mac and Apple TV: viewer and Studio | [AlUmmahNowApple#309](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/309) | in review |
 
-## Before the switch goes on
+## When the switch goes on
 
-- The scholar-sites Worker with [AlUmmahNowUI#201](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/201) is deployed.
+- The scholar sites and the website are released. The website names channels only while the switch is on.
+- The Android, Windows and Linux, and Apple releases with story 13 come first, so an app that offers the feature is out before any video names two channels. Older app versions show the owner channel alone.
 - Every app has a label for the Home section type `collaborations`: "Collaborations", «التعاونات».
+- An admin can turn the feature off again in Feature switches; the data stays.
 
 ## Admin
 
