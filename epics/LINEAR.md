@@ -19,7 +19,7 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md) | [AUN-870](https://linear.app/hamzalabs/issue/AUN-870/aun-agents-local-agents-driving-desktop-studio) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-ANALYTICS-LAKE](AUN-ANALYTICS-LAKE-analytics-lake.md) | [AUN-874](https://linear.app/hamzalabs/issue/AUN-874/aun-analytics-lake-analytics-lake-every-view-in-r2-exact-totals) | 2 | 1 | 0 | 1 | 0 | 4 |
 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md) | [AUN-649](https://linear.app/hamzalabs/issue/AUN-649/aun-app-updates-app-updates-every-app-checks-for-a-new-version-tells) | 12 | 3 | 0 | 1 | 0 | 16 |
-| AUN-CAPTION-VERSIONS (no spec in the wiki yet) | [AUN-940](https://linear.app/hamzalabs/issue/AUN-940/aun-caption-versions-keep-every-transcription-and-translation-as-its) | 0 | 0 | 0 | 0 | 0 | 0 |
+| [AUN-CAPTION-VERSIONS](AUN-CAPTIONS-transcription-translation.md#caption-versions-owner-2026-12-28) | [AUN-940](https://linear.app/hamzalabs/issue/AUN-940/aun-caption-versions-keep-every-transcription-and-translation-as-its) | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-CAPTIONS](AUN-CAPTIONS-transcription-translation.md) | [AUN-24](https://linear.app/hamzalabs/issue/AUN-24/aun-captions-transcription-translation-and-inline-translation-quran) | 5 | 0 | 0 | 0 | 0 | 5 |
 | [AUN-CHANNEL-CLAIM](AUN-CHANNEL-CLAIM-channel-claim-transfer.md) | [AUN-27](https://linear.app/hamzalabs/issue/AUN-27/aun-channel-claim-channel-claim-transfer-and-self-service-account-move) | 12 | 2 | 0 | 5 | 0 | 19 |
 | [AUN-CHANNEL-DESIGN](AUN-CHANNEL-DESIGN-channel-design.md) | [AUN-893](https://linear.app/hamzalabs/issue/AUN-893/aun-channel-design-channel-design-own-theme-and-modes-theme-colour) | 8 | 0 | 0 | 3 | 0 | 11 |

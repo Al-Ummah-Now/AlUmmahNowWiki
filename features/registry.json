@@ -951,17 +951,27 @@
         "en": "Caption versions",
         "ar": "نسخ الترجمة"
       },
-      "status": "building",
+      "status": "ready",
       "apps": [
         "videos",
         "api",
-        "videos-admin"
+        "videos-admin",
+        "native"
       ],
       "wiki": "epics/AUN-CAPTIONS-transcription-translation.md",
+      "release": {
+        "repo": "AlUmmahNow",
+        "tag": "v2026.12.28.5"
+      },
       "prs": [
-        "AlUmmahNow#2871"
+        "AlUmmahNow#2871",
+        "AlUmmahNow#2915",
+        "AlUmmahNowDesktop#316",
+        "AlUmmahNowDesktop#324",
+        "AlUmmahNowTools#222",
+        "AlUmmahNowApple#305"
       ],
-      "note": "In review. Every transcription, translation, upload and import is kept as its own version with a number and an id, and a new run never asks to replace one. The creator publishes one version per language, and viewers see only that one. Videos that already have captions change over by themselves. The Studio apps for Mac, Windows and Linux and the importer are being built on the same API."
+      "note": "Every transcription, translation, upload and import is kept as its own version with a number and an id, and a new run never asks to replace one. The creator publishes one version per language, and viewers see only that one. Videos that already have captions change over by themselves. Released on the website, in Studio for Windows and Linux (v2026.12.55) and in the importer (v2026.12.28.4); Studio for Mac, iPhone and iPad is merged and in the next Apple release. Ready until a creator first publishes one of several versions."
     },
     {
       "id": "caption-style-window",

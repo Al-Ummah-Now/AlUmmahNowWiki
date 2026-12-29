@@ -7,7 +7,7 @@
 | **ID** | `AUN-CAPTIONS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (later AlUmmahNowCMS for the shared provider layer, and the native Studio apps) |
 | **Status** | **in progress**: transcription is live: the Quran index (v2026.11.13.10), caption drafts, transcription jobs and caption minutes per tier with grants (v2026.11.14), and Studio's Transcribe button (v2026.11.14.3); AlUmmahNow #1303, #1311, #1312, #1315, #1318, #1332. On-device desktop transcription (D10) is in review in [AlUmmahNow#1386](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1386) and [AlUmmahNowCore#43](https://github.com/Al-Ummah-Now/AlUmmahNowCore/pull/43). Translation is in review in [AlUmmahNow#1398](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1398): Studio's Translate on a caption draft (queued per language, counted in caption minutes), Quran in the channel's Quran Foundation edition, the inline en/ar Translate button, and labelled viewer titles (an admin setting, on by default, waiting for the owner, P4). Transcript search is in review in [AlUmmahNow#1401](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1401). **QF terms (2026-11-21):** audit and backend fixes in [AlUmmahNow#1716](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1716); attribution in every Quran cue and in Studio in [AlUmmahNow#1722](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1722), held for the owner's screenshots (see below). **QF answers (2026-11-22):** one-video subtitle downloads, `mushafs:4` word cuts and the no-ML guard in [AlUmmahNow#1734](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1734), **live in v2026.11.22**. Creators download their own captions (tracks and drafts, .vtt/.srt) in Studio in [AlUmmahNow#1743](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1743), held for the owner's screenshots |
-| **Last updated** | 2026-11-22 |
+| **Last updated** | 2026-12-28 |
 
 > v1 spec merged in [#816](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/816). The v2 update is in PR [#819](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/819): [spec](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/72b76733fe10c4aa4185433ac3f1b23bdb47f93c/docs/specs/TRANSCRIPTION-TRANSLATION.md) · [research](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/72b76733fe10c4aa4185433ac3f1b23bdb47f93c/docs/research/TRANSCRIPTION-TRANSLATION-RESEARCH.md). v2 adds the zero-mistake Quran design, Quran identify-vs-store split (QF permission email drafted), DeepL measured, and the full price comparison. v3 ([#826](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/826)): quran.com-only Quran fetched live, "Confirm all suggested", DeepL tested on lectures.
 
@@ -232,7 +232,7 @@ Ref: [QF FAQ: what attribution or copyright information should I show](https://a
 
 > "allow multiple versions of transcriptions and translations, so when i say transcribe it doesnt tell there is already one, just give each an id"
 
-In review in [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871). Every transcription, translation, uploaded file, on-device transcript, import and review transcript is kept as a **version**, with a number per video and language ("Version 3") and an id to copy. This replaces the two tracks per language of 2026-12-13.
+Released on the website (v2026.12.28.5, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871)), in Studio for Windows and Linux (v2026.12.55) and in the importer (v2026.12.28.4). Studio for Mac, iPhone and iPad is merged and in the next Apple release. Every transcription, translation, uploaded file, on-device transcript, import and review transcript is kept as a **version**, with a number per video and language ("Version 3") and an id to copy. This replaces the two tracks per language of 2026-12-13.
 
 | Rule | How it works |
 |---|---|
@@ -252,10 +252,14 @@ In review in [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2
 
 | Where a version shows | State |
 |---|---|
-| Website Studio | In review, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871) |
-| Videos admin: Captions jobs and the video page show the version id | In review, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871) |
-| `aun` command line and the MCP app | In review, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871) |
-| Studio on Mac, Windows and Linux, and the importer | Being built on the same API |
+| Website Studio | Released in v2026.12.28.5, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871) |
+| Videos admin: Captions jobs and the video page show the version id | Released in v2026.12.28.5, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871) |
+| `aun` command line and the MCP app | Released in v2026.12.28.5, [AlUmmahNow#2871](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2871) |
+| Studio on Windows and Linux | Released in v2026.12.55, [AlUmmahNowDesktop#316](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/316) |
+| Studio on Mac, iPhone and iPad | Merged, in the next Apple release, [AlUmmahNowApple#305](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/305) |
+| The importer (Tools) | Released in v2026.12.28.4, [AlUmmahNowTools#222](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/222) |
+
+**In the editor**, text typed while a save is on its way is kept and saved next, and Publish always includes the last edit. Saves and publishes go one at a time, so an editor never conflicts with itself. On the website and in the Apple apps, closing saves first; if that save fails, the editor stays open and says so, and closing again leaves. The Windows and Linux app asks before closing with unsaved changes. Website: v2026.12.28.9, [AlUmmahNow#2915](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2915). Windows and Linux: v2026.12.56, [AlUmmahNowDesktop#324](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/324). Apple: with [AlUmmahNowApple#305](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/305).
 
 **Imports** (Tools, for a video that is already on the site):
 
