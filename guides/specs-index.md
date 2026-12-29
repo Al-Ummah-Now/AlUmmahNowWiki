@@ -58,6 +58,7 @@ These live outside `docs/specs`:
 
 - [Release pipeline spec](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/release-pipeline/SPEC.md) and [plan](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/release-pipeline/PLAN.md)
 - [Themes](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/design/THEMES.md)
+- [Channel collaborations](../epics/AUN-COLLAB-channel-collaborations.md): the rules are on the wiki's epic page, the developer page is [docs/features/collaborations.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/features/collaborations.md)
 - [Native apps epics](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/native-apps/EPICS.md)
 - [Embeds plan](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/embeds/PLAN.md)
 - [Account hub](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/blob/main/docs/account-hub/SPEC.md), in AlUmmahNowAuth
