@@ -26,6 +26,9 @@ Rust workspace, UniFFI bindings for Swift, Kotlin and C#. `cargo-deny` for licen
 | [`crates/aun-search`](https://github.com/Al-Ummah-Now/AlUmmahNowCore/tree/main/crates/aun-search) | Search suggestions client, grouping, recent searches, Arabic normalisation |
 | [`crates/aun-telemetry`](https://github.com/Al-Ummah-Now/AlUmmahNowCore/tree/main/crates/aun-telemetry) | Consent-gated telemetry |
 | [`crates/aun-common`](https://github.com/Al-Ummah-Now/AlUmmahNowCore/tree/main/crates/aun-common) | Shared types, including the display-name rule |
+| [`crates/aun-agent-local`](https://github.com/Al-Ummah-Now/AlUmmahNowCore/tree/main/crates/aun-agent-local) | Local agent access |
+| [`crates/aun-downloads`](https://github.com/Al-Ummah-Now/AlUmmahNowCore/tree/main/crates/aun-downloads) | Downloads |
+| [`crates/aun-updates`](https://github.com/Al-Ummah-Now/AlUmmahNowCore/tree/main/crates/aun-updates) | App updates |
 | [`crates/aun-ffi`](https://github.com/Al-Ummah-Now/AlUmmahNowCore/tree/main/crates/aun-ffi) | The only crate that uses UniFFI |
 | [`bindings`](https://github.com/Al-Ummah-Now/AlUmmahNowCore/tree/main/bindings) | Kotlin and C# packaging |
 
@@ -52,13 +55,15 @@ A library, so it has no environments. Releases happen only by pushing a `vX.Y.Z`
 
 No individual owners are named. Security reports go through private vulnerability reporting.
 
-## Current state (2026-12-23)
+## Current state (2026-12-30)
 
-The Rust workspace contains shared native libraries and binding generation. The Apple, Android and Desktop apps use `v0.4.0-rc.25`; Tools uses `v0.4.0-rc.24`. Feature availability comes from the application and service that use the library.
+The Rust workspace produces Swift, Kotlin and C# bindings. The upload engine adapts the size of each part to the connection, checks that a resumed upload belongs to the same file and recognises a video another upload already finished.
 
-Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowCore/tree/main): **success** at the time of this snapshot.
+On their default branches, [Android](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/blob/main/gradle/libs.versions.toml) and [Desktop](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/blob/main/Directory.Packages.props) use `0.4.0-rc.32`, [Apple](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/Packages/AUNCoreKit/Package.swift) uses `0.4.0-rc.27` and [Tools](https://github.com/Al-Ummah-Now/AlUmmahNowTools/blob/master/AlUmmahNow.ToolsCore/AlUmmahNow.ToolsCore.csproj) uses `0.4.0-rc.24`.
 
-Newest [GitHub pre-release](https://github.com/Al-Ummah-Now/AlUmmahNowCore/releases/tag/v0.4.0-rc.25) is `v0.4.0-rc.25`.
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowCore/tree/main) at `a22751cd`: **success**.
+
+Newest [GitHub pre-release](https://github.com/Al-Ummah-Now/AlUmmahNowCore/releases/tag/v0.4.0-rc.32) is `v0.4.0-rc.32`.
 
 ## Snapshot from 2026-11-12
 

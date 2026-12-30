@@ -22,16 +22,24 @@ The root [README](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/README.md
 
 | Path | What it is | Cloudflare resources (production config) |
 |---|---|---|
-| [`apps/web`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/web) | Viewer site, `/en/*` and `/ar/*` | R2 |
-| [`apps/api-videos`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/api-videos) | Videos API | R2, D1, KV, queue producers, cron |
-| [`apps/processor`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/processor) | Queue consumer, including AI moderation | R2, D1, queues, Workers AI, cron |
-| [`apps/websocket-server`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/websocket-server) | Realtime messaging | Durable Objects, KV |
-| [`apps/admin-api`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/admin-api) | Staff API | D1, R2, KV, queue producer |
-| [`apps/admin-web`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/admin-web) | Staff site | None bound directly |
+| [`apps/web`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/web) | Viewer site, `/en/*` and `/ar/*` | R2, KV |
+| [`apps/api-videos`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/api-videos) | Videos API | R2, D1, KV, Durable Objects, queue producers, cron, service bindings, Analytics Engine |
+| [`apps/processor`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/processor) | Queue consumer, including AI moderation | R2, D1, queues, Workers AI, cron, service bindings |
+| [`apps/websocket-server`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/websocket-server) | Realtime messaging | Durable Objects, KV, R2, D1 |
+| [`apps/admin-api`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/admin-api) | Staff API | D1, R2, KV, queues, cron, service bindings, Analytics Engine |
+| [`apps/admin-web`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/admin-web) | Staff site | KV |
 | [`apps/scheduler`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/scheduler) | Per-minute cron for scheduled publishing | R2, KV, Durable Objects, queue producer |
-| [`apps/media`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/media) | R2 transcoder: transcode queue consumer, FFmpeg on Cloudflare Containers, private `/priv/*` route on `media.*` | R2 (public and private media buckets), queue, Containers, D1 |
-| [`apps/cost-monitor`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/cost-monitor) | Scheduled collector of platform analytics and costs for the admin Operations page | D1 |
+| [`apps/media`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/media) | R2 transcoder: transcode queue consumer, FFmpeg on Cloudflare Containers, private `/priv/*` route on `media.*` | R2 (public and private media buckets), queue, Containers, Durable Objects, service bindings |
+| [`apps/cost-monitor`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/cost-monitor) | Scheduled collector of platform analytics and costs for the admin Operations page | D1, queues, cron |
 | [`apps/log-service`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/log-service) | Local log aggregator, never deployed | None |
+| [`apps/status`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/status) | Public status page | D1, assets, queue, cron |
+| [`apps/short-links`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/short-links) | Short share links | Worker |
+| [`apps/mcp`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/apps/mcp) | Agent connector | Videos API service binding, KV |
+| [`services/rtmp-relay`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/services/rtmp-relay) | Forwards OBS streams over HTTPS | Separate server |
+| [`packages/admin-help`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/packages/admin-help) | Shared admin help | |
+| [`packages/api-client`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/packages/api-client) | API client | |
+| [`packages/cli`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/packages/cli) | Command-line interface | |
+| [`packages/tenancy`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/packages/tenancy) | Shared tenancy code | |
 | [`packages/shared-types`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/packages/shared-types) | Shared TypeScript types | |
 | [`packages/logger`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/packages/logger) | Shared logging | |
 | [`packages/fanous-tokens`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main/packages/fanous-tokens) | Design tokens and per-platform generators | |
@@ -57,6 +65,8 @@ pnpm test
 
 Default ports from the README: web 3001, api-videos 3086, websocket 3087, processor 3088, log-service 3089, admin-api 3090, admin-web 3091.
 
+Run `go test -race .` in `services/rtmp-relay` to test the relay with a local stand-in for the live edge.
+
 For E2E, boot the local stack instead of pointing at QA. See [Testing and E2E](../guides/testing.md).
 
 The checks CI requires, such as `pnpm check:config`, `pnpm check:migrations`, `pnpm check:schema`, `pnpm check:tokens` and `pnpm test:scripts`, are listed in [CLAUDE.md, "Release gates"](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/CLAUDE.md#release-gates).
@@ -74,7 +84,11 @@ The checks CI requires, such as `pnpm check:config`, `pnpm check:migrations`, `p
 | [`media-cdn.yml`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/.github/workflows/media-cdn.yml) | Manual | Media host's Cloudflare settings as code |
 | Cleanup workflows | Hourly, daily, manual | Run-account sweep, QA leftovers, Bunny test-library census and sweep, orphan collections, production test data. See [Testing and E2E](../guides/testing.md#cleanup-jobs-for-shared-environments) |
 
-The release promotes seven workers (web, admin-web, api-videos, processor, websocket-server, admin-api and scheduler), then deploys `cost-monitor` and `media`. CLAUDE.md's "App Responsibilities" still says the scheduler is deployed by hand; the release scripts (`scripts/release/apps.ts`) include it.
+The release promotes web, admin-web, api-videos, processor, websocket-server, admin-api and scheduler. It also deploys cost-monitor, media, status, short-links and mcp.
+
+[`rtmp-relay.yml`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/.github/workflows/rtmp-relay.yml) tests the relay and builds its image on `main`. [`rtmp-relay-deploy.yml`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/.github/workflows/rtmp-relay-deploy.yml) deploys it after a release with relay changes or on request. The API reads `LIVE_RTMP_URL` for the encoder settings.
+
+The processor also has a `MODERATION_QUEUE` producer. [`review-eval.yml`](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/.github/workflows/review-eval.yml) runs manually on test data.
 
 See [Release process](../guides/release-process.md).
 
@@ -186,15 +200,15 @@ The header bell's badge counts what is **new since the user last opened the noti
 
 The repo doesn't name individual owners and has no CODEOWNERS file. Security reports go through private vulnerability reporting.
 
-## Current state (2026-12-23)
+## Current state (2026-12-30)
 
-The default branch contains the videos site, Creator Studio, admin, API, processing and release pipeline. Built features and production switch status are recorded in the [feature registry](../features/README.md). `v2026.12.23.4` was released to production on 2026-12-23.
+The [release run](https://github.com/Al-Ummah-Now/AlUmmahNow/actions/runs/52713530248) deployed `v2026.12.30.2` to production. Channel collaborations are on by default. An invited channel can preview the video and accept credit. Studio keeps separate caption versions and resumes interrupted uploads. Staff can search settings and inspect uploads in the admin.
 
-New accounts get the Free creator tier, and Free can create a channel and upload ([O47](../epics/decisions.md#o47-uploads-are-open-to-every-account)). That is a production admin setting reported by the owner; the code's shipped default for Free is still off. The texts that follow from it ([#2731](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2731)) are merged and not in a release yet. The website's Islamic features are released with their admin switches off by default; whether they are on in production is **Unverified**.
+[O47](../epics/decisions.md#o47-uploads-are-open-to-every-account) records the owner's Free tier upload setting. The [wording change](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2731) is released. Current production settings for individual optional features, including the Islamic features, are **Unverified**. See the [feature registry](../features/README.md).
 
-Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main): the last fully finished commit (`48f6cdde`) passed deploy, Player E2E and the secrets check, and **failed Local E2E**. Newer commits were still running.
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main) at `14ff7753`: checks were still running at 8:01 a.m. Eastern.
 
-Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.23.4) is `v2026.12.23.4`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.2) is `v2026.12.30.2`.
 
 ## Snapshot from 2026-11-12
 

@@ -57,13 +57,13 @@ Details are in [RELEASING.md](https://github.com/Al-Ummah-Now/openauth/blob/mast
 
 No individual owners are named. GitHub Issues are disabled on this fork, so track fork work in [AlUmmahNowAuth issues](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/issues).
 
-## Current state (2026-12-23)
+## Current state (2026-12-30)
 
-The fork contains the OAuth issuer library and its storage and provider components. The release workflow publishes the packaged library. Deployment is handled by the applications that depend on it; Auth uses 1.5.2.
+The fork provides the OAuth issuer, storage adapters and sign-in providers. The password form can save a first password. Version 1.7.0 adds a [hook for a repeated password change request](https://github.com/Al-Ummah-Now/openauth/pull/87). Auth uses 1.7.0. The consuming apps deploy the library.
 
-Default branch CI on [`master`](https://github.com/Al-Ummah-Now/openauth/tree/master): **success** at the time of this snapshot.
+Default branch CI on [`master`](https://github.com/Al-Ummah-Now/openauth/tree/master) at `a7f6e9eb`: **success**.
 
-Latest [GitHub release](https://github.com/Al-Ummah-Now/openauth/releases/tag/v1.5.2) is `v1.5.2`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/openauth/releases/tag/v1.7.0) is `v1.7.0`.
 
 ## Snapshot from 2026-11-12
 

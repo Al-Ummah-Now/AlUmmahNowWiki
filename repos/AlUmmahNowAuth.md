@@ -12,7 +12,7 @@ The single sign-on provider for every Al Ummah Now app, plus the account profile
 
 - pnpm monorepo, TypeScript, Cloudflare Workers
 - `@al-ummah-now/openauth`, published from the [openauth fork](openauth.md)
-- React Router v7 and shadcn/ui for the admin dashboard
+- React Router v8 and shadcn/ui for the admin dashboard
 - Cloudflare D1, KV, Queues, Analytics Engine and Workers Rate Limiting. D1 is the source of truth for users, sessions of profile and admin, and revocations
 - Vitest and Playwright
 
@@ -69,13 +69,13 @@ Some older docs are out of date. `ARCHITECTURE.md` and `USER_MANAGEMENT.md` desc
 
 No individual owners are named and there is no CODEOWNERS file. Security reports go through private vulnerability reporting.
 
-## Current state (2026-12-23)
+## Current state (2026-12-30)
 
-The default branch contains the sign-in issuer, account profile and staff admin, on OpenAuth 1.5.2. Every merge to `main` releases to production. Sessions and devices lists the devices signed in to an account and signs them out, and a TV shows a short address for typing its code. Live availability of individual sign-in options is **Unverified**.
+The issuer uses OpenAuth 1.7.0. People can set a first password through Forgot password. The sign-in form explains incomplete email addresses and codes. Profile pages and dialogs fit larger text on phones. The audit consumer runs alongside the issuer, profile and staff admin. Live availability of individual sign-in options is **Unverified**.
 
-Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/tree/main): **success** at the time of this snapshot.
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/tree/main) at `65aceab5`: **success**.
 
-Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/releases/tag/v2026.12.23) is `v2026.12.23`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowAuth/releases/tag/v2026.12.29) is `v2026.12.29`.
 
 ## Snapshot from 2026-11-12
 

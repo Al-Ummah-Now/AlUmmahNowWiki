@@ -46,7 +46,9 @@ Each platform has its own workflow under [`.github/workflows`](https://github.co
 - `vX.Y.Z` builds production packages and publishes them at once as the latest GitHub release, with a signed `app-release.json`.
 - `vX.Y.Z-preview.N`, pushed by hand, builds production packages as a GitHub **pre-release**, for a build someone wants tested first.
 
-Packages: a setup, an MSI and a portable zip on Windows, a `.deb` and a Flatpak bundle on Linux, and a Tizen TPK. The workflow installs, launches and uninstalls the MSI and the `.deb` as a check. A manual run, or a PR that changes packaging, is a dry run with no release. Packages are unsigned until a certificate is set. The Microsoft Store upload is built and is skipped until the store identities are set.
+Other workflows check [OBS and ffmpeg](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/blob/main/.github/workflows/obs-live.yml), QA reads (`qa-reads.yml`) and uploads on a slow connection (`slow-upload.yml`).
+
+Packages: a setup, an MSI and a portable zip on Windows, a portable tarball, a `.deb` and a Flatpak bundle on Linux, and a Tizen TPK. The workflow installs, launches and uninstalls the MSI and the `.deb` as a check. A manual run, or a PR that changes packaging, is a dry run with no release. Packages are unsigned until a certificate is set. The Microsoft Store upload is built and is skipped until the store identities are set.
 
 ## Key docs
 
@@ -56,15 +58,15 @@ Packages: a setup, an MSI and a portable zip on Windows, a `.deb` and a Flatpak 
 
 No individual owners are named. Security reports go through private vulnerability reporting.
 
-## Current state (2026-12-23)
+## Current state (2026-12-30)
 
-The release has production builds of the viewer and Studio for Windows and Linux, and a viewer package for Samsung TVs. Studio goes live from the computer's own camera or with OBS, and the viewer has several accounts and picture-in-picture. Desktop widgets in Studio for Windows ([#267](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/267)) are merged and not in a release yet.
+The release includes the viewer and Studio for Windows and Linux and a Tizen viewer for Samsung TVs. Studio can premiere a local video, resume uploads and manage caption versions and collaborations. [Channel widgets](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/pull/267) are available on Windows.
 
-The Windows packages on GitHub are unsigned, and the release run skipped the Microsoft Store upload. Microsoft Store and Samsung Store availability is **Unverified**.
+The Windows installers and Tizen package are unsigned. Microsoft Store and Samsung Store availability is **Unverified**.
 
-Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/tree/main): the general, Linux viewer, Tizen, brand and Admin workflows passed on the newest commit (`fefbe083`); Windows viewer and both Studio workflows were **still running**.
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/tree/main) at `2b9d8dfb`: **success**.
 
-Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/releases/tag/v2026.12.38) is `v2026.12.38`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/releases/tag/v2026.12.62) is `v2026.12.62`.
 
 ## Snapshot from 2026-11-12
 

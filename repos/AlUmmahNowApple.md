@@ -12,9 +12,7 @@ Native viewer and Studio apps for iOS, iPadOS, tvOS and macOS. The product spec 
 
 Swift and SwiftUI, AppKit on macOS where needed, XcodeGen, SwiftLint, XCTest and XCUITest.
 
-Toolchain: CI and release builds use Xcode 27.1 (27A9275) on GitHub's `xcode-27` runner image, with the iOS/tvOS 27.0
-simulators. Store screenshots and the Apple TV builds use Xcode 27.2. `XCODE_VERSION` in each workflow sets the Xcode version. New APIs must exist in that SDK. Deployment
-targets are iOS/tvOS 17 and macOS 14.
+CI and releases use the `xcode-27` runner. The default is Xcode 27.1. Simulator tests and store screenshots use 27.2. Deployment targets are iOS/tvOS 17 and macOS 14.
 
 ## Layout
 
@@ -22,11 +20,13 @@ targets are iOS/tvOS 17 and macOS 14.
 |---|---|
 | [`Apps`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Apps) | Thin app targets: ViewerIOS, ViewerClip, ViewerMac, ViewerTV, StudioIOS, StudioMac, AdminIOS, AdminMac |
 | [`Packages/AUNCoreBridge`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Packages/AUNCoreBridge) | Models, protocols, temporary native services |
-| [`Packages/AUNCoreKit`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Packages/AUNCoreKit) | Adapters to the Rust core (sign-in, search); only the Studio apps link it so far |
+| [`Packages/AUNCoreKit`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Packages/AUNCoreKit) | Adapters to the Rust core for sign-in and search |
 | [`Packages/AUNDesign`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Packages/AUNDesign) | Fanous tokens that follow the admin-set site theme, strings, components |
 | [`Packages/AUNPlayer`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Packages/AUNPlayer) | AVKit wrapper |
 | [`Packages/AUNFeatures`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Packages/AUNFeatures) | Viewer screens |
 | [`Packages/AUNStudio`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Packages/AUNStudio) | Studio engines and screens |
+| [`Packages/AUNWidgetParts`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Packages/AUNWidgetParts) | Shared widget components |
+| [`Packages/AUNStudioWidgets`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/Packages/AUNStudioWidgets) | Studio widgets |
 | [`UITests`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main/UITests) | XCUITest |
 
 ## Run and test locally
@@ -48,6 +48,8 @@ make build-all
 
 Without the Apple inputs it builds unsigned artifacts only, so the pipeline is still proven. A manual run builds the same matrix from any branch and never releases. See [RELEASING](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/docs/RELEASING.md) and [OWNER_INPUTS](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/docs/OWNER_INPUTS.md).
 
+[`launch.yml`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/.github/workflows/launch.yml) checks that optimised apps open. [`qa-reads.yml`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/.github/workflows/qa-reads.yml) and [`creative-assets.yml`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/.github/workflows/creative-assets.yml) run on request for QA reads and App Store artwork.
+
 Debug and QA builds use the QA API. Release builds use production.
 
 ## Key docs
@@ -58,19 +60,15 @@ Debug and QA builds use the QA API. Release builds use production.
 
 No individual owners are named. Security reports go through private vulnerability reporting.
 
-## Current state (2026-12-23)
+## Current state (2026-12-30)
 
-The workspace has the viewer for iPhone, iPad, Mac and Apple TV, Studio for iPhone, iPad and Mac, an App Clip and the staff Admin app.
+The workspace has viewers for iPhone, iPad, Mac and Apple TV, Studio for iPhone, iPad and Mac, an App Clip and staff Admin apps. Studio has widgets, caption versions, channel teams and collaboration invitations.
 
-- **TestFlight:** the viewer apps and Studio for iPhone and iPad go to TestFlight on every tag. Studio for Mac is uploaded too, first with `v0.1.25` on 2026-12-23. Its earlier direct-download plan is dropped ([APPUPD-D17](../epics/decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store), [#244](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/244)).
-- **App Review:** the iPhone and iPad, Mac and Apple TV viewers were submitted on 2026-12-23 (version 0.1.25). They wait for review and are released by hand after approval. Source: App Store Connect, 2026-12-23.
-- Whether the Studio apps have been submitted is **Unverified**.
+The [`v0.1.38` release run](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/52660483139) passed and sent the viewers and Studio to TestFlight. The GitHub release has no app downloads. The December 23 snapshot recorded version 0.1.25 as pending review for the viewers. The current review status and any Studio submission are **Unverified**. The workflow does not submit apps for review.
 
-In the `v0.1.25` release run every build and upload passed; the run is red because the Studio for Mac store screenshots failed.
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main) at `ad8fe286`: [CI failed](https://github.com/Al-Ummah-Now/AlUmmahNowApple/actions/runs/52666734653) on a later commit than the TestFlight build. The launch check passed.
 
-Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowApple/tree/main): CI passed on the newest commit (`da59d3fa`), but the combined result is **failure**, because the same commit carries that release run.
-
-Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowApple/releases/tag/v0.1.25) is `v0.1.25`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowApple/releases/tag/v0.1.38) is `v0.1.38`.
 
 ## Snapshot from 2026-11-12
 

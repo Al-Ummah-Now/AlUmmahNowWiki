@@ -1,10 +1,10 @@
 # Al Ummah Now Wiki
 
-Al Ummah Now (الأمة الآن) is an Islamic video and community platform, available in English and Arabic. It includes a public website, a video site, shared sign-in, editorial tools and native app projects. Android Studio, macOS Studio, Desktop and Tools releases are available from GitHub Releases.
+Al Ummah Now (الأمة الآن) is an Islamic video and community platform, available in English and Arabic. It includes a public website, a video site, shared sign-in, editorial tools and native app projects. Studio for Android, Desktop and Tools are available from GitHub Releases. The Apple viewer and Studio builds go to TestFlight.
 
 This wiki explains how the [Al-Ummah-Now](https://github.com/Al-Ummah-Now) repositories fit together. It links to the source instead of copying it. If a page and the code disagree, the code wins, and a fix to the page is welcome.
 
-The repository snapshots were refreshed on 2026-12-23. "Current state" sections are snapshots from the date in their heading. What changed is in the [changelog](guides/changelog.md). Anything that couldn't be confirmed is marked **Unverified**.
+The repository snapshots were refreshed on 2026-12-30. "Current state" sections are snapshots from the date in their heading. What changed is in the [changelog](guides/changelog.md). Anything that couldn't be confirmed is marked **Unverified**.
 
 ## Index
 
@@ -22,6 +22,7 @@ The repository snapshots were refreshed on 2026-12-23. "Current state" sections 
 | [AlUmmahNowAndroid](repos/AlUmmahNowAndroid.md) | Android phone and tablet apps, plus a TV target for Google TV and Fire TV |
 | [AlUmmahNowDesktop](repos/AlUmmahNowDesktop.md) | Windows and Linux apps, plus a Samsung Tizen target |
 | [AlUmmahNowTools](repos/AlUmmahNowTools.md) | Bulk video importer and related .NET tools |
+| [.github](repos/dot-github.md) | Organisation profile on GitHub |
 
 **Guides**
 
