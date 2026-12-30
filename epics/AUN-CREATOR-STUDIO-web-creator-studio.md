@@ -33,10 +33,11 @@ A saved caption title suggestion appears inside the matching language fields whe
 
 **The preview keeps its place.** The server sends the collaborators, the kids check and the category suggestion with the page, so nothing pushes the preview down while it loads and Play works on the first press. On narrow phones the chapter buttons go under each other, and the page no longer scrolls sideways. [AlUmmahNow#3011](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3011), in [`v2026.12.30.5`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.5).
 
-Two more changes are on `main` for the release after that:
+Also, since [`v2026.12.30.6`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.6):
 
 - A Short's preview has its final layout from the first paint, so Play works on the first press there too ([AlUmmahNow#3014](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3014)).
 - The editor and the upload page have Studio's plain background instead of the theme's picture, so their text is easier to read ([AlUmmahNow#3013](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3013)).
+- A Short's preview is upright from the first paint, so nothing under it moves ([AlUmmahNow#3015](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3015)).
 
 **From an upload to its editor.** When an upload has finished, its card and each finished row of a batch have an **Edit video** link. [AlUmmahNow#3010](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3010), in [`v2026.12.30.5`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.5).
 
