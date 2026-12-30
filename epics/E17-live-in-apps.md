@@ -248,6 +248,7 @@ Success is `{ success: true, result }`. Errors use `apiError` (`apps/api-videos/
 - Cancelled streams, ones that never started and ones without a recording are not listed. Private, hidden and held streams, and scheduled premieres while `livePremieres` is off, are listed only for the owner and members with `live.manage`.
 - Each item has a video's fields, for the released apps, and `liveStream` with its state. `id` is the stream's.
 - While a public stream is on air, the Home tab starts with a live-now card. It is in the server's HTML, and an open page asks again every 30 seconds while it is in view. The same stream is then left out of the page's own live section and events strip.
+- The open Live tab stays where it is when a stream starts or ends. A stream that ends keeps its place in the list and says "The live stream is over." [AlUmmahNow#3003](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3003), in [`v2026.12.30.5`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.5).
 
 **Everywhere else on the web** ([AlUmmahNow#2854](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2854)). An open page shows a public stream within about 30 seconds of its start, and drops it as soon after its end:
 

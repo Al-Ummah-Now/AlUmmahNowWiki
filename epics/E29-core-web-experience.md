@@ -83,6 +83,28 @@ Owner, 2026-12-28: *"under subscriptions page, no list of channels the user subs
 | `DELETE /api/channels/{id}/subscriptions?scope=all` | Unsubscribe. `result.unsubscribed` says who was subscribed (`me`, or a channel of the account) and `result.bell` which bell went with it: what Undo sends back. |
 | `POST /api/profile/subscriptions/visits` | A channel was opened: its new videos are seen. |
 
+## While a page loads
+
+**Less code per page.** A page, and each Worker, carries only the shared code it uses. [AlUmmahNow#3006](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3006), in [`v2026.12.30.5`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.5). Browser code, compressed:
+
+| Page | Before | After |
+|---|---|---|
+| Home | 786 KB | 671 KB |
+| Video page | 1,159 KB | 1,042 KB |
+| Embedded player | 992 KB | 873 KB |
+| Videos list in the admin | 933 KB | 802 KB |
+
+A check in CI (`scripts/ci/check-page-size.ts`) has a limit for each page and fails a pull request that goes over it.
+
+**Early presses count.** A button pressed before the page is ready is answered as soon as it is. [AlUmmahNow#3009](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3009), in [`v2026.12.30.5`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.5), on the videos site and in its admin.
+
+- It covers buttons that open or show something: menus, notifications, light and dark, category and language chips, filters, row arrows and the cookie notice.
+- Only the last press counts, and only for five seconds.
+- A button that decides something, such as approve, remove, send or a privacy switch, is never pressed late.
+- A search sent that early opens its results. Other forms sent early no longer put their fields in the address.
+
+**Nothing moves.** Late content has its place from the start: the [Ramadan times on Home](E21-islamic-experience.md#212-hijri-date-and-seasons), a channel's [Live tab](E17-live-in-apps.md), and the [featured video](E07-content-discovery.md#discovery-ranking) on Home and Explore.
+
 ## Decisions and constraints
 
 - [D3](decisions.md#d3-live-provider): Live provider (pending), see the [D3 page](D3-live-provider.md)
