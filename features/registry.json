@@ -3855,11 +3855,12 @@
         "AlUmmahNowAndroid#247",
         "AlUmmahNowDesktop#325",
         "AlUmmahNowDesktop#327",
+        "AlUmmahNowDesktop#329",
         "AlUmmahNowApple#309"
       ],
       "apps": ["videos", "videos-admin", "api", "sites", "native"],
       "wiki": "epics/AUN-COLLAB-channel-collaborations.md",
-      "note": "A channel invites others onto a video. Once one accepts, its name shows on the video and the video appears on its page and in its subscribers' feeds; only the owner channel edits it. Built for the website, Studio, the admin, scholar sites, the agent tools and the apps for Android, Windows, Linux and Apple devices. The switch goes on by default with AlUmmahNow#2928, after the app releases that carry it."
+      "note": "A channel invites others onto a video. Once one accepts, its name shows on the video and the video appears on its page and in its subscribers' feeds; only the owner channel edits it. Built for the website, Studio, the admin, scholar sites, the agent tools and the apps for Android, Windows, Linux and Apple devices. Released with the switch off: Android v2026.12.28.6, Windows and Linux v2026.12.59, Apple v0.1.38. The switch goes on by default with AlUmmahNow#2928."
     }
   ]
 }
