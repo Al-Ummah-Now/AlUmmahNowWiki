@@ -100,10 +100,11 @@ A check in CI (`scripts/ci/check-page-size.ts`) has a limit for each page and fa
 
 - It covers buttons that open or show something: menus, notifications, light and dark, category and language chips, filters, row arrows and the cookie notice.
 - Only the last press counts, and only for five seconds.
+- A press in the short moment just after a button gets ready is not undone either: a menu stays open, and a tab or filter in the admin changes its list. [AlUmmahNow#3016](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3016), in [`v2026.12.30.6`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.6).
 - A button that decides something, such as approve, remove, send or a privacy switch, is never pressed late.
 - A search sent that early opens its results. Other forms sent early no longer put their fields in the address.
 
-**Nothing moves.** Late content has its place from the start: the [Ramadan times on Home](E21-islamic-experience.md#212-hijri-date-and-seasons), a channel's [Live tab](E17-live-in-apps.md), and the [featured video](E07-content-discovery.md#discovery-ranking) on Home and Explore.
+**Nothing moves.** Late content has its place from the start: the [Ramadan times on Home](E21-islamic-experience.md#212-hijri-date-and-seasons), a channel's [Live tab](E17-live-in-apps.md), and the [featured video](E07-content-discovery.md#discovery-ranking) on Home and Explore. A vertical video's frame has its height from the first paint, on its page and in the video editor. [AlUmmahNow#3015](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3015), in [`v2026.12.30.6`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.6).
 
 ## Decisions and constraints
 
