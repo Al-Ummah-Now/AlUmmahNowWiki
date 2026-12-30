@@ -31,6 +31,15 @@ The editor uses the shared site header and a sticky Save and Back to videos bar 
 
 A saved caption title suggestion appears inside the matching language fields when the editor opens. Accept fills the fields for review before Save. Dismiss persists for that video and removes its ready badge from the Videos list. Suggest appears when captions are available and the video has no stored suggestion or dismissal. The workflow applies to placeholder titles. [Editor follow-up](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2168) · [Title suggestions in Studio and Tools](TOOLS-ADMIN-admin-import-tool.md#suggestions-from-transcripts-owner-2026-11-21)
 
+**The preview keeps its place.** The server sends the collaborators, the kids check and the category suggestion with the page, so nothing pushes the preview down while it loads and Play works on the first press. On narrow phones the chapter buttons go under each other, and the page no longer scrolls sideways. [AlUmmahNow#3011](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3011), in [`v2026.12.30.5`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.5).
+
+Two more changes are on `main` for the release after that:
+
+- A Short's preview has its final layout from the first paint, so Play works on the first press there too ([AlUmmahNow#3014](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3014)).
+- The editor and the upload page have Studio's plain background instead of the theme's picture, so their text is easier to read ([AlUmmahNow#3013](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3013)).
+
+**From an upload to its editor.** When an upload has finished, its card and each finished row of a batch have an **Edit video** link. [AlUmmahNow#3010](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3010), in [`v2026.12.30.5`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.5).
+
 ## Tags (AUN-939, 2026-12-28)
 
 One tag field, with one set of rules, wherever a video or live takes tags: upload, edit, bulk edit,
@@ -134,6 +143,8 @@ status row and the row of dropdowns.
 The spec the native Studio apps follow (Apple, Android, Desktop) is
 [docs/studio/VIDEO-FILTERS.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/fix/studio-filter-selected-state/docs/studio/VIDEO-FILTERS.md).
 [AlUmmahNow#2560](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2560)
+
+While a video is processing, the list and its counts follow it without a reload: the row moves from **Processing** to its new status by itself. [AlUmmahNow#3010](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3010), in [`v2026.12.30.5`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.5).
 
 ## Replacing suggested titles in bulk
 

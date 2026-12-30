@@ -130,6 +130,7 @@ Prayer and Hijri results are provider calculations, not a mosque announcement or
 
 - Any viewer can show a secondary Hijri date wherever a full date appears. Gregorian stays the stored value and sort key.
 - Ramadan mode is opt-in and appears only during the active season (provider Hijri month 9, or an admin override). It shows Maghrib/ifṭar and Fajr/suhoor markers from 21.1 and admin-curated rails (videos, playlists, live channels). An empty rail disappears.
+- On the website, the row with the iftar and suhoor times keeps its place on Home while it loads. The device remembers its height, so only the very first visit can still move the page. [AlUmmahNow#3004](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3004), in [`v2026.12.30.5`](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.5).
 - Dhul-Hijjah's first ten days and an opt-in Jumu'ah reminder use the same season and reminder plumbing.
 - Admins curate bilingual season titles, descriptions, rails, start/end overrides and a source label. Overrides are audited. Outside a season, nothing seasonal shows.
 
