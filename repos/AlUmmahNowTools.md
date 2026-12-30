@@ -23,14 +23,17 @@ Until TOOLS-ADMIN's app stories land, the code still has the older direct Bunny 
 | [`AlUmmahNow.DataImporter`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.DataImporter) | Command-line client |
 | [`AlUmmahNow.FileScanService`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.FileScanService) | Background scanner with a SignalR hub, for the command-line client only |
 | [`AlUmmahNow.VisualImporterUno`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.VisualImporterUno) | Cross-platform GUI |
+| [`AlUmmahNow.ToolsCore`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.ToolsCore) | Shared tools logic |
+| [`AlUmmahNow.ToolsCore.Tests`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.ToolsCore.Tests) | Tests for the shared logic |
 | [`AlUmmahNow.Tests`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master/AlUmmahNow.Tests) | Tests |
 
 ## Run and test locally
 
 ```sh
 dotnet build
-cd AlUmmahNow.FileScanService && dotnet run     # for the command-line client only
-cd AlUmmahNow.DataImporter && dotnet run -- --help
+dotnet test AlUmmahNow.ToolsCore.Tests/AlUmmahNow.ToolsCore.Tests.csproj
+dotnet run --project AlUmmahNow.FileScanService     # for the command-line client only
+dotnet run --project AlUmmahNow.DataImporter -- --help
 ```
 
 Credentials are configured per developer through .NET User Secrets. See the [README](https://github.com/Al-Ummah-Now/AlUmmahNowTools/blob/master/README.md#-configuration).
@@ -38,6 +41,8 @@ Credentials are configured per developer through .NET User Secrets. See the [REA
 ## Deployment
 
 [`dotnet-test.yml`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/blob/master/.github/workflows/dotnet-test.yml) runs tests on PRs and pushes. [`release.yml`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/blob/master/.github/workflows/release.yml) releases the staff app (Al Ummah Now Tools) on a `vYYYY.MM.DD[.N]` tag on `master`: Windows, macOS and Linux packages, each launched in CI, on a GitHub release ([Release process](../guides/release-process.md#alummahnowtools), [docs/RELEASE.md](https://github.com/Al-Ummah-Now/AlUmmahNowTools/blob/master/docs/RELEASE.md)).
+
+[`scroll-check.yml`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/blob/master/.github/workflows/scroll-check.yml) checks scrolling on pull requests and on request.
 
 ## Key docs
 
@@ -49,13 +54,15 @@ The many other Markdown files at the repo root are point-in-time reports from 20
 
 No individual owners are named.
 
-## Current state (2026-12-23)
+## Current state (2026-12-30)
 
-The default branch contains the staff import app for Windows, macOS and Linux, the folder scanner and their tests. Tools for Windows has twelve desktop widgets with staff numbers. The Windows and macOS packages are unsigned.
+The staff import app runs on Windows, macOS and Linux. Staff can [pair a folder with a channel](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/230) and keep original publication dates. If the app cannot read a video's info file, the video waits. First production use of folder pairs and original dates is **Unverified**.
 
-Default branch CI on [`master`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master): **success** at the time of this snapshot.
+Transcripts and translations create caption versions. Windows has twelve desktop widgets. The Windows and macOS packages are unsigned.
 
-Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.12.23.2) is `v2026.12.23.2`.
+Default branch CI on [`master`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master) at `d83a0262`: **success**.
+
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.12.29.2) is `v2026.12.29.2`.
 
 ## Snapshot from 2026-11-12
 

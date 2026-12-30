@@ -29,6 +29,10 @@ Kotlin, Jetpack Compose, Media3, Gradle convention plugins, JDK 21. ktlint, dete
 | [`viewer-mobile`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main/viewer-mobile) | Viewer for phones, tablets and Android Auto |
 | [`viewer-tv`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main/viewer-tv) | TV viewer, with Google and Amazon flavours |
 | [`studio-mobile`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main/studio-mobile) | Studio |
+| [`admin-mobile`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main/admin-mobile) | Staff Admin app |
+| [`widget-parts`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main/widget-parts) | Shared widget components |
+| [`feature-tags`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main/feature-tags) | Tag suggestions |
+| [`feature-collaborations`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main/feature-collaborations) | Channel credits and invitations |
 | [`core-bridge`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main/core-bridge) | Interfaces in front of the Rust core |
 | [`design`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main/design) | Fanous theme and components |
 | [`player`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main/player) | Media3 player |
@@ -55,6 +59,8 @@ Golden screenshots are recorded on Linux through the "Record screenshots" workfl
 | [`record-screenshots.yml`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/blob/main/.github/workflows/record-screenshots.yml) | Manual | Re-records goldens |
 | [`release.yml`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/blob/main/.github/workflows/release.yml) | `vYYYY.MM.DD[.N]` tag on `main` | Studio APKs and AAB on a GitHub release; Play internal and closed tests; the Fire TV build for Amazon |
 
+[`slow-upload.yml`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/blob/main/.github/workflows/slow-upload.yml) tests uploads on a slow connection on request.
+
 A release tag attaches the Studio production APK, QA APK and production AAB to a GitHub release. The production APK is signed with the Play upload key and the release is a full one, marked latest; the QA APK keeps the CI pre-release key. The apps are uploaded to Play internal testing, and the viewer and Studio then move to their closed tests ([#185](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/185)). "What's new" comes from the merged pull requests. See [RELEASE.md](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/blob/main/docs/RELEASE.md).
 
 Each app has `qa` and `prod` flavours pointing at the matching API.
@@ -69,15 +75,15 @@ Each app has `qa` and `prod` flavours pointing at the matching API.
 
 No individual owners are named. Security reports go through private vulnerability reporting.
 
-## Current state (2026-12-23)
+## Current state (2026-12-30)
 
-Viewer, TV, Studio and staff tools have distinct app modules. The viewer has sign-in, search, Explore, channels, playlists, Shorts, comments, live chat and picture-in-picture. Android TV and Fire TV share the TV target, with Google and Amazon build flavors; the TV app has a home feed, search, device sign-in and Manage playlists. Studio creates a first channel in the app; going live from the phone ([#188](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/188)) is still open. A standalone Android Auto app is **Unverified**.
+The phone and tablet viewer, TV viewer, Studio and Admin have separate modules. Google and Amazon builds share the TV module. Studio can [go live from a phone or tablet](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/pull/188), manage a channel team, invite collaborators and resume interrupted uploads. The viewer shows live streams on channel pages and lists subscribed channels.
 
-A release tag uploads the apps to Google Play internal testing, then moves the viewer and Studio to their closed tests. Nothing goes to Play production from CI. Whether any app is publicly available in a store is **Unverified**.
+Only Studio has a public download. The release has production and QA APKs and a production AAB. The mobile and TV viewers have no public download yet. The Play workflow uses testing tracks. Public store availability is **Unverified**.
 
-Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main): **success** at the time of this snapshot.
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main) at `120440f7`: **success**.
 
-Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/releases/tag/v2026.12.23.2) is `v2026.12.23.2`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/releases/tag/v2026.12.29.4) is `v2026.12.29.4`.
 
 ## Snapshot from 2026-11-12
 

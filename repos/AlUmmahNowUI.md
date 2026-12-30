@@ -21,7 +21,7 @@ What it shows:
 
 ## Tech stack
 
-Astro 5 with server rendering on Cloudflare Workers, Tailwind 4, English and Arabic (RTL). Vitest and Playwright. Node 22+.
+Astro 7 with server rendering on Cloudflare Workers, Tailwind 4, English and Arabic (RTL). Vitest and Playwright. Node 22+.
 
 ## Theme
 
@@ -33,6 +33,9 @@ The theme CSS is vendored from the monorepo by `npm run sync:fanous`, pinned in 
 
 | Path | What it is |
 |---|---|
+| [`apps/www/com-redirect`](https://github.com/Al-Ummah-Now/AlUmmahNowUI/tree/main/apps/www/com-redirect) | Production redirect for both .com hosts |
+| [`apps/sites`](https://github.com/Al-Ummah-Now/AlUmmahNowUI/tree/main/apps/sites) | Scholar sites |
+| [`apps/dev`](https://github.com/Al-Ummah-Now/AlUmmahNowUI/tree/main/apps/dev) | Developer site |
 | [`src/worker.ts`](https://github.com/Al-Ummah-Now/AlUmmahNowUI/blob/main/apps/www/src/worker.ts) | Edge wrapper around Astro: redirects, language choice, security headers |
 | [`src/pages`](https://github.com/Al-Ummah-Now/AlUmmahNowUI/tree/main/apps/www/src/pages) | Locale pages, auth routes, health, sitemap, errors |
 | [`src/lib`](https://github.com/Al-Ummah-Now/AlUmmahNowUI/tree/main/apps/www/src/lib) | CMS fallback chain, home feed, list pages, search, site theme, videos, embeds, auth, session, edge cache |
@@ -45,6 +48,7 @@ The theme CSS is vendored from the monorepo by `npm run sync:fanous`, pinned in 
 ## Run and test locally
 
 ```sh
+cd apps/www
 npm ci
 npm run dev        # http://localhost:4321, without the edge wrapper
 npm run preview    # the real Worker through wrangler dev
@@ -80,13 +84,13 @@ Release notes:
 
 No individual owners are named. Security reports go through private vulnerability reporting.
 
-## Current state (2026-12-23)
+## Current state (2026-12-30)
 
-The default branch contains the public website, scholar sites and the developer site. `v2026.12.23.2` was released to production on 2026-12-23. `alummahnow.net/activate` opens the TV sign-in page. Production configuration of individual optional features is **Unverified**.
+The repo serves the public website, scholar sites and developer site. The new [redirect Worker](https://github.com/Al-Ummah-Now/AlUmmahNowUI/tree/main/apps/www/com-redirect) sends both `alummahnow.com` and `www.alummahnow.com` to `www.alummahnow.net` with a 301, keeping the path and query. Scholar sites can show videos that credit the channel when the owner enables them. Individual site settings are **Unverified**.
 
-Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowUI/tree/main): **success** at the time of this snapshot.
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowUI/tree/main) at `bbc474f8`: **success**.
 
-Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowUI/releases/tag/v2026.12.23.2) is `v2026.12.23.2`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowUI/releases/tag/v2026.12.29) is `v2026.12.29`.
 
 ## Snapshot from 2026-11-12
 
