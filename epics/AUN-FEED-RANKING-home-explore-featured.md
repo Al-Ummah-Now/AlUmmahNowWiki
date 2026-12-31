@@ -7,7 +7,7 @@
 | **ID** | `AUN-FEED-RANKING` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (api-videos, admin-api, admin-web, web, scheduler, processor, shared-types) |
 | **Status** | **in progress**. The owner **approved** it on 2026-12-03 (Lawh page `open-specs`, decision `approve-spec-108`): every recommendation in §9 stands as decided ([FR-D](decisions.md#fr-d-ranking-featured-related-and-randomness-the-recommended-values)). Rollout phase 1 (Featured, §3) is built in [AlUmmahNow #1721](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/1721) and held for the owner's review (Lawh page `admin-discovery`); see [§3.5](#35-built-phase-1-alummahnow-1721). R2, R9 and R14 keep the answers E07's Discovery ranking already gave |
-| **Last updated** | 2026-12-31 (§10, Shorts in every app) |
+| **Last updated** | 2026-12-31 (§10, Shorts in every app: the owner's answers) |
 | **Origin** | Owner request 2026-11-15: "spec algorithm for showing videos in main page, explore for guests, registered users and channels, with or without subscriptions, and have an admin page to tune that algorithm". Same day: "cover the FEATURED video too", then "admins must be able to set the featured video MANUALLY". Later: related videos / up next, and controlled randomness plus long-tail exploration. |
 | **Review page** | [claude.ai artifact](https://claude.ai/artifact/DPqrHVEnP1SEmQ5faU2VMG) (private to the owner) |
 
@@ -859,9 +859,12 @@ Each switch is on the admin page, audited, and can go back to `off` (today's ord
 
 ## 10. Shorts in every app
 
-**Owner request 2026-12-31. Status: building the server part; every screen waits for the owner's answers**
-on the [design page](https://lawh.hamzalabs.dev/p/al-ummah-now/shorts-everywhere) (Lawh page
-`shorts-everywhere`, private). Issue: AUN-965, with one sub-issue per app (AUN-966 to AUN-970).
+**Owner request 2026-12-31. Status: approved in full on 2026-12-31; the server part is merged, the website and the
+apps are being built.** The pictures are on the [design page](https://lawh.hamzalabs.dev/p/al-ummah-now/shorts-everywhere)
+(Lawh page `shorts-everywhere`, private). Issue: AUN-965, with one sub-issue per app (AUN-966 to AUN-970).
+
+This section is the one source for every app. A question about a rule is answered here, so all apps stay the same.
+Where a picture and a rule differ, the rule counts.
 
 Three parts, the same in every app:
 
@@ -872,14 +875,14 @@ Three parts, the same in every app:
 
 ### 10.1 The owner's answers
 
-The rules below take the recommended value of each question still open. An answer on the page replaces it here.
+The owner answered all four on 2026-12-31, without notes.
 
-| Decision | Recommended | Other choice | Answer |
-|---|---|---|---|
-| `home-row` | Near the top: after the featured video and the first row of videos | Lower: inside the long list, after its first two rows | **Near the top** (owner, 2026-12-31) |
-| `phone-bar` | On the website, people who can upload keep Upload in the bar (six buttons) | Exactly five for everyone; Upload moves to More | open |
-| `wide-menu` | Shorts right after Home, Explore kept | | open |
-| `player` | The phone bar stays under the video | No bar; a Back button leads out | open |
+| Decision | Answer |
+|---|---|
+| `home-row` | **Near the top**: after the featured video and the first row of videos |
+| `phone-bar` | **Home, Shorts, Subscriptions, You, More.** On the website, people who can upload keep Upload in the bar (six buttons); everyone else has five |
+| `wide-menu` | **Shorts right after Home, Explore kept** |
+| `player` | **Full screen, and the phone bar stays under the video** |
 
 ### 10.2 Rules: the row on Home
 
@@ -887,24 +890,43 @@ The rules below take the recommended value of each question still open. An answe
 |---|---|
 | SH1 | **Card**: 9:16, the whole picture visible. A picture of another shape stands on a soft background and is never cut. |
 | SH2 | **Text**: the title in the viewer's language on up to two lines, then views. No views at zero. No "Short" label, because the heading says it. |
-| SH3 | **Source and order**: `GET /api/v1/shorts?limit=12`, newest first. It is the player's own list, so swiping goes on from the card that was opened. |
+| SH3 | **Source and order**: `GET /api/v1/shorts?limit=12`, newest first. It is the player's own list, so swiping goes on from the card that was opened. The row shows what the answer holds, up to 12, and does not ask for more. |
 | SH4 | **Hidden** with fewer than 4 Shorts, counted after blocked channels are taken out. The space closes. |
-| SH5 | **Place with a short Home**: after the first row of videos. With no rows, after the featured video. On iPhone, where a row is stacked, after its second card. With no videos at all, the empty Home stays as it is. |
+| SH5 | **Place**: after the first row of videos under the featured video. Live now, Your library, Continue watching and the Ramadan row are not that first row; they keep their places. With no row of videos, after the featured video. On iPhone, where a row is stacked, after its second card. With no videos at all, the empty Home stays as it is. |
 | SH6 | **The other lists on Home** leave Shorts out: `GET /api/videos?format=video`. The ranked rows already do. |
 | SH7 | **"See all"** opens every Short as tall cards, newest first, with more loaded on scrolling by passing `next` back as `after`. |
-| SH8 | **Guests and signed-in people** see the same row. Blocked channels and "Not interested" videos are left out for both. The API does it for accounts; an app does it for a guest's own list. |
-| SH9 | **Loading**: tall placeholders of the final size, so nothing moves. **Error**: no row and no message; Home shows its videos. Pull to refresh tries again. |
+| SH8 | **Guests and signed-in people** see the same row. Blocked channels and "Not interested" videos are left out for both. The API does it for a request with the account's token. For a guest, send the device's lists as `X-Viewer-Blocks` and `X-Not-Interested`, or filter in the app. A channel blocked while Home is open leaves the row at once. |
+| SH9 | **Loading**: tall placeholders of the final size, so nothing moves. **Error**: no row and no message; Home shows its videos. Pull to refresh tries again. Picture addresses in the answer end at `expiresAt`: read the row again instead of showing broken pictures. |
 | SH10 | **Kids and age**: the apps have no Kids Mode ([O45](decisions.md#o45-no-in-app-kids-mode-support-the-systems-parental-controls)). Videos made for kids stay in the row, and names of channels on them are text, not links, as elsewhere. Age-restricted videos are never in it, once [Epic 20](E20-system-parental-controls.md) builds that flag. |
+
+**Sizes from the pictures**, in the app's own units (points, dp or CSS pixels). The width of the picture
+follows from its height (9:16). A card always peeks in at the end of the row, so people see there is more.
+
+| App | Picture height | Gap | Heading | Title |
+|---|---|---|---|---|
+| Website, phone | 236 | 12 | 20 | 13 |
+| Website, computer | 296 | 14 | 20 | 14 |
+| Android phone | 262 | 12 | 18 | 13 |
+| Android tablet | 290 | 14 | 18 | 14 |
+| Android TV (960 × 540) | 254 | 18 | 19 | 14 |
+| iPhone | 268 | 12 | 19 | 13 |
+| iPad | 290 | 11 | the app's row heading | the app's card title |
+| Mac | 262 | 14 | 17 | 13 |
+| Apple TV (1920 × 1080) | 588 | 40 | 40 | 30 |
+| Windows and Linux | 256 | 18 | the app's row heading | the app's card title |
+
+The card's frame, corners, colours and "See all" button are the ones the app's other rows have. The views
+line stands two points smaller than the title, and its space stays empty at zero views, so all cards end at one height.
 
 ### 10.3 Rules: the bar and the menus
 
 | # | Rule |
 |---|---|
-| SH11 | **Phones**: Home, Shorts, Subscriptions, You, More, for guests too. Subscriptions and You then offer sign-in. |
-| SH12 | **Explore** is the first entry in More. Search and Home each link to it. |
-| SH13 | **iPhone**: Search leaves the bar for the header, where the website and Android have it. |
-| SH14 | **Larger screens** (tablet, computer, TV): Home, Shorts, Explore, then the rest as today. |
-| SH15 | **Shorts in the bar** opens the player at the newest Short. Pressing it again goes back to the newest. |
+| SH11 | **Phones**: Home, Shorts, Subscriptions, You, More, for guests too. Subscriptions and You then offer sign-in on their own page, not as a pop-up over the page before. On the website, Upload stands after Shorts for people who can upload. |
+| SH12 | **Explore** is the first entry in More on phones. Search and Home each link to it. Shorts leaves More, where it is in the bar or the menu now. |
+| SH13 | **iPhone**: Search leaves the bar for the header, where the website and Android have it. It is there on each of the five pages, before the other header buttons. |
+| SH14 | **Larger screens** (tablet, computer, TV): Home, Shorts, Explore, then the rest as today. Android TV has no Home button: there it is Search, Shorts, Explore, Settings. |
+| SH15 | **Shorts in the bar** opens the player at the newest Short. Pressing it again goes back to the newest. The same button in a side menu or on TV does the same. |
 | SH16 | **Links and saved places**: an Explore link still opens Explore, with More marked as the current button. An app that was closed on Explore opens there again. No old link or saved tab may lead to an empty screen. |
 
 ### 10.4 Rules: the player
@@ -912,27 +934,49 @@ The rules below take the recommended value of each question still open. An answe
 | # | Rule |
 |---|---|
 | SH17 | A Short opens in the tall player from **everywhere**: Home, Explore, search, a channel, a playlist, history, a notification and a shared link. |
-| SH18 | **More** is on every player, with Report, Block channel, Captions, Save and Quality. An entry that does not apply is left out, such as Captions on a Short that has none. |
-| SH19 | **Back** is there when the player was opened from a row, a channel, search, a notification or a link, and it returns to that place and scroll position. Only the bar's own Shorts button opens it without Back. A link with nothing behind it goes back to Home. |
-| SH20 | Swipe up for the next Short, down for the one before. Arrows and arrow keys on computers and TV. |
+| SH18 | **More** is the last button of the player's column, on every player, with Report, Block channel, Captions, Save and Quality. An entry that does not apply is left out, such as Captions on a Short that has none. |
+| SH19 | **Back** is there when the player was opened from a row, a channel, search, a notification or a link, and it returns to that place and scroll position. Only the bar's own Shorts button opens it without Back. A link with nothing behind it goes back to Home. On phones Back is a button at the top start corner, across from Search. The device's own Back does the same. |
+| SH20 | Swipe up for the next Short, down for the one before. On computers: arrow keys, and two arrow buttons beside the video. On TV: see the keys below. |
 | SH21 | Shorts of a channel or a playlist go on inside that list first. |
 | SH22 | At the end of the list the player stays on the last Short. An error on one Short offers to try again and still lets the viewer move on. |
+| SH23 | **The list**: open with the Short itself, then ask `GET /api/v1/shorts?after={id}` and go on with `next` as `after`. Ask for the next page two Shorts before the end. From the bar, ask without `after`. |
+| SH24 | **The video** is shown whole, never cut, on black. On phones it fills the space above the bar. It starts by itself; a tap pauses and plays. Sound, repeating and the small window (picture in picture) stay as each app has them today. |
+| SH25 | **Phone layout**: Back and Search at the top; title (two lines), channel and Subscribe at the bottom start; Like, Comments, Share and More in a column at the bottom end. The bar stays visible, with Shorts as the current button, wherever the Short was opened from. The bar goes away only while the keyboard is open. |
+| SH26 | **Larger screens**: the video in the middle, the column beside it, title and channel under it. The menu stays. |
+| SH27 | **Links**: `/{en or ar}/shorts/{id}` opens the player. A normal video link whose video is a Short opens it too. Shared links use the `/shorts/` form. |
 
 The pictures on the design page do not show More, Captions, Save or Back. SH18 and SH19 are the rule for the build.
+
+**Keys on TV remotes.** With the video in focus, down is the next Short, up the one before, and select plays or
+pauses. Right moves to the buttons (left in Arabic), where up and down move between them; the opposite way
+returns to the video. Back leaves the player for the card or button it was opened from.
 
 ### 10.5 Rules: access and Arabic
 
 - The row is a list with the heading "Shorts" («المقاطع القصيرة»). A screen reader hears the title, the
   views when shown, and the channel.
-- Every card is one stop for the keyboard or the remote, with a visible focus ring. On TV, focus
+- Every card is one stop for the keyboard or the remote, with a visible focus ring. Where the app's cards have a menu button, it is a second stop. On TV, focus
   returns to the card that was opened.
 - In the player, focus starts on play, stays inside while a sheet is open, and returns to the button that opened it.
 - Each button has a name. Text can grow to 200% without covering the controls. With reduced motion, Shorts change without sliding.
 - Arabic mirrors the row, the bar and the menus. The first card is on the right. Swiping up still means next.
 
+**Texts.** Use the app's own string where it already has one with this meaning.
+
+| Where | English | Arabic |
+|---|---|---|
+| Bar, menu, row heading, page of all Shorts | Shorts | المقاطع القصيرة |
+| Link at the row | See all | عرض الكل |
+| The same link for screen readers | See all: Shorts | عرض الكل: المقاطع القصيرة |
+| Buttons that page the row | Previous Shorts, More Shorts | المقاطع القصيرة السابقة، مقاطع قصيرة أخرى |
+| Buttons in the player | Previous Short, Next Short | المقطع القصير السابق، المقطع القصير التالي |
+
+If a label does not fit under its icon at large text, it goes to two lines or the icon stands alone with its
+spoken name. It is never cut in the middle of a word.
+
 ### 10.6 The server part
 
-[AlUmmahNow #3053](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3053), not released yet:
+[AlUmmahNow #3053](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3053), merged on 2026-12-31:
 
 - `GET /api/v1/shorts` also returns `views`, `titleLocalized`, `channelNameLocalized` and
   `channelAvatarUrl`. Its first page is kept at the edge for 60 seconds.
@@ -942,15 +986,22 @@ The pictures on the design page do not show More, Captions, Save or Back. SH18 a
 
 ### 10.7 Plan for each app
 
-| App | Has today | To build | Size |
+Pictures are files of the design page, each as `{name}-en.jpg` and `{name}-ar.jpg`. An agent reads one with
+`lawh read al-ummah-now shorts-everywhere --file {name}-en.jpg`.
+
+| App (issue) | Has today | To build | Pictures |
 |---|---|---|---|
-| Website | `/shorts/{id}` with buttons, keys and swipe. No menu entry, no start page | The row and `format=video` on Home, `/shorts` as a start page, all Shorts, the bar and the menu, the full-screen player on phones with SH18 and SH19 | Medium |
-| Android phone and tablet | A swipe player from More, search and links | Five buttons for everyone, Explore in More, the row, `format=video` for Latest videos, Home and Explore opening the player | Medium, with TV |
-| Android TV | A Shorts button; its Shorts open the normal player | The row, Shorts before Explore, the tall player | |
-| iPhone and iPad | A swipe player under More; links open the normal page | The new bar, Search in the header, the row, links and notifications opening the player | Large, with Mac and Apple TV |
-| Mac and Apple TV | A tall player under More | Shorts after Home, the row, links opening the player | |
-| Windows and Linux | Shorts after Home and a tall player with arrows | The row; check the player against SH18 and SH19 | Small |
-| Samsung TV | Home rows only, no Shorts | After the others | Not sized |
+| Website (AUN-967) | `/shorts/{id}` with buttons, keys and swipe. No menu entry, no start page | First the row, `format=video` on Home and all Shorts. Then the bar, the menu and the full-screen player on phones | `webphone`, `webwide`, `webphoneplayer`, `optrowtop` |
+| Android phone and tablet (AUN-968) | A swipe player from More, search and links. Guests have three buttons. Home and Explore open the normal page | Five buttons for everyone, Explore in More, the row, `format=video` for Latest videos, SH17 to SH19 | `android`, `androidmore`, `androidplayer`, `tablet` |
+| Android TV (AUN-968) | A Shorts button after Explore; its Shorts open the normal player | The row, Shorts before Explore, the tall player | `androidtv` |
+| iPhone and iPad (AUN-969) | A swipe player under More; links and notifications open the normal page | The new bar, Search in the header, the row, SH17 to SH19 | `iphone`, `iphoneplayer`, `ipad` |
+| Mac and Apple TV (AUN-969) | A tall player under More; on the Mac, links open the normal page | Shorts after Home, the row, SH17 to SH19 | `mac`, `macplayer`, `appletv` |
+| Windows and Linux (AUN-970) | Shorts after Home and a tall player with arrows | The row; the player against SH17 to SH27 | `windows` |
+| Samsung TV | Home rows only, no Shorts | After the others | none |
+
+- `optrowlow`, `optbar5` and `optnobar` show the choices that were not taken. Do not build from them.
+- The page of all Shorts has no picture. It is the grid of tall cards a channel's Shorts tab has, two in a row on a phone.
+- In `appletv` the header is Home, Shorts, Explore, Search, More, and the row is scrolled into view.
 
 ### 10.8 Acceptance tests
 
@@ -965,7 +1016,7 @@ Each app runs these in English and Arabic:
 7. The phone bar has the five buttons for a guest and for an account. Explore is first in More.
 8. An old Explore link and an app closed on Explore both open Explore.
 9. A Short opened from Home, Explore, search, a channel, a notification and a link is in the tall player each time.
-10. More holds Report, Block, Captions, Save and Quality. Back is there except from the bar's Shorts button.
+10. The bar stays under the video on phones, with Shorts as the current button. More holds Report, Block, Captions, Save and Quality. Back is there except from the bar's Shorts button.
 11. The row, the bar and the player work with a screen reader, with the keyboard or remote alone, and at 200% text.
 
 ## Related
