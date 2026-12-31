@@ -152,6 +152,102 @@ What each old page could do, read from the code on 2026-12-29, and where it is n
 
 The first two made no table changes; the last two add `media_originals.edge_hash`. None of them is a public API.
 
+## Draft: the same corrections as Bulk Import
+
+**Status: draft of 2026-12-31, waiting for the owner's approval of the design. Nothing here is built.** Points marked *(open)* depend on an answer.
+
+### Why
+
+Bulk Import has a review step. A folder goes from its scan straight to the queue (`FolderPairs.QueueAsync`), so a video whose title is a number, a video ID or "untitled" (`CaptionTitles.IsPlaceholder`) is uploaded with it, and a caption file whose language nothing shows (`ScanNoteCode.CaptionLanguageUnknown`) is left out. The folder code never reads the scan's notes, so nobody is told.
+
+### What it does
+
+1. A folder holds back a video only when its title is a placeholder, or a caption file next to it has an unknown language *(open: whether the caption file alone holds the video)*. Every other video uploads by itself. This narrows TF-D2.
+2. The question comes last: after the file stood still, was compared with the channel, its info files could be read and it opens. A video the channel has is never asked about.
+3. Held videos count in "For you to decide", in the notification that a folder needs somebody and in the dashboard's figure, not in "Waiting".
+4. The list is closed at first and shows 10 rows, then 50 more at a time. A title is asked of the site only for rows that are shown, two at once, and only for placeholder titles with a caption file.
+5. A row has Bulk Import's controls: title in Arabic and English, tags, language of each unknown caption file. Its answers:
+
+| Answer | What goes up |
+|---|---|
+| Upload with this title | The titles in the fields, the chosen tags and caption languages |
+| Upload as it is | The title it has, with the chosen tags and caption languages |
+| Upload (only a caption language was missing) | The same video with the chosen languages; a file left at "Leave it out" stays out |
+| Leave out | Nothing. It is listed under "Left out" and can be uploaded from there |
+
+6. For the list: **Use the N suggested titles and upload** acts on the rows that have a usable suggestion. **Upload all as they are** acts on every held video, also those not shown, and asks for confirmation with their number and the fact that they are public unless an info file says otherwise.
+7. A suggestion needs both languages, as today. A typed title may be in one language. A typed title that is itself a placeholder is refused. Bulk Import gets the same fields for a video with no suggestion.
+8. Nothing suggested is used without a person's press.
+9. A pair has "Ask me when a title is only a number or a video ID", on by default. Off, placeholder titles upload as before; the caption question stays *(open)*.
+
+### States
+
+No new value in `FolderFileState`: a held video stays `New` with a new field `Ask`. An unknown value there would keep an older version of the app from reading the store at all.
+
+| From | What happens | To |
+|---|---|---|
+| `New`, scanned for the queue | Title or caption language missing, no answer stored | `New`, `Ask` = title, captions or both |
+| `Ask` set | A person answers | `New`, `Ask` empty, `Answer` stored; the next check queues it |
+| `Ask` set | Leave out | `LeftOut`, `LeftFrom` = `New` |
+| `Ask` set | Its side files, info files or the folder's table changed (`SideSeen`) | `Arriving`; scanned again after it stood still, and queued by itself if nothing is missing any more |
+| `Ask` set | The video file changed | `Arriving`; `Ask`, `Answer` and `Suggestion` are forgotten |
+| `Ask` set | The person turns the pair's title question off | Title part cleared at the next check |
+| `LeftOut` from `New` | Upload | `New`; asked again unless it has an answer |
+| `Queued` with an answer | Taken out of the queue, then Upload | `New`; the stored answer is used, no second question |
+| `Queued` with an answer | File renamed or moved | Stays queued with its answer |
+
+The last row needs a change in `ImportQueue.Relocate`: it replaces the entry's video by a new scan and keeps only a person's tags. An accepted title and chosen caption languages would be lost there. The answer has to be applied to the new scan first, with caption files matched by their new paths.
+
+### Hard cases
+
+| Case | Behavior |
+|---|---|
+| No captions, or no speech in them | Bulk Import's message, empty title fields, no request to the site for a missing file |
+| Budget used, daily limit reached, suggestions paused | The first such answer stops all further requests. One line above the list says so. Typing and "as it is" go on. Asked again when the list is next opened |
+| Signed out, folder away, pair paused | The list stays. Answers are stored and used when the pair goes on |
+| Restart, crash | `Ask`, `Answer` and `Suggestion` are in the store. `Answer` is written before the entry is queued, as in point 19. Text not yet sent is lost with the app, and kept between pages |
+| An answer arrives while a check changes the row | It counts only for the size and date it was given for; otherwise the row is shown again |
+| Transcription is on and there are no captions | The video is held, because its transcript is only made after the upload |
+| Two computers with the same folder | Each asks. The server still refuses the second upload |
+
+### Store and migration
+
+- No change of tables. Files get `Ask`, `Answer` (as it is, title in each language, tags, language per caption file) and `Suggestion` (both titles, and the signature of the captions they came from). Pairs get `AskTitles`, and an older row without it reads as on.
+- Existing folders: nothing is rewritten. Files on the channel or in the queue stay as they are. Files not queued yet are looked at by the next check.
+- An older version of the app ignores the new fields and uploads held videos with the titles they have, as it does today.
+
+### Videos that are up already *(open)*
+
+From the pair's More menu: **Check titles on the channel**. It reads the local titles of files that are on the channel, and asks the site (`FindPlaceholderTitleAsync`) only about those with a placeholder. The site answers with the live title and a snapshot when the title there is still a placeholder; an accepted title is sent with both (`UpdatePlaceholderTitleAsync`), so one written on the site meanwhile is kept. Both calls exist. The lookup needs the SHA-256, so a file recognized only by name, length or edges is counted as not checked, with a full recheck as the way to get it. One request per video is why this never runs by itself. This is a second pull request.
+
+### Build
+
+| Part | Files |
+|---|---|
+| Engine | `FolderPair.cs`, `FolderPairs.cs`, `FolderPairs.Check.cs`, `WorkQueue.cs` (`Relocate`), `TitleSuggestion.cs` (typed titles) |
+| Row shared by both pages | Row template out of `ImportView.xaml`; suggestion loading out of `ImportTitleSuggestions.cs` |
+| Page | `ChannelFoldersPage.xaml(.cs)`, `ChannelFoldersViewModel.cs`, `FolderPairField.xaml`, `FolderPairForm.cs`, `DemoFolders.cs` |
+| Words | `Resources.resw` in both languages, `guide.json`, release notes. The add dialog no longer says "without asking you" |
+
+[AlUmmahNowTools#239](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/239) (an encode that goes on) also changes `WorkQueue.cs`, `BulkImportViewModel.cs`, `ImportWorkspace.cs`, both `Resources.resw`, `guide.json` and the release notes. It does not touch `Import/Folders`. Build this after it is merged.
+
+No server change.
+
+### Tests
+
+Each fails without the code.
+
+- **Held or not:** number, video ID, "untitled"; a real title in one language; unknown caption language; both; a real title with known captions is queued in the same check beside held ones; a video the channel has is not asked about; the pair's switch off.
+- **Answers:** each answer gives the right queue entry (titles, tags, caption files); one typed language; a typed placeholder is refused; a caption language the video already has; all suggested; all as they are, with rows not shown.
+- **By itself:** an info file with a title, a CSV row, or a renamed caption file arrives and the video goes up; one that solves half leaves the other half asked; the minute of standing still starts again.
+- **Interrupted:** restart while held, after a suggestion and after an answer; crash before and after queueing; paused, signed out, folder away.
+- **Changes:** video replaced while held; renamed while held and while queued (title and caption languages stay); left out and back; taken out of the queue and back.
+- **Cost:** no request while the list is closed; only shown rows; none for a row without captions; none again after a restart; budget, limit and pause each stop the rest. Suggestions are faked: no paid calls in tests.
+- **Old data:** a store written by the last release opens with nothing asked about uploaded files; a store with the new fields is read by the old model.
+- **Size:** 2,000 held videos open and scroll without a stall.
+- **Bulk Import:** its existing tests pass unchanged on the shared row.
+- **Frames:** folder with some waiting, list, no captions, caption language, limit, last one answered, nothing waiting, dialog; English and Arabic, light and dark, and a narrow window.
+
 ## Decisions
 
 | ID | Decision |
