@@ -935,9 +935,9 @@ line stands two points smaller than the title, and its space stays empty at zero
 |---|---|
 | SH17 | A Short opens in the tall player from **everywhere**: Home, Explore, search, a channel, a playlist, history, a notification and a shared link. |
 | SH18 | **More** is the last button of the player's column, on every player, with Report, Block channel, Captions, Save and Quality. An entry that does not apply is left out, such as Captions on a Short that has none. **Block and Report work for guests too.** Block follows [AUN-VIEWER-BLOCKS](AUN-VIEWER-BLOCKS-block-channels-for-yourself.md): a guest's list stays on the device (at most 50) and is merged into the account at sign-in, and the app's settings list what is blocked, with a way to undo. Signed in, Report sends `POST /api/moderation/reports`. For a guest it opens the website's report page, `/{en or ar}/report`; on TV it shows that address. |
-| SH19 | **Back** is there when the player was opened from a row, a channel, search, a notification or a link, and it returns to that place and scroll position. Only the Shorts button of the bar or the menu opens it without Back. A link with nothing behind it goes back to Home. On phones Back is a button at the top start corner, across from Search. The device's own Back does the same. |
+| SH19 | **Back** is there when the player was opened from a row, a channel, search, a notification or a link, and it returns to that place and scroll position: the same card, sideways in a row, and down a long list with the pages that were already loaded. This holds after swiping on to other Shorts too. Only the Shorts button of the bar or the menu opens it without Back. A link with nothing behind it goes back to Home. On phones Back is a button at the top start corner, across from Search. The device's own Back does the same. |
 | SH20 | Swipe up for the next Short, down for the one before. On computers: arrow keys, and two arrow buttons beside the video. On TV: see the keys below. |
-| SH21 | Shorts of a channel or a playlist go on inside that list first. |
+| SH21 | Shorts of a channel or a playlist go on inside that list first. After the last one of a channel, the public list follows from the newest, without the Shorts already shown. |
 | SH22 | At the end of the list the player stays on the last Short. An error on one Short offers to try again and still lets the viewer move on. |
 | SH23 | **The list**: open with the Short itself, then ask `GET /api/v1/shorts?after={id}` and go on with `next` as `after`. Ask for the next page two Shorts before the end. From the bar, ask without `after`. |
 | SH24 | **The video** is shown whole, never cut, on black. On phones it fills the space above the bar. It starts by itself; a tap pauses and plays. Sound, repeating and the small window (picture in picture) stay as each app has them today. |
@@ -946,6 +946,10 @@ line stands two points smaller than the title, and its space stays empty at zero
 | SH27 | **Links**: `/{en or ar}/shorts/{id}` opens the player. A normal video link whose video is a Short opens it too. Shared links use the `/shorts/` form. |
 
 The pictures on the design page do not show More, Captions, Save or Back. SH18 and SH19 are the rule for the build.
+
+**What else belongs to a video.** The description, its sources, and Watch later and Download where the app has them,
+stand above the comments in the sheet that Comments opens. Chapters, listening without the picture and the channel's
+avatar are not shown on a Short. They stay on the normal video page.
 
 **Keys on TV remotes.** With the video in focus, down is the next Short, up the one before, and select plays or
 pauses. Right moves to the buttons (left in Arabic), where up and down move between them; the opposite way
@@ -983,6 +987,9 @@ spoken name. It is never cut in the middle of a word.
 - `GET /api/videos?format=video` keeps an anonymous first page, as the list without `format` does.
 - A changed, hidden or deleted video drops both.
 - Older apps keep working: nothing is removed or renamed, and `GET /api/discovery/home` is unchanged.
+
+[AlUmmahNow #3065](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3065), merged on 2026-12-31: the category and
+trending lists leave Shorts out also when the ranking cannot be read.
 
 ### 10.7 Plan for each app
 
