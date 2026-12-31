@@ -224,6 +224,24 @@
       "note": "Videos predate tagged releases. The Shorts rule shipped in v2026.11.10.15 and the /shorts page in v2026.11.13.9."
     },
     {
+      "id": "shorts-everywhere",
+      "name": {
+        "en": "Shorts in every app: a row on Home, a button in the phone bar and one tall player",
+        "ar": "المقاطع القصيرة في كل التطبيقات: صف في الرئيسية وزر في شريط الهاتف ومشغل طولي واحد"
+      },
+      "status": "building",
+      "apps": [
+        "api",
+        "videos",
+        "native"
+      ],
+      "wiki": "epics/AUN-FEED-RANKING-home-explore-featured.md#10-shorts-in-every-app",
+      "prs": [
+        "AlUmmahNow#3053"
+      ],
+      "note": "Owner request 2026-12-31 (AUN-965). The server part is in review. The website and app screens wait for the owner's answers on the design page (Lawh page shorts-everywhere)."
+    },
+    {
       "id": "live-streams",
       "name": {
         "en": "Live streams on two providers",
