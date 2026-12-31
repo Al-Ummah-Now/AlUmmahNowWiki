@@ -926,7 +926,7 @@ line stands two points smaller than the title, and its space stays empty at zero
 | SH12 | **Explore** is the first entry in More on phones. Search and Home each link to it. Shorts leaves More, where it is in the bar or the menu now. |
 | SH13 | **iPhone**: Search leaves the bar for the header, where the website and Android have it. It is there on each of the five pages, before the other header buttons. |
 | SH14 | **Larger screens** (tablet, computer, TV): Home, Shorts, Explore, then the rest as today. Android TV has no Home button: there it is Search, Shorts, Explore, Settings. |
-| SH15 | **Shorts in the bar** opens the player at the newest Short. Pressing it again goes back to the newest. The same button in a side menu or on TV does the same. |
+| SH15 | **Shorts in the bar** opens the player at the newest Short. Pressing it again goes back to the newest. **Shorts in a side menu, a header menu or on TV does exactly the same**, also without Back. The page with all Shorts as cards is reached only by "See all" (SH7). |
 | SH16 | **Links and saved places**: an Explore link still opens Explore, with More marked as the current button. An app that was closed on Explore opens there again. No old link or saved tab may lead to an empty screen. |
 
 ### 10.4 Rules: the player
@@ -934,15 +934,15 @@ line stands two points smaller than the title, and its space stays empty at zero
 | # | Rule |
 |---|---|
 | SH17 | A Short opens in the tall player from **everywhere**: Home, Explore, search, a channel, a playlist, history, a notification and a shared link. |
-| SH18 | **More** is the last button of the player's column, on every player, with Report, Block channel, Captions, Save and Quality. An entry that does not apply is left out, such as Captions on a Short that has none. |
-| SH19 | **Back** is there when the player was opened from a row, a channel, search, a notification or a link, and it returns to that place and scroll position. Only the bar's own Shorts button opens it without Back. A link with nothing behind it goes back to Home. On phones Back is a button at the top start corner, across from Search. The device's own Back does the same. |
+| SH18 | **More** is the last button of the player's column, on every player, with Report, Block channel, Captions, Save and Quality. An entry that does not apply is left out, such as Captions on a Short that has none. **Block and Report work for guests too.** Block follows [AUN-VIEWER-BLOCKS](AUN-VIEWER-BLOCKS-block-channels-for-yourself.md): a guest's list stays on the device (at most 50) and is merged into the account at sign-in, and the app's settings list what is blocked, with a way to undo. Signed in, Report sends `POST /api/moderation/reports`. For a guest it opens the website's report page, `/{en or ar}/report`; on TV it shows that address. |
+| SH19 | **Back** is there when the player was opened from a row, a channel, search, a notification or a link, and it returns to that place and scroll position. Only the Shorts button of the bar or the menu opens it without Back. A link with nothing behind it goes back to Home. On phones Back is a button at the top start corner, across from Search. The device's own Back does the same. |
 | SH20 | Swipe up for the next Short, down for the one before. On computers: arrow keys, and two arrow buttons beside the video. On TV: see the keys below. |
 | SH21 | Shorts of a channel or a playlist go on inside that list first. |
 | SH22 | At the end of the list the player stays on the last Short. An error on one Short offers to try again and still lets the viewer move on. |
 | SH23 | **The list**: open with the Short itself, then ask `GET /api/v1/shorts?after={id}` and go on with `next` as `after`. Ask for the next page two Shorts before the end. From the bar, ask without `after`. |
 | SH24 | **The video** is shown whole, never cut, on black. On phones it fills the space above the bar. It starts by itself; a tap pauses and plays. Sound, repeating and the small window (picture in picture) stay as each app has them today. |
 | SH25 | **Phone layout**: Back and Search at the top; title (two lines), channel and Subscribe at the bottom start; Like, Comments, Share and More in a column at the bottom end. The bar stays visible, with Shorts as the current button, wherever the Short was opened from. The bar goes away only while the keyboard is open. |
-| SH26 | **Larger screens**: the video in the middle, the column beside it, title and channel under it. The menu stays. |
+| SH26 | **Larger screens**: the video in the middle, the column beside it, title and channel under it. The menu stays visible beside the player, also in an app that hides it on its normal player, because it is the way out when there is no Back. In a window too narrow for the side menu, the header with its menu button stays. |
 | SH27 | **Links**: `/{en or ar}/shorts/{id}` opens the player. A normal video link whose video is a Short opens it too. Shared links use the `/shorts/` form. |
 
 The pictures on the design page do not show More, Captions, Save or Back. SH18 and SH19 are the rule for the build.
