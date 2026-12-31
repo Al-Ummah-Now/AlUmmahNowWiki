@@ -60,9 +60,9 @@ The staff import app runs on Windows, macOS and Linux. Staff can [pair a folder 
 
 Transcripts and translations create caption versions. Windows has twelve desktop widgets. The Windows and macOS packages are unsigned.
 
-Default branch CI on [`master`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master) at `d83a0262`: **success**.
+Default branch CI on [`master`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/tree/master) at `43b15c2e`: **success**.
 
-Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.12.29.2) is `v2026.12.29.2`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.12.30) is `v2026.12.30`. The [real update test](https://github.com/Al-Ummah-Now/AlUmmahNowTools/actions/runs/52891172256) passed: on Windows and macOS, the published `v2026.12.29.2` updated itself to it.
 
 ## Snapshot from 2026-11-12
 

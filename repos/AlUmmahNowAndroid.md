@@ -81,9 +81,9 @@ The phone and tablet viewer, TV viewer, Studio and Admin have separate modules. 
 
 Only Studio has a public download. The release has production and QA APKs and a production AAB. The mobile and TV viewers have no public download yet. The Play workflow uses testing tracks. Public store availability is **Unverified**.
 
-Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main) at `120440f7`: **success**.
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/tree/main) at `385dd78e`: **success**.
 
-Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/releases/tag/v2026.12.29.4) is `v2026.12.29.4`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/releases/tag/v2026.12.30.4) is `v2026.12.30.4`.
 
 ## Snapshot from 2026-11-12
 

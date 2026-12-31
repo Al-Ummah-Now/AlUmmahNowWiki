@@ -59,11 +59,11 @@ No individual owners are named. Security reports go through private vulnerabilit
 
 The Rust workspace produces Swift, Kotlin and C# bindings. The upload engine adapts the size of each part to the connection, checks that a resumed upload belongs to the same file and recognises a video another upload already finished.
 
-On their default branches, [Android](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/blob/main/gradle/libs.versions.toml) and [Desktop](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/blob/main/Directory.Packages.props) use `0.4.0-rc.32`, [Apple](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/Packages/AUNCoreKit/Package.swift) uses `0.4.0-rc.27` and [Tools](https://github.com/Al-Ummah-Now/AlUmmahNowTools/blob/master/AlUmmahNow.ToolsCore/AlUmmahNow.ToolsCore.csproj) uses `0.4.0-rc.24`.
+On their default branches, [Android](https://github.com/Al-Ummah-Now/AlUmmahNowAndroid/blob/main/gradle/libs.versions.toml), [Desktop](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/blob/main/Directory.Packages.props) and [Tools](https://github.com/Al-Ummah-Now/AlUmmahNowTools/blob/master/AlUmmahNow.ToolsCore/AlUmmahNow.ToolsCore.csproj) use `0.4.0-rc.33`, and [Apple](https://github.com/Al-Ummah-Now/AlUmmahNowApple/blob/main/Packages/AUNCoreKit/Package.swift) uses `0.4.0-rc.27`.
 
-Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowCore/tree/main) at `a22751cd`: **success**.
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowCore/tree/main) at `5b78eeaa`: **success**.
 
-Newest [GitHub pre-release](https://github.com/Al-Ummah-Now/AlUmmahNowCore/releases/tag/v0.4.0-rc.32) is `v0.4.0-rc.32`.
+Newest [GitHub pre-release](https://github.com/Al-Ummah-Now/AlUmmahNowCore/releases/tag/v0.4.0-rc.33) is `v0.4.0-rc.33`.
 
 ## Snapshot from 2026-11-12
 
