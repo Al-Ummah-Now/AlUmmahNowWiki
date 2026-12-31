@@ -32,6 +32,7 @@ A person ties a folder on their computer to a channel. The app checks everything
    - Only files that stay in doubt are compared further, while the others upload: the first and last MiB, then the duration. A file is read whole only where the site knows nothing of its video but the SHA-256.
    - The page counts them as **Being compared**. What nothing can settle is for the person to decide (16).
    - A file that was recognised says how: by its size and file name, by its size, beginning and end, or by its size and duration. The first and the last of these have **Upload anyway**.
+   - Of some older videos the site does not know the file size (until [AlUmmahNow#3050](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3050) it was replaced by the storage size after processing). A file that could be one of them never uploads by itself (orchestrator, 2026-12-31). The same name or title and the same length within a second, with one candidate on each side, count as already there: **Matched by name and length**, a group of its own with **Upload anyway**. The same length under another name, several candidates, the same name with a length off by up to 5 seconds, or a length that is not known on one side wait for the person. A file whose length fits none of these videos uploads right away.
    - Nothing uploads before the channel's list is loaded.
 9. "Not usable" is a video type the site does not take, an empty file, or a download that never finished. Each is listed with its reason.
 10. A video that was on the channel and was deleted there is listed separately and left out until somebody chooses.
@@ -50,7 +51,7 @@ A person ties a folder on their computer to a channel. The app checks everything
 
 | Found | Choices |
 |---|---|
-| The channel has a video that looks like the file, and nothing shows for sure that it is the same | Upload · Leave out |
+| The channel has a video that may be the file, and nothing shows for sure that it is the same. The file is shown with that video, both lengths, and what is the same | Upload · Already there |
 | The video was deleted on the site | Upload again · Leave it out |
 | The video file was changed since it was uploaded | Upload as a new video · Leave it |
 | A person took it out of the queue before it was uploaded | Upload it · Leave it out |
@@ -137,7 +138,7 @@ What each old page could do, read from the code on 2026-12-29, and where it is n
 - **Lister.** Names, sizes and dates only, streamed, stoppable, on its own thread. It reuses the queue's network handling: a call that gets no answer makes the folder "not reachable" and blocks nothing.
 - **Watcher.** `FileSystemWatcher` says only that something changed; a check finds out what. When it fails or drops events, the regular check covers it. Network folders get a check every 5 minutes, as their events cannot be relied on.
 - **Checker.** Compares a listing with the store, settles files, recognises moves, and decides. It reads metadata and captions only for the files it is about to queue.
-- **Hashing only when needed.** A file whose size no video of the channel has, and whose name no video of unknown size has as its title, is new; the queue hashes it later, once, as for any import. Files in doubt are settled by the cheapest thing that says it: size and name, the first and last MiB, the duration, and only then the whole file, one at a time, stoppable and remembered. A comparison gives way when something new is ready to upload.
+- **Hashing only when needed.** A file whose size no video of the channel has, and whose length fits no video of unknown size, is new; the queue hashes it later, once, as for any import. Files in doubt are settled by the cheapest thing that says it: size and name, the first and last MiB, the duration, and only then the whole file, one at a time, stoppable and remembered. A comparison gives way when something new is ready to upload.
 - **Runner.** Starts, stops and quits together with the queue, for the signed-in account. Two folders are listed at once at most.
 - **Queue.** Entries know their pair. The queue can hold a pair's waiting entries, and it reports a folder that went away to the pair instead of failing the file.
 
