@@ -646,7 +646,7 @@ Decided (all settled 2026-11-24):
 | APPUPD-5b root-key gate in Core | AlUmmahNowCore#62 | merged, released in Core `v0.4.0-rc.7` |
 | APPUPD-6 admin Releases tab, super-admin editing | AlUmmahNow#1860 | merged, released in `v2026.11.25.2` |
 | APPUPD-7 Tools (notice, forced screen, Settings → Updates, root key, staging rules) | AlUmmahNowTools#76 | merged `6d01bdc` |
-| APPUPD-7b Tools packages, signing job, N to N+1 update test | AlUmmahNowTools#81, #82 | merged; first signed release next |
+| APPUPD-7b Tools packages, signing job, N to N+1 update test | AlUmmahNowTools#81, #82 | merged and released; the [real update test](https://github.com/Al-Ummah-Now/AlUmmahNowTools/actions/runs/52891172256) passed on 2026-12-30: on Windows and macOS, the published `v2026.12.29.2` updated itself to `v2026.12.30` |
 | APPUPD-8 Desktop | AlUmmahNowDesktop | in progress (Desktop agent, against §4.1.1) |
 | APPUPD-10 Apple: plan; A1 the check | AlUmmahNowApple#103, #104 | plan and A1 merged (nothing calls the check yet). A2 the notice and A3 the admin manifests follow. The Sparkle step is dropped ([APPUPD-D17](decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store)) |
 | APPUPD-9 Android | — | planned; the same §4.1.1 contract |

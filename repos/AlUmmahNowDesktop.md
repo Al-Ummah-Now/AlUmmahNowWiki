@@ -64,9 +64,9 @@ The release includes the viewer and Studio for Windows and Linux and a Tizen vie
 
 The Windows installers and Tizen package are unsigned. Microsoft Store and Samsung Store availability is **Unverified**.
 
-Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/tree/main) at `2b9d8dfb`: **success**.
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/tree/main) at `e2393ae2`: **success**.
 
-Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/releases/tag/v2026.12.62) is `v2026.12.62`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNowDesktop/releases/tag/v2026.12.65) is `v2026.12.65`.
 
 ## Snapshot from 2026-11-12
 

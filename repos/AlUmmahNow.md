@@ -202,13 +202,13 @@ The repo doesn't name individual owners and has no CODEOWNERS file. Security rep
 
 ## Current state (2026-12-30)
 
-The [release run](https://github.com/Al-Ummah-Now/AlUmmahNow/actions/runs/52713530248) deployed `v2026.12.30.2` to production. Channel collaborations are on by default. An invited channel can preview the video and accept credit. Studio keeps separate caption versions and resumes interrupted uploads. Staff can search settings and inspect uploads in the admin.
+The [release run](https://github.com/Al-Ummah-Now/AlUmmahNow/actions/runs/52890163305) deployed `v2026.12.30.10` to production. Channel collaborations are on by default. An invited channel can preview the video and accept credit. Studio keeps separate caption versions and resumes interrupted uploads. Staff can search settings and inspect uploads in the admin.
 
 [O47](../epics/decisions.md#o47-uploads-are-open-to-every-account) records the owner's Free tier upload setting. The [wording change](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2731) is released. Current production settings for individual optional features, including the Islamic features, are **Unverified**. See the [feature registry](../features/README.md).
 
-Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main) at `14ff7753`: checks were still running at 8:01 a.m. Eastern.
+Default branch CI on [`main`](https://github.com/Al-Ummah-Now/AlUmmahNow/tree/main) at `e522533d`, the released commit: **success**.
 
-Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.2) is `v2026.12.30.2`.
+Latest [GitHub release](https://github.com/Al-Ummah-Now/AlUmmahNow/releases/tag/v2026.12.30.10) is `v2026.12.30.10`.
 
 ## Snapshot from 2026-11-12
 
