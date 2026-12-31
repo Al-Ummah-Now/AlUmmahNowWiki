@@ -3109,23 +3109,23 @@
         "en": "Al Ummah Now Tools: folders that fill a channel by themselves",
         "ar": "أدوات الأمة الآن: مجلدات تملأ القنوات تلقائيًا"
       },
-      "status": "ready",
+      "status": "building",
       "apps": [
         "native",
         "api"
       ],
       "wiki": "epics/TOOLS-FOLDERS-folder-channel-pairs.md",
-      "release": {
-        "repo": "AlUmmahNowTools",
-        "tag": "v2026.12.29"
-      },
       "prs": [
         "AlUmmahNow#2960",
         "AlUmmahNowTools#230",
         "AlUmmahNowTools#232",
-        "AlUmmahNowTools#233"
+        "AlUmmahNowTools#233",
+        "AlUmmahNowTools#235",
+        "AlUmmahNow#3042",
+        "AlUmmahNow#3050",
+        "AlUmmahNowTools#237"
       ],
-      "note": "Staff pair a folder with a channel. The first check uploads everything the channel lacks, later checks upload what is new, and a full recheck compares both again. Replaces the older watched folders and approvals pages. Released in Tools v2026.12.29, with the website part (AlUmmahNow#2960) in v2026.12.29.9. Tools v2026.12.29.2 adds one retry for everything of a video that was refused, and holds back a video whose info file cannot be read (AlUmmahNowTools#232, #233). It waits for the first paired folder in production."
+      "note": "Staff pair a folder with a channel. The first check uploads everything the channel lacks, later checks upload what is new, and a full recheck compares both again. Replaces the older watched folders and approvals pages. Released in Tools v2026.12.29, with the website part (AlUmmahNow#2960) in v2026.12.29.9. Tools v2026.12.29.2 adds one retry for everything of a video that was refused, and holds back a video whose info file cannot be read (AlUmmahNowTools#232, #233). Merged and not released yet: the comparison with every video of the channel, and never uploading twice a video whose file size is unknown (AlUmmahNowTools#237). When that release is out, the status goes back to ready with release v2026.12.29. It waits for the first paired folder in production."
     },
     {
       "id": "tools-guide",
