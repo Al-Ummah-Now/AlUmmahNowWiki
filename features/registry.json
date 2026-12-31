@@ -3439,6 +3439,25 @@
       ]
     },
     {
+      "id": "app-store-links",
+      "name": {
+        "en": "Apps in public stores (Google Play)",
+        "ar": "التطبيقات في المتاجر العامة (Google Play)"
+      },
+      "status": "building",
+      "apps": [
+        "www",
+        "videos",
+        "api"
+      ],
+      "wiki": "epics/AUN-APP-UPDATES-app-updates.md#141-apps-in-public-stores",
+      "prs": [
+        "AlUmmahNow#3052",
+        "AlUmmahNowUI#208"
+      ],
+      "note": "The Android viewer's Google Play badge on the Apps pages. Shows on production as soon as it is released: there is no switch to turn on."
+    },
+    {
       "id": "approval-workflows",
       "name": {
         "en": "Approval workflows for admin changes",
