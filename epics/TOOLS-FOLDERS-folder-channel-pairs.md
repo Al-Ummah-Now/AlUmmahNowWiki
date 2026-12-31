@@ -6,7 +6,7 @@
 |---|---|
 | **ID** | `TOOLS-FOLDERS` |
 | **Owning repos** | [AlUmmahNowTools](../repos/AlUmmahNowTools.md) (the app), [AlUmmahNow](../repos/AlUmmahNow.md) (two small additions to the admin import API) |
-| **Status** | **shipped** in Tools [`v2026.12.29`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.12.29) ([AlUmmahNowTools#230](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/230)) |
+| **Status** | **shipped** in Tools [`v2026.12.29`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.12.29) ([AlUmmahNowTools#230](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/230)); the comparison with every video of the channel ([AlUmmahNowTools#237](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/237)) is merged and not released yet |
 | **Last updated** | 2026-12-31 |
 | **Origin** | Owner, 2026-12-29: "i want to be able to set channel <-> folder pairs in importer tools and run folder scanner for auto check and upload, with first time checking all items and later new items with a full recheck options" |
 | **Linear** | [AUN-963](https://linear.app/hamzalabs/issue/AUN-963) |
