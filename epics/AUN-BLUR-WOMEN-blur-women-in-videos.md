@@ -74,7 +74,7 @@ Tested on 2026-12-31 with pieces made by our own encoder settings and a playlist
 
 If one engine refuses the mixed playlist, that engine gets a full blurred copy; nothing else changes.
 
-The saving depends on the video. In the trial clips, chosen because they are full of women, every piece we finished measuring had a woman in it and was made twice (30–84% extra bytes; blurred pictures compress well). A talk with only men needs no second copy.
+The saving depends on the video. In the trial clips, chosen because they are full of women, all but the animated clip had a woman in every piece, so every piece was made twice (30–93% extra bytes; blurred pictures compress well). A talk with only men needs no second copy.
 
 ## 4. The trial
 
