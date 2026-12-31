@@ -3133,15 +3133,19 @@
         "en": "Al Ummah Now Tools: a guide to every page and setting",
         "ar": "أدوات الأمة الآن: دليل لكل صفحة وإعداد"
       },
-      "status": "building",
+      "status": "ready",
       "apps": [
         "native"
       ],
       "wiki": "epics/TOOLS-ADMIN-admin-import-tool.md",
+      "release": {
+        "repo": "AlUmmahNowTools",
+        "tag": "v2026.12.31.2"
+      },
       "prs": [
         "AlUmmahNowTools#236"
       ],
-      "note": "A searchable guide inside the Tools app, in English and Arabic, which works offline and opens at the right part from every page and settings card. The settings for encoding, speech to text and how much runs at once are together on the Settings page. It becomes ready with the first Tools release that has it."
+      "note": "A searchable guide inside the Tools app, in English and Arabic, which works offline and opens at the right part from every page and settings card. The settings for encoding, speech to text and how much runs at once are together on the Settings page. Released in Tools v2026.12.31.2. It waits for its first use by staff."
     },
     {
       "id": "tools-admin-import",

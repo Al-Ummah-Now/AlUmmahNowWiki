@@ -297,7 +297,7 @@ In Tools, open Settings → Updates to see the installed version, last successfu
 
 ## Encoding and speech settings in one place (owner, 2026-12-31)
 
-The owner asked why "Encoding and speech settings" on Channel folders opened Import. Those choices always applied to the whole app but could only be changed on the Import page. [Tools PR #236](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/236) moves them to Settings:
+The owner asked why "Encoding and speech settings" on Channel folders opened Import. Those choices always applied to the whole app but could only be changed on the Import page. [Tools PR #236](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/236), released in [`v2026.12.31.2`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.12.31.2), moves them to Settings:
 
 - **Encoding**: on this computer or on the server, how many at the same time, and hardware encoding.
 - **Speech to text**: the model, its size, whether it is on this computer, and whether it runs on the graphics card.
@@ -307,7 +307,7 @@ Import and Channel folders show what is chosen in one line, with a link that ope
 
 ## The guide in the app (owner, 2026-12-31)
 
-Owner: "there should be full guide in app for all features and settings". The app has a **Guide** page, in English and Arabic, that works offline ([Tools PR #236](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/236)).
+Owner: "there should be full guide in app for all features and settings". The app has a **Guide** page, in English and Arabic, that works offline ([Tools PR #236](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/236), released in [`v2026.12.31.2`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.12.31.2)).
 
 - It covers every page, setting, state and message: what it does, when to use it, the steps, what each choice means and its default, and what to do about each message. It starts with how Import differs from Channel folders.
 - Search works in both languages, and also finds the exact words of a message.
