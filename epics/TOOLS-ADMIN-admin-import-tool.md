@@ -7,7 +7,7 @@
 | **ID** | `TOOLS-ADMIN` |
 | **Owning repos** | [AlUmmahNowTools](../repos/AlUmmahNowTools.md) (the desktop app), [AlUmmahNow](../repos/AlUmmahNow.md) (admin-api import surface, api-videos, processor, admin-web Imports page), [AlUmmahNowAuth](../repos/AlUmmahNowAuth.md) (the app's OAuth client) |
 | **Status** | **building**: spec merged 2026-11-21 |
-| **Last updated** | 2026-11-22 |
+| **Last updated** | 2026-12-31 |
 | **Origin** | Owner, 2026-11-21: AlUmmahNowTools is an **admin** tool, not Studio |
 | **Replaces** | [TOOLS-IMPORTER](TOOLS-IMPORTER-tools-visual-importer-roadmap.md) (superseded) and the "AlUmmahNowTools retirement plan" in [Epic 19.2](E19-studio-desktop.md) (withdrawn) |
 
@@ -294,3 +294,22 @@ None when idle: no messages in the queues; one hourly cron tick in api-videos fi
 ## Tools update controls
 
 In Tools, open Settings → Updates to see the installed version, last successful check, and update status. Automatic updates are on by default. Turn them off to choose when to update. Pause all and restart saves the queue and waits for active import steps to stop so you can resume imports after restarting. [Tools PR #122](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/122)
+
+## Encoding and speech settings in one place (owner, 2026-12-31)
+
+The owner asked why "Encoding and speech settings" on Channel folders opened Import. Those choices always applied to the whole app but could only be changed on the Import page. [Tools PR #236](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/236) moves them to Settings:
+
+- **Encoding**: on this computer or on the server, how many at the same time, and hardware encoding.
+- **Speech to text**: the model, its size, whether it is on this computer, and whether it runs on the graphics card.
+- **At the same time**: how many files are checked, uploaded and given their captions together.
+
+Import and Channel folders show what is chosen in one line, with a link that opens the exact card. The cards link back. Each choice is stored once, where it was before, so existing choices stay. What belongs to one import or one folder stays there: whether to transcribe, the spoken language, and the translation. Settings apply at once, so the page has no Save.
+
+## The guide in the app (owner, 2026-12-31)
+
+Owner: "there should be full guide in app for all features and settings". The app has a **Guide** page, in English and Arabic, that works offline ([Tools PR #236](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/236)).
+
+- It covers every page, setting, state and message: what it does, when to use it, the steps, what each choice means and its default, and what to do about each message. It starts with how Import differs from Channel folders.
+- Search works in both languages, and also finds the exact words of a message.
+- A question mark beside each page and card title opens the guide at that part, and each topic links to the page or card it describes. The sign-in screens link to it as well.
+- It is kept complete by tests: a page, setting, or folder or queue state without an entry fails the build, as does a link that leads nowhere or a text in one language only. How to write an entry: `docs/GUIDE.md` in the repo.
