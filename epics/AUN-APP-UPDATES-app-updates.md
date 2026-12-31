@@ -600,6 +600,16 @@ One PR each, in this order (server, then admin, then clients). Each is behind `a
 - **Web pages (`www` and `videos`) and Studio:** `/{locale}/apps/` (`www`) and `/{locale}/apps` (`videos`) render Fawanees frosted-glass cards in English and Arabic (`٠–٩` digits and `«،»` separators for dates and sizes; version and build strings verbatim `0–9` inside `<bdi dir="ltr">`). On phones, mobile apps lead above desktop installers; on computers, desktop installers lead, and callouts/cards only appear when their matching group has files. Card anchors are unique per section (`id="desktop-studio"`, `id="mobile-studio"`), and Studio's dashboard card links desktop to `#desktop-studio` and mobile to `#mobile-studio` only while visible targets exist for that form factor.
 - **Channel vs signing labels (`APPUPD-D16`):** the release indexer reads the `prerelease` flag from the GitHub release endpoint (`GET /repos/.../releases/tags/<tag>`), falling back to the manifest `channel`/`prerelease` and then the version pre-release suffix. Unsigned installers (`!osSigned`) show plain help text noting OS unknown-publisher warnings only on unsigned files. `AlUmmahNowTools` (`AlUmmahNowTools#141`) emits `osSigned` per artifact using Windows Authenticode and macOS notarization job outputs; Desktop and Android do not yet have manifest writers emitting `osSigned`, so Windows and macOS installers default to unsigned (`osSigned: false`) until each repo's writer emits the field.
 
+### 14.1 Apps in public stores
+
+The Android viewer has been on [Google Play](https://play.google.com/store/apps/details?id=net.alummahnow.app) since 2026-12-31.
+
+- **Source:** `stores` in the brand's registry (AlUmmahNow `packages/tenancy/src/registry.ts`) names the apps that are in each public store, for now `googlePlay: ['viewer']`. Add an app there only once people can install it from the store. No page or design changes with it.
+- **Readers:** the Apps page, the menu, the sitemap, the Studio dashboard and the structured data on videos, and `stores` in the admin API's `/public/features`, which www's Apps page, footer, sitemap and structured data read.
+- **Production only.** QA and stage name no store: their apps are in none. The `appDownloads` switch and `downloads-visibility` are about the files we host and don't change the store links, so the Apps page also exists with the switch off when an app is in a store.
+- **On the page:** a visitor whose system the store serves gets its badge as the main action, and our own file moves under More options. Everyone else sees the badge under Mobile apps. Nothing is said about a store an app is not in.
+- **Badge:** Google's own picture, unchanged, at least 28px high with a quarter of its height clear around it. Arabic pages use the English badge with «احصل عليه من Google Play» under it, because Google's public Arabic file still has the old logo, which its rules forbid. The current Arabic file is in Google's partner marketing hub, after accepting its agreement (an owner item).
+
 ## Owner decisions
 
 Owner items (not decisions):
@@ -652,6 +662,7 @@ Decided (all settled 2026-11-24):
 | APPUPD-9 Android | — | planned; the same §4.1.1 contract |
 | APPUPD-11 per-app docs | — | planned |
 | APPUPD-14 Public app download pages, `GET /api/v1/app-config/downloads`, `appDownloads` switch, per-platform Releases visibility, and `osSigned` manifest producer | [AlUmmahNow#2247](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2247), [AlUmmahNowUI#169](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/169), [AlUmmahNowTools#141](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/141) | open for review |
+| APPUPD-14 Google Play link of the Android viewer ([§14.1](#141-apps-in-public-stores)) | [AlUmmahNow#3052](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3052), [AlUmmahNowUI#208](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/208) | open for review |
 
 **Order before the switch goes on**: APPUPD-12 → the key lists published → APPUPD-13 → APPUPD-6 (super-admin gate) → the first signed release of an app with the check → `appUpdates` on in QA, then production.
 
