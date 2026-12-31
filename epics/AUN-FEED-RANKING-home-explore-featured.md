@@ -253,8 +253,8 @@ page is the guest page plus subscriptions. Optional topic picker on first visit:
 2. Continue Watching (unchanged: partly watched, newest first).
 3. Main grid, 24 per page, long videos only.
 4. One Shorts shelf of up to 12 (R11). It starts newest first, in the player's order, and is ranked by
-   the Shorts weights when phase 4 ranks Home. Its place is a question on the design page of
-   [§10](#10-shorts-in-every-app).
+   the Shorts weights when phase 4 ranks Home. It sits after the first row of videos (owner, 2026-12-31;
+   [§10](#10-shorts-in-every-app)).
 5. "Load more" continues the same ranked list with a cursor that pins the pool version, so a page
    never repeats or skips when the pool is rebuilt in between.
 
@@ -870,16 +870,16 @@ Three parts, the same in every app:
   Larger screens keep Explore and have Shorts right after Home.
 - **C. A Short always opens in the full-screen tall player**, never on the normal video page.
 
-### 10.1 Waiting for the owner
+### 10.1 The owner's answers
 
-The rules below take the recommended value of each question. An answer on the page replaces it here.
+The rules below take the recommended value of each question still open. An answer on the page replaces it here.
 
-| Decision | Recommended | Other choice |
-|---|---|---|
-| `home-row` | Near the top: after the featured video and the first row of videos | Lower: inside the long list, after its first two rows |
-| `phone-bar` | On the website, people who can upload keep Upload in the bar (six buttons) | Exactly five for everyone; Upload moves to More |
-| `wide-menu` | Shorts right after Home, Explore kept | |
-| `player` | The phone bar stays under the video | No bar; a Back button leads out |
+| Decision | Recommended | Other choice | Answer |
+|---|---|---|---|
+| `home-row` | Near the top: after the featured video and the first row of videos | Lower: inside the long list, after its first two rows | **Near the top** (owner, 2026-12-31) |
+| `phone-bar` | On the website, people who can upload keep Upload in the bar (six buttons) | Exactly five for everyone; Upload moves to More | open |
+| `wide-menu` | Shorts right after Home, Explore kept | | open |
+| `player` | The phone bar stays under the video | No bar; a Back button leads out | open |
 
 ### 10.2 Rules: the row on Home
 
