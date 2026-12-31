@@ -894,7 +894,7 @@ The rules below take the recommended value of each question. An answer on the pa
 | SH7 | **"See all"** opens every Short as tall cards, newest first, with more loaded on scrolling by passing `next` back as `after`. |
 | SH8 | **Guests and signed-in people** see the same row. Blocked channels and "Not interested" videos are left out for both. The API does it for accounts; an app does it for a guest's own list. |
 | SH9 | **Loading**: tall placeholders of the final size, so nothing moves. **Error**: no row and no message; Home shows its videos. Pull to refresh tries again. |
-| SH10 | **Kids**: there is no kids mode in the apps. Videos made for kids stay in the row, and names of channels on them are text, not links, as elsewhere. |
+| SH10 | **Kids and age**: the apps have no Kids Mode ([O45](decisions.md#o45-no-in-app-kids-mode-support-the-systems-parental-controls)). Videos made for kids stay in the row, and names of channels on them are text, not links, as elsewhere. Age-restricted videos are never in it, once [Epic 20](E20-system-parental-controls.md) builds that flag. |
 
 ### 10.3 Rules: the bar and the menus
 
