@@ -3128,6 +3128,22 @@
       "note": "Staff pair a folder with a channel. The first check uploads everything the channel lacks, later checks upload what is new, and a full recheck compares both again. Replaces the older watched folders and approvals pages. Released in Tools v2026.12.29, with the website part (AlUmmahNow#2960) in v2026.12.29.9. Tools v2026.12.29.2 adds one retry for everything of a video that was refused, and holds back a video whose info file cannot be read (AlUmmahNowTools#232, #233). It waits for the first paired folder in production."
     },
     {
+      "id": "tools-guide",
+      "name": {
+        "en": "Al Ummah Now Tools: a guide to every page and setting",
+        "ar": "أدوات الأمة الآن: دليل لكل صفحة وإعداد"
+      },
+      "status": "building",
+      "apps": [
+        "native"
+      ],
+      "wiki": "epics/TOOLS-ADMIN-admin-import-tool.md",
+      "prs": [
+        "AlUmmahNowTools#236"
+      ],
+      "note": "A searchable guide inside the Tools app, in English and Arabic, which works offline and opens at the right part from every page and settings card. The settings for encoding, speech to text and how much runs at once are together on the Settings page. It becomes ready with the first Tools release that has it."
+    },
+    {
       "id": "tools-admin-import",
       "name": {
         "en": "Al Ummah Now Tools: bulk import, social sync and captions for staff",

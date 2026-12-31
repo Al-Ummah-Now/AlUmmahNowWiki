@@ -7,7 +7,7 @@
 | **ID** | `TOOLS-FOLDERS` |
 | **Owning repos** | [AlUmmahNowTools](../repos/AlUmmahNowTools.md) (the app), [AlUmmahNow](../repos/AlUmmahNow.md) (two small additions to the admin import API) |
 | **Status** | **shipped** in Tools [`v2026.12.29`](https://github.com/Al-Ummah-Now/AlUmmahNowTools/releases/tag/v2026.12.29) ([AlUmmahNowTools#230](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/230)) |
-| **Last updated** | 2026-12-29 |
+| **Last updated** | 2026-12-31 |
 | **Origin** | Owner, 2026-12-29: "i want to be able to set channel <-> folder pairs in importer tools and run folder scanner for auto check and upload, with first time checking all items and later new items with a full recheck options" |
 | **Linear** | [AUN-963](https://linear.app/hamzalabs/issue/AUN-963) |
 | **Replaces** | `TP-7` of [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) (AUN-873) and the watch and approvals part of `TA-14` in [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) (AUN-585) |
@@ -22,7 +22,7 @@ A person ties a folder on their computer to a channel. The app checks everything
 2. A folder that is the same as another pair's folder, inside it, or around it, is refused with the name of the other pair. Links and letter case are resolved first. A folder inside a pair that leaves out subfolders is refused too: turning subfolders on later would make the two overlap.
 3. The channel is chosen with the import page's own picker: search by name or handle, with the owner shown.
 4. Subfolders are included unless the person turns them off for that pair.
-5. A pair keeps the import page's choices, with the same controls and defaults: transcribe the videos that have no captions, what they speak, translate the captions. Encoding on this computer and the speech model are already one setting for the whole app and stay so; the dialog links to them.
+5. A pair keeps the import page's choices, with the same controls and defaults: transcribe the videos that have no captions, what they speak, translate the captions. Encoding on this computer and the speech model are one setting for the whole app, on the Settings page; Channel folders shows what is chosen and links to the exact card ([AlUmmahNowTools#236](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/236)).
 6. The import page has **no visibility control**. A video's visibility comes from the info file next to it, and is public when there is none. Pairs do the same, and the add dialog says so in plain words before anything is added.
 7. Changing the channel of a pair starts its first check again, against the new channel. What is on the old channel stays there.
 
