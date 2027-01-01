@@ -97,8 +97,11 @@ Applies to any app that **shows** content from users, not only apps where people
 
 Update the file in the repo's `store/` folder in the same PR as the ad.
 
+**"Report this ad" and the policy go together.** The policy texts name the Contact us page as the way to report an ad, because there is no button yet. The release that ships "Report this ad" also changes the Ads and sponsorships section of the Privacy Policy and the Terms, in English and Arabic, to mention it: the built-in www texts and a CMS migration. Not earlier, so the texts never promise a button that is not there.
+
 - [ ] Each ad is labeled as an ad, says who the sponsor is, and suits the app's 13+ rating (Apple 2.5.18).
 - [ ] The app has a way to report an ad (Apple 2.5.18). A full-screen ad has a close button that is easy to see and tap.
+- [ ] The Privacy Policy and the Terms mention "Report this ad" from the release that ships it.
 - [ ] No ads in widgets, notifications, app extensions or App Clips (Apple 2.5.18).
 - [ ] No promotional push notifications unless the person opted in inside the app and can opt out there (Apple 4.5.4).
 - [ ] Promoting our own apps is fine while the app is not mainly a catalog of them (Apple 3.2.1(i)).

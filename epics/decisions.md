@@ -1239,6 +1239,12 @@ Repos are `UNLICENSED`; asked 2026-11-08 18:21 UTC, no answer in chat.
 
 Proposed: 18 months history, 13 months raw events, consent re-asked every 6 months, legal review of watch history. No owner answer.
 
+The 18 and 13 months run as defaults in the daily cleanup (`apps/api-videos/src/lib/privacy/retention.ts`). The Privacy Policy texts of 2027-01-01 (AlUmmahNowUI#211) state them; the owner confirms the periods by approving those texts.
+
+**For the legal review:**
+
+- May we keep watch history for a signed-in person without asking first? Today it is on from the first video, as part of the service (contract), and the person can pause it, remove a video or clear it all. Videos about a religion can show someone's belief, which GDPR Art. 9 protects, so the lawyer should say whether it needs explicit consent.
+
 **Blocks / affects:** Epic 1 story 1.3
 
 **Sources:** [docs/compliance/GDPR.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/56811623fceb866a556aabaef1bb6bc8bf6a1362/docs/compliance/GDPR.md) (proposed defaults, "Decision needed")
