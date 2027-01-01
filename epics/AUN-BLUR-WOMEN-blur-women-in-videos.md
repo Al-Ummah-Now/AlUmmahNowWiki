@@ -240,6 +240,21 @@ Then **one count on 14 new clips** (38 minutes, 8 moments in each, each checked 
 
 ## 5. Speed and cost
 
+**Measured on our own container** (QA, `standard-4`, 2027-01-01): 62 seconds of each of three clips, with the larger model and the search in parts. It took one try, 3,002 seconds, about $0.33. It is dearer than what was calculated below.
+
+| Clip | Hours of work for an hour of video | Cost for an hour of video |
+|---|---|---|
+| A talk show (lead17) | 3.18 | **$1.28** |
+| Another talk show (mnl08) | 10.13 | **$4.06** |
+| A crowded film (pal76) | 32.53 | **$13.05** |
+
+- One look takes 0.135 s with the small model (0.097 s in its int8 form) and 0.755 s with the large one (0.564 s). The large one takes 59% and 73% of the time in the two dearer clips.
+- The $30 a month therefore check about 5 to 16 hours of video like the two talk shows, not the 8 to 16 calculated below (production's own part, 70% of $23: 4 to 12).
+- Three sizes of a fully blurred version took 10.7 s for 30 s of video. The one small size that is made now takes far less: on a Mac Studio with 4 threads, 2.6 s for 5 minutes of video, and about 40 MB for an hour.
+- Still to measure: whether joining the looks at one person, or the int8 form, makes it cheaper without missing more women.
+
+The rest of this section was written before that.
+
 Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare.com/containers/pricing/) (about $0.40 an hour for a fully used `standard-4`, 4 processor threads) and [R2](https://developers.cloudflare.com/r2/pricing/). Nothing was started and no budget was changed.
 
 **Measured** on a Mac Studio (M3 Ultra) with 4 threads, like our container. The Mac was busy with other work at the time.
@@ -255,7 +270,7 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 | Pictures looked at, each second of video | about 5.4 |
 | Looks at people, each second of video | 5 with one or two people, 11 typical, 21 to 37 in crowds |
 
-**Per hour of video**, with the full models that were tested. The lower number is a container as fast as the Mac, the higher one a container half as fast. **We have not measured our container**; that is the biggest unknown.
+**Per hour of video**, with the full models that were tested. The lower number is a container as fast as the Mac, the higher one a container half as fast. Our container was measured later; see above.
 
 | Video | Time on one container | Cost |
 |---|---|---|
@@ -332,7 +347,7 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 ### 6.4 New videos
 
 - A new video is published **at once, with the whole picture blurred** (owner, 2026-12-31). Sound, title and everything else are as usual.
-- The encode makes this version first: one small, strongly blurred picture size, so it costs little. If it can't be made, the video stays unpublished like any failed encode.
+- This version is made right after the encode, as a job of its own: one small, strongly blurred picture size, so it costs little. An upload never waits for it or fails because of it. Until it is ready the video shows no picture. If it can't be made, that is an item on the admin's Errors page, and it is tried again once a day, three times.
 - When the check ends, the video is replaced by the version where only women are blurred, or by the clear one when there is no woman. Someone already watching keeps what is playing; the next start gets the new version.
 - While the whole picture is blurred there is no switch: nobody has checked the video yet. The player says "This video is being checked" / «يجري فحص هذا المرئي».
 - The cover is blurred in the same way until the check ends, also one the creator uploaded.
@@ -499,7 +514,7 @@ Small pull requests, in this order. Everything stays behind `blurWomen`, off, un
 | 2 | AlUmmahNow | The API gives the blurred version, and the clear one only after the switch on the video. [#3078](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3078) | 1 |
 | 2a | AlUmmahNow | Doubt blurs, a new encode never stops a video, Studio edits the clear picture (conditions 4 to 6 below). [#3083](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3083) | 2 |
 | 2b | AlUmmahNow | One guard over every answer: covers of the version that plays [#3084](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3084), then no address of a clear stream or file [#3085](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3085) | 2a |
-| 3 | AlUmmahNow | Whole-picture blur: one extra small version made in the encode, its cover, and a job that makes it for existing videos | 1 |
+| 3 | AlUmmahNow | Whole-picture blur: one extra small version made right after the encode by a job of its own, its cover, and the same job for existing videos | 1 |
 | 4 | AlUmmahNow | Tables for check jobs and corrections; the queue, retries, dead letters, hourly sweep, Errors page item with Retry. The check itself is a stand-in | 1 |
 | 5 | AlUmmahNow | The check in a container of its own image: models packed with their licences, `blur.json`, and the fixed test clips run in CI | 4, the pass mark in §4 |
 | 6 | AlUmmahNow | The blurred version: copy the pieces without women, encode the others; MP4, sound tracks, cover, preview and thumbnail choices cut from it. The move between the public and the private folder (`moveMedia`) also moves `veil` and `blurred`, and their old public files are deleted (§7) | 3, 5 |
