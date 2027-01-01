@@ -11,7 +11,7 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [D1](decisions.md#d1-app-stack) | App stack | **decided** | 2026-11-08 | Epics 11–19, 23, 30 |
 | [D2](decisions.md#d2-video-delivery) | Video delivery | **decided** | 2026-11-10 | Was blocking 9.6 (R2 adapter), Epic 14 (downloads), D3 and through it Epics 17, 18.7 and 19.7, D11, and E4 (embed delivery cost). All unblocked now; the migration itself is AlUmmahNow#687. |
 | [D3](decisions.md#d3-live-provider) | Live provider: both providers, new streams assigned round-robin | **decided** | 2026-11-11 | Epic 17, 18.7, 19.7, 29.17 chat, 28.12, live-streaming Phase 2 |
-| [D4](decisions.md#d4-monetisation) | Monetisation | **decided** | 2026-11-08 | Epic 24, 27.6 provider management, 27.7, P1 |
+| [D4](decisions.md#d4-monetisation) | Monetisation: none at launch, except ads and sponsorships our own team places (2027-01-01) | **decided** | 2027-01-01 | Epic 24, 27.6 provider management, 27.7, P1 |
 | [D5](decisions.md#d5-kids-content-policy) | Kids content policy (superseded by [O45](decisions.md#o45-no-in-app-kids-mode-support-the-systems-parental-controls): no kids catalog) | **rejected** | 2026-11-24 | Nothing |
 | [D6](decisions.md#d6-fonts) | Fonts | **open** | 2026-11-08 | 10.2, 30.6 |
 | [D7](decisions.md#d7-prayer-time-data) | Prayer-time data | **decided** | 2026-11-23 | 21.1 (Epic 21 decision E21-D1) |
@@ -167,9 +167,11 @@ Native everywhere: Swift (Apple incl. macOS), Kotlin (Android/TV), C# (Windows W
 
 ### D4: Monetisation
 
-**Status:** decided · **Date:** 2026-11-08
+**Status:** decided · **Date:** 2026-11-08, changed by the owner 2027-01-01
 
 None at launch. Payments parts of Epic 27 deferred.
+
+**Changed 2027-01-01 (owner), for direct sponsorships only:** "ads from admin, mainly sponsorships, not Google ads nor other services, direct managed ads by us", "We don't need advertising sdks". Our own team places ads from the admin: mainly paid sponsorships, and also promotions for our own other apps. No ad networks, no advertising SDKs. What the ads may do is written in the Privacy Policy and the Terms; when the store answers change is in [Store compliance](../guides/store-compliance.md#ads-and-sponsorships). The rest of D4 stands.
 
 **Blocks / affects:** Epic 24, 27.6 provider management, 27.7, P1
 
