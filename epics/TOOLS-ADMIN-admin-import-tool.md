@@ -218,12 +218,48 @@ The app's work queue keeps every item's state on disk, so quitting, a crash or a
 
 ### Pausing the queue (owner, 2026-12-17)
 
-The queue card offers two ways to stop work:
+The queue offers two ways to stop work. Since 2026-12-31 both are on the [Queue page](#the-queue-page-owner-2026-12-31) and act on what is chosen there:
 
-- **Pause new uploads** (the same as "stop after the current files"): files that have started keep going until they finish every step. Files that have not started stay in the queue as **Waiting: new uploads are paused**, counted as "waiting to start". They are not failed or removed. Files added while it is on wait too. The button then reads **Resume new uploads** and is outlined in the accent colour to show it is on, and the waiting files start in their queue order. The switch is saved with the queue, so quitting and starting again keeps it on and keeps every file. Held files do not count as active work when quitting.
-- **Pause all**: every unfinished file stops at once, including running steps. **Resume all** goes on from each file's step. It does not turn Pause new uploads off: after Resume all, files that had not started still wait for Resume new uploads.
+- **Pause new uploads** (the same as "stop after the current files"): files that have started keep going until they finish every step. Files that have not started stay in the queue as **Waiting: new uploads are paused**, counted as "on hold". They are not failed or removed. Files added while it is on wait too. The button then reads **Resume new uploads** and is outlined in the accent colour to show it is on, and the waiting files start in their queue order. The switch is saved with the queue, so quitting and starting again keeps it on and keeps every file. Held files do not count as active work when quitting.
+- **Pause (n)**: the unfinished videos that are shown stop at once, including running steps; n is how many. **Resume (n)** goes on from each video's step. With nothing chosen that is the whole queue, and videos added later are paused too until they are resumed. Resuming one channel or source of a paused queue also lets its later videos run, while the others stay paused; Import says so when what is sent to a channel would arrive paused. Neither turns Pause new uploads off: after Resume, videos that had not started still wait for Resume new uploads.
 
 [Tools PR #178](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/178)
+
+### The Queue page (owner, 2026-12-31)
+
+Owner: "the queue should be separate from import, meaning when you import you send to queue"; "the import should also show the channel set for that video when it was meant to be uploaded"; "and you can control the queue by channel and source". [Tools PR #240](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/240), in review.
+
+**Import sends, Queue shows.** Import is for choosing a channel, a folder and its videos. The send button puts them in the queue and says how many went and to which channel, with a link that opens the queue on that channel's videos added by hand. The channel and the other choices then stay; the folder is emptied. Queue has its own entry in the menu, with the number of videos that need somebody beside it. Every link to the queue (dashboard, Channel folders, Settings, the guide) opens this page.
+
+**Whose video it is.** Every row names the channel the video goes to, and whether it was added by hand or came from its channel folder. The channel is settled when the video is sent and never follows what is chosen on Import later. One channel has one name everywhere: the newest the app knows. For a file that an older version saved with the channel's id alone, the name is asked from the server; when it can't be had, the row says "Channel name not available". Channels that share a name have their @handle after it, or their id when they have no handle.
+
+**By channel and by source.** Two choices at the top work together: a channel, and where the videos come from (everywhere, added by hand, or one channel folder). They show once there is more than one channel, a channel folder, or something paused. The list, every count and every button are then about those videos alone, and a line above the buttons says which and how many, with the path when a folder is chosen. Only Pause new uploads is about more: every group and videos added later, which a second line says. A chosen channel whose last video leaves the queue stays chosen and shows none; the page never widens the choice by itself. Removing asks first, with each channel and its number.
+
+**Pausing one channel or source.**
+
+| Paused | Waits | Kept |
+|---|---|---|
+| The whole queue | Everything that has not started uploading | With the queue |
+| A channel, what was added by hand, or what was added by hand for one channel | Only those videos, also ones added later | With the queue, also while it has none of them |
+| A channel folder | The whole folder, its checks too: the same pause as on the Channel folders page | With the folder |
+
+- A video waits while anything that covers it is paused, and its row says which. Ending one pause leaves the others.
+- Pausing one never stops, slows or reorders another's work. An upload that has begun finishes.
+- The pause of what is chosen, the whole queue included, ends with **Resume new uploads** in the bar. Every other pause stands at the top of the page with the number of videos waiting and its own **Resume**. When the queue is empty there is no bar, and all of them stand at the top. Import says so before videos are sent to a channel that is paused.
+- A queue saved by an earlier version opens with every file, its order, its progress and its pauses as they were.
+- There is no order of its own for each channel: the queue stays in the order files were added.
+
+### A stopped encode continues (owner, 2026-12-31)
+
+Owner: "encoding restarts from 0%?". An encode on this computer that is stopped by a pause, closing or updating the app, a crash or a power cut continues close to where it was. [Tools PR #243](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/243), merged; ships in the next importer release.
+
+- **How.** The video is encoded in parts that begin with a keyframe, and the parts are joined without encoding them again. The sound is always made in one piece from the whole file, so it has no joins: beside the pictures, or after them if the encode was stopped. A stop costs at most about one part: 10 to 30 seconds of the video, by its length.
+- **What is checked.** A part is used only when its bytes, its frames and their times are those that were encoded. The continued run must read the same pictures where it begins, up to one that changes. The joined file is checked frame by frame. A continued encode is also held against the file itself: if the file shows pictures for more than half a second that the encode lacks, it begins again from 0%. The new encode is made in parts again and can be stopped and continued. If the file was already read from its start, or pictures are missing a second time, it is made in one go instead. Pictures that one go would not show either are no loss: those that were trimmed away in an editor but are still stored in the file, and those in a damaged file that can't be decoded.
+- **Read from the start.** Only MP4, MOV, MKV and WebM are searched for the place to continue. Other formats (a broadcast recording in MPEG-TS, AVI) and files whose clock goes back are read again from their start, and only the missing part is encoded. The same goes for a still picture that could be in several places.
+- **It starts again from 0%** when the file, the settings, the encoder or the ffmpeg version changed, when what was kept can't be proven right, or when ffmpeg is older than 5.1. The video's line and its log say why.
+- **Room on the disk.** The space check asks for the same room as before and counts kept parts as room already taken. The parts of a paused or failed file stay on the disk until it is finished, removed or left to the server.
+- **An older app version** that opens the queue deletes the parts and encodes from the start.
+- Not tested: NVENC, Quick Sync, AMF and VA-API.
 
 ## Social import: what we import, and how we stay within each platform's terms
 
