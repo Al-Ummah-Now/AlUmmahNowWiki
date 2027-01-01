@@ -2,7 +2,7 @@
 
 Linear project: [Al Ummah Now](https://linear.app/hamzalabs/project/al-ummah-now-ad9238f0edf1) in team Al Ummah Now (key AUN).
 
-The project contains 139 epics and 873 stories, and two issues without an epic, [AUN-905](https://linear.app/hamzalabs/issue/AUN-905) (Done) and [AUN-977](https://linear.app/hamzalabs/issue/AUN-977) (Backlog), which the table leaves out. Each epic below links to its Linear issue; the remaining columns count that epic's stories by Linear status.
+The project contains 140 epics and 911 stories, and one issue without an epic, [AUN-905](https://linear.app/hamzalabs/issue/AUN-905) (Done), which the table leaves out. Each epic below links to its Linear issue; the remaining columns count that epic's stories by Linear status.
 
 Until 2026-11-22 these issues lived in team HamzaLabs with HLB-### ids. They moved to team AUN with their history, and Linear redirects the old HLB links to the new AUN ids.
 
@@ -18,10 +18,11 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [AUN-AGENTS](AUN-AGENTS-agent-access-mcp-cli.md) | [AUN-850](https://linear.app/hamzalabs/issue/AUN-850/aun-agents-agent-access-via-remote-mcp-and-cli) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md) | [AUN-870](https://linear.app/hamzalabs/issue/AUN-870/aun-agents-local-agents-driving-desktop-studio) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-ANALYTICS-LAKE](AUN-ANALYTICS-LAKE-analytics-lake.md) | [AUN-874](https://linear.app/hamzalabs/issue/AUN-874/aun-analytics-lake-analytics-lake-every-view-in-r2-exact-totals) | 2 | 1 | 0 | 1 | 0 | 0 | 4 |
-| [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md) | [AUN-649](https://linear.app/hamzalabs/issue/AUN-649/aun-app-updates-app-updates-every-app-checks-for-a-new-version-tells) | 12 | 4 | 0 | 1 | 0 | 0 | 17 |
+| [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md) | [AUN-649](https://linear.app/hamzalabs/issue/AUN-649/aun-app-updates-app-updates-every-app-checks-for-a-new-version-tells) | 13 | 3 | 0 | 1 | 0 | 0 | 17 |
+| [AUN-BLUR-WOMEN](AUN-BLUR-WOMEN-blur-women-in-videos.md) | [AUN-977](https://linear.app/hamzalabs/issue/AUN-977) | 1 | 3 | 0 | 18 | 0 | 0 | 22 |
 | [AUN-CAPTION-FONTS](AUN-VIDEO-PLAYER-production-video-player.md#vowel-marks-in-caption-style-2026-12-28) | [AUN-955](https://linear.app/hamzalabs/issue/AUN-955/aun-caption-fonts-website-vowel-marks-as-its-own-caption-option-like) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-CAPTION-VERSIONS](AUN-CAPTIONS-transcription-translation.md#caption-versions-owner-2026-12-28) | [AUN-940](https://linear.app/hamzalabs/issue/AUN-940/aun-caption-versions-keep-every-transcription-and-translation-as-its) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [AUN-CAPTIONS](AUN-CAPTIONS-transcription-translation.md) | [AUN-24](https://linear.app/hamzalabs/issue/AUN-24/aun-captions-transcription-translation-and-inline-translation-quran) | 7 | 0 | 0 | 0 | 0 | 0 | 7 |
+| [AUN-CAPTIONS](AUN-CAPTIONS-transcription-translation.md) | [AUN-24](https://linear.app/hamzalabs/issue/AUN-24/aun-captions-transcription-translation-and-inline-translation-quran) | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
 | [AUN-CHANNEL-CLAIM](AUN-CHANNEL-CLAIM-channel-claim-transfer.md) | [AUN-27](https://linear.app/hamzalabs/issue/AUN-27/aun-channel-claim-channel-claim-transfer-and-self-service-account-move) | 12 | 2 | 0 | 5 | 0 | 0 | 19 |
 | [AUN-CHANNEL-DESIGN](AUN-CHANNEL-DESIGN-channel-design.md) | [AUN-893](https://linear.app/hamzalabs/issue/AUN-893/aun-channel-design-channel-design-own-theme-and-modes-theme-colour) | 8 | 0 | 0 | 3 | 0 | 0 | 11 |
 | [AUN-CHANNEL-ROLES](AUN-CHANNEL-ROLES-channel-roles.md) | [AUN-28](https://linear.app/hamzalabs/issue/AUN-28/aun-channel-roles-per-channel-roles) | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -43,7 +44,7 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [AUN-MULTI-AUDIO](AUN-MULTI-AUDIO-multiple-audio-tracks.md) | [AUN-37](https://linear.app/hamzalabs/issue/AUN-37/aun-multi-audio-multiple-audio-tracks) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-ORIGIN](AUN-ORIGIN-request-origin.md) | [AUN-38](https://linear.app/hamzalabs/issue/AUN-38/aun-origin-request-origin-where-a-request-came-from) | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
 | [AUN-PLAYER-LINKS](AUN-PLAYER-LINKS-in-video-links.md) | [AUN-673](https://linear.app/hamzalabs/issue/AUN-673/aun-player-links-in-video-links-credits-info-cards-and-end-screens) | 4 | 3 | 0 | 17 | 0 | 0 | 24 |
-| [AUN-PLAYLIST-SUGGEST](AUN-PLAYLIST-SUGGEST-suggested-playlists.md) | [AUN-932](https://linear.app/hamzalabs/issue/AUN-932/aun-playlist-suggest-suggested-playlists-and-suggested-videos-in) | 6 | 1 | 0 | 0 | 0 | 0 | 7 |
+| [AUN-PLAYLIST-SUGGEST](AUN-PLAYLIST-SUGGEST-suggested-playlists.md) | [AUN-932](https://linear.app/hamzalabs/issue/AUN-932/aun-playlist-suggest-suggested-playlists-and-suggested-videos-in) | 7 | 0 | 0 | 0 | 0 | 0 | 7 |
 | [AUN-PRIVATE-MODERATION](AUN-PRIVATE-MODERATION-private-moderation-models.md) | [AUN-819](https://linear.app/hamzalabs/issue/AUN-819/aun-private-moderation-private-self-hosted-content-moderation-models) | 0 | 0 | 0 | 8 | 0 | 0 | 8 |
 | [AUN-R2-MIGRATION](AUN-R2-MIGRATION-r2-video-migration.md) | [AUN-41](https://linear.app/hamzalabs/issue/AUN-41/aun-r2-migration-move-video-delivery-to-r2-cloudflare-cdn) | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 | [AUN-RELEASE](AUN-RELEASE-release-pipeline-skew.md) | [AUN-42](https://linear.app/hamzalabs/issue/AUN-42/aun-release-release-pipeline-tagged-releases-and-skew-protection) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -52,7 +53,7 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [AUN-SCHOLAR-SITES](AUN-SCHOLAR-SITES-scholar-sites.md) | [AUN-872](https://linear.app/hamzalabs/issue/AUN-872/aun-scholar-sites-scholar-sites-white-label-sites) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-SEO](AUN-SEO-search-visibility.md) | [AUN-46](https://linear.app/hamzalabs/issue/AUN-46/aun-seo-search-visibility-seo-audit-and-spec) | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | [AUN-SHORT-LINKS](AUN-SHORT-LINKS-short-share-links.md) | [AUN-47](https://linear.app/hamzalabs/issue/AUN-47/aun-short-links-short-share-links-alummahnowlink) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [AUN-SHORTS](AUN-FEED-RANKING-home-explore-featured.md#10-shorts-in-every-app) | [AUN-965](https://linear.app/hamzalabs/issue/AUN-965) | 0 | 5 | 0 | 0 | 0 | 0 | 5 |
+| [AUN-SHORTS](AUN-FEED-RANKING-home-explore-featured.md#10-shorts-in-every-app) | [AUN-965](https://linear.app/hamzalabs/issue/AUN-965) | 4 | 2 | 0 | 0 | 0 | 0 | 6 |
 | [AUN-SHORTS-EXTRACT](AUN-SHORTS-EXTRACT-studio-shorts-extractor.md) | [AUN-907](https://linear.app/hamzalabs/issue/AUN-907/aun-shorts-extract-studio-shorts-extractor-vertical-framing-and-multi) | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [AUN-SHORTS-SUGGEST](AUN-SHORTS-SUGGEST-ai-shorts-suggestions.md) | [AUN-908](https://linear.app/hamzalabs/issue/AUN-908/aun-shorts-suggest-ai-shorts-suggestions-subtitles-audio-on-demand-and) | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 | [AUN-SOCIAL](AUN-SOCIAL-social-media-management.md) | [AUN-48](https://linear.app/hamzalabs/issue/AUN-48/aun-social-social-media-management-for-channels) | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -63,7 +64,7 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [AUN-TENANTS](AUN-TENANTS-brands.md) | [AUN-944](https://linear.app/hamzalabs/issue/AUN-944/aun-tenants-more-than-one-brand-on-one-platform) | 0 | 5 | 0 | 1 | 0 | 0 | 6 |
 | [AUN-THEMES](AUN-THEMES-themes.md) | [AUN-53](https://linear.app/hamzalabs/issue/AUN-53/aun-themes-themes-lantern-zujaj-nahas-fawanees-and-the-theme-builder) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-TIER-REQUESTS](AUN-TIER-REQUESTS-tier-requests.md) | [AUN-54](https://linear.app/hamzalabs/issue/AUN-54/aun-tier-requests-tier-requests-the-beta-upgrade-page) | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
-| [AUN-VIDEO-CATEGORIES](AUN-VIDEO-CATEGORIES-admin-managed-categories.md) | [AUN-56](https://linear.app/hamzalabs/issue/AUN-56/aun-video-categories-admin-managed-video-categories) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [AUN-VIDEO-CATEGORIES](AUN-VIDEO-CATEGORIES-admin-managed-categories.md) | [AUN-56](https://linear.app/hamzalabs/issue/AUN-56/aun-video-categories-admin-managed-video-categories) | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
 | [AUN-VIDEO-PLAYER](AUN-VIDEO-PLAYER-production-video-player.md) | [AUN-57](https://linear.app/hamzalabs/issue/AUN-57/aun-video-player-production-video-player-themed-token-driven) | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [AUN-VIDEO-REVIEW](AUN-VIDEO-REVIEW-pre-publication-review.md) | [AUN-58](https://linear.app/hamzalabs/issue/AUN-58/aun-video-review-pre-publication-video-review-in-review-nsfw-and) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [AUN-VIEWER-BLOCKS](AUN-VIEWER-BLOCKS-block-channels-for-yourself.md) | [AUN-943](https://linear.app/hamzalabs/issue/AUN-943/aun-viewer-blocks-block-channels-and-people-for-yourself) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -82,12 +83,12 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [AUTH-R5](AUTH-R5-auth-cicd.md) | [AUN-134](https://linear.app/hamzalabs/issue/AUN-134/auth-r5-auth-v10-roadmap-cicd-and-infrastructure) | 3 | 1 | 0 | 0 | 0 | 1 | 5 |
 | [AUTH-R6](AUTH-R6-auth-release.md) | [AUN-140](https://linear.app/hamzalabs/issue/AUN-140/auth-r6-auth-v10-roadmap-release-and-distribution) | 9 | 1 | 0 | 0 | 0 | 0 | 10 |
 | [CF-MOVE](../guides/cloudflare-account-move.md) | [AUN-836](https://linear.app/hamzalabs/issue/AUN-836/cf-move-move-to-a-dedicated-cloudflare-account) | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
-| [CHAT-ADMIN-CONTENT](CHAT-ADMIN-CONTENT-admin-content-management.md) | [AUN-146](https://linear.app/hamzalabs/issue/AUN-146/chat-admin-content-videos-admin-platform-content-management) | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
+| [CHAT-ADMIN-CONTENT](CHAT-ADMIN-CONTENT-admin-content-management.md) | [AUN-146](https://linear.app/hamzalabs/issue/AUN-146/chat-admin-content-videos-admin-platform-content-management) | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
 | [CHAT-AI-CATEGORIES](CHAT-AI-CATEGORIES-ai-categories.md) | [AUN-148](https://linear.app/hamzalabs/issue/AUN-148/chat-ai-categories-ai-category-suggestions-explore-hides-empty) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CHAT-CONTACT](CHAT-CONTACT-contact-us.md) | [AUN-149](https://linear.app/hamzalabs/issue/AUN-149/chat-contact-contact-us-page-and-admin-inbox) | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | [CHAT-CREATOR-TIERS](CHAT-CREATOR-TIERS-creator-tiers.md) | [AUN-151](https://linear.app/hamzalabs/issue/AUN-151/chat-creator-tiers-creator-tiers-invite-only-uploads-and-channel) | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
-| [CHAT-ERRORS](CHAT-ERRORS-error-reporting.md) | [AUN-154](https://linear.app/hamzalabs/issue/AUN-154/chat-errors-error-reporting-and-the-admin-errors-page) | 4 | 1 | 0 | 0 | 0 | 0 | 5 |
-| [CHAT-PLAYLISTS](CHAT-PLAYLISTS-playlist-improvements.md) | [AUN-156](https://linear.app/hamzalabs/issue/AUN-156/chat-playlists-playlists-add-during-upload-bulk-add-ordering) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [CHAT-ERRORS](CHAT-ERRORS-error-reporting.md) | [AUN-154](https://linear.app/hamzalabs/issue/AUN-154/chat-errors-error-reporting-and-the-admin-errors-page) | 5 | 0 | 0 | 0 | 0 | 0 | 5 |
+| [CHAT-PLAYLISTS](CHAT-PLAYLISTS-playlist-improvements.md) | [AUN-156](https://linear.app/hamzalabs/issue/AUN-156/chat-playlists-playlists-add-during-upload-bulk-add-ordering) | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | [CHAT-PWA](CHAT-PWA-pwa.md) | [AUN-157](https://linear.app/hamzalabs/issue/AUN-157/chat-pwa-progressive-web-app-for-mobiledesktop) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CHAT-SECURITY](CHAT-SECURITY-public-repo-security.md) | [AUN-158](https://linear.app/hamzalabs/issue/AUN-158/chat-security-security-audit-of-the-public-repos) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [CHAT-SETTINGS-REDESIGN](CHAT-SETTINGS-REDESIGN-settings-redesign.md) | [AUN-159](https://linear.app/hamzalabs/issue/AUN-159/chat-settings-redesign-settings-pages-redesign-channel-style-header-in) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -111,14 +112,14 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [E08](E08-video-content-features.md) | [AUN-254](https://linear.app/hamzalabs/issue/AUN-254/e08-video-content-features-chapters-navigation) | 0 | 2 | 0 | 0 | 0 | 0 | 2 |
 | [E09](E09-native-platform-foundations.md) | [AUN-257](https://linear.app/hamzalabs/issue/AUN-257/e09-platform-foundations-for-native-clients-backend) | 9 | 1 | 0 | 0 | 0 | 0 | 10 |
 | [E10](E10-fanous-design-system.md) | [AUN-268](https://linear.app/hamzalabs/issue/AUN-268/e10-fanous-design-system) | 4 | 7 | 0 | 1 | 0 | 0 | 12 |
-| [E11](E11-aun-core.md) | [AUN-279](https://linear.app/hamzalabs/issue/AUN-279/e11-shared-core-in-rust-aun-core-per-platform-app-layers) | 7 | 2 | 0 | 1 | 0 | 0 | 10 |
-| [E12](E12-viewer-mobile.md) | [AUN-289](https://linear.app/hamzalabs/issue/AUN-289/e12-viewer-mobile-apps-ios-ipados-android) | 4 | 11 | 0 | 2 | 0 | 0 | 17 |
+| [E11](E11-aun-core.md) | [AUN-279](https://linear.app/hamzalabs/issue/AUN-279/e11-shared-core-in-rust-aun-core-per-platform-app-layers) | 7 | 3 | 0 | 1 | 0 | 0 | 11 |
+| [E12](E12-viewer-mobile.md) | [AUN-289](https://linear.app/hamzalabs/issue/AUN-289/e12-viewer-mobile-apps-ios-ipados-android) | 6 | 9 | 0 | 2 | 0 | 0 | 17 |
 | [E13](E13-native-players.md) | [AUN-304](https://linear.app/hamzalabs/issue/AUN-304/e13-native-players) | 3 | 7 | 0 | 1 | 0 | 0 | 11 |
 | [E14](E14-offline-listen.md) | [AUN-316](https://linear.app/hamzalabs/issue/AUN-316/e14-offline-and-listen-mode-incl-carplay-android-auto) | 11 | 13 | 0 | 1 | 0 | 1 | 26 |
 | [E15](E15-tv-apps.md) | [AUN-322](https://linear.app/hamzalabs/issue/AUN-322/e15-tv-apps) | 0 | 5 | 0 | 4 | 0 | 0 | 9 |
 | [E16](E16-desktop-viewer.md) | [AUN-332](https://linear.app/hamzalabs/issue/AUN-332/e16-desktop-viewer-windows-macos-linux) | 1 | 2 | 0 | 0 | 0 | 1 | 4 |
 | [E17](E17-live-in-apps.md) | [AUN-337](https://linear.app/hamzalabs/issue/AUN-337/e17-live-in-apps-watch-chat-premieres-reminders) | 17 | 3 | 0 | 2 | 0 | 0 | 22 |
-| [E18](E18-studio-mobile.md) | [AUN-343](https://linear.app/hamzalabs/issue/AUN-343/e18-studio-mobile-ios-ipados-android) | 6 | 9 | 0 | 0 | 0 | 0 | 15 |
+| [E18](E18-studio-mobile.md) | [AUN-343](https://linear.app/hamzalabs/issue/AUN-343/e18-studio-mobile-ios-ipados-android) | 6 | 10 | 0 | 0 | 0 | 0 | 16 |
 | [E19](E19-studio-desktop.md) | [AUN-354](https://linear.app/hamzalabs/issue/AUN-354/e19-studio-desktop-windows-macos-linux) | 8 | 1 | 0 | 0 | 0 | 1 | 10 |
 | [E20](E20-system-parental-controls.md) | [AUN-365](https://linear.app/hamzalabs/issue/AUN-365/e20-system-parental-controls-support) | 9 | 0 | 0 | 12 | 0 | 11 | 32 |
 | [E21](E21-islamic-experience.md) | [AUN-371](https://linear.app/hamzalabs/issue/AUN-371/e21-islamic-experience-layer) | 9 | 4 | 0 | 16 | 0 | 2 | 31 |
@@ -129,7 +130,7 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [E26](E26-ummah-comments.md) | [AUN-407](https://linear.app/hamzalabs/issue/AUN-407/e26-embedded-discussions-ummah-comments) | 0 | 4 | 0 | 6 | 0 | 0 | 10 |
 | [E27](E27-plans-entitlements.md) | [AUN-418](https://linear.app/hamzalabs/issue/AUN-418/e27-plans-and-entitlements-framework) | 0 | 0 | 0 | 0 | 0 | 7 | 7 |
 | [E28](E28-ai-moderation.md) | [AUN-426](https://linear.app/hamzalabs/issue/AUN-426/e28-ai-assisted-moderation-and-flagging-cloudflare-workers-ai) | 7 | 4 | 0 | 3 | 0 | 0 | 14 |
-| [E29](E29-core-web-experience.md) | [AUN-441](https://linear.app/hamzalabs/issue/AUN-441/e29-core-web-experience-completion-p0) | 29 | 2 | 0 | 1 | 0 | 2 | 34 |
+| [E29](E29-core-web-experience.md) | [AUN-441](https://linear.app/hamzalabs/issue/AUN-441/e29-core-web-experience-completion-p0) | 32 | 3 | 0 | 1 | 0 | 2 | 38 |
 | [E30](E30-aun-media.md) | [AUN-461](https://linear.app/hamzalabs/issue/AUN-461/e30-studio-media-engine-aun-media-rust) | 7 | 0 | 0 | 0 | 0 | 0 | 7 |
 | [LIVE-PHASES](LIVE-PHASES-live-streaming-phases.md) | [AUN-469](https://linear.app/hamzalabs/issue/AUN-469/live-phases-live-streaming-plan-phases-1-3-phase-2-task-2n-issues) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [LR-1.1](LR-1.1-legacy-video-portal-ui.md) | [AUN-470](https://linear.app/hamzalabs/issue/AUN-470/lr-11-legacy-roadmap-11-video-portal-ui-completion) | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
@@ -144,9 +145,9 @@ The Canceled column includes stories closed as a duplicate (AUN-533).
 | [LR-4.3](LR-4.3-legacy-web-archive.md) | [AUN-536](https://linear.app/hamzalabs/issue/AUN-536/lr-43-legacy-roadmap-43-web-archive) | 0 | 0 | 0 | 5 | 0 | 0 | 5 |
 | [OA-ADMIN-APIS](OA-ADMIN-APIS-openauth-admin-apis.md) | [AUN-542](https://linear.app/hamzalabs/issue/AUN-542/oa-admin-apis-openauth-enterprise-admin-apis) | 4 | 2 | 0 | 0 | 0 | 0 | 6 |
 | [OA-THEME](OA-THEME-openauth-theme-unification.md) | [AUN-549](https://linear.app/hamzalabs/issue/AUN-549/oa-theme-openauth-theme-unification-for-the-multi-tenant-issuer) | 4 | 1 | 0 | 0 | 0 | 0 | 5 |
-| [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) | [AUN-571](https://linear.app/hamzalabs/issue/AUN-571/tools-admin-al-ummah-now-tools-the-admin-import-app) | 20 | 5 | 0 | 2 | 0 | 0 | 27 |
-| [TOOLS-FOLDERS](TOOLS-FOLDERS-folder-channel-pairs.md) | [AUN-963](https://linear.app/hamzalabs/issue/AUN-963) | 1 | 0 | 0 | 0 | 1 | 0 | 2 |
+| [TOOLS-ADMIN](TOOLS-ADMIN-admin-import-tool.md) | [AUN-571](https://linear.app/hamzalabs/issue/AUN-571/tools-admin-al-ummah-now-tools-the-admin-import-app) | 23 | 6 | 0 | 2 | 0 | 0 | 31 |
+| [TOOLS-FOLDERS](TOOLS-FOLDERS-folder-channel-pairs.md) | [AUN-963](https://linear.app/hamzalabs/issue/AUN-963) | 1 | 1 | 0 | 0 | 0 | 0 | 2 |
 | [TOOLS-IMPORTER](TOOLS-IMPORTER-tools-visual-importer-roadmap.md) | [AUN-555](https://linear.app/hamzalabs/issue/AUN-555/tools-importer-visual-importer-roadmap-6-sprints-milestones) | 0 | 0 | 0 | 0 | 0 | 6 | 6 |
 | [TOOLS-PLANS](TOOLS-PLANS-tools-consolidation-testing-research.md) | [AUN-562](https://linear.app/hamzalabs/issue/AUN-562/tools-plans-tools-filescan-consolidation-testing-plan-encoding-and) | 2 | 2 | 0 | 0 | 0 | 1 | 5 |
 | [VP-PHASES](VP-PHASES-video-player-enhancement-phases.md) | [AUN-567](https://linear.app/hamzalabs/issue/AUN-567/vp-phases-video-player-enhancement-plan-phases-1-5-phase-nm-issues) | 1 | 0 | 0 | 0 | 0 | 2 | 3 |
-| **All** | **139 epics** | **493** | **156** | **0** | **162** | **2** | **60** | **873** |
+| **All** | **140 epics** | **513** | **157** | **0** | **180** | **1** | **60** | **911** |
