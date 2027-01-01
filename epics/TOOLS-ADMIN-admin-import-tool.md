@@ -218,12 +218,36 @@ The app's work queue keeps every item's state on disk, so quitting, a crash or a
 
 ### Pausing the queue (owner, 2026-12-17)
 
-The queue card offers two ways to stop work:
+The queue offers two ways to stop work. Since 2026-12-31 both are on the [Queue page](#the-queue-page-owner-2026-12-31) and act on what is chosen there:
 
 - **Pause new uploads** (the same as "stop after the current files"): files that have started keep going until they finish every step. Files that have not started stay in the queue as **Waiting: new uploads are paused**, counted as "waiting to start". They are not failed or removed. Files added while it is on wait too. The button then reads **Resume new uploads** and is outlined in the accent colour to show it is on, and the waiting files start in their queue order. The switch is saved with the queue, so quitting and starting again keeps it on and keeps every file. Held files do not count as active work when quitting.
 - **Pause all**: every unfinished file stops at once, including running steps. **Resume all** goes on from each file's step. It does not turn Pause new uploads off: after Resume all, files that had not started still wait for Resume new uploads.
 
 [Tools PR #178](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/178)
+
+### The Queue page (owner, 2026-12-31)
+
+Owner: "the queue should be separate from import, meaning when you import you send to queue"; "the import should also show the channel set for that video when it was meant to be uploaded"; "and you can control the queue by channel and source". [Tools PR #240](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/240), in review.
+
+**Import sends, Queue shows.** Import is for choosing a channel, a folder and its videos. The send button puts them in the queue and says how many went and to which channel, with a link to the queue. The channel and the other choices then stay; the folder is emptied. Queue has its own entry in the menu, with the number of videos that need somebody beside it. Every link to the queue (dashboard, Channel folders, Settings, the guide) opens this page.
+
+**Whose video it is.** Every row names the channel the video goes to, and whether it was added by hand or came from its channel folder. The channel is settled when the video is sent and never follows what is chosen on Import later. One channel has one name everywhere: the newest the app knows. For a file that an older version saved with the channel's id alone, the name is asked from the server; when it can't be had, the row says "Channel name not available".
+
+**By channel and by source.** Two choices at the top work together: a channel, and where the videos come from (everywhere, added by hand, or one channel folder). They show once there is more than one channel, a channel folder, or something paused. The list, every count and every button are then about those videos alone, and a line above the buttons says which and how many. A chosen channel whose last video leaves the queue stays chosen and shows none; the page never widens the choice by itself. Removing asks first, with each channel and its number.
+
+**Pausing one channel or source.**
+
+| Paused | Waits | Kept |
+|---|---|---|
+| The whole queue | Everything that has not started uploading | With the queue |
+| A channel, what was added by hand, or what was added by hand for one channel | Only those videos, also ones added later | With the queue, also while it has none of them |
+| A channel folder | The whole folder, its checks too: the same pause as on the Channel folders page | With the folder |
+
+- A video waits while anything that covers it is paused, and its row says which. Ending one pause leaves the others.
+- Pausing one never stops, slows or reorders another's work. An upload that has begun finishes.
+- What is paused stands at the top of the page with the number of videos waiting and its own **Resume**, also when the queue is empty. Import says so before videos are sent to a channel that is paused.
+- A queue saved by an earlier version opens with every file, its order, its progress and its pauses as they were.
+- There is no order of its own for each channel: the queue stays in the order files were added.
 
 ## Social import: what we import, and how we stay within each platform's terms
 

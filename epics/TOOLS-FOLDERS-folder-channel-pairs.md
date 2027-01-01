@@ -104,7 +104,7 @@ A person ties a folder on their computer to a channel. The app checks everything
 | Add and edit | One dialog: channel, folder, subfolders, the import choices, what will happen, and one button at the end |
 | Folders watched before | Folders set up in the old page, each with **Set up**, which opens the add dialog with the folder filled in, and **Dismiss** |
 
-The import page gets a filter by pair next to its queue filters, and a link to Channel folders. The dashboard shows the pairs' figures instead of the old scanner's.
+The [Queue page](TOOLS-ADMIN-admin-import-tool.md#the-queue-page-owner-2026-12-31) can show, count and pause one pair's videos alone; a pair has one pause, there and here. The import page links to Channel folders. The dashboard shows the pairs' figures instead of the old scanner's.
 
 States drawn in English and Arabic, dark and light: empty, first check, normal, folder missing, failed files, recheck result, remove dialog, add dialog, many pairs, narrow window.
 
