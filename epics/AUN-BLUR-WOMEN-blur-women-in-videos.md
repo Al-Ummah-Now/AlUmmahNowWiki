@@ -255,7 +255,7 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 - While the whole picture is blurred there is no switch: nobody has checked the video yet. The player says "This video is being checked" / «يجري فحص هذا المرئي».
 - The cover is blurred in the same way until the check ends, also one the creator uploaded.
 - Long videos are checked in the same 5-minute windows as the encode, so several machines can share one video.
-- A replaced file or a new encode starts a new check. The version before it stays until the new one is ready: the new encode and its whole-picture blur are put on the record in **one write**. Without that the video stops playing, which the first code would do (found in review; running the rule showed it). A failed encode changes nothing.
+- A replaced file or a new encode starts a new check. The version before it stays until the new one is ready: the new encode and its whole-picture blur are put on the record in **one write**. A failed encode changes nothing. This is a condition, not something the rule can repair: a video with women goes on with the blurred version before it, but one **without women** has no blurred version, and without a new whole-picture blur it stops playing.
 
 ### 6.4a Videos that exist today
 
@@ -310,6 +310,8 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 | About an earlier encode | That encode's blurred version goes on playing; an answer "no woman" about it does not count | As before |
 | Nothing, or damaged | Nothing plays | No |
 
+**When a video's visibility changes**, its files move between the public and the private folder. What moves `r2` also moves `veil` and `blurred`, in the same write on the record. Without that, a public video made private stops playing for its owner (a private video never plays a public blurred version), and its public blurred files stay reachable at their old address.
+
 **Jobs and corrections** (D1): `video_blur` (`video_id`, `of`, `state`, `model_version`, `reason`, `attempts`, `updated_at`) and `video_blur_fixes` (`video_id`, `from_ms`, `to_ms`, `area`, `action`, `by`, `reason`, `at`).
 
 **`blur.json`** (private bucket): for each stretch, times and rectangles. No pictures, no face measurements, no description or age of the person, no identity, no link between two videos.
@@ -327,7 +329,7 @@ A deleted video that can still be restored keeps all of it until the restore tim
 **The clear version's address**
 
 - `GET /api/videos/:id` and every other answer give the **blurred** version in `playUrl` and `sources`, and `blur.state`: `women` (show the switch) or `all` (no switch).
-- Only `POST /api/videos/:id/clear-playback` gives the clear version, when the viewer uses the switch. The draft put a `clear` field in the normal answer; that gave the address away before the switch. An app must not call it ahead of time or keep the answer.
+- **Three answers may name the clear version**, each after its own check: `POST /api/videos/:id/clear-playback`, when the viewer uses the switch; `GET /api/videos/:id?for=edit`; and the source of Studio's timeline. The last two are only for those who may edit the video. A viewer gets it only from the first. The draft put a `clear` field in the normal answer; that gave the address away before the switch. An app must not call it ahead of time or keep the answer.
 - **The clear files move to the private folder**, also for public videos. Today a public video's files have a fixed address (`pub/<id>/<rev>/`) that its cover picture already shows, and the stream can be worked out from it. In the private folder every address is signed for one folder and ends after 6 to 7 hours.
 - After the move the old addresses are removed from the network's cache. Bunny's copy is not named either; its covers and streams are used only for videos without women.
 - A viewer who used the switch can pass the clear address on until it ends. That can't be prevented.
@@ -418,8 +420,8 @@ Small pull requests, in this order. Everything stays behind `blurWomen`, off, un
 | 3 | AlUmmahNow | Whole-picture blur: one extra small version made in the encode, its cover, and a job that makes it for existing videos | 1 |
 | 4 | AlUmmahNow | Tables for check jobs and corrections; the queue, retries, dead letters, hourly sweep, Errors page item with Retry. The check itself is a stand-in | 1 |
 | 5 | AlUmmahNow | The check in a container of its own image: models packed with their licences, `blur.json`, and the fixed test clips run in CI | 4, the pass mark in §4 |
-| 6 | AlUmmahNow | The blurred version: copy the pieces without women, encode the others; MP4, sound tracks, cover, preview and thumbnail choices cut from it | 3, 5 |
-| 7 | AlUmmahNow | The clear files of public videos move to the private folder; the network's cache is emptied. Answers already name only blurred files (2b) | 2b, 6 |
+| 6 | AlUmmahNow | The blurred version: copy the pieces without women, encode the others; MP4, sound tracks, cover, preview and thumbnail choices cut from it. The move between the public and the private folder (`moveMedia`) also moves `veil` and `blurred`, and their old public files are deleted (§7) | 3, 5 |
+| 7 | AlUmmahNow | The clear files of public videos move to the private folder; the network's cache is emptied. Before this, 2b must be in: its guard keeps clear addresses out of every answer | 2b, 6 |
 | 8 | AlUmmahNow | Uploaded pictures: covers, banners, post pictures, profile and channel pictures get a blurred copy | 5 |
 | 9 | AlUmmahNow | Admin: the state per video, corrections, appeals and the audit log. New screens go to Lawh first | 6 |
 | 10 | AlUmmahNow | Web: the switch on the watch page, Shorts and the embed; "being checked" message; Studio's notice and reports | 2, 6 |
@@ -430,7 +432,7 @@ Small pull requests, in this order. Everything stays behind `blurWomen`, off, un
 | 15 | AlUmmahNowUI | The home page's hover preview and player follow the blurred stream | 7 |
 | 16 | AlUmmahNow | The admin's run over the existing library: an estimate first, then start, pause and a spending limit | 6, 7, the owner's budget |
 | 17 | AlUmmahNow, AlUmmahNowWiki | Privacy notice and Help pages in both languages, after legal review | none |
-| 18 | AlUmmahNow | Live, fully blurred: a live video and its cover have the whole picture blurred, or don't play, while the feature is on. Today live would play clear | 3 |
+| 18 | AlUmmahNow | Live, fully blurred: a live video and its cover have the whole picture blurred, or don't play, while the feature is on. That covers both ways a live video goes out: our own live edge, which would play clear today, and Bunny, whose address the guard (2b) only leaves out | 3 |
 | 19 | AlUmmahNow | End-to-end test that no answer names a clear file; the lock on the switch becomes a real check of the conditions below | 7 to 18 |
 | 20 | none | The owner turns it on | 19 |
 | 21 | AlUmmahNow | Live: a test on our own streams first (speed, delay, cost), then the live checker | 6, the owner's budget |
@@ -441,12 +443,13 @@ Until 21 is done, a live video has the whole picture blurred (step 18); its reco
 
 1. Every public video has its answer or its whole-picture blur (steps 3 and 16).
 2. No answer names a clear file, and the clear files are private (step 7).
-3. Live is fully blurred (step 18).
-4. When the switch can't be read, a server that has just started blurs, once the feature has been turned on for the first time. Today it would show the clear version.
-5. A new encode never stops a video from playing (§6.4).
+3. Live is fully blurred, through our own live edge and through Bunny (step 18).
+4. When the switch can't be read, a server that has just started goes by the last answer kept outside the database; if that can't be read either, it blurs. While the switch is locked that last doubt means off, so that an outage can't stop videos for a feature nobody can turn on: the pull request that removes the lock changes both (`BLUR_WOMEN_LOCKED`).
+5. A new encode never stops a video from playing: it is put on the record together with its own whole-picture blur (§6.4).
 6. Studio's editor gets the creator's own clear picture (§6.5). With the first code it would get the blurred one.
 7. Deleting a video or an account removes everything in §7.
 8. The check passes the mark in §4, and the legal review of §10 is done.
+9. A change of a video's visibility moves its blurred versions with the clear one (§7, step 6).
 
 ## 13. Decisions
 
