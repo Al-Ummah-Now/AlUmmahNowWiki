@@ -6,13 +6,13 @@
 |---|---|
 | **ID** | `AUN-ADS` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) first (admin-web, admin-api, api-videos, web, shared-types); then AlUmmahNowAndroid, AlUmmahNowApple, AlUmmahNowDesktop |
-| **Status** | **planned**. Spec and designs only, no product code. Waits for the owner's answers in [§16](#16-questions-for-the-owner) |
+| **Status** | **planned**. The owner answered every question on 2027-01-01 ([§16](#16-what-the-owner-decided)). Building |
 | **Last updated** | 2027-01-01 |
 | **Origin** | Owner request 2027-01-01: "we will work on ads, ads from admin, mainly sponsorships, not Google ads nor other services, direct managed ads by us"; "We don't need advertising sdks" |
 | **Review page** | Lawh page `direct-ads` (private), with the pictures in English and Arabic |
 | **Replaces** | Story 24.3 "Ethical sponsorship slots" of [Epic 24](E24-creator-support-premium.md); for this feature, the "none at launch" of [D4](decisions.md#d4-monetisation) |
 
-Code facts were read from AlUmmahNow `main` at `2a5c2bf818` (2027-01-01). The source wins when this page and the source disagree. Everything under "Recommended" is a proposal until the owner answers.
+Code facts were read from AlUmmahNow `main` at `2a5c2bf818` (2027-01-01). The source wins when this page and the source disagree.
 
 ## 1. What we build
 
@@ -33,7 +33,7 @@ Two limits follow. "Totals only" means we can't say how many different people sa
 
 ### Why quiet cards
 
-Recommended: cards only, never an ad that interrupts a video.
+Cards only, never an ad that interrupts a video.
 
 - A video may hold Quran or a reminder. An interruption there is wrong in itself.
 - Apple asks for a clear close button on ads that interrupt, and Google restricts them further. A card in the page avoids both.
@@ -43,7 +43,7 @@ The cost is fewer views per sponsor than an ad before a video would get.
 
 ## 2. Where ads appear
 
-### First version
+### First version: website, Android, iPhone, iPad and Mac together
 
 | Place | Website | Position |
 |---|---|---|
@@ -51,14 +51,12 @@ The cost is fewer views per sponsor than an ad before a video would get.
 | Video page, phone | Yes | One card below the video's details, above the comments |
 | Video page, desktop | Yes | One card at the top of the side column, above Related videos |
 
-At most **one ad per page**. It never sits inside a row of videos, so it can't be mistaken for one. It keeps its place in the layout whether the picture has loaded or not. With no ad to show, the row does not exist: no empty box, no "advertise here".
+The apps have the same two places, one below the other as on a phone. At most **one ad per page**. It never sits inside a row of videos, so it can't be mistaken for one. It keeps its place in the layout whether the picture has loaded or not. With no ad to show, the row does not exist: no empty box, no "advertise here".
 
 ### Later, in this order
 
 | Surface | Places | Waits for |
 |---|---|---|
-| Android phone and tablet | Home, video page | Store answers in the same release ([§12](#12-store-and-law)) |
-| iPhone, iPad, Mac | Home, video page | Same |
 | Windows, Linux | Home, video page | Microsoft Store answer check |
 | Apple TV | Home, one focusable row | Phones first; a code to scan, no link |
 | Android TV, Fire TV | Home | The TV app itself (today a placeholder), and Amazon's rule in [§15](#15-open-risks) |
@@ -66,7 +64,7 @@ At most **one ad per page**. It never sits inside a row of videos, so it can't b
 
 ### Where ads never appear
 
-Recommended list. The server decides, and the answer when a fact is missing is **no ad**.
+The owner approved the whole list. The server decides, and the answer when a fact is missing is **no ad**.
 
 | Never on | How the code knows |
 |---|---|
@@ -82,7 +80,7 @@ Recommended list. The server decides, and the answer when a fact is missing is *
 | Studio, admin, embeds, scholar sites | No placement |
 | Notifications, emails, widgets, extensions | Never, in any version |
 
-One `adsAllowed` value per video is computed on the server from these facts. The page asks for an ad only when it is true. An admin can also turn ads off for a single video or channel, for example when a scholar asks.
+One `adsAllowed` value per video is computed on the server from these facts. The page asks for an ad only when it is true. An admin can also turn ads off for a single video or channel. A creator can ask to have none on their channel.
 
 ## 3. The card
 
@@ -139,7 +137,7 @@ The page or app picks one at random by weight, skipping any hidden on that devic
 
 **Country** is left out of the first version. Cloudflare already gives a request's country, so no new data is needed. It would need one copy of the document per country in the cache, a line in the privacy policy, and "your country" added to About this ad. Add it only when a sponsor can serve one country alone.
 
-**Paying members.** Recommended: they see no ads. The app already knows its own plan, so it simply does not ask. The plan is never sent with an ad request or count.
+**Paying members** see no ads (owner). The app already knows its own plan, so it simply does not ask. The plan is never sent with an ad request or count.
 
 ## 6. Approval, off switch and history
 
@@ -210,7 +208,7 @@ At high volume Analytics Engine samples and scales the numbers back up. A day wh
 
 ## 10. What we refuse
 
-Recommended policy, shown in the admin as "What we refuse" and checked at every approval.
+The owner approved this list. It is shown in the admin as "What we refuse" and checked at every approval.
 
 **Refused:** interest-based loans, cards, banking or insurance; gambling, betting, lotteries; alcohol, tobacco, vapes, drugs; pork and food that is not halal; music, concerts, films and series; immodest images or clothing; dating; fortune-telling, magic, amulets; weapons; trading, crypto and get-rich offers; medical claims and weight loss; politics, parties, elections; content that attacks Muslims, a scholar, a people or another group; anything aimed at children under 13; anything misleading.
 
@@ -298,7 +296,7 @@ Small PRs, in order. Everything stays behind the `ads` switch, off, until the la
 
 A7 comes before any ad is shown to the public: an ad that can't be reported breaks promise 6.
 
-**Stage B: phones, tablets, Mac** — B1 AlUmmahNowAndroid: card, sheets, counts on Home and the video page. B2 AlUmmahNowApple: the same. B3: store answers, in the same release as B1 and B2. Order of apps follows the owner's answer.
+**Stage B: phones, tablets, Mac** — B1 AlUmmahNowAndroid: card, sheets, counts on Home and the video page. B2 AlUmmahNowApple: the same. B3: store answers, in the same release as B1 and B2. The owner wants the website and the phone apps to start together: stage A goes to production switched off, and the switch is turned on for the public only when the apps with the card and the new store answers are out.
 
 **Stage C: Windows and Linux** — C1 AlUmmahNowDesktop.
 
@@ -319,14 +317,15 @@ A7 comes before any ad is shown to the public: an ad that can't be reported brea
 | **Only one admin available** means nothing can be approved | Name at least two people before A4 |
 | **Trust.** Some people will dislike any ad | One per page, never in worship, easy to hide; compare complaints after the first month |
 
-## 16. Questions for the owner
+## 16. What the owner decided
 
-On the Lawh page `direct-ads`. Recommendations:
+Answered on the Lawh page `direct-ads`, 2027-01-01.
 
-| Question | Recommended |
+| Question | Answer |
 |---|---|
-| Where may ads appear? | Home and video pages, never on the list in [§2](#where-ads-never-appear) |
+| Where may ads appear? | Home and video pages. A creator can ask to have none on their channel |
+| Where do ads never appear? | The whole list in [§2](#where-ads-never-appear) |
 | How many per page? | One |
-| What do we refuse? | The list in [§10](#10-what-we-refuse), a second admin approves, the owner decides what is unclear |
-| Apps at the same time as the website? | Website first. The apps follow in a release that also shows "Contains ads" |
+| What do we refuse, and who approves? | The list in [§10](#10-what-we-refuse). A second admin approves each ad; the owner decides only what is unclear |
+| Apps at the same time as the website? | **Yes, together.** The start is later, and Google Play shows "Contains ads" from that release |
 | Do paying members see ads? | No |
