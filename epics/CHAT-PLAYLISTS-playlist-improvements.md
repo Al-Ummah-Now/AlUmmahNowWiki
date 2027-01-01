@@ -60,6 +60,16 @@ Platform-wide constraints that apply to every epic:
 - If D1 fails, these answer 503 and never scan. With no `SEARCH_DB` bound (a local run), they fall back to the bounded scan the other playlist lists use.
 - **Older rows.** Playlists indexed before this change have `search_text` NULL. They stay candidates and are checked on load, so a match is never missed, but a search can return empty pages with a cursor (Studio's "Add to playlist" follows up to 5 pages). The **playlist ownership rebuild** (`search.rebuild-ownership`, kind `playlist`) rewrites every row with its `search_text`. Run it once after the deploy from Errors › Needs action › **Index rebuilds** › **Playlists** › **Rebuild** (super admins). The button is there whether or not playlists are flagged, and the row shows the run's live progress, then its result ([AlUmmahNow#2458](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2458)). When playlists are flagged, **Index out of sync** › **Rebuild** queues the same job. The weekly index maintenance (Sundays, UTC) also runs it. See [CHAT-ERRORS](CHAT-ERRORS-error-reporting.md#index-rebuilds-from-the-errors-page-2026-12-09). QA ran it on 2026-12-09.
 
+## The video picker's search (2026-12-31)
+
+[AlUmmahNow#3074](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3074), in review. Owner report: the search box said nothing matched while the list under it showed videos, and nothing showed that a search was running.
+
+- **Channel video title search** (`GET /api/videos?channelId=…&q=…`) reads `content_ownership.search_text`, which now holds every title of a video (title and translations) in the search's normal form: Arabic marks, hamzas and case folded, signs as spaces. Any part of a title matches. Each result is still checked on load, and private, draft and processing videos are found by the same people as before. It used to load up to 120 videos per request and compare afterwards.
+- **One search.** The box and the list wait for the same request. A new search ends the one before it.
+- **What both say:** searching (from the first letter), no matches (only after the whole search), failed with Try again, or "Nothing found so far, but there may be more" when it stops after 8 requests. Next page then goes on.
+- **Older rows.** Videos indexed before this change have `search_text` NULL. They stay candidates, so nothing is missed, but a search reads page after page until they are filled: by the weekly ownership pass, or at once with Errors › Needs action › **Index rebuilds** › **Videos** › **Rebuild**.
+- The shared `Autocomplete` shows a running lookup with `showLoading` (opt-in). The premiere video picker uses it too, and no longer stops at a page with nothing to premiere.
+
 ## Status evidence
 
 - 2026-12-09: [AlUmmahNow#2431](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2431), [AlUmmahNow#2458](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2458) (Rebuild for the playlist index from Errors › Index rebuilds, in review)
