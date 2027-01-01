@@ -612,7 +612,7 @@ The Android viewer has been on [Google Play](https://play.google.com/store/apps/
 
 ### 14.2 Open in app (Android phones, videos site)
 
-**Status: draft, waiting for the owner's answer on placement. Nothing is built.** Design with pictures: Lawh page `al-ummah-now/open-in-app`.
+**Status: built, open for review ([AlUmmahNow#3076](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3076)).** The bar goes under the video, in the page ([APPUPD-D18](decisions.md#appupd-d18-open-in-app-goes-under-the-video)). Design with pictures: Lawh page `al-ummah-now/open-in-app`.
 
 A visitor on an Android phone gets one small bar on the videos site: the app's icon and name, **Open in app** («افتح في التطبيق») and a close button. The button opens the same page in the Viewer app, or its Google Play page when the app isn't installed. The site can't tell which it will be, so the bar never says the app is or isn't installed.
 
@@ -637,14 +637,17 @@ Never shown: in embeds (`EmbedDocument` does not render the bar), in the install
 
 #### Placement
 
-Recommended: **in the page, not floating.**
+Decided: **in the page, not floating.**
 
-- Video, Shorts, live: directly under the player, above the title.
-- Channel: last in the channel header, above the tabs. Playlist: under the playlist's header. Post: under the post.
+- Video, live: directly under the player, above the title.
+- Short: a row of its own between the player and the tab bar.
+- Channel: last in the channel header, above the tabs. Playlist: under the playlist's header. Post: under the post, above its comments.
 
-It cannot cover the player, its controls, the consent banner (fixed, `z-60`) or the tab bar, and it scrolls away with the page. In full screen only the player shows. On Shorts the player fills the first screen on most phones, so the bar is seen after a small scroll. The Next and Previous buttons sit inside the player and swipes are read on the window; neither changes. The bar stays mounted from one Short to the next and its address follows the page.
+It cannot cover the player, its controls, the consent banner (fixed, `z-60`) or the tab bar, and it scrolls away with the page. In full screen only the player shows.
 
-Alternative on the Lawh page: docked above the tab bar. At 412 × 785 it covers the last 37 px of a Short, where the player's controls are, so there it would need to hide or shrink the player. It would also have to wait for the consent banner and hide in landscape.
+**Shorts.** The design had the bar after a small scroll. Since [AlUmmahNow#3069](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3069) a Short fills the phone and its page does not scroll, so the bar is a row under the player and covers nothing: the player is shorter by that row until the bar is closed. It is left out with the phone on its side, where there is no height to give away, and while the privacy message is open, which stands in the same place. The bar stays mounted from one Short to the next and its address follows the page.
+
+Not chosen: docked above the tab bar, where it would cover the end of the page and have to wait for the consent banner.
 
 **No shift.** The server decides, from the request's user agent and cookies, and puts the bar in the first HTML with its final height (at least 56 px, more with larger text). It is never added after load. Pressing Close removes it and the page moves up, as the visitor asked.
 
@@ -681,7 +684,7 @@ intent://{web host}/{lang}/video/{id}?t=83#Intent;scheme=https;package={Viewer p
 #### Look and accessibility
 
 - The site's own tokens and `b b-primary` button, so it follows every theme and light or dark. Icon and name from the brand.
-- A `<section>` with a label ("Al Ummah Now Android app"). It takes no focus and announces nothing on load. Reading order: name, Open in app, Close. Close is labelled "Hide this" («إخفاء»).
+- A `<section>` with a label ("Al Ummah Now: Android app"). It takes no focus and announces nothing on load. Reading order: name, Open in app, Close. Close is labelled "Hide this" («إخفاء»).
 - Both targets are at least 44 × 44 px. Mirrored in Arabic. Below 360 px wide the name is hidden visually and stays for screen readers. With larger text the button wraps under the name; nothing is cut.
 - No animation, so reduced motion needs nothing special.
 
@@ -693,12 +696,12 @@ The same component with the App Store listing from `storeListings`, once `brand.
 
 - **Unit:** the condition table (brand without a listing, QA and stage, tablet, TV, desktop, crawler, closed cookie, each page type); the address builder (Arabic handle, `t`, encoding, hostile ids).
 - **Component:** en and ar, press sets `t` and pauses, close writes the cookie, the "Didn't open?" line appears only while the page stays visible.
-- **Browser tests** (Android phone profile, local stack with a test brand that has a listing): in the server HTML; layout shift 0; player and bar never overlap at 320, 360 and 412 px, portrait and landscape, with the consent banner; closed stays closed after reload; absent in embeds, the installed web app, tablet and desktop; axe in both languages and modes; 200% text.
-- **Real phones, before release:** Chrome, Samsung Internet, Firefox, and the browsers inside WhatsApp, Telegram, Facebook and Instagram, each with and without the app, in both languages. This fills the "not confirmed" rows. QA has no store listing, so use the test brand's build or a local page with the same address form.
+- **Browser tests** (`apps/web/e2e/themes/open-in-app.spec.ts`: Android phone profile, the build served as production against a mock API): in the server HTML; layout shift 0; player and bar never overlap at 320, 360 and 412 px, portrait and landscape, with the consent banner; closed stays closed after reload; absent in embeds, the installed web app, tablet and desktop; axe in both languages and modes; 200% text.
+- **Real phones, before release (not done yet):** Chrome, Samsung Internet, Firefox, and the browsers inside WhatsApp, Telegram, Facebook and Instagram, each with and without the app, in both languages. This fills the "not confirmed" rows. QA has no store listing, so use the test brand's build or a local page with the same address form.
 
 #### Release check
 
-Protection against a later regression; the production files are correct today. In `scripts/release/smoke.ts`, for production only, one new check on `web`: for each app `storeListings` puts on Google Play, `GET {web}/.well-known/assetlinks.json` must answer 200 without a redirect, as `application/json`, with a statement for that app's package that has `delegate_permission/common.handle_all_urls` and the Play signing certificate's SHA-256. That fingerprint is public and is kept beside the app's ID in the registry, so losing just that one is caught too. The existing `check` wrapper already proves which version answered (`withReleaseCheck` wraps this path in `worker.ts`).
+**Not built.** Protection against a later regression; the production files are correct today. In `scripts/release/smoke.ts`, for production only, one new check on `web`: for each app `storeListings` puts on Google Play, `GET {web}/.well-known/assetlinks.json` must answer 200 without a redirect, as `application/json`, with a statement for that app's package that has `delegate_permission/common.handle_all_urls` and the Play signing certificate's SHA-256. That fingerprint is public and is kept beside the app's ID in the registry, so losing just that one is caught too. The existing `check` wrapper already proves which version answered (`withReleaseCheck` wraps this path in `worker.ts`).
 
 The file's content is an admin setting, not part of the release, so the failure text names videos admin → Mobile apps. `short-links-smoke.ts` reads the short link host's file the same way but only warns: its failures roll the Worker back, which would not repair a setting.
 
@@ -707,6 +710,10 @@ The file's content is an admin setting, not part of the release, so the failure 
 Owner items (not decisions):
 
 - **APPUPD-D11: K5–K8 and K10.** Provide the certificates and store items in [§9](#9-owner-items-keys-and-certificates) when ready; none blocks self-update. K1–K4 and K-R are done (2026-11-24).
+
+Decided 2026-12-31:
+
+- **APPUPD-D18: "Open in app" goes under the video.** **Decided by the owner (2026-12-31):** the bar for Android phones stands in the page under the video, not fixed at the bottom of the screen ([§14.2](#142-open-in-app-android-phones-videos-site)).
 
 Decided 2026-12-23:
 
@@ -755,6 +762,7 @@ Decided (all settled 2026-11-24):
 | APPUPD-11 per-app docs | — | planned |
 | APPUPD-14 Public app download pages, `GET /api/v1/app-config/downloads`, `appDownloads` switch, per-platform Releases visibility, and `osSigned` manifest producer | [AlUmmahNow#2247](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2247), [AlUmmahNowUI#169](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/169), [AlUmmahNowTools#141](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/141) | open for review |
 | APPUPD-14 Google Play link of the Android viewer ([§14.1](#141-apps-in-public-stores)) | [AlUmmahNow#3052](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3052), [AlUmmahNowUI#208](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/208) | open for review |
+| APPUPD-14 Open in app on Android phones ([§14.2](#142-open-in-app-android-phones-videos-site)) | [AlUmmahNow#3076](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3076) | open for review; real-phone checks and the release check are still to do |
 
 **Order before the switch goes on**: APPUPD-12 → the key lists published → APPUPD-13 → APPUPD-6 (super-admin gate) → the first signed release of an app with the check → `appUpdates` on in QA, then production.
 

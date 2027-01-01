@@ -106,6 +106,7 @@ IDs come from the source documents. Where two documents reuse an ID, the second 
 | [APPUPD-D15](decisions.md#appupd-d15-public-app-download-pages-on-www-videos-and-studio-default-off-per-platform-toggles) | App downloads pages live on www and videos behind the `appDownloads` admin switch (default off) plus per-app, per-platform visibility toggles; Studio mentions Studio; phones mention mobile apps and computers mention desktop apps | **decided** | 2026-12-02 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md), www, videos, admin |
 | [APPUPD-D17](decisions.md#appupd-d17-studio-for-mac-ships-through-the-mac-app-store) | Studio for Mac ships through the Mac App Store and TestFlight, not as a direct download; the Sparkle self-update plan is dropped | **decided** | 2026-12-23 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md), [E19](E19-studio-desktop.md) |
 | [APPUPD-D16](decisions.md#appupd-d16-not-signed-does-not-mean-preview) | Release channel (stable, beta, preview) is derived only from pre-release flags/version tags, never from code-signing status; unsigned installers show plain unknown-publisher help text only where `!osSigned` | **decided** | 2026-12-02 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md), www, videos |
+| [APPUPD-D18](decisions.md#appupd-d18-open-in-app-goes-under-the-video) | The "Open in app" bar for Android phones stands in the page under the video, not fixed at the bottom of the screen | **decided** | 2026-12-31 | [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md), videos |
 | [RPT-1](decisions.md#rpt-1-a-ban-over-an-item-that-is-gone) | A ban over an item that is gone: a report with no recorded owner says nothing about who made it | **decided** (by the orchestrator) | 2026-11-25 | Content reports (Epic 6) |
 | [RPT-2](decisions.md#rpt-2-the-data-export-has-the-outcome-of-ones-own-reports) | The data export has the outcome of one's own reports and its date | **decided** (by the orchestrator) | 2026-11-25 | Content reports (Epic 6), data export |
 | [TIER-O34](decisions.md#tier-o34-admins-pick-the-default-tier) | Stored tier for every account; Free is the one minimum tier and the default | **decided** | 2026-11-15 | Creator tiers, AUN-TIER-REQUESTS |
@@ -1161,6 +1162,18 @@ This drops the plan to sign it with a Developer ID, notarize a `.dmg` and update
 **Blocks / affects:** [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md#7-apple), [E19](E19-studio-desktop.md), [AUN-AGENTS-LOCAL](AUN-AGENTS-LOCAL-desktop-studio-control.md)
 
 **Sources:** owner message relayed by the orchestrator thread, 2026-12-23; [AlUmmahNowApple#244](https://github.com/Al-Ummah-Now/AlUmmahNowApple/pull/244)
+
+### APPUPD-D18: Open in app goes under the video
+
+**Status:** decided · **Date:** 2026-12-31
+
+On Android phones the videos site offers the page in the Viewer app with one small bar. It stands in the page under the video, not fixed at the bottom of the screen, so it covers nothing.
+
+A Short fills the phone and its page does not scroll, so there the bar is a row between the player and the tab bar.
+
+**Blocks / affects:** [AUN-APP-UPDATES](AUN-APP-UPDATES-app-updates.md#142-open-in-app-android-phones-videos-site), videos
+
+**Sources:** owner message relayed by the orchestrator thread, 2026-12-31; [AlUmmahNow#3076](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3076)
 
 ### RPT-1: A ban over an item that is gone
 
