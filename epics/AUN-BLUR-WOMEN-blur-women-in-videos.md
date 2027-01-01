@@ -154,7 +154,43 @@ Run on 1 January 2027 on **19 new clips, 37 minutes**, used neither for tuning n
 - **Why 11 women were still missed:** 7 were not found at all (students standing close together far away, and a dense crowd), 3 times an older woman with short hair was taken for a man, and 1 was a student in the same row.
 - **How far to trust it:** 24 of the 25 men in a ghutra are from one black-and-white film of 1968. There were almost no children: no girls and 3 boys. The 80% and the last column were counted by a second program, which gives 46 instead of 44 other men at 80%.
 
-**Against the pass mark:** 14 in 100 women missed (mark: 2), 20 in 100 men in a ghutra and 12 in 100 other men blurred by mistake (mark: 5). **Still not good enough.** The next things to try are finding small people in crowds (a larger picture, or the picture in parts, which costs more time), and more examples of older women and of boys for the learned step.
+**Against the pass mark:** 14 in 100 women missed (mark: 2), 20 in 100 men in a ghutra and 12 in 100 other men blurred by mistake (mark: 5). **Still not good enough.** Finding small people in crowds was tried next, see below. More examples of older women and of boys for the learned step are still to do.
+
+### Small people in crowds
+
+Run on 1 January 2027. Four ways were compared on 11 of the earlier crowd clips, and one was chosen there: **start following a person when the finder is 30% sure, not 45%**. On those clips it blurred 117 of 118 women instead of 105. Looking at the picture in four parts as well gave the same number of women for much more work, and larger pictures found fewer people.
+
+The choice was written down first. Then the four ways were counted on **14 fresh clips from 14 other videos** (32 minutes; people were counted at chosen moments, each checked with 3 seconds on both sides). People were labelled by eye before any result was read.
+
+| Kind | Now (45%) | **Chosen (30%)** | 30%, and in parts |
+|---|---|---|---|
+| Women blurred, of those that at least one way found | 119 of 180 | **167 of 180** | 177 of 180 |
+| **Women blurred, of all we could see** | 119 of 214 | **167 of 214** | 177 of 214 |
+| Men in a ghutra, by mistake | 18 of 101 | **27 of 101** | 32 of 101 |
+| Other men, by mistake | 39 of 240 | **65 of 240** | 75 of 240 |
+
+- **It helps, but it is far from enough.** 48 more women are blurred, and 35 more men by mistake. Still **22 in 100 women are missed** (mark: 2), and 27 in 100 men are blurred by mistake, in a ghutra or not (mark: 5).
+- **Almost every missed woman was never found.** Of the 168 women the chosen way found, 167 were blurred. Of the 47 missed, 46 were not found, and 34 of those were found by no way at all. 32 of the 34 stand in one school choir filmed from far away.
+- **The parts are worth a second look.** On the fresh clips they blurred 10 more women than the chosen way. They were not chosen on the earlier clips, so this is a lead to confirm on other clips, not a reason to switch now.
+- **Small people:** of the women between 10% and 20% of the picture's height, 8 of 10 are now blurred instead of 1 of 10. The choir's 32 are not in this line.
+- **Children:** only 2 young girls (both blurred) and 3 boys (none blurred). This says nothing about girls.
+
+**Men in a ghutra, by source.** This time they come from six videos, but two of these are from one trip in 2025, and the same men return at several moments.
+
+| Source | Blurred by mistake, chosen way |
+|---|---|
+| State visit to Saudi Arabia, 2025 | 19 of 53 |
+| Arrival in Doha, 2025 | 1 of 26 |
+| Meeting with King Salman | 0 of 4 |
+| Damascus, 1974 | 1 of 5 |
+| Refugee camps, 1950, black and white | 4 of 7 |
+| Meeting on a ship, 1945, black and white | 2 of 6 (2 were not found) |
+
+So a clear picture is not always safe: one modern video has 19 of the 27 mistakes. Without it, 8 of 48 are blurred by mistake. Other men are mistaken most in the three old films (34 of 69) and less in the rest (31 of 171).
+
+**How far to trust it:** one person's labels, made by eye; anyone unclear was left out, so the real result may be worse. One moment of a graduation was too crowded to label. These clips were picked because they are hard (crowds and ghutras), so they do not show the rate for ordinary video, and the numbers cannot be compared directly with the 19 clips above. These 14 clips are now used and cannot be the final test. The first count was thrown away, because the label list had been copied wrongly; the numbers here come from the list as it was fixed before any result.
+
+**Next:** confirm the parts on other clips, only when a picture is crowded, and teach the learned step with more men in a ghutra and men from old films.
 
 **What was not tested:** modern **video** of women in a niqab. No freely licensed clip was found; the 2002 clip and 25 photos are the only material. Also missing: sport, vertical video and sign-language insets.
 
@@ -185,6 +221,8 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 | Typical, blurred version included | 2.6 to 5.2 hours | **$1.05 to $2.10** |
 | Crowd all the time (37 looks a second) | 5.3 to 10.5 hours | $2.10 to $4.20 |
 | Whole-picture blur only | 0.04 to 0.09 hours | about $0.02 to $0.04 |
+
+**The change for small people makes this dearer; the tables here do not include it.** On the fresh clips, all chosen for crowds or ghutras, the looks at people doubled (2.1 times). If they doubled everywhere, a typical hour would cost about $1.50 to $3.10 and a crowd all the time about $3.70 to $7.40. That is calculated, not measured; a video with one or two people should change little. Searching the picture in parts would add about 4.6 seconds of work for each second of video, so it only makes sense for crowded pictures.
 
 **Per month and once.** The hours are the planning numbers of `docs/plans/SUBSCRIPTIONS.md` §4, not a count of real videos. The cost is for a typical video.
 
@@ -525,6 +563,20 @@ The clips stay on the test machine; they are not published by us. Times are the 
 | `n_strike23` | new clips | [KINO-CHRONICLE #035 23/10/13 Strike and manifestations against austerity for wages and gender equality \[fr-paris\]](https://archive.org/details/kino-chronicle-035-23-10-13-strike-and-manifestations-against-austerity-for-wage) | CC BY-SA 4.0 | papierfilm | 60 to 180 s |
 | `n_wedding67` | new clips | [8mm Cine Rescue - "Wedding Reception"](https://archive.org/details/wedding-reception) | CC BY 4.0 | not named | 0 to 120 s |
 | `n_zanzibar` | new clips | [Zanizbar, Tanzania](https://archive.org/details/Flickr-5746301435) | CC BY-SA 2.0 | Michael Sean Gallagher | 0 to 28 s |
+| `f_bedclass19` | fresh clips | [No Budget for Bedouin Women's Education](https://archive.org/details/youtube-HSY8SGASNaA) | CC BY 3.0 | החברתית | 0 to 150 s |
+| `f_bidibom12` | fresh clips | [SPNN presents Humboldt High's 2012 Winter Concert - Bidi Bom](https://archive.org/details/SPNN_presents_Humboldt_High_s_2012_Winter_Concert_-_Bidi_Bom) | CC BY 3.0 | Saint Paul Neighborhood Network | 0 to 120 s |
+| `f_damascus74` | fresh clips | [President Richard Nixon in the Middle East](https://archive.org/details/gov.archives.arc.1560753) | CC0 | National Archives | 985 to 1110 s |
+| `f_doha25` | fresh clips | [President Trump arrives in Doha, Qatar, and is greeted by Emir of Qatar.webm](https://commons.wikimedia.org/wiki/File:President_Trump_arrives_in_Doha,_Qatar,_and_is_greeted_by_Emir_of_Qatar.webm) | Public domain | The White House | 0 to 7 s |
+| `f_fasayel11` | fresh clips | [Fasayel Demolition Victims Speak Out- June 18 2011.wmv](https://archive.org/details/youtube-kjlGYCfg00s) | CC BY 3.0 | Jerusalem is Palestine's capital | 0 to 180 s |
+| `f_fdr45` | fresh clips | [FDR confers with Middle East Chiefs, 1945/02/21](https://archive.org/details/1945-02-21_FDR_confers_with_Middle_East_Chiefs) | Public domain | not named | 0 to 200 s |
+| `f_foxchoir10` | fresh clips | [Foxborough Music: FHS Choir - Lilliburlero (Irish) 2010](https://archive.org/details/FCA-LilliburleroIrishFHSConcertChoir798) | CC BY 3.0 | Neil Kaiser | 0 to 95 s |
+| `f_grad18` | fresh clips | [Belmont High School Graduation 06/30/18](https://archive.org/details/snafuinfinitybhs-graduation_060318-CL19) | Public domain | Belmont Media Center | 300 to 420 s |
+| `f_huntchoir16` | fresh clips | [2016 Huntington Choral Society - Vivaldi Gloria - Domine Deus](https://archive.org/details/VivaldiGloriaDomineDeus) | Public domain | Huntington Choral Society | 20 to 140 s |
+| `f_refugees50` | fresh clips | [Sands of Sorrow](https://archive.org/details/sands_of_sorrow) | Public domain | Council for the Relief of Palestine Arab Refugees | 240 to 420 s |
+| `f_salman` | fresh clips | [Secretary of State Mike Pompeo Meets with Saudi King Salman bin Abdulaziz Al Saud.webm](https://commons.wikimedia.org/wiki/File:Secretary_of_State_Mike_Pompeo_Meets_with_Saudi_King_Salman_bin_Abdulaziz_Al_Saud.webm) | Public domain | U.S. Department of State | 0 to 23 s |
+| `f_sdmarch17` | fresh clips | [The Creative Good: Woman's March - It Happened In San Diego](https://archive.org/details/PA6818988) | Public domain | David Bruce | 120 to 270 s |
+| `f_visit25` | fresh clips | [President Trump Participates in a Saudi State Visit.webm](https://commons.wikimedia.org/wiki/File:President_Trump_Participates_in_a_Saudi_State_Visit.webm) | Public domain | The White House | 380 to 600 s |
+| `f_womarch17` | fresh clips | [The Moment the Women's March Took the Streets.webm](https://commons.wikimedia.org/wiki/File:The_Moment_the_Women%27s_March_Took_the_Streets.webm) | CC BY 3.0 | Northampton Community Television | 120 to 340 s |
 
 Photos of women with a covered face (counted apart from the video; 25 photos on Flickr): [1](https://www.flickr.com/photos/41071075@N06/4713766141) sittiealiah (CC BY 2.0), [2](https://www.flickr.com/photos/41071075@N06/4842074103) sittiealiah (CC BY 2.0), [3](https://www.flickr.com/photos/32239176@N00/2274867468) kamshots (CC BY 2.0), [4](https://www.flickr.com/photos/41000732@N04/8830744142) Adam Jones, Ph.D. - Global Photo Archive (CC BY 2.0), [5](https://www.flickr.com/photos/60256833@N00/6609508267) Screaming Chicken Studio (CC BY-SA 2.0), [6](https://www.flickr.com/photos/136477533@N06/28962885786) Thijs Paanakker (CC BY 2.0), [7](https://www.flickr.com/photos/24431421@N06/7924939380) 1000zen (CC BY 2.0), [8](https://www.flickr.com/photos/41071075@N06/4738972538) sittiealiah (CC BY 2.0), [9](https://www.flickr.com/photos/66761763@N00/47506810) elif ayse (CC BY 2.0), [10](https://www.flickr.com/photos/24431421@N06/7924944220) 1000zen (CC BY 2.0), [11](https://www.flickr.com/photos/15948105@N00/5265801400) ashi (CC BY 2.0), [12](https://www.flickr.com/photos/21074165@N02/6145614135) Haifeez (CC BY 2.0), [13](https://www.flickr.com/photos/38891071@N00/7988345539) FaceMePLS (CC BY 2.0), [14](https://www.flickr.com/photos/59952459@N08/22296022724) alisdare1 (CC BY-SA 2.0), [15](https://www.flickr.com/photos/38891071@N00/7995892142) FaceMePLS (CC BY 2.0), [16](https://www.flickr.com/photos/61873419@N00/2980939173) zskdan (CC BY 2.0), [17](https://www.flickr.com/photos/54829270@N00/4425207344) Dave_B_ (CC BY 2.0), [18](https://www.flickr.com/photos/32239176@N00/249877169) kamshots (CC BY 2.0), [19](https://www.flickr.com/photos/72356975@N00/405551742) dlisbona (CC BY 2.0), [20](https://www.flickr.com/photos/50979393@N00/8522492785) Christopher.Michel (CC BY 2.0), [21](https://www.flickr.com/photos/44398680@N08/4324680171) AfghanistanMatters (CC BY 2.0), [22](https://www.flickr.com/photos/22399204@N08/2151499127) Ivan Mlinaric (CC BY 2.0), [23](https://www.flickr.com/photos/44124425616@N01/2284052838) Hamed Saber (CC BY 2.0), [24](https://www.flickr.com/photos/91418149@N03/11293055985) M1key.me (CC BY 2.0), [25](https://www.flickr.com/photos/7315942@N07/2795308091) studiospecialplace (CC BY 2.0).
 
