@@ -994,7 +994,8 @@ spoken name. It is never cut in the middle of a word.
 [AlUmmahNow #3065](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3065), merged on 2026-12-31: the category and
 trending lists leave Shorts out also when the ranking cannot be read.
 
-[AlUmmahNow #3086](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3086), open since 2027-01-01, makes `GET /api/v1/shorts`
+[AlUmmahNow #3086](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3086), in production since 2027-01-01
+(`v2027.01.01`), makes `GET /api/v1/shorts`
 and `GET /api/videos` wait for storage less:
 
 - The Shorts list reads only the videos it shows, and a spare one only when a video drops out.
@@ -1006,6 +1007,14 @@ and `GET /api/videos` wait for storage less:
 - A new writer of video records must go through the same write path, or its change shows up to an hour late. This goes for
   blurring women ([#3078](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3078)) too.
 - Measurements and cost: `docs/operations/page-speed.md` in the videos repo.
+
+[AlUmmahNow #3087](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3087), open since 2027-01-01, keeps Home fast during an
+import and after a release:
+
+- Writing a video that was not public before no longer ends what is kept of public videos. The write goes through only over
+  the very record that was checked; otherwise, and for every delete, the visibility mark moves as before.
+- After a release, the first visit to Home reads its videos once and stores the new marks. Before, each location read them
+  again every minute, for up to 30 minutes. In the 2 to 3 minutes around a release every visit still reads them.
 
 ### 10.7 Plan for each app
 
