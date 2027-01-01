@@ -135,7 +135,26 @@ Run on 31 December 2026 and 1 January 2027, on the same Mac, one job at a time, 
 
 **Why women and girls were missed (17):** 14 were rightly seen as women or girls and then thrown away by the rule that drops "not a person"; 2 were taken for a man or boy; 1 was not found at all.
 
-**That rule is too strict.** Counted again on the same clips with the rule at 80% instead of 50% sure: 152 of 156 women, 17 of 19 older girls and 24 of 25 young girls are blurred, and 21 of 90 men in a ghutra, 37 of 221 other men and 12 of 29 objects by mistake. This second count was made after seeing the results, so it is a lead and **not** a test result. It needs clips that were never used.
+**That rule is too strict.** Counted again on the same clips with the rule at 80% instead of 50% sure: 152 of 156 women, 17 of 19 older girls and 24 of 25 young girls are blurred, and 21 of 90 men in a ghutra, 37 of 221 other men and 12 of 29 objects by mistake. This second count was made after seeing the results, so it is a lead and **not** a test result. The new clips below confirm it.
+
+### The check on new clips
+
+Run on 1 January 2027 on **19 new clips, 37 minutes**, used neither for tuning nor in the test above, and counted the same way. Five of them show nobody large enough to count. The comparison was fixed before the results were read.
+
+| Kind | "Not a person" at 50% sure (the test above) | At 80% sure | 80%, and the better man-or-woman decision |
+|---|---|---|---|
+| Women blurred | 58 of 79 | **68 of 79** | **68 of 79** |
+| Men in a ghutra, by mistake | 14 of 25 | 15 of 25 | **5 of 25** |
+| Other men, by mistake | 30 of 297 | 44 of 297 | **37 of 297** |
+| Not a person, by mistake | 4 of 6 | 4 of 6 | 4 of 6 |
+
+- **The looser rule is confirmed.** It blurs 10 more of the 79 women and, by mistake, 15 more of the 322 men. We take it.
+- **What brings the men down:** more descriptions of men (ghutra and agal, keffiyeh, uniform, cap, hood), and a small learned step on the same picture numbers, half and half with the present answer. It was chosen among six ideas on the earlier clips, each clip judged by a step trained without it. There, 77 men and boys were blurred by mistake instead of 95, with the same number of women and girls. It was then measured **once** on the new clips. It adds no model and almost no time.
+- **Women in a niqab stay blurred with it:** 29 of 29 in the photos. The lowest score is 65%, against 80% before, so a little of the margin is gone.
+- **Why 11 women were still missed:** 7 were not found at all (students standing close together far away, and a dense crowd), 3 times an older woman with short hair was taken for a man, and 1 was a student in the same row.
+- **How far to trust it:** 24 of the 25 men in a ghutra are from one black-and-white film of 1968. There were almost no children: no girls and 3 boys. The 80% and the last column were counted by a second program, which gives 46 instead of 44 other men at 80%.
+
+**Against the pass mark:** 14 in 100 women missed (mark: 2), 20 in 100 men in a ghutra and 12 in 100 other men blurred by mistake (mark: 5). **Still not good enough.** The next things to try are finding small people in crowds (a larger picture, or the picture in parts, which costs more time), and more examples of older women and of boys for the learned step.
 
 **What was not tested:** modern **video** of women in a niqab. No freely licensed clip was found; the 2002 clip and 25 photos are the only material. Also missing: sport, vertical video and sign-language insets.
 
@@ -394,11 +413,13 @@ Small pull requests, in this order. Everything stays behind `blurWomen`, off, un
 |---|---|---|---|
 | 1 | AlUmmahNow | The switch, off and locked; the record on the video; the rule for which version plays. [#3077](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3077) | none |
 | 2 | AlUmmahNow | The API gives the blurred version, and the clear one only after the switch on the video. [#3078](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3078) | 1 |
+| 2a | AlUmmahNow | Doubt blurs, a new encode never stops a video, Studio edits the clear picture (conditions 4 to 6 below). [#3083](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3083) | 2 |
+| 2b | AlUmmahNow | One guard over every answer: covers of the version that plays [#3084](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3084), then no address of a clear stream or file [#3085](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3085) | 2a |
 | 3 | AlUmmahNow | Whole-picture blur: one extra small version made in the encode, its cover, and a job that makes it for existing videos | 1 |
 | 4 | AlUmmahNow | Tables for check jobs and corrections; the queue, retries, dead letters, hourly sweep, Errors page item with Retry. The check itself is a stand-in | 1 |
 | 5 | AlUmmahNow | The check in a container of its own image: models packed with their licences, `blur.json`, and the fixed test clips run in CI | 4, the pass mark in §4 |
 | 6 | AlUmmahNow | The blurred version: copy the pieces without women, encode the others; MP4, sound tracks, cover, preview and thumbnail choices cut from it | 3, 5 |
-| 7 | AlUmmahNow | The clear files of public videos move to the private folder; the network's cache is emptied; lists, search, sitemap, upload status, `contentUrl` and covers name only blurred files | 2, 6 |
+| 7 | AlUmmahNow | The clear files of public videos move to the private folder; the network's cache is emptied. Answers already name only blurred files (2b) | 2b, 6 |
 | 8 | AlUmmahNow | Uploaded pictures: covers, banners, post pictures, profile and channel pictures get a blurred copy | 5 |
 | 9 | AlUmmahNow | Admin: the state per video, corrections, appeals and the audit log. New screens go to Lawh first | 6 |
 | 10 | AlUmmahNow | Web: the switch on the watch page, Shorts and the embed; "being checked" message; Studio's notice and reports | 2, 6 |
@@ -443,7 +464,7 @@ Asked on the [approval page](https://lawh.hamzalabs.dev/p/al-ummah-now/blur-wome
 
 | Question | Recommendation |
 |---|---|
-| Is the check good enough to turn on? | Not yet. Fix the rule in §4, test on new clips, and turn on only at the pass mark |
+| Is the check good enough to turn on? | Not yet. The fixed rule was confirmed on new clips and is still short of the pass mark (§4). Turn on only when it gets there |
 | Blur every girl at first, since age can't be told? | Yes. It follows "when unsure, blur"; an admin can show a young girl |
 | Checking new video: $105 to $840 a month by size, above the $500 platform budget in the larger cases | Decide after one measured hour on our own container |
 | The existing library: containers ($520 to $10,500 once) or a Mac (no charge, weeks to months) | The Mac, with containers only if it is too slow |
@@ -481,6 +502,25 @@ The clips stay on the test machine; they are not published by us. Times are the 
 | `folklorico` | test | [Folklórico Lesson (Tumacácori National Historical Park, NPS video)](https://archive.org/details/nps-video-tuma-folkl-rico-lesson) | Public domain | NPS | 8 to 168 s |
 | `anim_fright` | test | [Sprite Fright Open Movie 804p](https://archive.org/details/sprite-fright) | CC BY 4.0 | Blender Studio | 10 to 530 s |
 | `anim_1936` | test | [Popeye the Sailor meets Sinbad the Sailor](https://archive.org/details/Popeye_meetsSinbadtheSailor) | Public domain | not named | 240 to 540 s |
+| `n_arabia68` | new clips | [Farewell Arabia](https://archive.org/details/gov.archives.arc.617151) | CC0 | National Archives | 300 to 480 s |
+| `n_desert58` | new clips | [Desert Venture (Part I)](https://archive.org/details/DesertVe1958) | Public domain | Richie (Robert Yarnall) | 400 to 580 s |
+| `n_eid23` | new clips | [KINO-CHRONICLE #021 23/04/21 Eid al-Fitr (عيد الفطر). The Saint-Petersburg Mosque \[ru-spb\]](https://archive.org/details/kino-chronicle-021_23-04-21_eid-al-fitr_the-saint-petersburg-mosque_ru-spb) | CC BY 4.0 | papierfilm | 60 to 240 s |
+| `n_forces22` | new clips | [KINO-CHRONICLE #008 22/10/24 The Day of Special forces of Russia \[ru-spb\]](https://archive.org/details/kino-chronicle-008_22-10-24_day-of-special-forces_ru-spb) | CC BY 4.0 | papierfilm | 60 to 180 s |
+| `n_grad15` | new clips | [MMU High School Graduation 6-13-15](https://archive.org/details/MMU_High_School_Graduation_6-13-15) | CC BY 3.0 | MMCTV | 900 to 1020 s |
+| `n_hargeisa` | new clips | [Street scenes from Hargeisa](https://archive.org/details/Flickr-6965582339) | CC BY 2.0 | Michael Ambjorn | 0 to 68 s |
+| `n_hussein80` | new clips | [King Hussein of Jordan](https://archive.org/details/gov.archives.arc.652950) | CC0 | National Archives | 200 to 350 s |
+| `n_kuwait` | new clips | [Kuwait](https://archive.org/details/Flickr-5226277002) | CC BY 2.0 | Ken Doerr | 0 to 28 s |
+| `n_laqiya` | new clips | [Laqiya - Desert Embroidery](https://archive.org/details/youtube-E-PWSZfDRT0) | CC BY 3.0 | החברתית | 20 to 170 s |
+| `n_market` | new clips | [Sonoma County Farmer's Market](https://archive.org/details/cstr_000158) | Public domain | Sonoma County (Calif.). Public Information Office | 60 to 180 s |
+| `n_mawlid` | new clips | [Mawlid al‑Nabi Celebrations in Ibb, Yemen – August 24, 2026.webm](https://commons.wikimedia.org/wiki/File:Mawlid_al%E2%80%91Nabi_Celebrations_in_Ibb,_Yemen_%E2%80%93_August_24,_2026.webm) | CC BY 4.0 | Fuad Al-Qrize | 0 to 20 s |
+| `n_oil50` | new clips | [Oil Across Arabia](https://archive.org/details/gov.archives.arc.645177) | CC0 | National Archives | 240 to 420 s |
+| `n_persons73` | new clips | [Middle East Personalities](https://archive.org/details/gov.archives.arc.651912) | CC0 | National Archives | 200 to 350 s |
+| `n_samsung2` | new clips | [حبحب أبو دومة تجمد و ماحد سائل فيه](https://archive.org/details/youtube-FXFxJ_Ckvl4) | CC BY 3.0 | Samsung Saudi Arabia | 0 to 47 s |
+| `n_school87` | new clips | [Tamarac Middle School 8th Grade Graduation 1987 Troy, NY](https://archive.org/details/tamarac-middle-school-8th-grade-graduation-1987) | CC0 | Taperwayne | 600 to 720 s |
+| `n_somaliland` | new clips | [Somaliland's quest for recognition](https://archive.org/details/youtube-hP73Kr9ENog) | CC BY 3.0 | Ely Wananda (#WeAreReading)📚 | 120 to 270 s |
+| `n_strike23` | new clips | [KINO-CHRONICLE #035 23/10/13 Strike and manifestations against austerity for wages and gender equality \[fr-paris\]](https://archive.org/details/kino-chronicle-035-23-10-13-strike-and-manifestations-against-austerity-for-wage) | CC BY-SA 4.0 | papierfilm | 60 to 180 s |
+| `n_wedding67` | new clips | [8mm Cine Rescue - "Wedding Reception"](https://archive.org/details/wedding-reception) | CC BY 4.0 | not named | 0 to 120 s |
+| `n_zanzibar` | new clips | [Zanizbar, Tanzania](https://archive.org/details/Flickr-5746301435) | CC BY-SA 2.0 | Michael Sean Gallagher | 0 to 28 s |
 
 Photos of women with a covered face (counted apart from the video; 25 photos on Flickr): [1](https://www.flickr.com/photos/41071075@N06/4713766141) sittiealiah (CC BY 2.0), [2](https://www.flickr.com/photos/41071075@N06/4842074103) sittiealiah (CC BY 2.0), [3](https://www.flickr.com/photos/32239176@N00/2274867468) kamshots (CC BY 2.0), [4](https://www.flickr.com/photos/41000732@N04/8830744142) Adam Jones, Ph.D. - Global Photo Archive (CC BY 2.0), [5](https://www.flickr.com/photos/60256833@N00/6609508267) Screaming Chicken Studio (CC BY-SA 2.0), [6](https://www.flickr.com/photos/136477533@N06/28962885786) Thijs Paanakker (CC BY 2.0), [7](https://www.flickr.com/photos/24431421@N06/7924939380) 1000zen (CC BY 2.0), [8](https://www.flickr.com/photos/41071075@N06/4738972538) sittiealiah (CC BY 2.0), [9](https://www.flickr.com/photos/66761763@N00/47506810) elif ayse (CC BY 2.0), [10](https://www.flickr.com/photos/24431421@N06/7924944220) 1000zen (CC BY 2.0), [11](https://www.flickr.com/photos/15948105@N00/5265801400) ashi (CC BY 2.0), [12](https://www.flickr.com/photos/21074165@N02/6145614135) Haifeez (CC BY 2.0), [13](https://www.flickr.com/photos/38891071@N00/7988345539) FaceMePLS (CC BY 2.0), [14](https://www.flickr.com/photos/59952459@N08/22296022724) alisdare1 (CC BY-SA 2.0), [15](https://www.flickr.com/photos/38891071@N00/7995892142) FaceMePLS (CC BY 2.0), [16](https://www.flickr.com/photos/61873419@N00/2980939173) zskdan (CC BY 2.0), [17](https://www.flickr.com/photos/54829270@N00/4425207344) Dave_B_ (CC BY 2.0), [18](https://www.flickr.com/photos/32239176@N00/249877169) kamshots (CC BY 2.0), [19](https://www.flickr.com/photos/72356975@N00/405551742) dlisbona (CC BY 2.0), [20](https://www.flickr.com/photos/50979393@N00/8522492785) Christopher.Michel (CC BY 2.0), [21](https://www.flickr.com/photos/44398680@N08/4324680171) AfghanistanMatters (CC BY 2.0), [22](https://www.flickr.com/photos/22399204@N08/2151499127) Ivan Mlinaric (CC BY 2.0), [23](https://www.flickr.com/photos/44124425616@N01/2284052838) Hamed Saber (CC BY 2.0), [24](https://www.flickr.com/photos/91418149@N03/11293055985) M1key.me (CC BY 2.0), [25](https://www.flickr.com/photos/7315942@N07/2795308091) studiospecialplace (CC BY 2.0).
 
