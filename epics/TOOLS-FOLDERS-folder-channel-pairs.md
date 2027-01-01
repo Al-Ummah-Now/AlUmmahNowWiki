@@ -165,9 +165,9 @@ Bulk Import has a review step. A folder went from its scan straight to the queue
 ### What it does
 
 1. A folder holds back a video only when its title is a placeholder. When only a caption file's language is unknown, the video uploads and the file waits. Every other video uploads by itself. This narrows TF-D2.
-2. The question comes last: after the file stood still, was compared with the channel, its info files could be read and it opens. A video the channel has is never asked about.
+2. The question comes last: after the file stood still, was compared with the channel, its info files could be read and it opens. A video the channel has is never asked about. Waiting can take weeks, so the video is compared with the channel again once it is let go, however that happens (a title, "as it is", Upload after it was left out or taken out of the queue, a rename, an info file, the question turned off). If the same file was uploaded on the site meanwhile, it does not go up again.
 3. A caption file answered about later is never dropped. While the video is in the queue and its captions have not been sent, the file goes along with the upload. A file that came after the video was queued, or whose language is chosen later, is added to the video once it is up, through the step that sends captions to existing videos.
-4. Videos that wait, and caption files that wait, count in "For you to decide", in the notification that a folder needs somebody and in the dashboard's figure, not in "Waiting". The notification comes again when more videos wait for a title than before.
+4. Videos that wait, and caption files that wait, count in "For you to decide", in the notification that a folder needs somebody and in the dashboard's figure, not in "Waiting". Each video that waits for a title is announced once, also when it changes or is renamed while it waits.
 5. The list is closed at first and shows 10 rows, then 50 more at a time. A title is asked of the site only for rows that are shown, two at once, and only for placeholder titles with a caption file.
 6. A row has Bulk Import's controls (one shared control, `Shell/VideoFields`): title in Arabic and English, tags, language of each unknown caption file. Its answers:
 
@@ -202,7 +202,8 @@ No new value in `FolderFileState`: a held video stays `New` with a new field `As
 | `Ask` set | Its side files, info files or the folder's table changed (`SideSeen`) | `Arriving`; scanned again after it stood still, and queued by itself if nothing is missing any more |
 | `Ask` set | The video file changed | `Arriving`; `Ask`, `Answer` and `Suggestion` are forgotten |
 | `Ask` set | The person turns the pair's title question off | Title part cleared at the next check |
-| `LeftOut` from `New` | The video file changed, if only its date | Stays `LeftOut`; `Ask`, `Answer` and `Suggestion` are forgotten |
+| `LeftOut` from `New` | Only the file's date changed (same size, first and last MiB) | Stays `LeftOut` |
+| `LeftOut` from `New` | Another file is in its place | `TakenOut` with `Replaced`, listed under "For you to decide" as "Left out, and changed since"; `Ask`, `Answer` and `Suggestion` are forgotten |
 | `Ask` with a title | File renamed or moved | `Arriving`; the new name may be a title, so it is asked anew only if it is none |
 | Any state a person decides about | Upload, and something else lies next to the video than when it was asked about | `New`, `Ask` empty; asked anew if something is still missing |
 | `LeftOut` from `New` | Upload | `New`; asked again unless it has an answer |
@@ -217,7 +218,8 @@ For the last row the answer is applied to the new scan when the queue follows a 
 |---|---|
 | No captions, or no speech in them | Bulk Import's message, empty title fields, no request to the site for a missing file |
 | Budget used, daily limit reached, suggestions paused | The first such answer stops all further requests. One line above the list says so. Typing and "as it is" go on. Asked again when the list is next opened |
-| A title request fails (`suggestion_failed`, no connection) | It is sent once, as each can count against the day's limit. Opening the list again within an hour shows the failure and its Retry button, and sends nothing |
+| The site answers a title request with a failure (`suggestion_failed`) | It is sent once, as each can count against the day's limit. Opening the list again within an hour shows the failure and its Retry button, and sends nothing |
+| A title request gets no answer (no connection) | It is tried again a few times, and sent again when the list is next opened |
 | The info file can't be read when a late caption file is due | The file stays owed and is sent once the info file can be read |
 | Signed out, folder away, pair paused | The list stays. Answers are stored and used when the pair goes on |
 | Restart, crash | `Ask`, `Answer` and `Suggestion` are in the store. `Answer` is written before the entry is queued, as in point 19. Text not yet sent is lost with the app, and kept between pages |
