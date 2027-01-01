@@ -154,7 +154,7 @@ The first two made no table changes; the last two add `media_originals.edge_hash
 
 ## The same corrections as Bulk Import
 
-**Status: approved 2026-12-31, built in [AlUmmahNowTools#242](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/242).** Checking titles of videos that are up already is a second pull request and not built yet.
+**Status: approved 2026-12-31, built in [AlUmmahNowTools#242](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/242).** Checking titles of videos that are up already is built in [AlUmmahNowTools#246](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/246).
 
 Approved answers: the list is built as drawn; the title question is on by default, with a checkbox per folder; a caption file whose language is unclear never holds its video back, only the file waits; number titles that are up already can be fixed from the folder's More menu, never one that somebody wrote on the site.
 
@@ -233,9 +233,9 @@ For the last row the answer is applied to the new scan when the queue follows a 
 - Existing folders: nothing is rewritten. Files on the channel or in the queue stay as they are. Files not queued yet are looked at by the next check.
 - An older version of the app ignores the new fields and uploads held videos with the titles they have, as it does today.
 
-### Videos that are up already (approved, not built yet)
+### Videos that are up already
 
-From the pair's More menu: **Check titles on the channel**. It reads the local titles of files that are on the channel, and asks the site (`FindPlaceholderTitleAsync`) only about those with a placeholder. The site answers with the live title and a snapshot when the title there is still a placeholder; an accepted title is sent with both (`UpdatePlaceholderTitleAsync`), so one written on the site meanwhile is kept. Both calls exist. The lookup needs the SHA-256, so a file recognized only by name, length or edges is counted as not checked, with a full recheck as the way to get it. One request per video is why this never runs by itself. This is a second pull request.
+From the pair's More menu: **Check titles on the channel**. It reads the local titles of files that are on the channel, and asks the site (`FindPlaceholderTitleAsync`) only about those with a placeholder. The site answers with the live title and a snapshot when the title there is still a placeholder; an accepted title is sent with both (`UpdatePlaceholderTitleAsync`), so one written on the site meanwhile is kept. Both calls exist. The lookup needs the SHA-256, so a file recognized only by name, length or edges is counted as not checked, with a full recheck as the way to get it. One request per video is why this never runs by itself. The site changes a title here only in Arabic and English at once, so both are needed. Files that were given a title in the folder's list are not asked about, and a video that was not uploaded with Tools is not found.
 
 ### Where it is
 
