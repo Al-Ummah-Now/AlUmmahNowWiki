@@ -249,6 +249,17 @@ Owner: "the queue should be separate from import, meaning when you import you se
 - A queue saved by an earlier version opens with every file, its order, its progress and its pauses as they were.
 - There is no order of its own for each channel: the queue stays in the order files were added.
 
+### A stopped encode continues (owner, 2026-12-31)
+
+Owner: "encoding restarts from 0%?". An encode on this computer that is stopped by a pause, closing or updating the app, a crash or a power cut continues close to where it was. [Tools PR #243](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/243), in review.
+
+- **How.** The video is encoded in parts that begin with a keyframe, and the parts are joined without encoding them again. The sound is made in one piece at the end, so it has no joins. A stop costs at most about one part: 10 to 30 seconds of the video, by its length.
+- **Never a damaged or shifted video.** A part is used only when its bytes, its frames and their times are those that were encoded, and the continued run reads the same pictures where it begins. The joined file is checked frame by frame.
+- **It starts again from 0%** when the file, the settings, the encoder or the ffmpeg version changed, when what was kept can't be proven right, or when ffmpeg is older than 5.1. The video's line and its log say why.
+- **Room on the disk.** The space check asks for the same room as before and counts kept parts as room already taken. The parts go when the file is finished, removed or left to the server.
+- **An older app version** that opens the queue deletes the parts and encodes from the start.
+- Not tested: NVENC, Quick Sync, AMF and VA-API.
+
 ## Social import: what we import, and how we stay within each platform's terms
 
 Imports only go **into a channel whose owner authorized the source**: the owner connected the account themselves (Studio → Social connections or the YouTube import's Google consent), or a super admin recorded the owner's written permission (who, when, and a note), which is audited. Nothing is scraped from web pages.
