@@ -190,7 +190,49 @@ So a clear picture is not always safe: one modern video has 19 of the 27 mistake
 
 **How far to trust it:** one person's labels, made by eye; anyone unclear was left out, so the real result may be worse. One moment of a graduation was too crowded to label. These clips were picked because they are hard (crowds and ghutras), so they do not show the rate for ordinary video, and the numbers cannot be compared directly with the 19 clips above. These 14 clips are now used and cannot be the final test. The first count was thrown away, because the label list had been copied wrongly; the numbers here come from the list as it was fixed before any result.
 
-**Next:** confirm the parts on other clips, only when a picture is crowded, and teach the learned step with more men in a ghutra and men from old films.
+Both leads from this count, the parts and the learned step, were followed next.
+
+### Parts only in crowds, and a better woman-or-man step
+
+Run on 1 January 2027, on the Mac, with nothing paid. Two things were chosen on clips already used, and written down before any new clip was run:
+
+1. **Finding:** start at 30%, and search four parts of the picture as well, only when the whole picture shows 8 people or more.
+2. **Woman or man:** ask a larger model (SigLIP 2 So400m, Apache 2.0) when the small one is between 15% and 90% sure, and blur from 34%. On the used clips, leaving out the source being judged, the same 501 of 538 women and girls were blurred, with fewer mistakes: men in a ghutra 28 of 214 instead of 62, other men 69 of 778 instead of 147. More examples alone, a look at the head, or a mirrored look helped little.
+
+Then **one count on 14 new clips** (38 minutes, 8 moments in each, each checked with 3 seconds on both sides). Ten were picked because they are hard; four are ordinary programmes. People were labelled by eye, and the labels were fixed by fingerprint, before any blur result was read.
+
+| Kind | Check before these changes (45%) | 30%, small model | **Chosen way** | Chosen step, always in parts |
+|---|---|---|---|---|
+| **Women blurred, of all we could see** | 85 of 170 | 108 of 170 | **109 of 170** | 111 of 170 |
+| Men in a ghutra, by mistake | 4 of 40 | 6 of 40 | **5 of 40** | 5 of 40 |
+| Other men, by mistake | 23 of 179 | 29 of 179 | **19 of 179** | 21 of 179 |
+
+| Chosen way | Women blurred | Ghutra, by mistake | Other men, by mistake |
+|---|---|---|---|
+| Ten hard clips | 66 of 126 | 5 of 40 | 10 of 144 |
+| Four ordinary clips | 43 of 44 | none shown | 9 of 35 |
+
+- **Where women are missed matters more than the total:**
+
+| Women in | Blurred before these changes | Blurred now |
+|---|---|---|
+| One school choir, filmed from far away in dark coloured light | 25 of 101 | **48 of 101** |
+| Four old films (1933 to the 1950s) | 9 of 15 | **7 of 15** |
+| Five other modern clips | 51 of 54 | **54 of 54** |
+
+- **The far crowd is a problem of finding.** 49 of the 53 women missed in the choir were not found, 48 of them by no way at all. Searching the parts brought only 3 more there.
+- **Old films are a problem of judging.** All 8 women missed there were found, and then taken for men. This is no better than before (two fewer are blurred), so the learned step has not solved old films.
+- **The larger model is what helped with men:** 24 of 219 men are blurred by mistake, in a ghutra or not, instead of 35 with the small model at the same start of 30%.
+- **The parts hardly helped:** 2 more women and 3 more men by mistake than the same step without them. By calculation they are about a third of the extra work in a crowd, so they are not worth keeping as they are.
+- **Ordinary clips are not free of mistakes:** 9 of 35 men, 5 of them in the 1950s feature film and 4 in a talk show.
+
+**Men in a ghutra, by source:** welcome in Bahrain, 2017: 2 of 9. Arrival in Riyadh, 2017: 1 of 13 (the same trip). Meeting in Riyadh, 2019: 0 of 13. Palestine, 1976: 1 of 1. Damascus and Jerusalem, 1936: 1 of 4.
+
+**How far to trust it:** one person's labels by eye, and anyone unclear was left out, so the real result may be worse. The same people return at several moments: **the 54 in other modern clips are only about 14 different women**, so 54 of 54 is a good sign, not proof. Girls of secondary-school age count as women here. Only 2 girls and 2 boys were seen. 6 of 41 things that are not people were blurred. While the labels were being saved, the lines of three clips were first typed wrongly; they were put back from the recorded list before the count. These clips are now used and cannot be the final test again.
+
+**Against the pass mark:** 36 in 100 women missed (mark: 2) and 11 in 100 men blurred by mistake (mark: 5). **Still not good enough.** The share of women missed depends mostly on how many far crowds the test holds, so it must not be compared with the earlier counts.
+
+**Next:** leave the parts out; keep the larger model; try a finder made for small heads in crowds; and teach the learned step with women from old films. Until far crowds can be read, a picture with many small people could be blurred whole. That rule is an idea and has not been tested.
 
 **What was not tested:** modern **video** of women in a niqab. No freely licensed clip was found; the 2002 clip and 25 photos are the only material. Also missing: sport, vertical video and sign-language insets.
 
@@ -223,6 +265,8 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 | Whole-picture blur only | 0.04 to 0.09 hours | about $0.02 to $0.04 |
 
 **The change for small people makes this dearer; the tables here do not include it.** On the fresh clips, all chosen for crowds or ghutras, the looks at people doubled (2.1 times). If they doubled everywhere, a typical hour would cost about $1.55 to $3.10 (100 hours a month: $155 to $310; 250: $385 to $765; 400: $610 to $1,225) and a crowd all the time about $3.80 to $7.50. Checking on the Mac would take about 1.5 times as long. That is calculated, not measured; a video with one or two people should change little. Searching the picture in parts would add about 4.6 seconds of work for each second of video, so it only makes sense for crowded pictures.
+
+**The larger model and the parts make it dearer again.** On the four ordinary clips the larger model was asked for 37% of the looks, on the hard ones for 67%. With both, an ordinary hour would cost about **$1.80 to $3.60** (100 hours a month: $180 to $360; 250: $450 to $900; 400: $720 to $1,445), and a crowd all the time about $7 to $14, live as well. Checking on the Mac would take about twice as long as first measured. All of this is calculated from the times above, not measured, and a larger look is taken as 3.7 small ones.
 
 **Per month and once.** The hours are the planning numbers of `docs/plans/SUBSCRIPTIONS.md` §4, not a count of real videos. The cost is for a typical video.
 
@@ -577,6 +621,20 @@ The clips stay on the test machine; they are not published by us. Times are the 
 | `f_sdmarch17` | fresh clips | [The Creative Good: Woman's March - It Happened In San Diego](https://archive.org/details/PA6818988) | Public domain | David Bruce | 120 to 270 s |
 | `f_visit25` | fresh clips | [President Trump Participates in a Saudi State Visit.webm](https://commons.wikimedia.org/wiki/File:President_Trump_Participates_in_a_Saudi_State_Visit.webm) | Public domain | The White House | 380 to 600 s |
 | `f_womarch17` | fresh clips | [The Moment the Women's March Took the Streets.webm](https://commons.wikimedia.org/wiki/File:The_Moment_the_Women%27s_March_Took_the_Streets.webm) | CC BY 3.0 | Northampton Community Television | 120 to 340 s |
+| `f_air37` | final count | [Air Outpost](https://archive.org/details/AirOutpost) | Public domain | Paul Rotha | 560 to 690 s |
+| `f_bahrain17` | final count | [Welcome Ceremony of King Hamad II of Bahrain to President Rodrigo Duterte of the Philippines - 13 April 2017.webm](https://commons.wikimedia.org/wiki/File:Welcome_Ceremony_of_King_Hamad_II_of_Bahrain_to_President_Rodrigo_Duterte_of_the_Philippines_-_13_April_2017.webm) | Public domain | Philippine Government - Radio Television Malacañang | 0 to 111 s |
+| `f_cafe16` | final count | [Cafe Improv, April 2016 pt. 1](https://archive.org/details/Cafe_Improv_April_2016_pt._1) | CC BY-SA 3.0 | PCTV | 2600 to 2780 s |
+| `f_egypt57` | final count | [Egypt-Israel Disturbances (Reel 2 of 3)](https://archive.org/details/gov.archives.arc.646996.r2) | CC0 | National Archives | 380 to 520 s |
+| `f_jerash` | final count | [Struggle in Jerash](https://archive.org/details/StruggleInJerash) | CC BY-SA 3.0 | Eileen Simpson and Ben White | 1480 to 1660 s |
+| `f_jokowi19` | final count | [Pertemuan Presiden Jokowi dengan Raja Salman bin Abdulaziz Al Saud, Riyadh, 14 April 2019.webm](https://commons.wikimedia.org/wiki/File:Pertemuan_Presiden_Jokowi_dengan_Raja_Salman_bin_Abdulaziz_Al_Saud,_Riyadh,_14_April_2019.webm) | CC BY 3.0 | Sekretariat Presiden | 0 to 144 s |
+| `f_lead17` | final count | [Leading Change, 4.17](https://archive.org/details/Leading_Change_4.17) | CC BY-SA 3.0 | PCTV | 200 to 380 s |
+| `f_levy33` | final count | [(Amateur film: Levy collection: Middle East)](https://archive.org/details/Levycoll1933) | Public domain | Levy Family | 420 to 600 s |
+| `f_manila_riyadh` | final count | [Reception with the Filipino Community in Riyadh, Saudi Arabia of President Gloria Macapagal Arroyo of the Philippines - 2 February 2009.webm](https://commons.wikimedia.org/wiki/File:Reception_with_the_Filipino_Community_in_Riyadh,_Saudi_Arabia_of_President_Gloria_Macapagal_Arroyo_of_the_Philippines_-_2_February_2009.webm) | Public domain | Philippine Government - Radio Television Malacañang | 60 to 240 s |
+| `f_mnl08` | final count | [Monday Night Live 03-03-08: Building Bridges with Dr. Azzam  Kanaan and Shadia Kanaan](https://archive.org/details/MNLBuildBridges03-03-08.mpg) | CC BY-SA 3.0 US | Monday Night Live | 1800 to 1980 s |
+| `f_pal76` | final count | [Palestine](https://archive.org/details/gov.archives.arc.643907) | CC0 | National Archives | 1030 to 1160 s |
+| `f_riyadh17` | final count | [Arrival at Riyadh, Saudi Arabia of President Rodrigo Duterte of the Philippines - 10 April 2017.webm](https://commons.wikimedia.org/wiki/File:Arrival_at_Riyadh,_Saudi_Arabia_of_President_Rodrigo_Duterte_of_the_Philippines_-_10_April_2017.webm) | Public domain | Philippine Government - Radio Television Malacañang | 0 to 181 s |
+| `f_screen36` | final count | [Screen Traveler: Damascus and Jerusalem](https://archive.org/details/ScreenTr1936) | Public domain | Andre de la Varre | 270 to 450 s |
+| `f_ths08` | final count | [THS Spring Concert 2008 / 2009](https://archive.org/details/ThsSpringConcert20082009) | Public domain | Robert Wimer, Digitizer | 2000 to 2180 s |
 
 Photos of women with a covered face (counted apart from the video; 25 photos on Flickr): [1](https://www.flickr.com/photos/41071075@N06/4713766141) sittiealiah (CC BY 2.0), [2](https://www.flickr.com/photos/41071075@N06/4842074103) sittiealiah (CC BY 2.0), [3](https://www.flickr.com/photos/32239176@N00/2274867468) kamshots (CC BY 2.0), [4](https://www.flickr.com/photos/41000732@N04/8830744142) Adam Jones, Ph.D. - Global Photo Archive (CC BY 2.0), [5](https://www.flickr.com/photos/60256833@N00/6609508267) Screaming Chicken Studio (CC BY-SA 2.0), [6](https://www.flickr.com/photos/136477533@N06/28962885786) Thijs Paanakker (CC BY 2.0), [7](https://www.flickr.com/photos/24431421@N06/7924939380) 1000zen (CC BY 2.0), [8](https://www.flickr.com/photos/41071075@N06/4738972538) sittiealiah (CC BY 2.0), [9](https://www.flickr.com/photos/66761763@N00/47506810) elif ayse (CC BY 2.0), [10](https://www.flickr.com/photos/24431421@N06/7924944220) 1000zen (CC BY 2.0), [11](https://www.flickr.com/photos/15948105@N00/5265801400) ashi (CC BY 2.0), [12](https://www.flickr.com/photos/21074165@N02/6145614135) Haifeez (CC BY 2.0), [13](https://www.flickr.com/photos/38891071@N00/7988345539) FaceMePLS (CC BY 2.0), [14](https://www.flickr.com/photos/59952459@N08/22296022724) alisdare1 (CC BY-SA 2.0), [15](https://www.flickr.com/photos/38891071@N00/7995892142) FaceMePLS (CC BY 2.0), [16](https://www.flickr.com/photos/61873419@N00/2980939173) zskdan (CC BY 2.0), [17](https://www.flickr.com/photos/54829270@N00/4425207344) Dave_B_ (CC BY 2.0), [18](https://www.flickr.com/photos/32239176@N00/249877169) kamshots (CC BY 2.0), [19](https://www.flickr.com/photos/72356975@N00/405551742) dlisbona (CC BY 2.0), [20](https://www.flickr.com/photos/50979393@N00/8522492785) Christopher.Michel (CC BY 2.0), [21](https://www.flickr.com/photos/44398680@N08/4324680171) AfghanistanMatters (CC BY 2.0), [22](https://www.flickr.com/photos/22399204@N08/2151499127) Ivan Mlinaric (CC BY 2.0), [23](https://www.flickr.com/photos/44124425616@N01/2284052838) Hamed Saber (CC BY 2.0), [24](https://www.flickr.com/photos/91418149@N03/11293055985) M1key.me (CC BY 2.0), [25](https://www.flickr.com/photos/7315942@N07/2795308091) studiospecialplace (CC BY 2.0).
 
