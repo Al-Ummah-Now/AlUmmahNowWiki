@@ -235,7 +235,22 @@ For the last row the answer is applied to the new scan when the queue follows a 
 
 ### Videos that are up already
 
-From the pair's More menu: **Check titles on the channel**. It reads the local titles of files that are on the channel, and asks the site (`FindPlaceholderTitleAsync`) only about those with a placeholder. The site answers with the live title and a snapshot when the title there is still a placeholder; an accepted title is sent with both (`UpdatePlaceholderTitleAsync`), so one written on the site meanwhile is kept. Both calls exist. The lookup needs the SHA-256, so a file recognized only by name, length or edges is counted as not checked, with a full recheck as the way to get it. One request per video is why this never runs by itself. The site changes a title here only in Arabic and English at once, so both are needed. Files that were given a title in the folder's list are not asked about, and a video that was not uploaded with Tools is not found.
+From the pair's More menu: **Check titles on the channel**. It reads the local titles of files that are on the channel, and asks the site (`FindPlaceholderTitleAsync`) only about those with a placeholder. The site answers with the live title and a snapshot when the title there is still a placeholder; an accepted title is sent with both (`UpdatePlaceholderTitleAsync`), so one written on the site meanwhile is kept. Both calls exist. The lookup needs the SHA-256 and a video that was uploaded with Tools. One request per video is why this never runs by itself. The site changes a title here only in Arabic and English at once, so both are needed. Files that were given a title in the folder's list are not asked about, and a video that was not uploaded with Tools is not found. A new title shows on the site at once, and the list says so.
+
+The list counts what was not checked, by reason, and its heading never says that every title is fine:
+
+| Not checked | What the list advises |
+|---|---|
+| The file can't be read right now | Try again later |
+| Recognized without its SHA-256, where a full recheck reads it whole (same size as the video) | A full recheck first |
+| Known only by name and length, or not uploaded with Tools | Look at the title on the site |
+| The local file was deleted | Nothing |
+| The file has a real title here. The site may still show a number, but asking would be one request for every video | Nothing |
+
+- **Suggestions**: a video without captions in the folder, or without speech in them, is sent with an empty excerpt, and the site uses its own captions.
+- **The check ends** when the list is closed, the folder's channel or path changes, or the folder is removed. It waits while the page is left.
+- **Two copies of one file** are one row, as they are one video.
+- **A lost answer**: when a title was sent, no clear answer came and the next try is refused as changed, the list says that the title there may be from the first try.
 
 ### Where it is
 
