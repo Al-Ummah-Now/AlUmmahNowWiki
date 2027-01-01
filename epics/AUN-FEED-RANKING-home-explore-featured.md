@@ -994,6 +994,19 @@ spoken name. It is never cut in the middle of a word.
 [AlUmmahNow #3065](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3065), merged on 2026-12-31: the category and
 trending lists leave Shorts out also when the ranking cannot be read.
 
+[AlUmmahNow #3086](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3086), open since 2027-01-01, makes `GET /api/v1/shorts`
+and `GET /api/videos` wait for storage less:
+
+- The Shorts list reads only the videos it shows, and a spare one only when a video drops out.
+- Both lists keep the record of a public video at the edge for an hour. It is used only while the video's visibility mark
+  and its version in the index, read with every answer that is not itself kept, are unchanged. A video that became private,
+  deleted, hidden, held, scheduled or processing is not taken from it. An edit or an age limit makes a new version.
+- Comments, the reason of a failed upload and anything that depends on who asks are never kept. Order, pages and the
+  answer's shape are the same.
+- A new writer of video records must go through the same write path, or its change shows up to an hour late. This goes for
+  blurring women ([#3078](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3078)) too.
+- Measurements and cost: `docs/operations/page-speed.md` in the videos repo.
+
 ### 10.7 Plan for each app
 
 Pictures are files of the design page, each as `{name}-en.jpg` and `{name}-ar.jpg`. An agent reads one with
