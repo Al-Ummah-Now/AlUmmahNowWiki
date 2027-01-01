@@ -162,7 +162,7 @@ Acceptance criteria:
 - **Switches.** On the Translations page, while the `communityGuidelines` section is open, each of the page's 7 sections has one switch for English and Arabic together. It acts at once, offers Undo, and the settings search finds it.
 - **Who.** Only super admins change one, and the admin API enforces it. Other admins and moderators see the state. Every change is in the audit log.
 - **Page.** A hidden section is not in the page the server sends: no empty box and no flash while loading. Its text is kept, and switching it on brings it back. A change shows within about a minute.
-- **Default.** Every section is shown, also when the setting can't be read.
+- **Default.** Every section is shown. When the setting can't be read, a website server keeps the last answer it had; it shows every section only if it has never had one. An outage doesn't make every visitor wait.
 
 The native apps open this web page for the full guidelines, so they follow it. Setting: `site_settings` `community-guidelines:<section>`; public read: admin API `GET /public/community-guidelines`.
 
