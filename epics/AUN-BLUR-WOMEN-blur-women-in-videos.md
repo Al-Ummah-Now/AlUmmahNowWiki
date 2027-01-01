@@ -450,6 +450,7 @@ Until 21 is done, a live video has the whole picture blurred (step 18); its reco
 7. Deleting a video or an account removes everything in §7.
 8. The check passes the mark in §4, and the legal review of §10 is done.
 9. A change of a video's visibility moves its blurred versions with the clear one (§7, step 6).
+10. A correction (§6.5) and the check's own answer update the search index before they report success. Lists take the decision from the index, so an index that still says "no woman" would show a clear cover or stream there. If the write fails, the repair is queued and the admin is told that it isn't done yet.
 
 ## 13. Decisions
 
