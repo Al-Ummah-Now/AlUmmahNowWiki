@@ -600,11 +600,120 @@ One PR each, in this order (server, then admin, then clients). Each is behind `a
 - **Web pages (`www` and `videos`) and Studio:** `/{locale}/apps/` (`www`) and `/{locale}/apps` (`videos`) render Fawanees frosted-glass cards in English and Arabic (`٠–٩` digits and `«،»` separators for dates and sizes; version and build strings verbatim `0–9` inside `<bdi dir="ltr">`). On phones, mobile apps lead above desktop installers; on computers, desktop installers lead, and callouts/cards only appear when their matching group has files. Card anchors are unique per section (`id="desktop-studio"`, `id="mobile-studio"`), and Studio's dashboard card links desktop to `#desktop-studio` and mobile to `#mobile-studio` only while visible targets exist for that form factor.
 - **Channel vs signing labels (`APPUPD-D16`):** the release indexer reads the `prerelease` flag from the GitHub release endpoint (`GET /repos/.../releases/tags/<tag>`), falling back to the manifest `channel`/`prerelease` and then the version pre-release suffix. Unsigned installers (`!osSigned`) show plain help text noting OS unknown-publisher warnings only on unsigned files. `AlUmmahNowTools` (`AlUmmahNowTools#141`) emits `osSigned` per artifact using Windows Authenticode and macOS notarization job outputs; Desktop and Android do not yet have manifest writers emitting `osSigned`, so Windows and macOS installers default to unsigned (`osSigned: false`) until each repo's writer emits the field.
 
+### 14.1 Apps in public stores
+
+The Android viewer has been on [Google Play](https://play.google.com/store/apps/details?id=net.alummahnow.app) since 2026-12-31.
+
+- **Source:** `stores` in the brand's registry (AlUmmahNow `packages/tenancy/src/registry.ts`) names the apps that are in each public store, for now `googlePlay: ['viewer']`. Add an app there only once people can install it from the store. No page or design changes with it.
+- **Readers:** the Apps page, the menu, the sitemap, the Studio dashboard and the structured data on videos, and `stores` in the admin API's `/public/features`, which www's Apps page, footer, sitemap and structured data read.
+- **Production only.** QA and stage name no store: their apps are in none. The `appDownloads` switch and `downloads-visibility` are about the files we host and don't change the store links, so the Apps page also exists with the switch off when an app is in a store.
+- **On the page:** a visitor whose system the store serves gets its badge as the main action, and our own file moves under More options. Everyone else sees the badge under Mobile apps. Nothing is said about a store an app is not in.
+- **Badge:** Google's own picture, unchanged, at least 28px high with a quarter of its height clear around it. Arabic pages use the English badge with «احصل عليه من Google Play» under it, because Google's public Arabic file still has the old logo, which its rules forbid. The current Arabic file is in Google's partner marketing hub, after accepting its agreement (an owner item).
+
+### 14.2 Open in app (Android phones, videos site)
+
+**Status: built, open for review ([AlUmmahNow#3076](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3076)).** The bar goes under the video, in the page ([APPUPD-D18](decisions.md#appupd-d18-open-in-app-goes-under-the-video)). Design with pictures: Lawh page `al-ummah-now/open-in-app`.
+
+A visitor on an Android phone gets one small bar on the videos site: the app's icon and name, **Open in app** («افتح في التطبيق») and a close button. The button opens the same page in the Viewer app, or its Google Play page when the app isn't installed. The site can't tell which it will be, so the bar never says the app is or isn't installed.
+
+#### Where it shows
+
+| Page | Address given to the app | Notes |
+|---|---|---|
+| Video | `/{lang}/video/{id}?t={seconds}` | The app starts at `t` (`linkRoute` → `Routes.watch`). Built from the id, so the older `/video?vid=` address works too. In a playlist (`?list=`) the app opens the video alone: `linkRoute` drops the list |
+| Short | `/{lang}/shorts/{id}` | The app starts a Short from the beginning (`linkRoute` ignores `t`) |
+| Live | `/{lang}/live/{id}` | Joins the stream; no time |
+| Playlist, post | `/{lang}/playlist/{id}`, `/{lang}/post/{id}` | |
+| Channel | `/{lang}/@{handle}` | Only a channel with a handle: the manifest does not claim `/channels/{id}`, `/c/` or `/u/` |
+
+Every condition must hold:
+
+1. `storeListings(brand, environment)` has the Viewer on Google Play. This gives the per-brand rule and the production-only rule ([§14.1](#141-apps-in-public-stores)). The package name and Play address come from the same listing.
+2. The user agent has both `Android` and `Mobile`, and is no TV or crawler. Tablets, TVs and computers get nothing.
+3. The page is one of the six above, and the content is available (not on not found, removed or private pages).
+4. The visitor has not closed it (below).
+
+Never shown: in embeds (`EmbedDocument` does not render the bar), in the installed web app (`@media (display-mode: standalone)` hides it before first paint), or in a tab our own app opened (`document.referrer` starts with `android-app://` and the brand's package; an inline script marks `<html>` before first paint). The Viewer has no web views today, only Custom Tabs.
+
+#### Placement
+
+Decided: **in the page, not floating.**
+
+- Video, live: directly under the player, above the title.
+- Short: a row of its own between the player and the tab bar.
+- Channel: last in the channel header, above the tabs. Playlist: under the playlist's header. Post: under the post, above its comments.
+
+It cannot cover the player, its controls, the consent banner (fixed, `z-60`) or the tab bar, and it scrolls away with the page. In full screen only the player shows.
+
+**Shorts.** The design had the bar after a small scroll. Since [AlUmmahNow#3069](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3069) a Short fills the phone and its page does not scroll, so the bar is a row under the player and covers nothing: the player is shorter by that row until the bar is closed. It is left out with the phone on its side, where there is no height to give away, and while the privacy message is open, which stands in the same place. The bar stays mounted from one Short to the next and its address follows the page.
+
+Not chosen: docked above the tab bar, where it would cover the end of the page and have to wait for the consent banner.
+
+**No shift.** The server decides, from the request's user agent and cookies, and puts the bar in the first HTML with its final height (at least 56 px, more with larger text). It is never added after load. Pressing Close removes it and the page moves up, as the visitor asked.
+
+#### Closing
+
+Close writes a cookie `aun_open_in_app=closed` for **90 days**, `Path=/; SameSite=Lax; Secure`. A cookie, not `localStorage`, so the server leaves the bar out and nothing flashes. It stores only that the visitor closed the bar, so it needs no consent, and it is added to the cookie list. With cookies blocked the bar is hidden for that page view only. Pressing Open in app does not hide the bar.
+
+#### The link
+
+A plain `<a>` whose address is complete in the server HTML, so it works before scripts load:
+
+```text
+intent://{web host}/{lang}/video/{id}?t=83#Intent;scheme=https;package={Viewer package};S.browser_fallback_url={encoded Google Play page, same language};end
+```
+
+- On press, the handler sets `t` to the player's current second (video only, from 1 second) and pauses the page's player so two sounds don't play. It never starts the navigation itself: Chrome needs the visitor's press.
+- Values are percent-encoded; ids and handles are checked with the site's own validators first.
+- If the page is still visible 1.5 seconds after a press, a line appears in the bar: "Didn't open? Get it on Google Play" («لم يُفتح؟ احصل عليه من Google Play»), a normal link. This covers a browser that ignores the address or a visitor who pressed Cancel.
+- **App Links are not a condition for the button.** An intent that names its package skips Android's domain filter (AOSP `CrossProfileIntentResolverEngine`: the filter runs only when `pkgName == null`). `assetlinks.json` is what makes links pressed in *other* apps open the Viewer. The production files list the Viewer's fingerprints (AlUmmahNow#2610).
+
+#### Per browser
+
+| Browser | App installed | Not installed | Basis |
+|---|---|---|---|
+| Chrome | Opens the app | Play page | [Chrome documentation](https://developer.chrome.com/docs/android/intents). A private tab may ask first |
+| Firefox 124+ | May ask, then opens the app | Play page | Fallback fixed in [bug 1859052](https://bugzilla.mozilla.org/show_bug.cgi?id=1859052). Cancel stays on the page ([bug 1882137](https://bugzilla.mozilla.org/show_bug.cgi?id=1882137), open) |
+| Telegram's browser | Tries the app first | Play page inside Telegram | Telegram's source, `BotWebViewContainer.shouldOverrideUrlLoading` |
+| Samsung Internet | Expected as Chrome | Expected as Chrome | **Not confirmed**: no current Samsung documentation found |
+| WhatsApp | Follows the browser it opens links in | Same | **Not confirmed** |
+| Facebook, Instagram | May open, or nothing happens | May do nothing | **Undocumented**, and reports disagree. The "Didn't open?" line is the way out |
+
+`navigator.getInstalledRelatedApps()` could tell in Chrome whether the app is installed, but needs a change in the app and the manifest and works in few browsers. Not used.
+
+#### Look and accessibility
+
+- The site's own tokens and `b b-primary` button, so it follows every theme and light or dark. Icon and name from the brand.
+- A `<section>` with a label ("Al Ummah Now: Android app"). It takes no focus and announces nothing on load. Reading order: name, Open in app, Close. Close is labelled "Hide this" («إخفاء»).
+- Both targets are at least 44 × 44 px. Mirrored in Arabic. Below 360 px wide the name is hidden visually and stays for screen readers. With larger text the button wraps under the name; nothing is cut.
+- No animation, so reduced motion needs nothing special.
+
+#### iPhone, later
+
+The same component with the App Store listing from `storeListings`, once `brand.stores.appStore.viewer` is set. Apple's own banner (`apple-itunes-app`) works in Safari only and sits above the page. Decide between them then. Nothing is shown on iPhone now.
+
+#### Test plan
+
+- **Unit:** the condition table (brand without a listing, QA and stage, tablet, TV, desktop, crawler, closed cookie, each page type); the address builder (Arabic handle, `t`, encoding, hostile ids).
+- **Component:** en and ar, press sets `t` and pauses, close writes the cookie, the "Didn't open?" line appears only while the page stays visible.
+- **Browser tests** (`apps/web/e2e/themes/open-in-app.spec.ts`: Android phone profile, the build served as production against a mock API): in the server HTML; layout shift 0; player and bar never overlap at 320, 360 and 412 px, portrait and landscape, with the consent banner; closed stays closed after reload; absent in embeds, the installed web app, tablet and desktop; axe in both languages and modes; 200% text.
+- **Real phones, before release (not done yet):** Chrome, Samsung Internet, Firefox, and the browsers inside WhatsApp, Telegram, Facebook and Instagram, each with and without the app, in both languages. This fills the "not confirmed" rows. QA has no store listing, so use the test brand's build or a local page with the same address form.
+
+#### Release check
+
+**Not built.** Protection against a later regression; the production files are correct today. In `scripts/release/smoke.ts`, for production only, one new check on `web`: for each app `storeListings` puts on Google Play, `GET {web}/.well-known/assetlinks.json` must answer 200 without a redirect, as `application/json`, with a statement for that app's package that has `delegate_permission/common.handle_all_urls` and the Play signing certificate's SHA-256. That fingerprint is public and is kept beside the app's ID in the registry, so losing just that one is caught too. The existing `check` wrapper already proves which version answered (`withReleaseCheck` wraps this path in `worker.ts`).
+
+The file's content is an admin setting, not part of the release, so the failure text names videos admin → Mobile apps. `short-links-smoke.ts` reads the short link host's file the same way but only warns: its failures roll the Worker back, which would not repair a setting.
+
 ## Owner decisions
 
 Owner items (not decisions):
 
 - **APPUPD-D11: K5–K8 and K10.** Provide the certificates and store items in [§9](#9-owner-items-keys-and-certificates) when ready; none blocks self-update. K1–K4 and K-R are done (2026-11-24).
+
+Decided 2026-12-31:
+
+- **APPUPD-D18: "Open in app" goes under the video.** **Decided by the owner (2026-12-31):** the bar for Android phones stands in the page under the video, not fixed at the bottom of the screen ([§14.2](#142-open-in-app-android-phones-videos-site)).
 
 Decided 2026-12-23:
 
@@ -652,6 +761,8 @@ Decided (all settled 2026-11-24):
 | APPUPD-9 Android | — | planned; the same §4.1.1 contract |
 | APPUPD-11 per-app docs | — | planned |
 | APPUPD-14 Public app download pages, `GET /api/v1/app-config/downloads`, `appDownloads` switch, per-platform Releases visibility, and `osSigned` manifest producer | [AlUmmahNow#2247](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/2247), [AlUmmahNowUI#169](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/169), [AlUmmahNowTools#141](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/141) | open for review |
+| APPUPD-14 Google Play link of the Android viewer ([§14.1](#141-apps-in-public-stores)) | [AlUmmahNow#3052](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3052), [AlUmmahNowUI#208](https://github.com/Al-Ummah-Now/AlUmmahNowUI/pull/208) | open for review |
+| APPUPD-14 Open in app on Android phones ([§14.2](#142-open-in-app-android-phones-videos-site)) | [AlUmmahNow#3076](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3076) | open for review; real-phone checks and the release check are still to do |
 
 **Order before the switch goes on**: APPUPD-12 → the key lists published → APPUPD-13 → APPUPD-6 (super-admin gate) → the first signed release of an app with the check → `appUpdates` on in QA, then production.
 

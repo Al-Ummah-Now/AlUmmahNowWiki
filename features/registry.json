@@ -224,6 +224,25 @@
       "note": "Videos predate tagged releases. The Shorts rule shipped in v2026.11.10.15 and the /shorts page in v2026.11.13.9."
     },
     {
+      "id": "shorts-everywhere",
+      "name": {
+        "en": "Shorts in every app: a row on Home, a button in the phone bar and one tall player",
+        "ar": "المقاطع القصيرة في كل التطبيقات: صف في الرئيسية وزر في شريط الهاتف ومشغل طولي واحد"
+      },
+      "status": "building",
+      "apps": [
+        "api",
+        "videos",
+        "native"
+      ],
+      "wiki": "epics/AUN-FEED-RANKING-home-explore-featured.md#10-shorts-in-every-app",
+      "prs": [
+        "AlUmmahNow#3053",
+        "AlUmmahNow#3065"
+      ],
+      "note": "Owner request 2026-12-31 (AUN-965). The owner approved the whole design on 2026-12-31 (Lawh page shorts-everywhere). The server part is merged; the website and the apps are being built."
+    },
+    {
       "id": "live-streams",
       "name": {
         "en": "Live streams on two providers",
@@ -873,7 +892,8 @@
       },
       "prs": [
         "AlUmmahNow#668",
-        "AlUmmahNow#677"
+        "AlUmmahNow#677",
+        "AlUmmahNow#3074"
       ]
     },
     {
@@ -1431,7 +1451,9 @@
       "prs": [
         "AlUmmahNow#218",
         "AlUmmahNow#576",
-        "AlUmmahNow#627"
+        "AlUmmahNow#627",
+        "AlUmmahNow#3070",
+        "AlUmmahNow#3071"
       ]
     },
     {
@@ -3439,6 +3461,41 @@
       ]
     },
     {
+      "id": "app-store-links",
+      "name": {
+        "en": "Apps in public stores (Google Play)",
+        "ar": "التطبيقات في المتاجر العامة (Google Play)"
+      },
+      "status": "building",
+      "apps": [
+        "www",
+        "videos",
+        "api"
+      ],
+      "wiki": "epics/AUN-APP-UPDATES-app-updates.md#141-apps-in-public-stores",
+      "prs": [
+        "AlUmmahNow#3052",
+        "AlUmmahNowUI#208"
+      ],
+      "note": "The Android viewer's Google Play badge on the Apps pages. Shows on production as soon as it is released: there is no switch to turn on."
+    },
+    {
+      "id": "open-in-app",
+      "name": {
+        "en": "Open in app on Android phones",
+        "ar": "الفتح في التطبيق على هواتف أندرويد"
+      },
+      "status": "building",
+      "apps": [
+        "videos"
+      ],
+      "wiki": "epics/AUN-APP-UPDATES-app-updates.md#142-open-in-app-android-phones-videos-site",
+      "prs": [
+        "AlUmmahNow#3076"
+      ],
+      "note": "A small bar on video, Shorts, live, playlist, post and channel pages opens the same page in the Android viewer, or its Google Play page. Shows on production as soon as it is released: there is no switch to turn on. Not yet tried on real phones."
+    },
+    {
       "id": "approval-workflows",
       "name": {
         "en": "Approval workflows for admin changes",
@@ -3837,7 +3894,7 @@
       "id": "playlist-suggestions",
       "name": { "en": "Suggested playlists and videos in Studio", "ar": "قوائم تشغيل ومرئيات مقترحة في الاستوديو" },
       "status": "building",
-      "prs": ["AlUmmahNow#2545", "AlUmmahNow#2546", "AlUmmahNowCore#97", "AlUmmahNow#2576"],
+      "prs": ["AlUmmahNow#2545", "AlUmmahNow#2546", "AlUmmahNowCore#97", "AlUmmahNow#2576", "AlUmmahNow#3056", "AlUmmahNow#3058", "AlUmmahNow#3073"],
       "apps": ["videos", "api", "native"],
       "wiki": "epics/AUN-PLAYLIST-SUGGEST-suggested-playlists.md"
     },
