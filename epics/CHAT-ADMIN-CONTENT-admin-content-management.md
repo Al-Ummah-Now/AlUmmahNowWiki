@@ -153,6 +153,19 @@ Acceptance criteria:
 
 The native apps don't read this store. Details: [translation-store.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/features/translation-store.md).
 
+## Community guidelines: hide a section (2026-12-31)
+
+[AlUmmahNow#3071](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3071). Owner, 2026-12-31: be able to hide a section of the public Community Guidelines page.
+
+Acceptance criteria:
+
+- **Switches.** On the Translations page, while the `communityGuidelines` section is open, each of the page's 7 sections has one switch for English and Arabic together. It acts at once, offers Undo, and the settings search finds it.
+- **Who.** Only super admins change one, and the admin API enforces it. Other admins and moderators see the state. Every change is in the audit log.
+- **Page.** A hidden section is not in the page the server sends: no empty box and no flash while loading. Its text is kept, and switching it on brings it back. A change shows within about a minute.
+- **Default.** Every section is shown, also when the setting can't be read.
+
+The native apps open this web page for the full guidelines, so they follow it. Setting: `site_settings` `community-guidelines:<section>`; public read: admin API `GET /public/community-guidelines`.
+
 ## Open questions
 
 - None recorded in the sources.
