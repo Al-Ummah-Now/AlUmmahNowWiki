@@ -170,7 +170,7 @@ The choice was written down first. Then the four ways were counted on **14 fresh
 | Other men, by mistake | 39 of 240 | **65 of 240** | 75 of 240 |
 
 - **It helps, but it is far from enough.** 48 more women are blurred, and 35 more men by mistake. Still **22 in 100 women are missed** (mark: 2), and 27 in 100 men are blurred by mistake, in a ghutra or not (mark: 5).
-- **Almost every missed woman was never found.** Of the 168 women the chosen way found, 167 were blurred. Of the 47 missed, 46 were not found, and 34 of those were found by no way at all. 32 of the 34 stand in one school choir filmed from far away.
+- **Almost every missed woman was never found.** Of the 168 women the chosen way found, 167 were blurred. Of the 47 missed, 46 were not found, and 34 of those were found by no way at all. 32 of the 34 stand in one school choir filmed from far away; with the chosen way that choir has 38 of the 46.
 - **The parts are worth a second look.** On the fresh clips they blurred 10 more women than the chosen way. They were not chosen on the earlier clips, so this is a lead to confirm on other clips, not a reason to switch now.
 - **Small people:** of the women between 10% and 20% of the picture's height, 8 of 10 are now blurred instead of 1 of 10. The choir's 32 are not in this line.
 - **Children:** only 2 young girls (both blurred) and 3 boys (none blurred). This says nothing about girls.
@@ -222,7 +222,7 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 | Crowd all the time (37 looks a second) | 5.3 to 10.5 hours | $2.10 to $4.20 |
 | Whole-picture blur only | 0.04 to 0.09 hours | about $0.02 to $0.04 |
 
-**The change for small people makes this dearer; the tables here do not include it.** On the fresh clips, all chosen for crowds or ghutras, the looks at people doubled (2.1 times). If they doubled everywhere, a typical hour would cost about $1.50 to $3.10 and a crowd all the time about $3.70 to $7.40. That is calculated, not measured; a video with one or two people should change little. Searching the picture in parts would add about 4.6 seconds of work for each second of video, so it only makes sense for crowded pictures.
+**The change for small people makes this dearer; the tables here do not include it.** On the fresh clips, all chosen for crowds or ghutras, the looks at people doubled (2.1 times). If they doubled everywhere, a typical hour would cost about $1.55 to $3.10 (100 hours a month: $155 to $310; 250: $385 to $765; 400: $610 to $1,225) and a crowd all the time about $3.80 to $7.50. Checking on the Mac would take about 1.5 times as long. That is calculated, not measured; a video with one or two people should change little. Searching the picture in parts would add about 4.6 seconds of work for each second of video, so it only makes sense for crowded pictures.
 
 **Per month and once.** The hours are the planning numbers of `docs/plans/SUBSCRIPTIONS.md` §4, not a count of real videos. The cost is for a typical video.
 
