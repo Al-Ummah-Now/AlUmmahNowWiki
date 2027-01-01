@@ -234,9 +234,9 @@ Then **one count on 14 new clips** (38 minutes, 8 moments in each, each checked 
 
 **Next:** leave the parts out; keep the larger model; try a finder made for small heads in crowds; and teach the learned step with women from old films. Until far crowds can be read, a picture with many small people could be blurred whole. That rule is an idea and has not been tested.
 
-**What was not tested:** modern **video** of women in a niqab. No freely licensed clip was found; the 2002 clip and 25 photos are the only material. Also missing: sport, vertical video and sign-language insets.
+**What was not tested, a known gap:** modern **video** of women in a niqab. The owner decided on 2027-01-01 to go on without it. No freely licensed clip was found; the 2002 clip and 25 photos are the only material. Also missing: sport, vertical video and sign-language insets.
 
-**Not good enough to turn on yet.** Proposed pass mark, on new clips: at most 2 in 100 women missed, and at most 5 in 100 men blurred by mistake, in a ghutra or not. Until then, the whole-picture blur stays the only safe state.
+**Not good enough to turn on yet.** The target, on new clips: at most 2 in 100 women missed, and at most 5 in 100 men blurred by mistake, in a ghutra or not. The owner decided on 2027-01-01 that it may be turned on before it gets there, and that the work on it goes on.
 
 ## 5. Speed and cost
 
@@ -268,6 +268,14 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 
 **The larger model and the parts make it dearer again.** On the four ordinary clips the larger model was asked for 37% of the looks, on the hard ones for 67%. With both, an ordinary hour would cost about **$1.80 to $3.60** (100 hours a month: $180 to $360; 250: $450 to $900; 400: $720 to $1,445), and a crowd all the time about $7 to $14, live as well. Checking on the Mac would take about twice as long as first measured. All of this is calculated from the times above, not measured, and a larger look is taken as 3.7 small ones.
 
+**The limit: $30 a month for everything** (owner, 2027-01-01). At the calculated $1.80 to $3.60 an hour that is about **8 to 16 hours of ordinary video a month**, less than the 100 hours planned for launch.
+
+- The server keeps the amount. Before a job starts, its highest likely cost is reserved; a job that would pass the limit isn't started. Every new try reserves again. When a job ends, what it really used takes the place of the reservation.
+- All environments share the $30, each with its own fixed part of it, so that no two can spend the same dollar.
+- When the limit is reached, a new video stays published with its whole picture blurred, and waits. The creator and the admin are told why. It is checked next month, or on the Mac.
+- If the amount can't be read or written, no job starts.
+- Existing videos are checked on the Mac, never on paid servers.
+
 **Per month and once.** The hours are the planning numbers of `docs/plans/SUBSCRIPTIONS.md` §4, not a count of real videos. The cost is for a typical video.
 
 | | Launch | Growth | Target |
@@ -288,7 +296,7 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 
 - **The whole person** (owner, 2026-12-31).
 - **Women, and girls older than 10.** Girls up to about 10 may be shown (owner, 2026-12-31).
-- **When the age is unsure, the girl is blurred.** §8 shows that the check can't tell the age well enough in ordinary video, so the first version **blurs every girl**. A girl of 10 or younger is shown only after an admin marks her (§6.5).
+- **When the age is unsure, the girl is blurred.** §8 shows that the check can't tell the age well enough in ordinary video, so a girl is shown only when the check is **sure** she is young (owner, 2027-01-01; the two rules are compared in §8), or after an admin marks her (§6.5).
 - When the check is unsure whether a person is a woman, the person is blurred.
 - The blur starts at the first frame of the shot and covers the gaps up to 2 s in which a person is lost.
 - The blur is strong enough that a face cannot be made out, with soft edges.
@@ -426,7 +434,7 @@ A deleted video that can still be restored keeps all of it until the restore tim
 2. Find people (D-FINE-M).
 3. Follow each person through the shot, and start again at every cut or dissolve.
 4. About every 0.6 s per person, compare the picture with short descriptions of women, men, girls and boys (SigLIP 2), and average over 2.5 s each side. From 40% woman or girl, the person is blurred. Gaps of up to 2 s are closed so the blur does not flicker.
-5. A girl is blurred like a woman. The owner's rule would show girls up to about 10, but the age check is not reliable enough to decide that alone (see below), so the first version blurs **every** girl. An admin can mark a young girl as shown (§6.5).
+5. A girl is blurred like a woman. The owner's rule would show girls up to about 10, but the age check is not reliable enough to decide that alone (see below), so a girl is shown only when it is sure she is young. An admin can also mark a young girl as shown (§6.5).
 6. Write times and rectangles; throw every picture and every number about a person away.
 
 ### Can the check tell a girl's age?
@@ -442,7 +450,25 @@ Measured on face photos that are clear and close, easier than video: a separate 
 - At the setting without a mistake, 319 of 343 young girls are blurred anyway. At looser settings girls over 10 are shown.
 - The photos are sorted in bands of ten years, so "about 10" itself cannot be measured with them.
 - In the test **video** it is weaker still: a usable face was seen for only 11 of the 25 young girls. At 50% sure, 6 of 25 young girls and 2 of 155 women would be shown; at 80%, 2 of 25 and no woman; at 90%, nobody.
-- **Safe behaviour:** blur every girl.
+
+**Two rules compared** (2027-01-01), on the same clips and photos, written down before counting:
+
+- **Only when sure:** a girl is shown when her face was seen and the check is at least 80% sure she is under 10.
+- **Can't tell means young:** a girl is shown unless her face gives a clear sign of 10 or older. It applies only to someone who looks more like a girl than a woman.
+
+| Shown | Only when sure | Can't tell means young |
+|---|---|---|
+| Young girls up to about 10, in clips (as wished) | 2 of 27 | **16 of 27** |
+| Girls over 10, in clips, by mistake | 0 of 19 | 2 of 19 |
+| **Women, in clips, by mistake** | 0 of 280 | **14 of 280** |
+| Girls of unclear age, in clips | 0 of 27 | 4 of 27 |
+| Girls 0 to 9, on face photos (as wished) | 160 of 343 | 249 of 343 |
+| Girls and women 10 to 19, on face photos, by mistake | 9 of 321 | 39 of 321 |
+| Women 20 to 29, on face photos, by mistake | 0 of 896 | 4 of 896 |
+
+- The second rule can't promise that a woman is never shown: the check sometimes sees a small or distant woman as a girl. On the two later sets of clips, where no age was read, it would show up to 28 of 288 women, mostly pupils in school choirs.
+- Asking for a clearer girl helps, but not enough: at 95% sure it is a girl and not a woman, 10 of 27 young girls, 1 of 19 older girls and 1 of 272 women are shown. That limit was tried on the same clips, so it is a lead and not a result.
+- **One setting** chooses between blurring every girl, only when sure, and can't tell means young. Changing it needs no new build; videos already checked follow after a new decision on the kept result.
 
 ### Where it runs, and licences
 
@@ -501,7 +527,7 @@ Small pull requests, in this order. Everything stays behind `blurWomen`, off, un
 | 2b | AlUmmahNow | One guard over every answer: covers of the version that plays [#3084](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3084), then no address of a clear stream or file [#3085](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3085) | 2a |
 | 3 | AlUmmahNow | Whole-picture blur: one extra small version made in the encode, its cover, and a job that makes it for existing videos | 1 |
 | 4 | AlUmmahNow | Tables for check jobs and corrections; the queue, retries, dead letters, hourly sweep, Errors page item with Retry. The check itself is a stand-in | 1 |
-| 5 | AlUmmahNow | The check in a container of its own image: models packed with their licences, `blur.json`, and the fixed test clips run in CI | 4, the pass mark in §4 |
+| 5 | AlUmmahNow | The check in a container of its own image: models packed with their licences, `blur.json`, and the fixed test clips run in CI | 4 |
 | 6 | AlUmmahNow | The blurred version: copy the pieces without women, encode the others; MP4, sound tracks, cover, preview and thumbnail choices cut from it. The move between the public and the private folder (`moveMedia`) also moves `veil` and `blurred`, and their old public files are deleted (§7) | 3, 5 |
 | 7 | AlUmmahNow | The clear files of public videos move to the private folder; the network's cache is emptied. Before this, 2b must be in: its guard keeps clear addresses out of every answer | 2b, 6 |
 | 8 | AlUmmahNow | Uploaded pictures: covers, banners, post pictures, profile and channel pictures get a blurred copy | 5 |
@@ -530,7 +556,7 @@ Until 21 is done, a live video has the whole picture blurred (step 18); its reco
 5. A new encode never stops a video from playing: it is put on the record together with its own whole-picture blur (§6.4).
 6. Studio's editor gets the creator's own clear picture (§6.5). With the first code it would get the blurred one.
 7. Deleting a video or an account removes everything in §7.
-8. The check passes the mark in §4, and the legal review of §10 is done.
+8. The legal review of §10 is done. (The mark in §4 is a target, no longer a condition: owner, 2027-01-01.)
 9. A change of a video's visibility moves its blurred versions with the clear one (§7, step 6).
 10. A correction (§6.5) and the check's own answer update the search index before they report success. Lists take the decision from the index, so an index that still says "no woman" would show a clear cover or stream there. If the write fails, the repair is queued and the admin is told that it isn't done yet.
 
@@ -546,17 +572,22 @@ Asked on the [approval page](https://lawh.hamzalabs.dev/p/al-ummah-now/blur-wome
 | What should live video do? | **Checked live on our servers**; viewers get more delay |
 | The rest of the page | Stands: on for everyone; the switch is per video only; no switch on videos with no women; creators can't turn it off for viewers; covers, previews, shared pictures, Shorts and embeds too; profile and post pictures too; the clear picture reaches the viewer only after the switch |
 
+**After the tests**, asked on the [results page](https://lawh.hamzalabs.dev/p/al-ummah-now/blur-women-test-results), answered by the owner on 2027-01-01.
+
+| Question | Answer, with the owner's own note | What it means here |
+|---|---|---|
+| Modern video of women in a niqab, for the test | **Go on without it** | A known gap (§4). We don't look for more footage |
+| How good must the check be? | **Turn it on with today's results.** "try to make it better" | 2 in 100 women missed and 5 in 100 men blurred is a target, no longer a condition. The work on accuracy goes on beside the building and doesn't hold it up |
+| How do we start paying for it? | No option chosen. "30 max for his" | Read as a **hard limit of $30 a month for the whole feature**: all providers and environments together, with tests and measuring (§5). The owner is being told of this reading |
+| Young girls | **Show a girl only when the check is sure she is young.** "if you cant tell then she is mostly a young girl" | The note and the option point to different rules. Both are counted in §8; one setting chooses, and it starts at "only when sure" until the owner has seen the numbers |
+
 ### Still for the owner
 
 | Question | Recommendation |
 |---|---|
-| Is the check good enough to turn on? | Not yet. The fixed rule was confirmed on new clips and is still short of the pass mark (§4). Turn on only when it gets there |
-| Blur every girl at first, since age can't be told? | Yes. It follows "when unsure, blur"; an admin can show a young girl |
-| Checking new video: $105 to $840 a month by size, above the $500 platform budget in the larger cases | Decide after one measured hour on our own container |
-| The existing library: containers ($520 to $10,500 once) or a Mac (no charge, weeks to months) | The Mac, with containers only if it is too slow |
-| Live: about $1.05 to $4.20 an hour, calculated; the approval page said $1 to $3 | Test on our own stream first; whole-picture blur for live until then |
-| Legal review of §10, before anything is turned on | Yes, needed |
-| A modern video of women in a niqab, for the test | Use footage we own or have permission for |
+| A girl whose age the check can't tell: blurred or shown? | Blurred. Showing her would also show women by mistake (§8) |
+| Legal review of §10, before anything is turned on for viewers | Yes, needed |
+| Turning it on for viewers | A separate step, after the building is finished and the legal review is done |
 
 ## 14. Clips of the bigger test
 
