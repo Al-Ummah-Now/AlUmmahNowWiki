@@ -7,7 +7,7 @@
 | **ID** | `CHAT-ADMIN-CONTENT` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) |
 | **Status** | **shipped** |
-| **Last updated** | 2026-12-09 |
+| **Last updated** | 2026-12-31 |
 | **Origin** | Chat only: no repo doc defines this epic |
 
 > API (#576) and UI (#627) merged 2026-11-10. ADM-1 completeness (2026-11-14): purge completeness merged (#1370 and, for revoked invites, #1413; needs release); audit log page and names instead of ids (#1403), channel transfer with the shared autocomplete (#1405) and the remote config editor (#1410) are held for owner screenshots.
@@ -138,6 +138,20 @@ Owner, 2026-12-20: "no horizontal scroll". [AlUmmahNow#2634](https://github.com/
 - **Rows per page.** Admin tables share one pager (`components/list/TablePager.tsx`): 10, 25, 50 or 100 rows, 10 by default. The size is in the URL (`?pageSize=`) and is remembered per table and per signed-in admin on that device. Changing it keeps the row that was first on screen. The list endpoints accept up to 100 and answer 400 above it. The duplicates board and the live jobs feed keep "Load more".
 - **Fit.** From tablet width up, a table is never wider than its box. Tables with fixed columns give each short column a width (`components/list/columns.ts`), and the title or name takes what is left. A `min-width` does nothing in them. On a phone, rows stack.
 - **Cells.** A cell shows a short value, and hover or focus shows the full one (dates: local time and UTC). Only ids, emails, URLs, keys, versions and error text have a copy button. It sits after the value and never covers it. Use `components/list/Cell.tsx`; don't write a page's own variant.
+
+## Translations page: lists (2026-12-31)
+
+[AlUmmahNow#3070](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3070). Some site texts are lists: the community guidelines' points, two lists in the YouTube import, and the sections of each Help topic. The page showed a list as one comma-joined text, and saving it stored text where pages expect a list.
+
+Acceptance criteria:
+
+- **Editing.** Each text in a list has its own row. Saving one sends the whole list as a list, with the other entries as they are in the store at that moment, including what another admin changed. If the store can't be read, nothing is saved and the edit stays on screen. Codes inside Help sections (ids, block types, feature names) have no row.
+- **Saving.** `PUT /api/i18n/translations/:locale` answers 400, names the key and writes nothing when a value is of another kind than the built-in text: text for a list, a list for text, or a list entry unlike the built-in entries. A list may have any number of entries.
+- **Reading.** A stored value of another kind never reaches a page: the videos API and the website use the built-in value, and every other edit still applies.
+- **Deploy sync.** Such a value is replaced by the built-in one and no longer counts as an admin edit.
+- **Not included.** Entries can't be added or removed on the page.
+
+The native apps don't read this store. Details: [translation-store.md](https://github.com/Al-Ummah-Now/AlUmmahNow/blob/main/docs/features/translation-store.md).
 
 ## Open questions
 
