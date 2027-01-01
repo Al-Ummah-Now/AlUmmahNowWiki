@@ -104,7 +104,7 @@ Run on 2026-12-31 on a Mac, on ten clips of 20–60 s (7.2 minutes in all) from 
 
 Run on 31 December 2026 and 1 January 2027, on the same Mac, one job at a time, with nothing paid. **18 clips, 77 minutes**, that were not used for tuning; the settings were fixed before on 5 other clips (19 minutes). Sources and licences are in §14.
 
-**How it was counted:** 12 evenly spaced pictures per clip, labelled by eye without seeing the check's answer. Only people who are easy to see were counted. One reviewer. The counts are people in pictures, so the same person can count several times.
+**How it was counted:** 12 evenly spaced pictures per clip, labelled by eye. The pictures showed numbered boxes around the people the check had found, so the reviewer could see **whom** it found, but not whether it took them for a woman or a man. Only people who are easy to see were counted. One reviewer. The counts are people in pictures, so the same person can count several times.
 
 | Kind | Blurred | Right or wrong |
 |---|---|---|
@@ -164,7 +164,7 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 |---|---|---|
 | One or two people, no woman | 1.8 to 3.5 hours | $0.70 to $1.40 |
 | Typical, blurred version included | 2.6 to 5.2 hours | **$1.05 to $2.10** |
-| Crowd all the time | 3.7 to 7.5 hours | $1.50 to $3.00 |
+| Crowd all the time (37 looks a second) | 5.3 to 10.5 hours | $2.10 to $4.20 |
 | Whole-picture blur only | 0.04 to 0.09 hours | about $0.02 to $0.04 |
 
 **Per month and once.** The hours are the planning numbers of `docs/plans/SUBSCRIPTIONS.md` §4, not a count of real videos. The cost is for a typical video.
@@ -173,10 +173,10 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 |---|---|---|---|
 | New video a month | 100 h: **$105 to $210** | 250 h: **$260 to $520** | 400 h: **$420 to $840** |
 | Existing library, once | 500 h: **$520 to $1,050** | 2,500 h: **$2,600 to $5,200** | 5,000 h: **$5,200 to $10,500** |
-| Live a month | 50 h: **$50 to $150** | 300 h: **$315 to $900** | 800 h: **$840 to $2,400** |
+| Live a month | 50 h: **$50 to $210** | 300 h: **$315 to $1,260** | 800 h: **$840 to $3,360** |
 | Extra storage a month, if every video has a woman | up to $32 | up to $160 | up to $315 |
 
-- **Live per hour: $1.05 to $3.00**, the same work as a recorded hour but without a second chance: it needs 3 to 8 containers side by side for one broadcast. It fits the page's $1 to $3. It is calculated, not tried: sending the stream in and out, and the joining of the parts, are not in it.
+- **Live per hour: $1.05 to $4.20**, the same work as a recorded hour (the top is a crowd all the time) but without a second chance: it needs 3 to 11 containers side by side for one broadcast. **The top is more than the $1 to $3 the owner's answer was based on.** It is calculated, not tried: sending the stream in and out, and the joining of the parts, are not in it.
 - The platform's budget is $500 a month. New video alone can pass it in the growth and target cases, and so can live.
 - **The library can be checked on a Mac at no charge**: on the graphics chip the 77 test minutes took 49 minutes (0.64 times the length; 0.3 to 1.2 per clip, while the Mac did other work). So 5,000 hours is about 130 days of one Mac running without a break, and 500 hours about 13 days. That excludes encoding the blurred versions.
 - **Cheaper, but not tested for accuracy:** the smaller finder with the reduced model costs about half ($0.55 to $1.10 for a typical hour). It must pass the same test first.
@@ -236,7 +236,7 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 - While the whole picture is blurred there is no switch: nobody has checked the video yet. The player says "This video is being checked" / «يجري فحص هذا المرئي».
 - The cover is blurred in the same way until the check ends, also one the creator uploaded.
 - Long videos are checked in the same 5-minute windows as the encode, so several machines can share one video.
-- A replaced file or a new encode starts a new check. The version before it stays until the new one is ready.
+- A replaced file or a new encode starts a new check. The version before it stays until the new one is ready: the new encode and its whole-picture blur are put on the record in **one write**. Without that the video stops playing, which the first code would do (found in review; running the rule showed it). A failed encode changes nothing.
 
 ### 6.4a Videos that exist today
 
@@ -265,8 +265,8 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 
 ### 6.7 Feature switch and rollback
 
-- `blurWomen` on the admin Features page: super admins only, off by default. While off, nothing about it is visible and every answer is what it is today.
-- The admin page refuses to turn it on until every public video has its answer or its whole-picture blur.
+- `blurWomen` on the admin Features page: super admins only, off by default. While off, viewers and creators see nothing of it and every answer is what it is today. Admins do see its row on the Features page, locked, with the reason.
+- The admin page refuses to turn it on until every condition of the lock is met (§12).
 - **Rollback:** turning it off gives every viewer the clear version again within 30 seconds on the servers; a player that is open keeps its version until the next start. Blurred versions and corrections are kept, so turning it on again needs no new check.
 - Turning it off does not need the clear files to move back: signed addresses work for public videos too. Files that other sites keep by a fixed address (the MP4 for search engines and X) come back when their clear copy is public again, which is a separate admin action.
 
@@ -288,11 +288,22 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 | No woman | The clear version | No |
 | A woman, blurred version ready | The blurred version | Yes |
 | Waiting, running, failed | The whole picture blurred | No |
-| Nothing, damaged, or about another encode | Nothing plays | No |
+| About an earlier encode | That encode's blurred version goes on playing; an answer "no woman" about it does not count | As before |
+| Nothing, or damaged | Nothing plays | No |
 
 **Jobs and corrections** (D1): `video_blur` (`video_id`, `of`, `state`, `model_version`, `reason`, `attempts`, `updated_at`) and `video_blur_fixes` (`video_id`, `from_ms`, `to_ms`, `area`, `action`, `by`, `reason`, `at`).
 
 **`blur.json`** (private bucket): for each stretch, times and rectangles. No pictures, no face measurements, no description or age of the person, no identity, no link between two videos.
+
+**How long it is kept**
+
+| What | Kept | Removed |
+|---|---|---|
+| `video_blur` row, `blur.json`, blurred versions | As long as the video. Those of a replaced file go when the new file's check ends | With the video when it is deleted for good, and so with the channel or account it belongs to |
+| `video_blur_fixes` rows | As long as the video, also across new checks: they win over the check. `by` is the admin who acted | The same. The audit log keeps its own line, for as long as the audit log keeps any |
+| Reports and appeals | As the site's other reports | With them |
+
+A deleted video that can still be restored keeps all of it until the restore time has passed. The jobs that erase a video or an account list both tables and the files, and a test checks that nothing is left.
 
 **The clear version's address**
 
@@ -398,11 +409,23 @@ Small pull requests, in this order. Everything stays behind `blurWomen`, off, un
 | 15 | AlUmmahNowUI | The home page's hover preview and player follow the blurred stream | 7 |
 | 16 | AlUmmahNow | The admin's run over the existing library: an estimate first, then start, pause and a spending limit | 6, 7, the owner's budget |
 | 17 | AlUmmahNow, AlUmmahNowWiki | Privacy notice and Help pages in both languages, after legal review | none |
-| 18 | AlUmmahNow | End-to-end test that no answer names a clear file; the lock on the switch becomes a real check that every public video is ready | 7 to 16 |
-| 19 | none | The owner turns it on | 18 |
-| 20 | AlUmmahNow | Live: a test on our own streams first (speed, delay, cost), then the live checker | 6, the owner's budget |
+| 18 | AlUmmahNow | Live, fully blurred: a live video and its cover have the whole picture blurred, or don't play, while the feature is on. Today live would play clear | 3 |
+| 19 | AlUmmahNow | End-to-end test that no answer names a clear file; the lock on the switch becomes a real check of the conditions below | 7 to 18 |
+| 20 | none | The owner turns it on | 19 |
+| 21 | AlUmmahNow | Live: a test on our own streams first (speed, delay, cost), then the live checker | 6, the owner's budget |
 
-While 20 is not done, a live video has the whole picture blurred once the feature is on; its recording is checked like any video.
+Until 21 is done, a live video has the whole picture blurred (step 18); its recording is checked like any video.
+
+**Conditions of the lock.** The switch can't be turned on while one of these is open:
+
+1. Every public video has its answer or its whole-picture blur (steps 3 and 16).
+2. No answer names a clear file, and the clear files are private (step 7).
+3. Live is fully blurred (step 18).
+4. When the switch can't be read, a server that has just started blurs, once the feature has been turned on for the first time. Today it would show the clear version.
+5. A new encode never stops a video from playing (§6.4).
+6. Studio's editor gets the creator's own clear picture (§6.5). With the first code it would get the blurred one.
+7. Deleting a video or an account removes everything in §7.
+8. The check passes the mark in §4, and the legal review of §10 is done.
 
 ## 13. Decisions
 
@@ -424,7 +447,7 @@ Asked on the [approval page](https://lawh.hamzalabs.dev/p/al-ummah-now/blur-wome
 | Blur every girl at first, since age can't be told? | Yes. It follows "when unsure, blur"; an admin can show a young girl |
 | Checking new video: $105 to $840 a month by size, above the $500 platform budget in the larger cases | Decide after one measured hour on our own container |
 | The existing library: containers ($520 to $10,500 once) or a Mac (no charge, weeks to months) | The Mac, with containers only if it is too slow |
-| Live: about $1.05 to $3.00 an hour, calculated | Test on our own stream first; whole-picture blur for live until then |
+| Live: about $1.05 to $4.20 an hour, calculated; the approval page said $1 to $3 | Test on our own stream first; whole-picture blur for live until then |
 | Legal review of §10, before anything is turned on | Yes, needed |
 | A modern video of women in a niqab, for the test | Use footage we own or have permission for |
 
