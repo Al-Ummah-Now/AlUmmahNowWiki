@@ -975,8 +975,10 @@ returns to the video. Back leaves the player for the card or button it was opene
 | Buttons that page the row | Previous Shorts, More Shorts | المقاطع القصيرة السابقة، مقاطع قصيرة أخرى |
 | Buttons in the player | Previous Short, Next Short | المقطع القصير السابق، المقطع القصير التالي |
 | A Short that did not load, with "Try again" («حاول مرة أخرى») | This Short did not load. It may have been removed, or the connection was lost. | لم يُحمَّل هذا المقطع القصير. ربما حُذف، أو انقطع الاتصال. |
+| A Short still being processed, with "Try again" | This video is still being processed. | ما زال هذا المرئي قيد المعالجة. |
 | Only blocked channels in five pages, with buttons | Nothing new yet. Press Next to keep looking. | لا جديد بعد. اضغط «التالي» لمتابعة البحث. |
 | The same on a phone | Nothing new yet. Swipe up to keep looking. | لا جديد بعد. اسحب للأعلى لمتابعة البحث. |
+| The same on Apple TV, whose remote has no Next button | Nothing new yet. Press down to keep looking. | لا جديد بعد. اضغط للأسفل لمتابعة البحث. |
 
 If a label does not fit under its icon at large text, it goes to two lines or the icon stands alone with its
 spoken name. It is never cut in the middle of a word.
