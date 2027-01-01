@@ -253,10 +253,11 @@ Owner: "the queue should be separate from import, meaning when you import you se
 
 Owner: "encoding restarts from 0%?". An encode on this computer that is stopped by a pause, closing or updating the app, a crash or a power cut continues close to where it was. [Tools PR #243](https://github.com/Al-Ummah-Now/AlUmmahNowTools/pull/243), in review.
 
-- **How.** The video is encoded in parts that begin with a keyframe, and the parts are joined without encoding them again. The sound is made in one piece at the end, so it has no joins. A stop costs at most about one part: 10 to 30 seconds of the video, by its length.
-- **Never a damaged or shifted video.** A part is used only when its bytes, its frames and their times are those that were encoded, and the continued run reads the same pictures where it begins. The joined file is checked frame by frame.
+- **How.** The video is encoded in parts that begin with a keyframe, and the parts are joined without encoding them again. The sound is always made in one piece from the whole file, so it has no joins: beside the pictures, or after them if the encode was stopped. A stop costs at most about one part: 10 to 30 seconds of the video, by its length.
+- **What is checked.** A part is used only when its bytes, its frames and their times are those that were encoded. The continued run must read the same pictures where it begins, up to one that changes. The joined file is checked frame by frame. A continued encode is also held against the file itself: if the file has pictures for more than half a second that the encode lacks, it is made again from 0%. A shorter loss passes, because a damaged file has pictures that can't be decoded.
+- **Read from the start.** Only MP4, MOV, MKV and WebM are searched for the place to continue. Other formats (a broadcast recording in MPEG-TS, AVI) and files whose clock goes back are read again from their start, and only the missing part is encoded. The same goes for a still picture that could be in several places.
 - **It starts again from 0%** when the file, the settings, the encoder or the ffmpeg version changed, when what was kept can't be proven right, or when ffmpeg is older than 5.1. The video's line and its log say why.
-- **Room on the disk.** The space check asks for the same room as before and counts kept parts as room already taken. The parts go when the file is finished, removed or left to the server.
+- **Room on the disk.** The space check asks for the same room as before and counts kept parts as room already taken. The parts of a paused or failed file stay on the disk until it is finished, removed or left to the server.
 - **An older app version** that opens the queue deletes the parts and encodes from the start.
 - Not tested: NVENC, Quick Sync, AMF and VA-API.
 
