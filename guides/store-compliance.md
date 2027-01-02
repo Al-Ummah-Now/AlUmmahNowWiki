@@ -80,17 +80,17 @@ Applies to any app that **shows** content from users, not only apps where people
 - [ ] A privacy policy URL in each store listing and a link inside each app (Apple 5.1.1(i), Play User Data).
 - [ ] App Privacy (`store/apple/app-privacy.{md,json}`) and Data safety (`store/play/data-safety.{md,csv}`) are updated in the same PR as any new network call, sign-in, SDK or push.
 - [ ] Each Apple app target has `Apps/<target>/PrivacyInfo.xcprivacy`. Its required-reason APIs: UserDefaults `CA92.1` everywhere, file timestamps `C617.1` and boot time `35F9.1` where aun-core is linked, and disk space `E174.1` with offline downloads. Its data types match App Privacy. CI checks this.
-- [ ] No tracking: no advertising, attribution or analytics SDK, no advertising ID, so no App Tracking Transparency prompt. This stays true with our own ads ([Ads](#ads-and-sponsorships)).
+- [ ] No tracking: no advertising, attribution or analytics SDK, no advertising ID, so no App Tracking Transparency prompt. This stays true with the ads our team places ([Ads](#ads-and-sponsorships)).
 
 ### Ads and sponsorships
 
-**Owner decision, 2027-01-01 ([D4](../epics/decisions.md#d4-monetisation)):** we may show ads that our own team places: sponsorships from other organizations, and promotions for our own other apps. No ad networks and no advertising SDKs. The Privacy Policy and the Terms say how they work; the feature is held to those texts.
+**Owner decision, 2027-01-01 ([D4](../epics/decisions.md#d4-monetisation)):** we may show ads that our own team places, for any advertiser. No ad networks and no advertising SDKs. The Privacy Policy and the Terms say how they work; the feature is held to those texts.
 
 **No app shows ads today, so every store answer stays "no ads".** The answers change only in the release that first shows an ad, one app at a time, never earlier and never later. A build that can show an ad counts as showing one, even while the switch is off: the reviewer must be able to see it ([Review visibility](#review-visibility-apple-2519)).
 
 | Store | Today | In the release that first shows an ad |
 |---|---|---|
-| Google Play | App content → Ads: **No** | **Yes**, before that release goes out. The listing then shows "Contains ads". A banner, interstitial, ad wall or widget needs Yes even for our own apps. Only a "More apps" item in the main menu that does not get in the way may stay No. A wrong answer can get the app suspended |
+| Google Play | App content → Ads: **No** | **Yes**, before that release goes out. The listing then shows "Contains ads". A banner, interstitial, ad wall or widget needs Yes, whoever the ad is for. A wrong answer can get the app suspended |
 | App Store | Age rating → Advertising: **false** (`store/apple/age-rating.json`) | **true**, and the App Privacy answers checked again (`store/apple/app-privacy.json`) |
 | Microsoft Store | No ads (`store/microsoft/privacy.md`) | Every ads question in Partner Center and the age rating (IARC) questionnaire answered again |
 | Samsung (TV) | No ads | The ads answers in Seller Office changed |
@@ -99,13 +99,12 @@ Update the file in the repo's `store/` folder in the same PR as the ad.
 
 **"Report this ad" and the policy go together.** The policy texts name the Contact us page as the way to report an ad, because there is no button yet. The release that ships "Report this ad" also changes the Ads and sponsorships section of the Privacy Policy and the Terms, in English and Arabic, to mention it: the built-in www texts and a CMS migration. Not earlier, so the texts never promise a button that is not there.
 
-- [ ] Each ad is labeled as an ad, says who the sponsor is, and suits the app's 13+ rating (Apple 2.5.18).
+- [ ] Each ad is labeled as an ad, names whose page it opens, and suits the app's 13+ rating (Apple 2.5.18).
 - [ ] The app has a way to report an ad (Apple 2.5.18). A full-screen ad has a close button that is easy to see and tap.
 - [ ] The Privacy Policy and the Terms mention "Report this ad" from the release that ships it.
 - [ ] No ads in widgets, notifications, app extensions or App Clips (Apple 2.5.18).
 - [ ] No promotional push notifications unless the person opted in inside the app and can opt out there (Apple 4.5.4).
-- [ ] Promoting our own apps is fine while the app is not mainly a catalog of them (Apple 3.2.1(i)).
-- [ ] Ads are never chosen from watch history, activity or profile. Sponsors get totals only. To change this, change the Privacy Policy first.
+- [ ] Ads are never chosen from watch history, activity or profile. Advertisers get no data about people. To change this, change the Privacy Policy first.
 
 ### Money
 
