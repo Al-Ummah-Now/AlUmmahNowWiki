@@ -182,7 +182,7 @@ The `reports` table has a fixed list of types in a CHECK, so adding `ad` means r
 - Any public `https` page. No user name or password in the address, no IP addresses, no link shorteners, no downloads.
 - **In an app store, only the page of one app,** in the store's own exact form (Google Play, the App Store, the Microsoft Store). No search, list or developer page.
 - On save, and each day while the ad shows, the server follows the link. It refuses private network addresses, allows at most three redirects, and the final page must be on the same site; a store link must end on the same app's page.
-- **Two bad days in a row turn the ad off,** and the Errors page gets one item. Strangers can't trigger this.
+- **A link that leads to another site turns the ad off at the first daily check.** A page that does not open turns it off after two days in a row. The Errors page gets one item. Strangers can't trigger this.
 - The card names the domain that will open. The website opens it in a new tab with `rel="sponsored noopener noreferrer"`; apps use the system browser. Nothing is added to the address.
 - The check can't see everything an advertiser changes on its page. Reports and the quick off switch cover that.
 
@@ -250,7 +250,7 @@ Studio shows no ads, so its answers do not change. The website must also hide ad
 
 - **Server:** which videos allow ads (each exclusion, and every missing fact means no ad); days at both ends and across daylight saving; switch and Off inside 60 seconds.
 - **Counting:** half visible for a second; once per page opening; bots and unknown ads dropped; the nightly job run twice gives the same rows. A test fails if a message ever holds a field outside its list.
-- **Links and files:** private addresses, redirects, another domain, two failures in a row; a file that is not what it says, too long or too large.
+- **Links and files:** private addresses, redirects, another domain (off at once), a page that does not open two days in a row; a file that is not what it says, too long or too large.
 - **Web and apps:** keyboard and screen reader, 200% text, Arabic, all themes, no layout movement, no card when blocked or offline, hide stays on the device.
 - **End to end:** an admin makes an ad, it shows on Home and on a video page, it is turned off and is gone.
 - **Before production:** the short run in AlUmmahNow `docs/testing/ADS-QA-RUN.md`, with a known number of views.
