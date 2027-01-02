@@ -154,6 +154,7 @@ Turning off takes effect **within about a minute**: servers keep switches for 30
 - **Reasons:** not modest or not suitable for teenagers; against Islamic teachings; misleading or a scam; the link is broken or unsafe; something else (a note).
 - A report lands in the normal Reports queue as type `ad`.
 - Possible outcomes: no action, or the ad is turned off.
+- **Who made the ad does not decide its reports:** who added it, or changed its picture, video or link since. They can turn the ad off on the Ads page. A super admin may decide, and the audit log says it was their own.
 - **Reports never turn an ad off on their own,** or anyone could take an ad down.
 - The advertiser never learns who reported or what they wrote.
 
