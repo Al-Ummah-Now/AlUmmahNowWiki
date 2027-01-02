@@ -7,7 +7,7 @@
 | **ID** | `AUN-BLUR-WOMEN` |
 | **Owning repos** | [AlUmmahNow](../repos/AlUmmahNow.md) (`apps/media`, `apps/processor`, `apps/api-videos`, `apps/web`, `apps/admin-api`, `apps/admin-web`), [AlUmmahNowCore](../repos/AlUmmahNowCore.md), [AlUmmahNowAndroid](../repos/AlUmmahNowAndroid.md), [AlUmmahNowApple](../repos/AlUmmahNowApple.md), [AlUmmahNowDesktop](../repos/AlUmmahNowDesktop.md) |
 | **Status** | **approved** 2026-12-31 (§13). Phase 1: the server's ground is in review, switched off everywhere. Turning it on waits for the order of work in §12 |
-| **Last updated** | 2027-01-01 |
+| **Last updated** | 2027-01-02 |
 
 > Owner, 2026-12-31: "can we do this, blur women photos realtime in videos on site and apps, and only allow non blur with a switch on the video itself?"
 
@@ -238,6 +238,28 @@ Then **one count on 14 new clips** (38 minutes, 8 moments in each, each checked 
 
 **Not good enough to turn on yet.** Proposed pass mark, on new clips: at most 2 in 100 women missed, and at most 5 in 100 men blurred by mistake, in a ghutra or not. Until then, the whole-picture blur stays the only safe state.
 
+### Another finder, and a stricter "nobody"
+
+Run on 2 January 2027 ([#3142](https://github.com/Al-Ummah-Now/AlUmmahNow/pull/3142)). Most women the check missed were never found as people, or were taken for "nobody". It now finds people with RF-DETR medium instead of D-FINE medium, and says "nobody" above 90% instead of 80%, never where a woman is 60% likely or more. This was chosen on the 25 earlier clips within two limits: at most 83 of 657 men by mistake, and no more time. Then it was counted once on the 14 final clips and once on **8 fresh clips**, which were labelled by eye before any model ran on them.
+
+| Blurred | Before | Now |
+|---|---|---|
+| 25 clips, to choose by: women and girls | 305 of 362 | **331** of 362 |
+| 25 clips: men, by mistake | 77 of 657 | 80 of 657 |
+| 14 final clips: women and girls | 108 of 172 | **148** of 172 |
+| of them big enough to recognize / far crowd | 103 of 117 / 5 of 55 | 112 of 117 / 36 of 55 |
+| 14 final clips: men, by mistake | 21 of 219 | 22 of 219 |
+| 8 fresh clips: women and girls | 91 of 99 | 92 of 99 |
+| of them big enough to recognize / far crowd | 79 of 80 / 12 of 19 | 77 of 80 / 15 of 19 |
+| 8 fresh clips: men, by mistake | 23 of 137 | **40** of 137 |
+
+- "Far crowd": a person under a fifth of the picture's height, in a picture with 8 or more people.
+- **Known weak spot: men in a packed crowd.** In one packed square 32 of 87 men are blurred by mistake, 14 before. It is accepted for now, as missing fewer women comes first and nothing is switched on. Later work on it uses new choosing clips, never these 8, and starts with a plan.
+- **The fresh clips do not show the gain, and show more men blurred.** That increase is one packed square: 32 of 87 men instead of 14. The other seven clips have 8 of 50 instead of 9. On the final clips 37 of the 40 women gained are in one concert choir.
+- 16 of the 331 and 30 of the 148 are women nobody had found before, marked by eye as points. In a dense choir the blurred one can be the neighbour.
+- **Against the pass mark:** on the final and fresh clips together 11 in 100 women are missed (mark: 2) and 17 in 100 men blurred by mistake (mark: 5). Still not good enough to turn on.
+- The calculated time is 98%, 98% and 88% of what it was. The real cost is measured on QA.
+
 ## 5. Speed and cost
 
 **Measured on our own container** (QA, `standard-4`, 2027-01-01): 62 seconds of each of three clips, with the larger model and the search in parts. It took one try, 3,002 seconds, about $0.33. It is dearer than what was calculated below.
@@ -439,7 +461,7 @@ A deleted video that can still be restored keeps all of it until the restore tim
 ## 8. How the check works
 
 1. Decode the finished 720p rung (not the original a second time), 5 pictures a second, plus the first and last picture of every shot.
-2. Find people (D-FINE-M).
+2. Find people (RF-DETR medium; D-FINE-M until 2027-01-02).
 3. Follow each person through the shot, and start again at every cut or dissolve.
 4. About every 0.6 s per person, compare the picture with short descriptions of women, men, girls and boys (SigLIP 2), and average over 2.5 s each side. From 40% woman or girl, the person is blurred. Gaps of up to 2 s are closed so the blur does not flicker.
 5. A girl is blurred like a woman. The owner's rule would show girls up to about 10, but the age check is not reliable enough to decide that alone (see below), so the first version blurs **every** girl. An admin can mark a young girl as shown (§6.5).
@@ -466,13 +488,14 @@ It runs in our own container; no picture leaves our systems. It is a separate jo
 
 | Part | Licence of code | Licence of weights |
 |---|---|---|
-| D-FINE-M, Objects365 (`ustc-community/dfine-medium-obj365`) | Apache-2.0 | Apache-2.0 |
+| RF-DETR medium, COCO (`Roboflow/rf-detr-medium`) | Apache-2.0 | Apache-2.0 |
+| D-FINE-M, Objects365 (`ustc-community/dfine-medium-obj365`), used until 2027-01-02 | Apache-2.0 | Apache-2.0 |
 | SigLIP 2 base 224 (`google/siglip2-base-patch16-224`) | Apache-2.0 | Apache-2.0 |
 | ONNX Runtime | MIT | n/a |
 | Age model, tested and not used (`dima806/fairface_age_image_detection`) | Apache-2.0 | Apache-2.0 |
 | YuNet, face finder for the age test only | MIT | MIT |
 
-Not used: Ultralytics YOLO (AGPL-3.0) and InsightFace's trained models (non-commercial research only).
+Apache-2.0 and MIT allow our commercial, hosted use. Not used: RF-DETR's Atto, Femto, Pico, XL and 2XL sizes (PML 1.0, not free to host commercially), Ultralytics YOLO (AGPL-3.0) and InsightFace's trained models (non-commercial research only).
 
 ## 9. Accessibility
 
@@ -524,7 +547,7 @@ Small pull requests, in this order. Everything stays behind `blurWomen`, off, un
 | 9 | AlUmmahNow | Admin: the state per video, corrections, appeals and the audit log. New screens go to Lawh first | 6 |
 | 10 | AlUmmahNow | Web: the switch on the watch page, Shorts and the embed; "being checked" message; Studio's notice and what the creator asks for. No report screens for viewers (owner, 2027-01-02) | 2, 6 |
 | 11 | AlUmmahNowCore | `blur.state` and `clear-playback` in the shared client | 2 |
-| 12 | AlUmmahNowAndroid | Switch on phone and TV, casting, downloads | 11 |
+| 12 | AlUmmahNowAndroid | Switch on phone and TV, casting, downloads. Needs no Core release: its catalogue talks to the server itself | 2 |
 | 13 | AlUmmahNowApple | Switch on iPhone, iPad, Mac and Apple TV, AirPlay, downloads (tests on CI) | 11 |
 | 14 | AlUmmahNowDesktop | Switch on Windows, Linux and Samsung TV | 11 |
 | 15 | AlUmmahNowUI | The home page's hover preview and player follow the blurred stream | 7 |
@@ -657,6 +680,14 @@ The clips stay on the test machine; they are not published by us. Times are the 
 | `f_riyadh17` | final count | [Arrival at Riyadh, Saudi Arabia of President Rodrigo Duterte of the Philippines - 10 April 2017.webm](https://commons.wikimedia.org/wiki/File:Arrival_at_Riyadh,_Saudi_Arabia_of_President_Rodrigo_Duterte_of_the_Philippines_-_10_April_2017.webm) | Public domain | Philippine Government - Radio Television Malacañang | 0 to 181 s |
 | `f_screen36` | final count | [Screen Traveler: Damascus and Jerusalem](https://archive.org/details/ScreenTr1936) | Public domain | Andre de la Varre | 270 to 450 s |
 | `f_ths08` | final count | [THS Spring Concert 2008 / 2009](https://archive.org/details/ThsSpringConcert20082009) | Public domain | Robert Wimer, Digitizer | 2000 to 2180 s |
+| `g_cairo` | fresh count | [Street Vendors of Cairo.webm](https://commons.wikimedia.org/wiki/File:Street_Vendors_of_Cairo.webm) | CC BY-SA 4.0 | Wex Major 98 | 0 to 284 s |
+| `g_calls` | fresh count | [Vietnamese Families Calling Remote Alaskan Islands Home - VOANews.webm](https://commons.wikimedia.org/wiki/File:Vietnamese_Families_Calling_Remote_Alaskan_Islands_Home_-_VOANews.webm) | Public domain | Voice of America | 0 to 217 s |
+| `g_khutbah` | fresh count | [Ali Khamenei, Second Khutbah of Jumu'ah, 5 April 2002 (13810116 3843) .webm](https://commons.wikimedia.org/wiki/File:Ali_Khamenei,_Second_Khutbah_of_Jumu%27ah,_5_April_2002_%2813810116_3843%29_.webm) | CC BY 4.0 | khamenei.ir | 0 to 145 s |
+| `g_rabat` | fresh count | [Market in the city of Rabat.webm](https://commons.wikimedia.org/wiki/File:Market_in_the_city_of_Rabat.webm) | CC BY 4.0 | Виктор Пинчук | 0 to 29 s |
+| `g_square` | fresh count | [People celebrating the fall of Mubarak.ogv](https://commons.wikimedia.org/wiki/File:People_celebrating_the_fall_of_Mubarak.ogv) | CC0 | Popo le Chien | 0 to 46 s |
+| `g_tamale` | fresh count | [Tamale Market (No Audio).webm](https://commons.wikimedia.org/wiki/File:Tamale_Market_%28No_Audio%29.webm) | CC BY-SA 4.0 | Salifu Wumpini Hussein | 0 to 26 s |
+| `g_tour` | fresh count | [Family Resources Host Nation Tour (966169).webm](https://commons.wikimedia.org/wiki/File:Family_Resources_Host_Nation_Tour_%28966169%29.webm) | Public domain | Sgt. Malik Retemiah | 0 to 53 s |
+| `g_village` | fresh count | [A Women-Only Village In Northern Syria Is Home To Needy Families.webm](https://commons.wikimedia.org/wiki/File:A_Women-Only_Village_In_Northern_Syria_Is_Home_To_Needy_Families.webm) | Public domain | Voice of America | 0 to 138 s |
 
 Photos of women with a covered face (counted apart from the video; 25 photos on Flickr): [1](https://www.flickr.com/photos/41071075@N06/4713766141) sittiealiah (CC BY 2.0), [2](https://www.flickr.com/photos/41071075@N06/4842074103) sittiealiah (CC BY 2.0), [3](https://www.flickr.com/photos/32239176@N00/2274867468) kamshots (CC BY 2.0), [4](https://www.flickr.com/photos/41000732@N04/8830744142) Adam Jones, Ph.D. - Global Photo Archive (CC BY 2.0), [5](https://www.flickr.com/photos/60256833@N00/6609508267) Screaming Chicken Studio (CC BY-SA 2.0), [6](https://www.flickr.com/photos/136477533@N06/28962885786) Thijs Paanakker (CC BY 2.0), [7](https://www.flickr.com/photos/24431421@N06/7924939380) 1000zen (CC BY 2.0), [8](https://www.flickr.com/photos/41071075@N06/4738972538) sittiealiah (CC BY 2.0), [9](https://www.flickr.com/photos/66761763@N00/47506810) elif ayse (CC BY 2.0), [10](https://www.flickr.com/photos/24431421@N06/7924944220) 1000zen (CC BY 2.0), [11](https://www.flickr.com/photos/15948105@N00/5265801400) ashi (CC BY 2.0), [12](https://www.flickr.com/photos/21074165@N02/6145614135) Haifeez (CC BY 2.0), [13](https://www.flickr.com/photos/38891071@N00/7988345539) FaceMePLS (CC BY 2.0), [14](https://www.flickr.com/photos/59952459@N08/22296022724) alisdare1 (CC BY-SA 2.0), [15](https://www.flickr.com/photos/38891071@N00/7995892142) FaceMePLS (CC BY 2.0), [16](https://www.flickr.com/photos/61873419@N00/2980939173) zskdan (CC BY 2.0), [17](https://www.flickr.com/photos/54829270@N00/4425207344) Dave_B_ (CC BY 2.0), [18](https://www.flickr.com/photos/32239176@N00/249877169) kamshots (CC BY 2.0), [19](https://www.flickr.com/photos/72356975@N00/405551742) dlisbona (CC BY 2.0), [20](https://www.flickr.com/photos/50979393@N00/8522492785) Christopher.Michel (CC BY 2.0), [21](https://www.flickr.com/photos/44398680@N08/4324680171) AfghanistanMatters (CC BY 2.0), [22](https://www.flickr.com/photos/22399204@N08/2151499127) Ivan Mlinaric (CC BY 2.0), [23](https://www.flickr.com/photos/44124425616@N01/2284052838) Hamed Saber (CC BY 2.0), [24](https://www.flickr.com/photos/91418149@N03/11293055985) M1key.me (CC BY 2.0), [25](https://www.flickr.com/photos/7315942@N07/2795308091) studiospecialplace (CC BY 2.0).
 
