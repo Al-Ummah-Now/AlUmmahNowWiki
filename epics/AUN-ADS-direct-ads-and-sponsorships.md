@@ -179,7 +179,7 @@ The `reports` table has a fixed list of types in a CHECK, so adding `ad` means r
 
 ## 9. Link safety
 
-- Any public `https` page. No user name or password in the address, no IP addresses, no link shorteners, no downloads.
+- Any public `https` page. No user name or password in the address, no backslashes or control characters, no IP addresses, no link shorteners, no downloads.
 - **In an app store, only the page of one app,** in the store's own exact form (Google Play, the App Store, the Microsoft Store). No search, list or developer page.
 - On save, and each day while the ad shows, the server follows the link. It refuses private network addresses, allows at most three redirects, and the final page must be on the same site; a store link must end on the same app's page.
 - **A link that leads to another site turns the ad off at the first daily check.** A page that does not open turns it off after two days in a row. The Errors page gets one item. Strangers can't trigger this.
@@ -261,7 +261,7 @@ Small PRs, in order. Everything stays behind the `ads` switch, off, until the la
 
 **Stage A: website, API and admin** (AlUmmahNow) — built on 2027-01-01, made simple on 2027-01-02.
 
-**Stage B: phones, tablets, Mac** — B1 AlUmmahNowAndroid: card, sheets, counts on Home and the video page. B2 AlUmmahNowApple: the same. B3: store answers, in the same release as B1 and B2. The owner wants the website and the phone apps to start together: stage A goes to production switched off, and the switch is turned on for the public only when the apps with the card and the new store answers are out.
+**Stage B: phones, tablets, Mac** — B1 AlUmmahNowAndroid: card, sheets, counts on Home and the video page. B2 AlUmmahNowApple: the same. B3: store answers, in the same release as B1 and B2. The owner wants the website and the phone apps to start together: stage A goes to production switched off, and the switch is turned on for the public only when the apps with the card and the new store answers are out. Android's first version with the card (2027.01.02) draws an older form of it and does not count: the server gives it no ads.
 
 **Stage C: Windows and Linux** — C1 AlUmmahNowDesktop.
 
