@@ -365,7 +365,8 @@ Prices read on 2026-12-31: [Cloudflare Containers](https://developers.cloudflare
 
 - Upload and Studio say once: "Women in videos are blurred for viewers. Viewers can turn this off on the video." / «تُموَّه النساء في المرئيات، ويستطيع المشاهد إيقاف ذلك من المرئي نفسه.»
 - Studio's video page shows the blurred version with the blurred stretches on the timeline, never as named people. The editor itself works on the creator's own clear picture.
-- **A woman was missed:** a creator or a viewer reports the time in the video. The stretch is blurred as a whole at once, then an admin draws the area or confirms it.
+- **Viewers have no way to say that a blur is wrong**, neither in the Report button nor in the ⋯ menu (owner, 2027-01-02). Mistakes come from the creator, or the team finds them itself.
+- **A woman was missed:** the creator reports the time in the video. Nothing changes until somebody on the team draws the area.
 - **Someone is blurred by mistake** (a man, a boy, a girl of 10 or younger, an object): the creator appeals with the time in the video. An admin decides, because it shows someone to every viewer.
 - **The admin's correction** is a list of stretches, each "blur this area" or "don't blur this person", with who, when and why. It is kept apart from the check's own result, wins over it, and survives a new check of the same file. Saving it makes only the changed pieces again.
 - An admin can also blur a whole video, or say that it has no woman.
@@ -494,7 +495,7 @@ Checked on 2026-12-31. This is a reading of the sources, not legal advice.
 | Apple | No rule against blurring. Guideline 1.1.1 bars content that is discriminatory or demeaning about gender ([guidelines](https://developer.apple.com/app-store/review/guidelines/)) | No clear bar; a reviewer may ask |
 | Google Play | No rule found against blurring; the hate-speech policy concerns content that demeans a group ([policy](https://support.google.com/googleplay/android-developer/answer/9878810)) | No clear bar; a reviewer may ask |
 
-**Privacy notice, new paragraph:** "Videos are checked automatically by our own systems to find women, so that they can be blurred. We keep only where and when in the video the blur is drawn. We do not recognise who anyone is, and we do not keep face measurements." The check can be wrong, and the notice says how to report it.
+**Privacy notice, new paragraph:** "Videos are checked automatically by our own systems to find women, so that they can be blurred. We keep only where and when in the video the blur is drawn. We do not recognise who anyone is, and we do not keep face measurements." The check can be wrong, and the notice says how a creator can ask for a correction.
 
 
 
@@ -521,7 +522,7 @@ Small pull requests, in this order. Everything stays behind `blurWomen`, off, un
 | 7 | AlUmmahNow | The clear files of public videos move to the private folder; the network's cache is emptied. Before this, 2b must be in: its guard keeps clear addresses out of every answer | 2b, 6 |
 | 8 | AlUmmahNow | Uploaded pictures: covers, banners, post pictures, profile and channel pictures get a blurred copy | 5 |
 | 9 | AlUmmahNow | Admin: the state per video, corrections, appeals and the audit log. New screens go to Lawh first | 6 |
-| 10 | AlUmmahNow | Web: the switch on the watch page, Shorts and the embed; "being checked" message; Studio's notice and reports | 2, 6 |
+| 10 | AlUmmahNow | Web: the switch on the watch page, Shorts and the embed; "being checked" message; Studio's notice and what the creator asks for. No report screens for viewers (owner, 2027-01-02) | 2, 6 |
 | 11 | AlUmmahNowCore | `blur.state` and `clear-playback` in the shared client | 2 |
 | 12 | AlUmmahNowAndroid | Switch on phone and TV, casting, downloads | 11 |
 | 13 | AlUmmahNowApple | Switch on iPhone, iPad, Mac and Apple TV, AirPlay, downloads (tests on CI) | 11 |
@@ -560,6 +561,12 @@ Asked on the [approval page](https://lawh.hamzalabs.dev/p/al-ummah-now/blur-wome
 | What happens to a new video until it is checked? | **Published at once, the whole picture blurred**, then replaced by the version where only women are blurred |
 | What should live video do? | **Checked live on our servers**; viewers get more delay |
 | The rest of the page | Stands: on for everyone; the switch is per video only; no switch on videos with no women; creators can't turn it off for viewers; covers, previews, shared pictures, Shorts and embeds too; profile and post pictures too; the clear picture reaches the viewer only after the switch |
+
+Answered by the owner on 2027-01-02:
+
+| Question | Answer |
+|---|---|
+| How can viewers say that a blur is wrong? | **None.** No entry in the Report button or the ⋯ menu. The owner of a picture or video can still ask |
 
 ### Still for the owner
 
